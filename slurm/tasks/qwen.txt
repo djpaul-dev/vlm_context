@@ -1,0 +1,10 @@
+--exp textonly --wording exist,visible_def,visible_indef,see,contain,tag
+--exp erase --wording exist
+--exp occlusion --shard 0 --nshards 2
+--exp occlusion --shard 1 --nshards 2
+--exp answermap
+--exp erase --wording visible_def
+--exp erase --wording visible_indef
+--exp erase --wording see
+--exp erase --wording contain
+--exp erase --wording tag

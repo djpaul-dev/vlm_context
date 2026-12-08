@@ -1,0 +1,10 @@
+# Big or generated files live in scratch; keep them out of git.
+logs/*
+!logs/.gitkeep
+outputs*/
+data/
+*.sif
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env

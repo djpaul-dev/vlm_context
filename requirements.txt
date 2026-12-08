@@ -1,0 +1,9 @@
+torch>=2.4             # installed from the cu128 index by slurm/00_setup_env.sh
+torchvision
+transformers>=4.57.0   # first release with Qwen3-VL
+accelerate
+huggingface_hub
+pillow
+numpy
+pandas
+matplotlib
