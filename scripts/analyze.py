@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from capsway import config, data  # noqa: E402
+from vlm_context import config, data  # noqa: E402
 
 LABEL = {"none": "no caption", "visual": "visual", "inferable": "inferable",
          "unrelated": "unrelated", "nonvisual": "non-visual", "answer": "answer-stating",

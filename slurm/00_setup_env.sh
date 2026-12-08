@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=cs-setup
+#SBATCH --job-name=vc-setup
 #SBATCH --account=edu
 #SBATCH --partition=short
 #SBATCH --time=02:00:00
@@ -11,10 +11,10 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 source slurm/env.sh
-if [ ! -d "$CAPSWAY_ENV" ]; then
-  conda create -y -p "$CAPSWAY_ENV" python=3.11
+if [ ! -d "$VLMCTX_ENV" ]; then
+  conda create -y -p "$VLMCTX_ENV" python=3.11
 fi
-conda activate "$CAPSWAY_ENV"
+conda activate "$VLMCTX_ENV"
 pip install --upgrade pip
 # GPU driver on Insomnia is 575 (CUDA <= 12.9): pin the CUDA 12.8 PyTorch build, not the default CUDA 13.
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128

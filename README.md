@@ -1,4 +1,4 @@
-# caption-sway
+# vlm_context
 
 **Do true captions make a vision-language model stop looking?**
 
@@ -8,7 +8,7 @@ make a vision-language model's (Qwen3-VL-4B-Instruct, Gemma-4-12B-it) yes/no ans
 - Data: [`DJPAUL25/fsa-owi-caption-claims`](https://huggingface.co/datasets/DJPAUL25/fsa-owi-caption-claims)
   (350 FSA-OWI photos; Seen / Inferable / Non-visual caption segments with boxes), pinned revision.
 - Models: [`Qwen/Qwen3-VL-4B-Instruct`](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) and
-  [`google/gemma-4-12B-it`](https://huggingface.co/google/gemma-4-12B-it) (set `CAPSWAY_MODEL`;
+  [`google/gemma-4-12B-it`](https://huggingface.co/google/gemma-4-12B-it) (set `VLMCTX_MODEL`;
   results go to `outputs/<model>/`)
 - Score: **log-odds L = z_yes − z_no** of the first answer token, computed in float32.
   The code never computes p(yes): p rounds to 1.00 once L > ~7, and the log-odds can't be
@@ -100,30 +100,30 @@ language-model attention heads carry the copying. This project's yes/no analogue
 ## Layout
 
 ```
-src/capsway/       library: config, data (items + captions), model (log-odds scorer), perturb (blur, bands)
+src/vlm_context/       library: config, data (items + captions), model (log-odds scorer), perturb (blur, bands)
 scripts/           prepare_data.py, smoke_check.py, run.py, analyze.py
 slurm/             00_setup_env → 01_prepare → 02_smoke → 03_run (array of 4) → 04_analyze; env.sh shared
 logs/              Slurm logs (git-ignored)
 ```
-Large files are kept outside git, in `/insomnia001/depts/free/users/dp3449/caption-sway/`:
+Large files are kept outside git, in `/insomnia001/depts/free/users/dp3449/vlm_context/`:
 `envs/vlm` (conda env), `hf/` (model cache), `data/` (claims, images, items.jsonl), `outputs/<model>/`.
 
 ## Running it (from the repo root, on the login node)
 
 ```bash
-cd ~/caption-sway
+cd ~/vlm_context
 sbatch slurm/00_setup_env.sh          # once: conda env in scratch   (CPU, ~10 min)
 sbatch slurm/01_prepare.sh            # once: data + images + model  (CPU)
-sbatch slurm/02_smoke.sh              # tiny GPU test, ~5-10 min; read logs/cs-smoke-*.out
+sbatch slurm/02_smoke.sh              # tiny GPU test, ~5-10 min; read logs/vc-smoke-*.out
 # one array task per line of a task file (each line = arguments for scripts/run.py)
 sbatch --array=1-$(wc -l < slurm/tasks/qwen.txt) slurm/03_run.sh slurm/tasks/qwen.txt
 sbatch slurm/04_analyze.sh            # tables + figures -> outputs/<model>/report/
 
 # Gemma-4-12B-it (24 GB; 1 GPU)
 sbatch slurm/01b_download_model.sh google/gemma-4-12B-it
-sbatch -p short,burst --requeue --mem=48G --export=ALL,CAPSWAY_MODEL=google/gemma-4-12B-it slurm/02_smoke.sh
+sbatch -p short,burst --requeue --mem=48G --export=ALL,VLMCTX_MODEL=google/gemma-4-12B-it slurm/02_smoke.sh
 sbatch --array=1-$(wc -l < slurm/tasks/gemma.txt) slurm/03_run_gemma.sh slurm/tasks/gemma.txt
-sbatch slurm/04_analyze.sh --out /insomnia001/depts/free/users/dp3449/caption-sway/outputs/gemma-4-12b-it
+sbatch slurm/04_analyze.sh --out /insomnia001/depts/free/users/dp3449/vlm_context/outputs/gemma-4-12b-it
 # (gemma-4-31B-it also works: 2 GPUs, --mem=96G; see the comment in 03_run_gemma.sh)
 ```
 To rerun one task, submit just that array index, e.g. `--array=3`.
@@ -133,7 +133,7 @@ A job that dies or times out can simply be resubmitted: rows already written are
 
 - **The login node is for editing and submitting only.** Everything heavy runs through `sbatch`.
 - `squeue -u $USER`: your jobs. `PD` = waiting in queue, `R` = running.
-- `tail -f logs/cs-run-<jobid>_<task>.out`: watch a job's output (Ctrl-C stops watching, not the job).
+- `tail -f logs/vc-run-<jobid>_<task>.out`: watch a job's output (Ctrl-C stops watching, not the job).
 - `scontrol show job <id>`: why is it pending? Read `Reason=`.
 - `sacct -j <id> --format=JobID,State,ExitCode,Elapsed,MaxRSS` and `seff <id>`: what it used,
   after it finishes. Use this to shrink `--mem` / `--time` next time.
@@ -147,8 +147,8 @@ A job that dies or times out can simply be resubmitted: rows already written are
 
 The repo is `git init`-ed; data, outputs and logs are in `.gitignore`.
 ```bash
-git add -A && git commit -m "Initial caption-sway experiments"
-gh repo create caption-sway --private --source=. --push    # or add a remote by hand
+git add -A && git commit -m "Initial vlm_context experiments"
+gh repo create vlm_context --private --source=. --push    # or add a remote by hand
 ```
 
 ## Caveats

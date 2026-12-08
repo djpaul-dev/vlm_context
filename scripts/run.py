@@ -10,7 +10,7 @@ Experiments
 --wording w1,w2  question wordings (config.WORDINGS); one output file per wording,
                  e.g. erase.jsonl (exist, the original wording) and erase.visible_def.jsonl.
                  The random-box control is only run for the original 'exist' wording.
-Model: set CAPSWAY_MODEL (default Qwen/Qwen3-VL-4B-Instruct); outputs go to outputs/<model>/.
+Model: set VLMCTX_MODEL (default Qwen/Qwen3-VL-4B-Instruct); outputs go to outputs/<model>/.
 
 Resumable: rows already in the output file are skipped, so a requeued job continues.
 """
@@ -23,7 +23,7 @@ from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from capsway import config, data, perturb  # noqa: E402
+from vlm_context import config, data, perturb  # noqa: E402
 
 
 def map_subset(items, n, seed=config.SEED):
@@ -165,7 +165,7 @@ def main():
         return
 
     import torch
-    from capsway.model import YesNoScorer
+    from vlm_context.model import YesNoScorer
     print(f"torch {torch.__version__} cuda_available={torch.cuda.is_available()}", flush=True)
     scorer = YesNoScorer()
 

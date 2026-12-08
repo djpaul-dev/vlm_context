@@ -28,7 +28,7 @@ class YesNoScorer:
         self.processor = AutoProcessor.from_pretrained(model_id)
         self.processor.tokenizer.padding_side = "left"  # last position = answer slot for all rows
         # Big models (Gemma-31B) are split across all visible GPUs; small ones go on one.
-        multi = torch.cuda.device_count() > 1 or os.environ.get("CAPSWAY_DEVICE_MAP") == "auto"
+        multi = torch.cuda.device_count() > 1 or os.environ.get("VLMCTX_DEVICE_MAP") == "auto"
         kw = dict(device_map="auto") if multi else {}
         try:
             self.model = AutoModelForImageTextToText.from_pretrained(model_id, dtype=dtype, **kw)

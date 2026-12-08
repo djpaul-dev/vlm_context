@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=cs-dlmodel
+#SBATCH --job-name=vc-dlmodel
 #SBATCH --account=edu
 #SBATCH --partition=short
 #SBATCH --time=08:00:00

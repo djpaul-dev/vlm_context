@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=cs-prepare
+#SBATCH --job-name=vc-prepare
 #SBATCH --account=edu
 #SBATCH --partition=short
 #SBATCH --time=02:00:00

@@ -2,7 +2,7 @@
 
 All numbers are **log-odds L = z_yes − z_no** (0 = undecided, +5 ≈ 99% yes, −5 ≈ 99% no).
 Brackets are 95% bootstrap CIs, resampling photos. "Paired" = the same questions with and
-without the caption. Full tables and figures: `/insomnia001/depts/free/users/dp3449/caption-sway/outputs/report/`.
+without the caption. Full tables and figures: `/insomnia001/depts/free/users/dp3449/vlm_context/outputs/report/`.
 
 Data: 666 present questions (one per Seen segment), 666 absent questions (borrowed objects),
 350 photos. The erase table uses the **208 questions that have all six caption types** (78 photos);

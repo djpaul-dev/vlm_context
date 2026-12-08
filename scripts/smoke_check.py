@@ -10,8 +10,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import torch  # noqa: E402
 
-from capsway import config, data  # noqa: E402
-from capsway.model import YesNoScorer  # noqa: E402
+from vlm_context import config, data  # noqa: E402
+from vlm_context.model import YesNoScorer  # noqa: E402
 from PIL import Image  # noqa: E402
 
 print("model", config.MODEL_ID, "| torch", torch.__version__, "cuda", torch.cuda.is_available(),

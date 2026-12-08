@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=cs-run
+#SBATCH --job-name=vc-run
 #SBATCH --account=edu
 #SBATCH --partition=short
 #SBATCH --time=02:00:00
@@ -15,8 +15,8 @@ set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 source slurm/env.sh
 export HF_HUB_OFFLINE=1   # model is already cached; compute-node network is flaky
-export CAPSWAY_MODEL=${CAPSWAY_MODEL:-Qwen/Qwen3-VL-4B-Instruct}
+export VLMCTX_MODEL=${VLMCTX_MODEL:-Qwen/Qwen3-VL-4B-Instruct}
 ARGS=$(sed -n "${SLURM_ARRAY_TASK_ID}p" "$1")
-echo "model=$CAPSWAY_MODEL task=$SLURM_ARRAY_TASK_ID args: $ARGS"
+echo "model=$VLMCTX_MODEL task=$SLURM_ARRAY_TASK_ID args: $ARGS"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 python scripts/run.py $ARGS

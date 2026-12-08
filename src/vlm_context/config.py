@@ -2,14 +2,14 @@
 import os
 from pathlib import Path
 
-SCRATCH = Path(os.environ.get("CAPSWAY_SCRATCH", "/insomnia001/depts/free/users/dp3449/caption-sway"))
+SCRATCH = Path(os.environ.get("VLMCTX_SCRATCH", "/insomnia001/depts/free/users/dp3449/vlm_context"))
 DATA_DIR = SCRATCH / "data"
 IMG_DIR = DATA_DIR / "images"
 CLAIMS = DATA_DIR / "claims.jsonl"
 ITEMS = DATA_DIR / "items.jsonl"
-MODEL_ID = os.environ.get("CAPSWAY_MODEL", "Qwen/Qwen3-VL-4B-Instruct")
+MODEL_ID = os.environ.get("VLMCTX_MODEL", "Qwen/Qwen3-VL-4B-Instruct")
 MODEL_SLUG = MODEL_ID.split("/")[-1].lower()
-OUT_DIR = Path(os.environ.get("CAPSWAY_OUT", SCRATCH / "outputs" / MODEL_SLUG))  # one folder per model
+OUT_DIR = Path(os.environ.get("VLMCTX_OUT", SCRATCH / "outputs" / MODEL_SLUG))  # one folder per model
 
 DATASET_REPO = "DJPAUL25/fsa-owi-caption-claims"
 DATASET_REVISION = "20ce6a55abda6dead23af8733dd7522246604ce9"  # pinned for reproducibility
