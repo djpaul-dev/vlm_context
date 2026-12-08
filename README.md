@@ -2,6 +2,9 @@
 
 **Do true captions make a vision-language model stop looking?**
 
+📦 **Data, raw scores and reports:** [huggingface.co/datasets/DJPAUL25/vlm_context](https://huggingface.co/datasets/DJPAUL25/vlm_context)
+(images, items, every model score as JSONL, summary CSVs and figures). Written-up results: [`RESULTS.md`](RESULTS.md).
+
 When a caption is true but doesn't mention the object being asked about, does adding it
 make a vision-language model's (Qwen3-VL-4B-Instruct, Gemma-4-12B-it) yes/no answer depend less on the visual evidence?
 
@@ -102,7 +105,8 @@ language-model attention heads carry the copying. This project's yes/no analogue
 ```
 src/vlm_context/       library: config, data (items + captions), model (log-odds scorer), perturb (blur, bands)
 scripts/           prepare_data.py, smoke_check.py, run.py, analyze.py
-slurm/             00_setup_env → 01_prepare → 02_smoke → 03_run (array of 4) → 04_analyze; env.sh shared
+slurm/             00_setup_env → 01_prepare → 02_smoke → 03_run (array) → 04_analyze → 05_upload_hf; env.sh shared
+hf_card/           dataset card for the Hugging Face dataset
 logs/              Slurm logs (git-ignored)
 ```
 Large files are kept outside git, in `/insomnia001/depts/free/users/dp3449/vlm_context/`:
@@ -118,6 +122,7 @@ sbatch slurm/02_smoke.sh              # tiny GPU test, ~5-10 min; read logs/vc-s
 # one array task per line of a task file (each line = arguments for scripts/run.py)
 sbatch --array=1-$(wc -l < slurm/tasks/qwen.txt) slurm/03_run.sh slurm/tasks/qwen.txt
 sbatch slurm/04_analyze.sh            # tables + figures -> outputs/<model>/report/
+sbatch slurm/05_upload_hf.sh          # data + outputs -> HF dataset (token in $HF_HOME/token; resumable)
 
 # Gemma-4-12B-it (24 GB; 1 GPU)
 sbatch slurm/01b_download_model.sh google/gemma-4-12B-it

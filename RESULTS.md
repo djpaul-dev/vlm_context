@@ -1,5 +1,7 @@
 # Results: run of 2026-12-06 (Qwen3-VL-4B-Instruct)
 
+Raw scores, CSVs and figures for every section: [DJPAUL25/vlm_context on Hugging Face](https://huggingface.co/datasets/DJPAUL25/vlm_context).
+
 All numbers are **log-odds L = z_yes − z_no** (0 = undecided, +5 ≈ 99% yes, −5 ≈ 99% no).
 Brackets are 95% bootstrap CIs, resampling photos. "Paired" = the same questions with and
 without the caption. Full tables and figures: `/insomnia001/depts/free/users/dp3449/vlm_context/outputs/report/`.
