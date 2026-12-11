@@ -24,8 +24,13 @@ def link_tree(src, dst, keep):
         if p.is_file() and keep(rel):
             q = dst / rel
             q.parent.mkdir(parents=True, exist_ok=True)
+            if q.exists() and not os.path.samefile(p, q):  # source was replaced (or copied): refresh
+                q.unlink()
             if not q.exists():
-                os.link(p, q)
+                try:
+                    os.link(p, q)
+                except OSError:  # another filesystem (the repo's eyecheck/): copy instead
+                    shutil.copy2(p, q)
 
 
 def main():
@@ -40,15 +45,20 @@ def main():
               lambda r: r.suffix == ".jsonl" or (r.parts[0] == "images" and r.suffix == ".jpg"))
     link_tree(config.SCRATCH / "outputs", stage / "outputs",
               lambda r: len(r.parts) >= 2 and (r.suffix == ".jsonl" or r.parts[1].startswith("report")))
+    link_tree(config.SCRATCH / "inpaint", stage / "inpaint", lambda r: r.suffix in (".png", ".jsonl"))
+    repo_dir = Path(__file__).resolve().parents[1]
+    link_tree(repo_dir / "eyecheck", stage / "eyecheck", lambda r: r.suffix == ".tsv")
     shutil.copy(Path(__file__).resolve().parents[1] / "hf_card" / "README.md", stage / "README.md")
     n = sum(1 for p in stage.rglob("*") if p.is_file() and ".cache" not in p.parts)
     print(f"staged {n} files in {stage}", flush=True)
 
     api = HfApi()
     api.create_repo(args.repo, repo_type="dataset", private=args.private, exist_ok=True)
-    have = set(api.list_repo_files(args.repo, repo_type="dataset"))
-    todo = sorted(str(p.relative_to(stage)) for p in stage.rglob("*") if p.is_file())
-    todo = [t for t in todo if t not in have or t == "README.md"]
+    have = {f.path: f.size for f in api.list_repo_tree(args.repo, repo_type="dataset", recursive=True)
+            if hasattr(f, "size")}
+    todo = sorted(str(p.relative_to(stage)) for p in stage.rglob("*") if p.is_file() and ".cache" not in p.parts)
+    # new files, files whose size changed (appended scores, regenerated reports), and the card
+    todo = [t for t in todo if have.get(t) != (stage / t).stat().st_size or t == "README.md"]
     print(f"{len(have)} files already on the hub, {len(todo)} to upload", flush=True)
     for b in range(0, len(todo), args.batch):
         chunk = todo[b : b + args.batch]

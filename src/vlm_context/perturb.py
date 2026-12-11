@@ -31,6 +31,24 @@ def blur_boxes(img: Image.Image, boxes, strength=BLUR_STRENGTH, min_radius=MIN_R
     return out
 
 
+def global_blur(img: Image.Image, level):
+    """Whole image blurred with radius = level x long side; level 'grey' = blank grey image."""
+    if level == "grey":
+        return Image.new("RGB", img.size, (128, 128, 128))
+    if not level:
+        return img
+    return img.filter(ImageFilter.GaussianBlur(level * max(img.size)))
+
+
+def grey_boxes(img: Image.Image, boxes, color=(128, 128, 128)):
+    """Fill each box with flat grey."""
+    W, H = img.size
+    out = img.copy()
+    for b in boxes:
+        out.paste(color, to_px(b, W, H))
+    return out
+
+
 def _overlap(a, b):
     w = min(a[2], b[2]) - max(a[0], b[0])
     h = min(a[3], b[3]) - max(a[1], b[1])

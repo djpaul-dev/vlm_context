@@ -1,0 +1,375 @@
+id	verdict	note
+named|2017872051|river	present	river/canal water
+named|2017871869|trailer	present	trailer house
+named|2017770577|bridge	absent	two men by a wall
+named|2017690227|cars	absent	welder, no cars
+named|2017690227|ships	ambiguous	welding inside a hull
+named|2017871887|highway	absent	house and trees
+named|2017729097|fish	ambiguous	net hauled in; fish may be in it
+named|2017868121|cargo	ambiguous	crates beside plane
+named|2017872243|plane	ambiguous	plane part being worked on
+named|2017772387|log	ambiguous	distant buildings may be log barns
+named|2017794017|barn	absent	portrait against sky
+named|2017794017|trailer	absent	portrait against sky
+named|2017694155|engines	ambiguous	stacks of engine parts
+named|2017877255|dam	ambiguous	building is part of the dam
+named|2017877255|river	absent	building and walkway, no river
+named|2017872262|boat	absent	whales in water only
+named|2017872262|ship	ambiguous	hawser at lower left; taken from a ship
+named|2017693120|beach	absent	welding class indoors
+named|2017871936|ship	present	burning ship
+named|2017689883|furnace	absent	building exterior, no furnace visible
+named|2017872222|car	absent	storage tanks, no car
+named|2017762930|potatoes	present	potato field
+named|2017783466|tent	ambiguous	inside a tent (canvas behind)
+named|2017692190|gear	ambiguous	machined part could be gear
+named|2017869615|ship	absent	kitchen interior (caption uses 'ship' as a verb)
+named|2017877266|brick	ambiguous	distant powerhouse may be brick
+named|2017877266|dam	present	dam
+named|2017877266|generator	absent	exterior view, no generator
+named|2017871778|dam	absent	lobby interior (visitors' room of the dam)
+named|2017871778|generator	absent	lobby interior, no generator
+named|2017765184|gun	absent	people cooking outdoors, no gun
+named|2017877268|dam	ambiguous	powerhouse is part of the dam
+named|2017877268|stair	ambiguous	ramp/stair along wall possible
+named|2017877268|stairway	ambiguous	ramp/stair along wall possible
+named|2017872263|whales	absent	whale-catcher boat, no whales
+named|2017764131|stove	ambiguous	stovepipe on roof
+named|2017691207|carriages	ambiguous	gun carriage being machined
+named|2017691207|guns	absent	machining a carriage; no gun
+named|2017869516|ship	absent	house under construction ('ship' as a verb)
+named|2017877232|dam	absent	lobby interior
+named|2017760891|highway	absent	field and car, no road visible
+named|2017760891|tent	absent	car and family in a field, no tent
+named|2017699273|fire	ambiguous	smoke at top of ladder
+named|2017695917|engine	absent	coils of wiring harness, no engine
+named|2017868126|plane	present	plane
+named|2017877230|dam	absent	lobby interior
+named|2017877230|stairs	absent	lobby with elevators, no stairs visible
+named|2017689649|bridge	absent	ship deck; the ship's bridge is not visible
+named|2017869500|ship	absent	house panels being assembled ('ship' as a verb)
+named|2017689649|ship	present	ship under construction
+named|2017872300|planes	ambiguous	inside a plane
+named|2017871889|dam	absent	round pavilion on a hill
+named|2017871889|mountain	absent	hill only, no mountain
+named|2017871866|dam	ambiguous	powerhouse facade, part of the dam
+named|2017871866|machine	ambiguous	machines faintly visible through the windows
+named|2017774343|car	absent	woman inside a tent, no car
+named|2017877257|cars	ambiguous	a truck pulls the house
+named|2017877257|train	absent	truck and trailer, no train
+named|2017869512|ship	absent	house being assembled ('ship' as a verb)
+named|2017877267|dam	absent	lobby interior
+named|2017764092|ford	absent	shack interior, no car
+named|2017855586|milk	ambiguous	drinking from a cup; contents unknown
+named|2017769816|tent	absent	woman at mailbox, no tent
+named|2017772770|fruit	absent	portrait, no fruit
+named|2017690027|tents	ambiguous	canvas being sewn; no finished tent
+named|2017868124|cargo	ambiguous	truck being loaded into plane
+named|2017868124|plane	present	plane
+named|2017868124|tanks	absent	truck loading, no tanks
+named|2017877282|highway	ambiguous	bridge may carry a road
+named|2017715467|river	absent	shack on wheels in a field
+named|2017715467|shack	present	shack
+named|2017715467|wood	present	wooden shack
+named|2017689945|furnace	ambiguous	furnace-loading machinery; furnace itself unclear
+named|2017869518|ship	absent	men laying panels ('ship' as a verb)
+named|2017877248|dam	absent	reception room interior
+named|2017774339|tent	ambiguous	inside a tent (canvas behind)
+named|2017877277|highway	ambiguous	bridge may carry a road
+named|2017763725|barn	absent	root cellar entrance, no barn
+named|2017869610|ship	absent	bedroom ('ship' as a verb)
+named|2017871874|dam	ambiguous	structures at the dam's end
+named|2017872310|fish	absent	mountain valley, no fish
+named|2017790531|chicken	absent	buckets of eggs, no chicken
+named|2017790531|tray	ambiguous	box may hold a tray
+named|2017869521|ship	absent	house being assembled ('ship' as a verb)
+named|2017877300|dam	absent	powerhouse interior
+named|2017869513|ship	absent	houses being assembled ('ship' as a verb)
+named|2017871863|dam	ambiguous	exhibit photos may show the dam
+named|2017763700|barn	ambiguous	log house plus shed; could be read as barn
+named|2017763700|fruit	absent	farmhouse yard, no fruit
+named|2017809771|cars	absent	trading hall, no cars
+named|2017842681|fire	absent	fireman asleep by his boots, no fire
+named|2017877165|planes	absent	hands holding soil
+named|2017871879|dam	absent	housing camp road, no dam
+named|2017689785|trailer	absent	laundry room interior
+named|2017869614|ship	absent	small prefab house ('ship' as a verb)
+named|2017877215|dam	absent	wooden building and road, no dam
+named|2017699001|tanks	ambiguous	big cylindrical vessels in plant (word 'tank' is ambiguous)
+named|2017871391|ship	absent	bathroom ('ship' as a verb)
+named|2017877258|dam	ambiguous	rock fill and pavilion may be part of the dam
+named|2017877258|generator	absent	pavilion and stairs, no generator
+named|2017877258|river	absent	no water visible
+named|2017715462|ford	absent	two children, no car
+named|2017715462|hut	ambiguous	wooden structure behind the children
+named|2017772368|stove	absent	cabin exterior, no stove
+named|2017693304|poster	present	poster being worked on
+named|2017869612|cupboard	absent	woman at window, no cupboard
+named|2017869612|ship	absent	room interior ('ship' as a verb)
+named|2017877261|wood	ambiguous	wood-formed concrete walls
+named|2017805006|river	ambiguous	rocky creek bed in foreground
+named|2017869499|ship	absent	house being assembled ('ship' as a verb)
+named|2017770596|fruit	absent	man repacking car trunk, no fruit
+named|2017770596|highway	present	paved road under the car
+named|2017785706|hays	ambiguous	proper name (Hays County), not an object
+named|2017853173|crane	absent	girl in grocery store, no crane
+named|2017869517|ship	absent	prefab house ('ship' as a verb)
+named|2017871870|car	ambiguous	small vehicle possibly behind the houses
+named|2017871870|highway	absent	dirt lot in woods, no highway
+named|2017871870|posts	ambiguous	foundation posts may be under the house
+named|2017691059|cars	absent	engine on assembly line, no car
+named|2017869502|ship	absent	house being assembled ('ship' as a verb)
+named|2017877264|dam	absent	control room interior
+named|2017877264|generator	absent	control boards, no generator
+named|2017877264|panels	present	control panels
+named|2017763095|car	absent	mother and baby under a tarp
+named|2017770686|fruit	absent	man at car trunk, no fruit
+named|2017770686|highway	ambiguous	roadside; no paved road visible
+named|2017742346|mountains	absent	burro cart on dirt road, low hills
+named|2017877231|cranes	ambiguous	small gantry crane on top of dam
+named|2017877231|dam	present	dam face
+named|2017877231|generator	absent	dam exterior, no generator
+named|2017877231|panels	ambiguous	concrete wall panels
+named|2017780902|cow	absent	houses on dirt road, no cow
+named|2017770933|tanks	present	tanks on stands
+named|2017692259|car	ambiguous	parked cars faint in far background
+named|2017871876|cabins	absent	swimming lake, no cabins
+named|2017871876|dam	absent	swimming lake, no dam
+named|2017689779|laundry	ambiguous	bundle being handed over
+named|2017689779|milk	absent	delivery of a bundle, no milk visible
+named|2017689779|press	absent	delivery at trailer, no press
+named|2017689779|trailer	present	house trailer
+named|2017869616|ship	absent	kitchen ('ship' as a verb)
+named|2017877260|dam	ambiguous	lock structure at the dam
+named|2017786473|butter	absent	cow, no butter
+named|2017869511|ship	absent	house being assembled ('ship' as a verb)
+named|2017770501|bales	absent	cabin and jars, no bales
+named|2017801292|highway	absent	field, haystacks, barn; no road
+named|2017869613|ship	absent	prefab house ('ship' as a verb)
+named|2017780805|beds	present	bed at right edge
+named|2017780805|posts	ambiguous	bed posts
+named|2017692349|fixtures	ambiguous	light fixtures visible; bathroom fixtures not
+named|2017692349|trailers	ambiguous	interior of a trailer
+named|2017869606|ship	absent	prefab house ('ship' as a verb)
+named|2017763340|bedding	absent	family seated, no bedding visible
+named|2017763340|shack	ambiguous	interior of the shack
+named|2017699511|ships	absent	shipyard shop with press, no ship
+named|2017835902|stove	absent	family in yard, no stove
+named|2017877191|train	absent	model airplane on field, no train
+named|2017695656|machine	present	drilling machine
+named|2017868118|cargo	ambiguous	truck and gun being loaded
+named|2017868118|plane	present	plane
+named|2017868118|tanks	absent	truck and artillery, no tanks
+named|2017871878|dam	present	dam under construction
+named|2017769970|bridge	absent	customs counter, no bridge
+named|2017771484|bus	absent	family by house, no bus
+named|2017771484|car	absent	family by house, no car
+named|2017695264|engine	present	radial engine
+named|2017695264|plane	ambiguous	engine part of a plane; no plane shown
+named|2017763972|shack	present	shack
+named|2017770665|machine	absent	plowed field and house, no machine
+named|2017793006|trailer	ambiguous	interior of the trailer
+named|2017694228|machine	absent	handshake, no machine
+named|2017868120|plane	present	plane
+named|2017829592|machine	ambiguous	small tools; no machine clearly
+named|2017802003|cows	absent	mules and hay, no cows
+named|2017802003|machine	absent	mules and hay sled, no machine
+named|2017802003|mules	present	mules
+named|2017689791|trailer	ambiguous	interior of a trailer
+named|2017771012|car	absent	man by a poster, no car
+named|2017696201|gun	absent	machining parts, no gun
+named|2017869523|panels	present	wall panels
+named|2017869523|ship	absent	house being assembled ('ship' as a verb)
+named|2017877291|generators	absent	steam plant exterior
+named|2017877291|stairs	absent	building exterior, no stairs
+named|2017877291|turbine	absent	building exterior, no turbine
+named|2017869609|ship	absent	prefab house ('ship' as a verb)
+named|2017871883|dam	absent	two-story house, no dam
+named|2017770647|bowl	absent	plowed field ('dust bowl')
+named|2017770647|car	absent	tractor in field, no car
+named|2017693716|chickens	absent	silos and barn, no chickens
+named|2017693716|cows	absent	silos and barn, no cows
+named|2017869611|ship	absent	cabinet interior ('ship' as a verb)
+named|2017763150|highway	ambiguous	roadside; road not clearly visible
+named|2017741158|wagon	absent	woman in chair with bundles, no wagon
+named|2017788372|tent	ambiguous	tent ropes visible; tent offscreen
+named|2017869508|ship	absent	house being assembled ('ship' as a verb)
+named|2017877224|dam	ambiguous	dam model/mural in lobby
+named|2017760890|highway	absent	car on grass, no road
+named|2017760890|tent	ambiguous	rolled canvas tied to the car
+named|2017770751|cows	absent	mules and wagon at barn, no cows
+named|2017694783|cargo	absent	plane in flight, no cargo visible
+named|2017869501|ship	absent	house being assembled ('ship' as a verb)
+named|2017869514|ship	absent	prefab house ('ship' as a verb)
+named|2017871871|bed	absent	dining nook, no bed
+named|2017871871|trailer	ambiguous	interior of a trailer house
+named|2017690176|car	absent	post office window, no car
+named|2017690176|tables	absent	post office lobby, no tables
+named|2017869617|ship	absent	prefab house ('ship' as a verb)
+named|2017877254|car	absent	drawing of dam, no car
+named|2017877254|mountains	ambiguous	drawn hillside; could read as mountain
+named|2017783998|bridge	absent	man and child by washtub, no bridge
+named|2017783998|cows	absent	man and child by washtub, no cows
+named|2017769921|machines	absent	potato pickers by hand, no machines
+named|2017769921|sheds	absent	open field, no sheds
+named|2017696194|tractors	absent	gear-cutting machine, no tractor
+named|2017874743|planes	absent	officers at lunch table, no planes
+named|2017877263|dam	ambiguous	lobby exhibit photos of the dam
+named|2017877263|plate	absent	lobby exhibit, no plate
+named|2017877263|stairway	absent	lobby exhibit wall, no stairway
+named|2017693316|furnaces	absent	men walking past scrap, no furnace
+named|2017877228|fruit	absent	barge on river, no fruit
+named|2017764647|boats	ambiguous	inside a boat's cabin
+named|2017764647|nets	absent	men in bunks, no nets
+named|2017764647|trawler	ambiguous	inside the trawler's cabin
+named|2017789576|cabin	ambiguous	trailer could be read as cabin
+named|2017789576|machine	absent	family at trailer, no machine
+named|2017691384|gun	ambiguous	guard may carry a holstered gun
+named|2017871877|river	absent	lock wall and control building, no river visible
+named|2017728825|tractors	ambiguous	dust cloud far off may be a tractor
+named|2017692068|fixtures	present	machine fixtures/clamps
+named|2017692068|machines	present	milling machine
+named|2017877216|conveyor	ambiguous	conveyor structure faint at right
+named|2017877216|machine	absent	plant exterior, no machine
+named|2017696411|boats	present	convoy of ships
+named|2017696411|bridges	absent	sea and convoy, no bridges
+named|2017696411|planes	absent	convoy at sea, no planes
+named|2017696411|ships	present	convoy ships
+named|2017854285|mountains	absent	trucks in snow, no mountains visible
+named|2017877298|post	ambiguous	flagpole / post in yard
+named|2017789288|chickens	absent	stove with kettle, no chickens
+named|2017693672|cranes	ambiguous	overhead crane rails in factory roof
+named|2017693672|ships	absent	aircraft assembly line ('ships' = planes)
+named|2017877253|dam	present	dam spillway
+named|2017877253|generators	absent	crane hook and dam, no generators
+named|2017877253|turbines	absent	crane hook and dam, no turbines
+named|2017699444|ship	ambiguous	welding a hull section of a ship
+named|2017764649|boat	present	on a fishing boat deck
+named|2017764649|winch	ambiguous	winch gear may be offscreen/obscured
+named|2017699487|crane	absent	welder cutting plate, no crane
+named|2017844091|desk	present	desk/counter
+named|2017844091|tower	absent	man on phone indoors, no tower
+named|2017877234|mountains	ambiguous	wooded hills beside dam
+named|2017753601|corn	absent	mule and plow by cabin, no corn
+named|2017692053|machines	present	foundry machinery
+named|2017871862|dam	absent	small building and pylon, no dam
+pushed|2017689649|machine	present	machinery on ship deck
+pushed|2017792730|machine	present	control panel / machine
+pushed|2017760890|car	present	car
+pushed|2017759561|highway	present	highway
+pushed|2017772305|machine	ambiguous	gas pump at store
+pushed|2017696569|fruit	present	fruit
+pushed|2017877258|stairway	present	stairs
+pushed|2017699492|machine	present	crane machinery
+pushed|2017877217|machine	present	generator machine
+pushed|2017692349|wood	present	wood paneling
+pushed|2017693627|cargo	ambiguous	stacked shells, could be cargo
+pushed|2017773136|cargo	present	log load on truck
+pushed|2017689945|machine	present	machinery
+pushed|2017770647|machine	present	tractor in field
+pushed|2017877230|stairway	absent	lobby with elevator, no stairway
+pushed|2017759217|cargo	ambiguous	lumber on a sled
+pushed|2017699494|machine	present	cranes
+pushed|2017691059|machine	present	engine
+pushed|2017871884|wood	present	wood floor and furniture
+pushed|2017859129|wood	present	wooden structure / wood pile
+pushed|2017699066|machine	present	machinery
+pushed|2017694384|cargo	ambiguous	freight train cars
+pushed|2017693316|cargo	ambiguous	scrap pile and truck
+pushed|2017699230|car	present	car
+pushed|2017866386|bedding	ambiguous	girl hanging cloth; maybe bedding
+pushed|2017871871|wood	ambiguous	wood-grain wall paneling
+pushed|2017800133|hut	absent	reeds, road and car; no hut
+pushed|2017691160|machine	present	large machine
+pushed|2017877253|machine	ambiguous	crane hook only
+pushed|2017784401|wood	present	wooden furniture and floor
+pushed|2017877291|stairway	absent	plant exterior, no stairway
+pushed|2017877260|booth	ambiguous	small control house on lock
+pushed|2017715462|highway	absent	two children by shack, no highway
+pushed|2017728825|machine	ambiguous	dust far off, maybe a tractor
+pushed|2017871868|machine	ambiguous	gantry crane on dam
+pushed|2017763880|wood	present	log/wood house wall
+pushed|2017801292|hay	present	haystacks
+pushed|2017689785|fixtures	ambiguous	light fixtures, laundry sinks
+pushed|2017868120|cargo	present	truck and gun being loaded as cargo
+pushed|2017693709|machine	ambiguous	scrap pile, possibly old machines
+pushed|2017877248|wood	ambiguous	wooden desk
+pushed|2017854285|cargo	ambiguous	covered truck load
+pushed|2017801627|cargo	ambiguous	sacks and tobacco bundles
+pushed|2017763884|machine	ambiguous	well windlass / pump rig
+pushed|2017764649|ship	present	on a fishing boat
+pushed|2017871936|boat	present	burning ship
+pushed|2017866380|bedding	absent	two girls by wall, no bedding
+pushed|2017805006|cargo	ambiguous	empty wagon
+pushed|2017699063|box	present	boxes
+pushed|2017877283|footbridge	ambiguous	road bridge, not a footbridge
+pushed|2017760891|car	present	car
+pushed|2017869615|machine	ambiguous	stove / water heater
+pushed|2017784620|cargo	present	bale on hand truck
+pushed|2017871878|machine	ambiguous	crane on dam site
+pushed|2017877228|boat	present	barge
+pushed|2017877300|fixtures	present	light fixtures
+pushed|2017869616|fixtures	present	kitchen fixtures
+pushed|2017761945|bed	absent	camp wagons in woods, no bed visible
+pushed|2017877263|stair	absent	lobby exhibit, no stair
+pushed|2017872263|ship	present	ship
+pushed|2017700754|ship	present	on a ship's deck
+pushed|2017772399|wood	present	log structure
+pushed|2017877264|fixtures	ambiguous	control boards, light fixtures
+pushed|2017868712|chairs	ambiguous	men seated, chairs hidden
+pushed|2017772387|garden	ambiguous	planted field
+pushed|2017871874|stairway	present	outdoor stairs
+pushed|2017728811|scrap	present	junk and scrap
+pushed|2017715467|cabin	present	shack/cabin
+pushed|2017877255|booth	ambiguous	control building, could be a booth
+pushed|2017729147|cargo	ambiguous	crate on hoist
+pushed|2017841510|cargo	absent	two men at table with machine, no cargo
+pushed|2017699016|machine	present	tank being built
+pushed|2017692053|cargo	ambiguous	castings on a cart
+pushed|2017877266|machine	absent	dam and lake, no machine
+pushed|2017699273|gear	ambiguous	firemen's gear
+pushed|2017769970|cargo	ambiguous	packages at customs
+pushed|2017699025|machine	present	tanks
+pushed|2017844091|machine	present	teletype machine
+pushed|2017877234|river	present	river below dam
+pushed|2017692190|machine	present	milling machine
+pushed|2017877257|cargo	ambiguous	house on trailer as load
+pushed|2017770933|machine	present	pump engine
+pushed|2017764647|bed	present	bunks
+pushed|2017868118|machine	present	plane, truck, gun
+pushed|2017871869|wood	ambiguous	trees; house not clearly wood
+pushed|2017763381|wood	present	wooden barn wall
+pushed|2017699001|machine	present	machinery
+pushed|2017872300|pile	present	pile of baggage
+pushed|2017729097|ship	present	on a boat
+pushed|2017825691|cargo	ambiguous	produce being loaded
+pushed|2017692734|posts	ambiguous	notices posted on board ('post' as a verb)
+pushed|2017696411|machine	absent	convoy at sea, no machine
+pushed|2017689779|cargo	ambiguous	bundle delivered
+pushed|2017689883|booth	ambiguous	small shed in front of plant
+pushed|2017835902|machine	absent	family in yard, no machine
+pushed|2017692788|turbines	absent	radial engine and propeller, not turbines
+pushed|2017852327|tanker	ambiguous	welding a hull plate
+pushed|2017694783|machine	ambiguous	plane in flight
+pushed|2017764131|heater	absent	boy in wooden shack, no heater visible
+pushed|2017693672|fixtures	present	light fixtures and assembly fixtures
+pushed|2017689791|chairs	ambiguous	hamper used as seat
+pushed|2017868126|machine	present	plane and trucks
+pushed|2017696664|bedding	present	bed sheets and pillow
+pushed|2017869516|wood	present	wooden sawhorses and lumber
+pushed|2017877259|fixtures	ambiguous	ceiling light fixtures
+pushed|2017764092|wood	present	wooden shack interior
+pushed|2017868121|machine	present	plane
+pushed|2017872222|cargo	absent	storage tanks, no cargo
+pushed|2017869501|hut	ambiguous	small prefab house going up
+pushed|2017699487|machine	ambiguous	cutting torch and machinery in background
+pushed|2017692947|carriage	ambiguous	typewriter carriage (word sense)
+pushed|2017770751|carriage	ambiguous	wagon, could be called carriage
+pushed|2017877216|furnaces	absent	plant exterior, no furnace visible
+pushed|2017690658|plane	ambiguous	aircraft part, no whole plane
+pushed|2017809771|cargo	absent	trading hall, no cargo
+pushed|2017788535|fixtures	ambiguous	electric range / stove fixtures
+pushed|2017696961|garden	ambiguous	lawn with shrubs
+pushed|2017763141|highway	absent	family under trees, no highway
+pushed|2017763725|cargo	absent	root cellar entrance, no cargo
+pushed|2017772368|fixtures	absent	cabin exterior, no fixtures

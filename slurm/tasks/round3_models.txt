@@ -1,0 +1,3 @@
+--exp textonly
+--exp erase --shard 0 --nshards 2
+--exp erase --shard 1 --nshards 2

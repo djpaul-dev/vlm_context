@@ -6,12 +6,15 @@
 (images, items, every model score as JSONL, summary CSVs and figures). Written-up results: [`RESULTS.md`](RESULTS.md).
 
 When a caption is true but doesn't mention the object being asked about, does adding it
-make a vision-language model's (Qwen3-VL-4B-Instruct, Gemma-4-12B-it) yes/no answer depend less on the visual evidence?
+make a vision-language model's (Qwen3-VL-4B-Instruct, Gemma-4-12B-it; plus Qwen3-VL-8B and Gemma-4-E4B for
+text-only and erase) yes/no answer depend less on the visual evidence?
 
 - Data: [`DJPAUL25/fsa-owi-caption-claims`](https://huggingface.co/datasets/DJPAUL25/fsa-owi-caption-claims)
   (350 FSA-OWI photos; Seen / Inferable / Non-visual caption segments with boxes), pinned revision.
 - Models: [`Qwen/Qwen3-VL-4B-Instruct`](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) and
-  [`google/gemma-4-12B-it`](https://huggingface.co/google/gemma-4-12B-it) (set `VLMCTX_MODEL`;
+  [`google/gemma-4-12B-it`](https://huggingface.co/google/gemma-4-12B-it); round 3 adds
+  [`Qwen/Qwen3-VL-8B-Instruct`](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) and
+  [`google/gemma-4-E4B-it`](https://huggingface.co/google/gemma-4-E4B-it) (set `VLMCTX_MODEL`;
   results go to `outputs/<model>/`)
 - Score: **log-odds L = z_yes − z_no** of the first answer token, computed in float32.
   The code never computes p(yes): p rounds to 1.00 once L > ~7, and the log-odds can't be
@@ -73,6 +76,23 @@ own answers, and reports that raw attention maps sit at or below chance for Qwen
 blur-occlusion map is the classic perturbation baseline. Both are reported, so you can see
 whether they agree.
 
+### Round 3 (`--exp`, see `RESULTS.md` round 3)
+
+| exp | what | output (`outputs/<model>/report_round3/`) |
+|---|---|---|
+| `erase --conds none,filler25,…,fillernv --name erase_filler` | erase with **neutral filler** captions (catalog boilerplate, no objects) of 25/50/100/200 tokens, and one cut to each photo's own non-visual caption length (`src/vlm_context/extra.py`) | `filler_summary.csv`, `r3_filler.png` |
+| `gradblur` | the object blurred at six strengths (0, 1/32 … 1 × the erase blur), with and without "There is a X." | `gradblur_summary.csv`, `r3_gradblur.png` |
+| `globalblur` | the whole image blurred at six strengths ending in a blank grey image, with and without "There is a X.", present and absent X | `globalblur_summary.csv`, `r3_globalblur.png` |
+| `grey` | the object's boxes filled with flat grey, vs. the same random control boxes as `erase` | `edits_summary.csv`, `r3_edits.png` |
+| `inpaint` | the object removed (SAM3 mask from the boxes, dilated, then LaMa; `scripts/inpaint.py`) on the 208 matched questions, vs. the same mask shapes moved to the control boxes | `edits_summary.csv`, `r3_edits.png` |
+| `hardabsent` | absent objects that the photo's own caption supports: named in the caption but not in the photo, or pushed most toward yes in a text-only run (`scripts/hard_absent.py`); every one confirmed absent by eye | `hardabsent_summary.csv`, `r3_hardabsent.png` |
+
+The eye checks are in `eyecheck/`. `c1_verdicts.tsv`: is the absent X actually in the photo?
+(This covers the least-sure quarter of absent questions for either model; the cleaned false-caption table is `pih_clean_*.csv`.)
+`d1_verdicts.tsv`: after the blur the model still says yes; is another X visible outside the boxes?
+`hard_absent_verdicts.tsv`: is each new caption-supported X absent? Contact sheets come from `scripts/contact_sheet.py` and `scripts/eyecheck_lists.py`.
+`scripts/analyze_round3.py` makes every round-3 table (run it with `slurm/cpu_py.sh`).
+
 ## Question wordings (`--wording`)
 
 | key | question |
@@ -104,13 +124,17 @@ language-model attention heads carry the copying. This project's yes/no analogue
 
 ```
 src/vlm_context/       library: config, data (items + captions), model (log-odds scorer), perturb (blur, bands)
-scripts/           prepare_data.py, smoke_check.py, run.py, analyze.py
-slurm/             00_setup_env → 01_prepare → 02_smoke → 03_run (array) → 04_analyze → 05_upload_hf; env.sh shared
+scripts/           prepare_data.py, smoke_check.py, run.py, analyze.py, analyze_round3.py, compare_models.py,
+                   inpaint.py, hard_absent.py, eyecheck_lists.py, contact_sheet.py, upload_hf.py
+eyecheck/          by-eye verdicts (TSV) used by analyze_round3.py
+slurm/             00_setup_env → 01_prepare → 02_smoke → 03_run (array) → 04_analyze → 05_upload_hf; env.sh shared;
+                   gpu_py.sh / cpu_py.sh run any one script
 hf_card/           dataset card for the Hugging Face dataset
 logs/              Slurm logs (git-ignored)
 ```
 Large files are kept outside git, in `/insomnia001/depts/free/users/dp3449/vlm_context/`:
-`envs/vlm` (conda env), `hf/` (model cache), `data/` (claims, images, items.jsonl), `outputs/<model>/`.
+`envs/vlm` (conda env), `hf/` (model cache), `data/` (claims, images, items.jsonl, hard_absent.jsonl),
+`outputs/<model>/`, `inpaint/` (inpainted images, masks, meta.jsonl; also on the HF dataset).
 
 ## Running it (from the repo root, on the login node)
 
@@ -161,5 +185,7 @@ gh repo create vlm_context --private --source=. --push    # or add a remote by h
 - Labels and boxes are model-generated (Claude Opus 5.5) silver labels. Boxes are loose and
   sometimes include print mounts. Blurring the segment's boxes can blur more than X.
 - Head-noun filtering is a heuristic: a sentence can imply X without naming its head noun.
-- Absent objects are borrowed. A few may actually be visible in the photo.
-- The blurred object leaves a blob of the same shape. That is weaker than true inpainting.
+- Absent objects are borrowed. A few are actually visible in the photo (33 of the 216 least-sure ones, by eye).
+- Many present-object boxes miss a second X elsewhere in the photo; this explains most "still yes after erasing".
+- The blurred object leaves a blob of the same shape. Round 3 compared it with a flat grey fill (same result) and
+  SAM3+LaMa inpainting, which removed *less* evidence, mostly because it redraws whole-frame objects.

@@ -1,0 +1,4 @@
+--exp erase --conds none,filler25,filler50,filler100,filler200,fillernv --name erase_filler
+--exp gradblur
+--exp globalblur
+--exp grey

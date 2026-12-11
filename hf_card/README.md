@@ -34,7 +34,9 @@ Data, raw model scores and analysis for **[github.com/djpaul-dev/vlm_context](ht
 **Question:** when a caption is true but doesn't mention the object being asked about, does adding
 it make a vision-language model's yes/no answer depend less on the visual evidence?
 Models: [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) and
-[Gemma-4-12B-it](https://huggingface.co/google/gemma-4-12B-it).
+[Gemma-4-12B-it](https://huggingface.co/google/gemma-4-12B-it) (all experiments), plus
+[Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) and
+[Gemma-4-E4B-it](https://huggingface.co/google/gemma-4-E4B-it) (text only + erase).
 Built from [DJPAUL25/fsa-owi-caption-claims](https://huggingface.co/datasets/DJPAUL25/fsa-owi-caption-claims)
 (revision `20ce6a55abda6dead23af8733dd7522246604ce9`).
 Design, code and the written-up results (`RESULTS.md`) are in the GitHub repo.
@@ -63,6 +65,16 @@ is pre-cap, `logodds_capped` is post-cap (for Qwen the two are equal).
 | `outputs/<model>/occlusion.shard*.jsonl` | 6×6 blur-occlusion maps, 150 items |
 | `outputs/<model>/answermap.jsonl` | AnswerMap: 8 row + 8 column bands, 150 items |
 | `outputs/<model>/report/` | summary CSVs, figures, map gallery (`report_capped/`: same from `logodds_capped`) |
+| `outputs/<model>/erase_filler.jsonl` | round 3: erase with neutral filler captions of 25/50/100/200 tokens and filler cut to the non-visual caption's length (`filler*` conds) |
+| `outputs/<model>/gradblur.jsonl` | round 3: object blurred at 1/32…full of the erase radius (`variant` = `oblur0`…`oblur5`), with and without "There is a X." |
+| `outputs/<model>/globalblur.jsonl` | round 3: whole image blurred at 0.4/0.8/1.6/3.2% sigma, then flat grey (`gblur0`…`gblur5`), present and absent X |
+| `outputs/<model>/grey.jsonl`, `inpaint.jsonl` | round 3: object box filled flat grey / object removed with SAM3 mask + LaMa (and random-region controls: `greyctrl`, `inpaintctrl`) |
+| `outputs/<model>/hardabsent.jsonl` | round 3: eye-confirmed absent X that the caption names or pushes toward yes, scored with the image, with and without caption |
+| `outputs/<model>/report_round3/` | round 3 summary CSVs and figures |
+| `outputs/compare_models.*` | four-model comparison table and figure |
+| `inpaint/<item>.png`, `inpaint/<item>_ctrl.png`, `inpaint/masks/`, `inpaint/meta.jsonl` | the 208 inpainted images (object removed), random-region inpainting controls, SAM3 masks and per-item metadata |
+| `data/hard_absent.jsonl`, `data/hard_absent_work/` | round 3 hard absent items and the candidate pool / text-only ranks they came from |
+| `eyecheck/*.tsv` | human eye-check verdicts: least-sure absent items (`c1`), still-yes-after-blur (`d1`), inpainting quality, hard absent candidates |
 
 A file with no wording suffix uses the original question "Is there a X in this image?". Suffixes are
 other wordings: `visible_def` "Is the X visible…?", `visible_indef` "Is a X visible…?", `see`
@@ -88,7 +100,10 @@ items, **false** for absent items; added at run time, so it is not in `items.jso
 ## Caveats
 
 Labels and boxes are model-generated silver labels (loose boxes; some include print mounts). The
-head-noun filter is a heuristic, and some borrowed "absent" objects are actually visible.
+head-noun filter is a heuristic, and some borrowed "absent" objects are actually visible (about 5% of
+absent items were judged present by eye and 13% ambiguous: see `eyecheck/c1_verdicts.tsv`). Many
+"present" boxes miss a second instance of X elsewhere in the photo (`eyecheck/d1_verdicts.tsv`).
+Inpainting is clean for small objects but redraws whole-frame or scene-type X.
 
 ## License
 

@@ -13,4 +13,4 @@ cd "$SLURM_SUBMIT_DIR"
 source slurm/env.sh
 export HF_HUB_DISABLE_XET=1          # Xet CDN client fails from compute nodes
 export HF_HUB_DOWNLOAD_TIMEOUT=60
-python scripts/download_model.py "$1"
+python scripts/download_model.py "$@"

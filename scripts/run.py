@@ -6,6 +6,17 @@ Experiments
              under every caption (absent items: image as-is only)
   occlusion  blur-occlusion map: blur each cell of a GxG grid, record log-odds per cell
   answermap  AnswerMap (arXiv 2609.35247): K row bands + K column bands, log-odds per band
+Round 3
+  gradblur   object blurred at six strengths (extra.OBJ_BLUR_FRACS), present items
+  globalblur whole image blurred at six strengths, the last a blank grey image, all items
+  grey       object boxes filled flat grey / control boxes filled grey, present items
+  inpaint    object inpainted away (SAM3 mask + LaMa) / same edit on a random region, matched items
+  hardabsent caption-supported absent objects (data/hard_absent.jsonl), image as-is
+
+--conds c1,c2    caption conditions to run (default: all of config.CONDITIONS; gradblur and
+                 globalblur default to none,asserted). filler25..filler200 and fillernv are neutral
+                 filler captions (extra.py), cut with the scored model's own tokenizer.
+--name NAME      output file stem (default: the experiment name), e.g. erase_filler
 
 --wording w1,w2  question wordings (config.WORDINGS); one output file per wording,
                  e.g. erase.jsonl (exist, the original wording) and erase.visible_def.jsonl.
@@ -23,7 +34,7 @@ from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from vlm_context import config, data, perturb  # noqa: E402
+from vlm_context import config, data, extra, perturb  # noqa: E402
 
 
 def map_subset(items, n, seed=config.SEED):
@@ -48,8 +59,11 @@ def map_subset(items, n, seed=config.SEED):
     return chosen
 
 
+CONDS = list(config.CONDITIONS)
+
+
 def conds(it):
-    return [(c, it["captions"][c]) for c in config.CONDITIONS if it["captions"].get(c) is not None]
+    return [(c, it["captions"][c]) for c in CONDS if it["captions"].get(c) is not None]
 
 
 def make_jobs(exp, items, args, wording="exist"):
@@ -63,16 +77,16 @@ def make_jobs(exp, items, args, wording="exist"):
                            prompt=data.prompt_text(cap, q), image=None)
         elif exp == "erase":
             variants = [("orig", ("orig",))]
-            extra = {}
+            ctrl_info = {}
             if it["kind"] == "present" and it["boxes"]:
                 variants.append(("erased", ("blur", it["boxes"])))
                 if wording == "exist":  # control only for the original wording
                     ctrl, ov = perturb.control_boxes(it["boxes"], seed=f"{config.SEED}:{it['id']}")
                     variants.append(("control", ("blur", ctrl)))
-                    extra = dict(control_boxes=ctrl, control_overlap=round(ov, 4))
+                    ctrl_info = dict(control_boxes=ctrl, control_overlap=round(ov, 4))
             for c, cap in conds(it):
                 for v, spec in variants:
-                    yield dict(base, **extra, key=f"{it['id']}|{c}|{v}{tag}", cond=c, variant=v,
+                    yield dict(base, **ctrl_info, key=f"{it['id']}|{c}|{v}{tag}", cond=c, variant=v,
                                prompt=data.prompt_text(cap, q), image=spec)
         elif exp == "occlusion":
             G = args.grid
@@ -84,6 +98,36 @@ def make_jobs(exp, items, args, wording="exist"):
                         yield dict(base, key=f"{it['id']}|{c}|cell{G}_{i}_{j}{tag}", cond=c,
                                    variant=f"cell{G}_{i}_{j}", prompt=p,
                                    image=("blur", [perturb.cell_box(G, i, j)]))
+        elif exp == "gradblur":
+            for c, cap in conds(it):
+                p = data.prompt_text(cap, q)
+                for k, frac in enumerate(extra.OBJ_BLUR_FRACS):
+                    yield dict(base, key=f"{it['id']}|{c}|oblur{k}{tag}", cond=c, variant=f"oblur{k}",
+                               blur_frac=frac, prompt=p, image=("objblur", it["boxes"], frac))
+        elif exp == "globalblur":
+            for c, cap in conds(it):
+                p = data.prompt_text(cap, q)
+                for k, lev in enumerate(extra.GLOBAL_BLUR):
+                    yield dict(base, key=f"{it['id']}|{c}|gblur{k}{tag}", cond=c, variant=f"gblur{k}",
+                               blur_level=str(lev), prompt=p, image=("gblur", lev))
+        elif exp == "grey":
+            ctrl, ov = perturb.control_boxes(it["boxes"], seed=f"{config.SEED}:{it['id']}")
+            for c, cap in conds(it):
+                p = data.prompt_text(cap, q)
+                yield dict(base, key=f"{it['id']}|{c}|grey{tag}", cond=c, variant="grey", prompt=p,
+                           image=("grey", it["boxes"]))
+                yield dict(base, key=f"{it['id']}|{c}|greyctrl{tag}", cond=c, variant="greyctrl", prompt=p,
+                           image=("grey", ctrl), control_boxes=ctrl, control_overlap=round(ov, 4))
+        elif exp == "inpaint":
+            for c, cap in conds(it):
+                p = data.prompt_text(cap, q)
+                for v, f in (("inpaint", f"{it['id']}.png"), ("inpaintctrl", f"{it['id']}_ctrl.png")):
+                    yield dict(base, key=f"{it['id']}|{c}|{v}{tag}", cond=c, variant=v, prompt=p,
+                               image=("file", str(extra.INPAINT_DIR / f)))
+        elif exp == "hardabsent":
+            for c, cap in conds(it):
+                yield dict(base, source=it.get("source"), key=f"{it['id']}|{c}|orig{tag}", cond=c,
+                           variant="orig", prompt=data.prompt_text(cap, q), image=("orig",))
         elif exp == "answermap":
             K = args.bands
             for c, cap in conds(it):
@@ -106,6 +150,19 @@ def render_image(lccn, spec):
         return img
     if spec[0] == "blur":
         return perturb.blur_boxes(img, spec[1])
+    if spec[0] == "objblur":
+        _, boxes, frac = spec
+        if frac == 0:
+            return img
+        return perturb.blur_boxes(img, boxes, strength=perturb.BLUR_STRENGTH * frac,
+                                  min_radius=perturb.MIN_RADIUS * frac)
+    if spec[0] == "gblur":
+        return perturb.global_blur(img, spec[1])
+    if spec[0] == "grey":
+        return perturb.grey_boxes(img, spec[1])
+    if spec[0] == "file":
+        from PIL import Image
+        return Image.open(spec[1]).convert("RGB")
     if spec[0] == "band":
         _, K, k, axis = spec
         return perturb.band(img, K, k, axis)
@@ -114,7 +171,10 @@ def render_image(lccn, spec):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--exp", required=True, choices=["textonly", "erase", "occlusion", "answermap"])
+    ap.add_argument("--exp", required=True, choices=["textonly", "erase", "occlusion", "answermap", "gradblur",
+                                                       "globalblur", "grey", "inpaint", "hardabsent"])
+    ap.add_argument("--conds", default="", help="comma list of caption conditions (default: all)")
+    ap.add_argument("--name", default="", help="output file stem (default: the experiment name)")
     ap.add_argument("--out", default=str(config.OUT_DIR))
     ap.add_argument("--limit", type=int, default=0, help="only the first N present items (+ their absent partners)")
     ap.add_argument("--map-items", type=int, default=150, help="items for occlusion/answermap")
@@ -126,9 +186,25 @@ def main():
     ap.add_argument("--nshards", type=int, default=1)
     args = ap.parse_args()
 
-    items = data.load_items()
+    global CONDS
+    if args.conds:
+        CONDS = args.conds.split(",")
+    elif args.exp in ("gradblur", "globalblur"):
+        CONDS = ["none", "asserted"]
+    items = extra.load_jsonl(extra.HARD_ABSENT) if args.exp == "hardabsent" else data.load_items()
+    if args.exp == "hardabsent" and not args.conds:
+        CONDS = list(dict.fromkeys(c for it in items for c in it["captions"]))
     for it in items:  # 'asserted' caption: "There is a X." (true if present, false if absent)
         it["captions"]["asserted"] = data.assertion(it["x"])
+    if any(c in extra.FILLER_CONDS for c in CONDS):
+        from transformers import AutoTokenizer
+        fixed = extra.add_filler_captions(items, AutoTokenizer.from_pretrained(config.MODEL_ID))
+        for k, v in fixed.items():
+            print(f"  {k}: {v!r}", flush=True)
+    if args.exp in ("gradblur", "grey"):
+        items = [it for it in items if it["kind"] == "present" and it["boxes"]]
+    if args.exp == "inpaint":
+        items = [it for it in extra.matched(items) if (extra.INPAINT_DIR / f"{it['id']}.png").exists()]
     if args.exp in ("occlusion", "answermap"):
         items = map_subset(items, args.limit or args.map_items)
     elif args.limit:
@@ -143,7 +219,7 @@ def main():
     for wording in args.wording.split(","):
         assert wording in config.WORDINGS, wording
         wtag = "" if wording == "exist" else f".{wording}"
-        out_path = out_dir / f"{args.exp}{wtag}{suffix}.jsonl"
+        out_path = out_dir / f"{args.name or args.exp}{wtag}{suffix}.jsonl"
         done = set()
         if out_path.exists() and out_path.stat().st_size:
             with open(out_path, "rb+") as f:  # a job killed mid-write (burst preemption) leaves a
