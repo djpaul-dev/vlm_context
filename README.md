@@ -91,7 +91,7 @@ The eye checks are in `eyecheck/`. `c1_verdicts.tsv`: is the absent X actually i
 (This covers the least-sure quarter of absent questions for either model; the cleaned false-caption table is `pih_clean_*.csv`.)
 `d1_verdicts.tsv`: after the blur the model still says yes; is another X visible outside the boxes?
 `hard_absent_verdicts.tsv`: is each new caption-supported X absent? Contact sheets come from `scripts/contact_sheet.py` and `scripts/eyecheck_lists.py`.
-`scripts/analyze_round3.py` makes every round-3 table (run it with `slurm/cpu_py.sh`).
+`scripts/analyze_round3.py` makes every round-3 table.
 
 ## Question wordings (`--wording`)
 
@@ -127,8 +127,7 @@ src/vlm_context/       library: config, data (items + captions), model (log-odds
 scripts/           prepare_data.py, smoke_check.py, run.py, analyze.py, analyze_round3.py, compare_models.py,
                    inpaint.py, hard_absent.py, eyecheck_lists.py, contact_sheet.py, upload_hf.py
 eyecheck/          by-eye verdicts (TSV) used by analyze_round3.py
-slurm/             00_setup_env → 01_prepare → 02_smoke → 03_run (array) → 04_analyze → 05_upload_hf; env.sh shared;
-                   gpu_py.sh / cpu_py.sh run any one script
+slurm/             job scripts, task lists and how to run them (slurm/README.md)
 hf_card/           dataset card for the Hugging Face dataset
 logs/              Slurm logs (git-ignored)
 ```
@@ -136,29 +135,9 @@ Large files are kept outside git, in `/insomnia001/depts/free/users/dp3449/vlm_c
 `envs/vlm` (conda env), `hf/` (model cache), `data/` (claims, images, items.jsonl, hard_absent.jsonl),
 `outputs/<model>/`, `inpaint/` (inpainted images, masks, meta.jsonl; also on the HF dataset).
 
-## Running it (from the repo root, on the login node)
+## Running it
 
-```bash
-cd ~/vlm_context
-sbatch slurm/00_setup_env.sh          # once: conda env in scratch   (CPU, ~10 min)
-sbatch slurm/01_prepare.sh            # once: data + images + model  (CPU)
-sbatch slurm/02_smoke.sh              # tiny GPU test, ~5-10 min; read logs/vc-smoke-*.out
-# one array task per line of a task file (each line = arguments for scripts/run.py)
-sbatch --array=1-$(wc -l < slurm/tasks/qwen.txt) slurm/03_run.sh slurm/tasks/qwen.txt
-sbatch slurm/04_analyze.sh            # tables + figures -> outputs/<model>/report/
-sbatch slurm/05_upload_hf.sh          # data + outputs -> HF dataset (token in $HF_HOME/token; resumable)
-
-# Gemma-4-12B-it (24 GB; 1 GPU)
-sbatch slurm/01b_download_model.sh google/gemma-4-12B-it
-sbatch -p short,burst --requeue --mem=48G --export=ALL,VLMCTX_MODEL=google/gemma-4-12B-it slurm/02_smoke.sh
-sbatch --array=1-$(wc -l < slurm/tasks/gemma.txt) slurm/03_run_gemma.sh slurm/tasks/gemma.txt
-sbatch slurm/04_analyze.sh --out /insomnia001/depts/free/users/dp3449/vlm_context/outputs/gemma-4-12b-it
-# (gemma-4-31B-it also works: 2 GPUs, --mem=96G; see the comment in 03_run_gemma.sh)
-```
-To rerun one task, submit just that array index, e.g. `--array=3`.
-A job that dies or times out can simply be resubmitted: rows already written are skipped.
-
-Slurm tips and cluster quirks: [`slurm/README.md`](slurm/README.md).
+Everything runs as Slurm jobs; commands, job scripts and cluster tips are in [`slurm/README.md`](slurm/README.md).
 
 ## Caveats
 
