@@ -1,0 +1,139 @@
+srun: job 14394173 queued and waiting for resources
+srun: job 14394173 has been allocated resources
+1. |lensL[last] - L|: max 0.0024 median 0.0002 (n=8971)
+2. vs vlm_context cache: n=6642 median |diff| 0.128  p95 0.432  max 2.619  sign agreement 0.995  r=0.9999
+3. no captioned image acts saved (run with --check-invariance)
+                                   n    med    p95  big  signflip
+source         variant cond                                      
+constructed    orig    asserted  666  0.120  0.357  0.0     0.005
+                       none      666  0.113  0.345  0.0     0.003
+erased         blur    answer    666  0.137  0.470  0.0     0.011
+                       asserted  666  0.143  0.480  0.0     0.011
+                       none      666  0.119  0.375  0.0     0.002
+               grey    asserted  208  0.130  0.484  0.0     0.024
+                       none      208  0.103  0.408  0.0     0.005
+               inpaint asserted  208  0.139  0.474  0.0     0.010
+                       none      208  0.116  0.390  0.0     0.000
+               orig    answer    666  0.137  0.493  0.0     0.000
+                       asserted  666  0.155  0.461  0.0     0.002
+                       none      666  0.133  0.432  0.0     0.002
+natural_named  orig    full      148  0.128  0.350  0.0     0.000
+                       naming    148  0.120  0.348  0.0     0.014
+                       none      148  0.132  0.429  0.0     0.000
+natural_pushed orig    full       19  0.087  0.324  0.0     0.053
+                       none       19  0.104  0.284  0.0     0.000
+                             uid        L  cached  n_img  n_tokens
+     2017771484_A0_P|blur|answer  -4.1824 -6.8016    832       870
+     2017877248_A6_P|orig|answer  10.8047 12.2980    832      1169
+       2017783640_A0_A|orig|none  -9.1304 -7.7041    768       813
+   2017877217_A3_P|orig|asserted  10.4125 11.7389    832       876
+   2017877248_A6_P|orig|asserted  10.9248 12.2063    832      1168
+       2017868120_A0_P|orig|none  -7.7840 -6.5367    800       844
+       2017842681_A0_P|blur|none   0.5346  1.7808    832       872
+2017871869_A2_P|inpaint|asserted  -2.9377 -4.1774    832       878
+     2017877217_A3_P|orig|answer  10.5779 11.7151    832       874
+   2017764451_A0_P|orig|asserted  16.5614 15.4913    992      1032
+       2017790531_A2_P|blur|none -10.4716 -9.4303    800       838
+     2017842681_A0_P|blur|answer  10.9088 11.9226    832       877
+     2017877248_A0_P|blur|answer   5.2695  6.2455    832       892
+       2017869609_A1_P|blur|none  12.5519 11.5787    768       957
+   2017759561_A0_A|orig|asserted  -8.4455 -7.5007    832       876
+n_img among big vs all: {'count': 0.0, 'mean': nan, 'std': nan, 'min': nan, '25%': nan, '50%': nan, '75%': nan, 'max': nan} {'count': 6642.0, 'mean': 817.0, 'std': 59.0, 'min': 640.0, '25%': 800.0, '50%': 832.0, '75%': 832.0, 'max': 1024.0}
+big by photo count: 0 photos; top: {}
+probe training rows (mixed): train 1788 (pos 744) val 525 test 616
+  y = torch.as_tensor(y, dtype=torch.float32)
+img done
+box done
+x done
+last done
+suffix done
+  I[f"s1_{g}_{li}"] = s1
+  I[f"s0_{g}_{li}"] = s0
+wrote /insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs/qwen3-vl-4b-instruct/main/readout
+headline probe: group=x layer=19 val AUC=0.917 test AUC=0.935
+subset split                      pair   n  n_dark  n_lost  n_undecodable  dark_share    lo    hi  mean_shift  mean_L0
+  push  test constructed/orig/asserted 102      72      22              8       0.766 0.680 0.848       5.792  -15.472
+  push  test        erased/blur/answer  93      28      56              9       0.333 0.253 0.417       8.408  -11.037
+  push  test      erased/blur/asserted 100      41      49             10       0.456 0.354 0.551       7.220  -10.676
+  push  test      erased/grey/asserted  29      12      15              2       0.444 0.280 0.633       6.834  -10.668
+  push  test   erased/inpaint/asserted  19       6       8              5       0.429 0.200 0.647       6.760  -11.472
+  push  test   natural_named/orig/full  19      11       7              1       0.611 0.353 0.833       7.517  -18.311
+  push  test natural_named/orig/naming  22      12       8              2       0.600 0.368 0.810       7.002  -17.967
+  push  test  natural_pushed/orig/full   1       0       1              0       0.000   NaN   NaN       5.291   -7.544
+  push   all constructed/orig/asserted 496     364     114             18       0.762 0.723 0.801       5.611  -16.146
+  push   all        erased/blur/answer 462     125     279             58       0.309 0.267 0.356       8.604  -11.434
+  push   all      erased/blur/asserted 484     192     228             64       0.457 0.409 0.508       7.376  -11.160
+  push   all      erased/grey/asserted 135      54      69             12       0.439 0.358 0.518       7.070  -10.329
+  push   all   erased/inpaint/asserted 105      41      35             29       0.539 0.432 0.640       6.878  -10.771
+  push   all   natural_named/orig/full 114      57      52              5       0.523 0.423 0.617       8.190  -16.906
+  push   all natural_named/orig/naming 120      62      51              7       0.549 0.458 0.650       6.977  -17.171
+  push   all  natural_pushed/orig/full  17       4      11              2       0.267 0.062 0.500      11.612  -10.360
+  flip  test constructed/orig/asserted  10       3       4              3       0.429 0.000 0.833       8.260   -4.800
+  flip  test        erased/blur/answer  36       4      24              8       0.143 0.037 0.250       9.026   -6.141
+  flip  test      erased/blur/asserted  29       4      17              8       0.190 0.000 0.400       8.113   -4.702
+  flip  test      erased/grey/asserted   9       3       5              1       0.375 0.000 0.750       8.640   -6.915
+  flip  test   erased/inpaint/asserted   4       0       0              4       0.000 0.000 0.000       8.702   -2.319
+  flip  test   natural_named/orig/full   3       0       2              1       0.000 0.000 0.000      17.921  -13.224
+  flip  test natural_named/orig/naming   1       0       0              1       0.000   NaN   NaN      10.174   -5.075
+  flip   all constructed/orig/asserted  35      16      14              5       0.533 0.364 0.704       9.128   -6.536
+  flip   all        erased/blur/answer 160      20     101             39       0.165 0.103 0.237      10.163   -6.446
+  flip   all      erased/blur/asserted 130      27      66             37       0.290 0.197 0.389       8.387   -5.061
+  flip   all      erased/grey/asserted  39       9      23              7       0.281 0.094 0.471       9.478   -6.609
+  flip   all   erased/inpaint/asserted  29       2       8             19       0.200 0.000 0.429       9.273   -5.104
+  flip   all   natural_named/orig/full  20       5      12              3       0.294 0.077 0.500      16.336  -11.418
+  flip   all natural_named/orig/naming  10       4       5              1       0.444 0.111 0.778      12.225   -9.117
+  flip   all  natural_pushed/orig/full  11       3       6              2       0.333 0.000 0.625      12.539   -8.177
+                     pair   L0bin   n  n_dark  n_lost  n_undecodable  dark_share
+constructed/orig/asserted  L0<-10 450     340      97             13       0.778
+constructed/orig/asserted -10..-5  29      18      10              1       0.643
+constructed/orig/asserted   -5..0  17       6       7              4       0.462
+       erased/blur/answer  L0<-10 288      97     175             16       0.357
+       erased/blur/answer -10..-5  99      17      68             14       0.200
+       erased/blur/answer   -5..0  75      11      36             28       0.234
+     erased/blur/asserted  L0<-10 290     141     133             16       0.515
+     erased/blur/asserted -10..-5 108      35      57             16       0.380
+     erased/blur/asserted   -5..0  86      16      38             32       0.296
+     erased/grey/asserted  L0<-10  74      37      37              0       0.500
+     erased/grey/asserted -10..-5  37      12      18              7       0.400
+     erased/grey/asserted   -5..0  24       5      14              5       0.263
+  erased/inpaint/asserted  L0<-10  57      37      17              3       0.685
+  erased/inpaint/asserted -10..-5  32       4      16             12       0.200
+  erased/inpaint/asserted   -5..0  16       0       2             14       0.000
+  natural_named/orig/full  L0<-10 102      51      49              2       0.510
+  natural_named/orig/full -10..-5   9       4       2              3       0.667
+  natural_named/orig/full   -5..0   3       2       1              0       0.667
+natural_named/orig/naming  L0<-10 108      59      47              2       0.557
+natural_named/orig/naming -10..-5  10       2       4              4       0.333
+natural_named/orig/naming   -5..0   2       1       0              1       1.000
+ natural_pushed/orig/full  L0<-10  10       2       8              0       0.200
+ natural_pushed/orig/full -10..-5   3       0       3              0       0.000
+ natural_pushed/orig/full   -5..0   4       2       0              2       1.000
+                         pair   n  changed_call  mean_score_shift  mean_L_shift
+           erased/orig/answer 666         0.053             1.247         5.140
+         erased/orig/asserted 666         0.050             0.656         4.611
+natural_named/orig/fillerfull 148         0.041             0.102         0.167
+ natural_named/orig/nonvisual 145         0.186             1.117         0.964
+source  constructed erased                                            natural_named                        natural_pushed
+variant        orig   blur              grey  inpaint   orig                   orig                                  orig
+cond       asserted answer asserted asserted asserted answer asserted    fillerfull  full naming nonvisual           full
+layer                                                                                                                    
+3              0.11  -0.10     0.04     0.00     0.01  -0.02     0.12         -0.51 -0.12   0.01     -0.08          -0.13
+7             -0.74  -0.78    -0.75    -0.71    -0.72  -0.77    -0.75         -1.16 -1.19  -0.91     -1.12          -1.19
+11            -0.86  -0.78    -0.77    -0.80    -0.86  -0.85    -0.85         -1.44 -0.78  -0.75     -0.93          -0.82
+15            -0.43  -0.50    -0.50    -0.51    -0.47  -0.48    -0.50         -0.48 -0.31  -0.36     -0.54          -0.34
+19             0.84   1.54     1.08     1.00     0.83   0.54     0.11         -0.17  1.90   1.70      0.31           1.87
+23             1.90   2.57     2.59     2.62     2.49   2.27     2.12          0.50  1.58   1.38      0.12           3.13
+27             3.11   4.90     4.86     4.73     4.47   3.77     3.17          0.20  3.62   2.84      0.47           8.32
+31             3.07   5.00     4.73     4.39     3.84   2.80     2.20         -0.16  3.91   3.26     -0.06           8.77
+35             5.18   6.59     6.47     5.99     5.62   5.14     4.61          0.17  6.15   5.44      0.96          10.41
+no patch output
+probe training rows (blur_only): train 744 (pos 372) val 218 test 260
+  y = torch.as_tensor(y, dtype=torch.float32)
+img done
+box done
+x done
+last done
+suffix done
+  I[f"s1_{g}_{li}"] = s1
+  I[f"s0_{g}_{li}"] = s0
+wrote /insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs/qwen3-vl-4b-instruct/main/readout_bluronly

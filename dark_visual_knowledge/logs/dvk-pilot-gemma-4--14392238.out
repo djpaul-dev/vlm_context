@@ -1,0 +1,9 @@
+model=google/gemma-4-12B-it restart=0
+name, memory.total [MiB]
+NVIDIA L40, 46068 MiB
+2017770577_named_bridge caption vs none (bs1): max 1.51e+00   none bs1 vs none padded batch: max 1.95e+00
+2017690227_named_cars caption vs none (bs1): max 1.46e+00   none bs1 vs none padded batch: max 2.50e+00
+2017871887_named_highway caption vs none (bs1): max 1.94e+00   none bs1 vs none padded batch: max 1.53e+00
+2017794017_named_barn caption vs none (bs1): max 1.80e+00   none bs1 vs none padded batch: max 1.84e+00
+2017794017_named_trailer caption vs none (bs1): max 1.80e+00   none bs1 vs none padded batch: max 1.84e+00
+2017877255_named_river caption vs none (bs1): max 1.83e+00   none bs1 vs none padded batch: max 1.76e+00

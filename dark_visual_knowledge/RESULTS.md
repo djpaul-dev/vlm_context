@@ -1,0 +1,612 @@
+# Dark visual knowledge: results
+
+New findings only. The original study's results are in `~/vlm_context/RESULTS.md` and are not edited.
+L = log-odds of yes vs no at the answer slot (the vlm_context definition). Brackets = 95%
+photo-clustered bootstrap CIs. n is given for every cell.
+
+## 0. Pre-registered rules (written 2026-12-13 ~03:20, before any test-split readout was computed)
+
+- **Splits:** 350 photos shuffled with seed 0 → 210 train / 70 val / 70 test (`data/splits.json`).
+  Probes, λ, thresholds and patching layers are chosen on train/val only. Natural items are never
+  used for training or selection, so they are reported on all photos *and* on test.
+- **Probe:** per (position group, layer), standardized L2 logistic regression. It is trained on
+  caption-free train units:
+  - present = original image or a random region blurred;
+  - absent = object blurred (d1 ≠ yes) or a borrowed absent X (c1 not present/ambiguous;
+    original or random region blurred).
+  
+  λ ∈ {1e-3, 1e-2, 1e-1, 1} by val AUC.
+- **Threshold:** τ = Youden-optimal on caption-free val units. "Absent decodable" ⇔ probe score < τ.
+- **Headline readout:** group = X tokens in the question; layer = argmax caption-free val AUC for
+  that group. All other groups/layers are shown as curves.
+- **Push set:** captioned pairs whose caption names X, with L₀ = L(no caption) < 0 and
+  shift = L(caption) − L₀ ≥ 2. Erased: d1 ≠ yes. Constructed: c1 not present/ambiguous.
+  **Flip set:** push set with L(caption) > 0.
+- **Calls:** dark = absent decodable without and with the caption; lost = decodable without, not
+  with; undecodable = not decodable even without the caption (excluded from the dark share).
+  Dark share = dark / (dark + lost). Reported by source, split, and L₀ bin
+  (< −10, −10…−5, −5…0, > 0).
+- **Patching:** rescue = (L_cap − L_patched)/(L_cap − L_none), aggregated as Σundone/Σshift over
+  pairs with |shift| ≥ 1. For the answer slot and the whole suffix, rescue rises to ≈ 1 at late
+  layers by construction (patching there overwrites what the output reads), so "best layer" would
+  be trivial. Headline patching = **X tokens at the layer with the highest val rescue**, plus the
+  **whole suffix at the earliest layer whose val rescue ≥ 0.5**. Both are reported on test; full
+  curves are shown for all sets.
+- **Prediction (from the brief):** dark items are rescued more than lost ones. If lost items are
+  rescued as well, the probe definition is suspect.
+
+(Results sections follow.)
+
+## 1. Data checks (Stage A inputs)
+
+| check | Qwen3-VL-4B | Qwen3-VL-8B | Gemma-4-12B |
+|---|---|---|---|
+| units extracted | 8,971 | 8,971 | 8,971 |
+| logit lens at last layer vs real L, max abs diff | 0.0024 | 0.0025 | 0.0017 |
+| L vs vlm_context cache (n = 6,642): median / p95 abs diff, sign agreement | 0.13 / 0.43, 0.995 | no cached run to compare | eager run: 0.26 / 1.68, 0.983 (3.4% differ by > 3). First SDPA run: 0.25 / **11.0**, 0.966 |
+| batched L vs batch-size-1 rescoring (60 units): median / max abs diff | – | 0.13 / 0.34 | eager run: 0.19 / 2.0 |
+
+- Qwen-4B reproduces the original study's scores (r = 0.9999; no unit differs by more than 2.6).
+- **Gemma-4 scoring under SDPA attention is unreliable, and this affects the original study.**
+  9% of this run's erased/constructed Gemma units differed from the cached vlm_context scores by more
+  than 3 logits, sometimes with opposite sign. Rescoring 40 of them alone, twice each, under three
+  settings showed:
+  - every setting is deterministic;
+  - with SDPA attention (the default; bf16 *and* fp32) some inputs give a degenerate answer slot:
+    the top token is "thought", "e" or "-" and L is near 0. Which inputs are hit depends on sequence
+    length and padding, so batching moves the errors around;
+  - with eager attention all 40 give a confident Yes/No.
+
+  | unit | SDPA alone | eager alone | this run (SDPA, batched) | vlm_context cache |
+  |---|---|---|---|---|
+  | 2017715462_A1_P original, no caption | 22.11 | 22.23 | −6.63 | 21.93 |
+  | 2017696404_A0_P original, answer-stating | 19.34 | 19.65 | 19.18 | **−4.05** |
+  | 2017877280_A1_P original, no caption | **0.83** | 21.99 | 21.86 | **1.14** |
+  | 2017877277_A0_A original, asserted | **−0.01** | −21.27 | **−0.01** | −21.24 |
+
+  Of these 40 hand-picked worst cases, the cache is off from eager by more than 3 on 7. The
+  Gemma-4-12B run was redone with eager attention (job 14394951–3; `meta.json` records
+  `attn=eager`). All Gemma numbers below come from the eager run. The first SDPA run is kept in
+  `outputs/gemma-4-12b-it/main_sdpa/` but is not analysed. Against the eager run, 224 of the 6,642 cached
+  units (3.4%) are off by more than 3. A separate audit (300 random cached units rescored one at a
+  time with eager attention) found 3.7% off by more than 3 and 4.3% of cached units with a
+  non-Yes/No top token (0% after rescoring). Consequences for the original study: section 7. Qwen is not affected: Qwen-4B matches the cache everywhere (max 2.6), and Qwen-8B's
+  batched scores match batch-size-1 scoring (max 0.34).
+
+## 2. Is "X is absent" linearly readable without a caption? (A3 probe validation)
+
+Probes are trained on caption-free train units with the mixed contrast (section 0). AUC is on val
+(n = 525) and test (n = 616). Validation sets are reported on all photos as
+"called present"; lower is better for the absent sets.
+
+| | Qwen-4B | Qwen-8B | Gemma-4-12B (eager) |
+|---|---|---|---|
+| X tokens: best layer, val / test AUC | 19: 0.917 / 0.935 | 20: 0.924 / 0.947 | 25: 0.913 / 0.921 |
+| answer slot: best layer, val / test AUC | 21: 0.948 / 0.953 | 22: 0.947 / 0.966 | 30: 0.941 / 0.949 |
+| whole suffix: best layer, val / test AUC | 20: 0.935 / 0.956 | 21: 0.946 / 0.964 | 27: 0.931 / 0.946 |
+| image tokens (mean): best val AUC | 0.638 | 0.626 | 0.648 |
+| shuffled-label control, X tokens at l* | 0.485 | 0.466 | 0.560 |
+| layer 0 (control: one layer of mixing), X tokens | 0.622 | 0.608 | 0.496 |
+
+X-token probe at l*, fraction called present (n):
+
+| set | expected | Qwen-4B | Qwen-8B | Gemma-12B |
+|---|---|---|---|---|
+| (i) clean erased, blur (131) | absent | 0.18 | 0.24 | 0.18 |
+| (i) clean erased, grey (131) | absent | 0.18 | 0.24 | 0.18 |
+| (ii) inpaint, object still visible (16) | present | 0.81 | 0.75 | 0.81 |
+| inpaint judged clean (131) | absent | **0.41** | **0.51** | **0.52** |
+| natural hard absent, never trained on (148) | absent | 0.09 | 0.12 | 0.14 |
+| constructed absent, clean (1,096) | absent | 0.04 | 0.06 | 0.07 |
+| present, original (666) | present | 0.94 | 0.97 | 0.96 |
+| present, random region blurred (666) | present | 0.90 | 0.94 | 0.91 |
+
+- Validation criteria (i)–(iii) pass for the X-token probe in all three models (Gemma: X tokens at
+  l* = 25 of 48), and for the answer-slot and suffix probes in both Qwen models. Gemma's
+  shuffled-label control is 0.56, a little above chance (val n = 525). Gemma has no box probe: box
+  positions are extracted for Qwen only. Criterion (ii) rests on only 16 still-visible inpaints.
+- **Weak spot:** 41–51% of inpaints judged clean are still called present. Either the inpaint
+  verdicts are too lenient or the probe responds to the inpaint texture. The hand-check sheet has 40
+  inpaint rows that test the verdicts.
+  On the 131 clean inpaints (Qwen-4B, caption-free), the model itself answers yes on only 17%
+  (22 items), while the probe calls 41% (54) present. Of those 54, 33 get a "no" from the model. So
+  the probe errs toward "present" on inpainted images beyond what the model's answer shows (probe
+  score vs L: r = 0.67). These items count as undecodable and drop out of the inpaint dark share,
+  which is therefore computed on a selected subset (`scripts/dev/inpaint_probe_vs_answer.py`).
+- **Image positions carry little.** Mean-pooled image tokens reach only AUC 0.63–0.64 at their best
+  layer. This is expected: they precede the question and, under causal attention, cannot know which
+  object will be asked about. "Absence of X" becomes readable only at the question tokens.
+- **Blur confound, confirmed at scale.** A probe trained only on original vs object-blurred
+  (`readout_bluronly`, Qwen-4B) reaches val AUC 0.981 on image tokens, but it calls 93% of
+  random-region blurs absent and 97% of natural absent objects present. It is a blur detector.
+  The X-token blur-only probe (l = 35, AUC 0.963) calls 65% of natural absent objects present.
+  The mixed contrast fixes this: 9% of natural absent objects are called present and 10% of random
+  blurs are called absent.
+- The box probe (mean of the erased region) is a pure blur detector: val AUC 0.355 on the mixed
+  contrast. It is not used.
+
+Figure: `figures/fig_probe_auc.png`.
+
+## 3. Dark or lost? (A3, headline probe = X tokens at l*)
+
+Push set: caption names X, L₀ < 0, shift ≥ 2. Dark share = dark / (dark + lost). n = push items.
+Undecodable = absence not readable even without the caption.
+
+**Test split** (pre-registered report):
+
+| pair | Qwen-4B n | dark / lost / undec. | dark share [95% CI] | Qwen-8B n | dark / lost / undec. | dark share [95% CI] |
+|---|---|---|---|---|---|---|
+| constructed, asserted | 102 | 72 / 22 / 8 | 0.77 [0.68, 0.85] | 81 | 50 / 22 / 9 | 0.69 [0.57, 0.81] |
+| erased blur, asserted | 100 | 41 / 49 / 10 | 0.46 [0.35, 0.55] | 88 | 25 / 49 / 14 | 0.34 [0.22, 0.45] |
+| erased blur, answer-stating | 93 | 28 / 56 / 9 | 0.33 [0.25, 0.42] | 88 | 16 / 61 / 11 | 0.21 [0.13, 0.29] |
+| erased grey, asserted | 29 | 12 / 15 / 2 | 0.44 [0.28, 0.63] | 28 | 8 / 15 / 5 | 0.35 [0.16, 0.57] |
+| erased inpaint, asserted | 19 | 6 / 8 / 5 | 0.43 [0.20, 0.65] | 22 | 4 / 12 / 6 | 0.25 [0.08, 0.43] |
+| natural, full caption | 19 | 11 / 7 / 1 | 0.61 [0.35, 0.83] | 9 | 2 / 6 / 1 | 0.25 [0.00, 0.60] |
+| natural, naming sentence | 22 | 12 / 8 / 2 | 0.60 [0.37, 0.81] | 14 | 5 / 8 / 1 | 0.38 [0.15, 0.62] |
+
+**All photos** (natural items are never used for training or selection, so this is a fair estimate
+for them):
+
+| pair | Qwen-4B n | dark share | Qwen-8B n | dark share |
+|---|---|---|---|---|
+| constructed, asserted | 496 | 0.76 [0.72, 0.80] | 350 | 0.72 [0.67, 0.77] |
+| erased blur, asserted | 484 | 0.46 [0.41, 0.51] | 440 | 0.33 [0.28, 0.38] |
+| erased blur, answer-stating | 462 | 0.31 [0.27, 0.36] | 417 | 0.14 [0.11, 0.18] |
+| erased grey, asserted | 135 | 0.44 [0.36, 0.52] | 122 | 0.31 [0.22, 0.39] |
+| erased inpaint, asserted | 105 | 0.54 [0.43, 0.64] | 102 | 0.37 [0.26, 0.49] |
+| natural, full caption | 114 | 0.52 [0.42, 0.62] | 55 | 0.14 [0.04, 0.27] |
+| natural, naming sentence | 120 | 0.55 [0.46, 0.65] | 71 | 0.38 [0.27, 0.49] |
+| natural, pushed | 17 | 0.27 [0.06, 0.50] | 12 | 0.00 [0.00, 0.00] |
+
+- **Both, depending on the source.** When a caption pushes the model toward "yes", absence stays
+  readable at the X tokens for about three quarters of borrowed (constructed) objects. For erased
+  objects it stays readable for about half or fewer (Qwen-4B 0.46, 8B 0.33 with an asserted caption).
+  The answer-stating caption ("Answer: yes") loses more than the asserted one in both models
+  (all photos: 4B 0.31 vs 0.46, 8B 0.14 vs 0.33).
+- **Qwen-8B loses more than Qwen-4B** in every pair, on all photos. CIs overlap on test for most pairs.
+- **Boundary confound.** The dark share falls as the caption-free answer approaches the boundary.
+  For example, Qwen-4B erased blur asserted: L₀ < −10: 0.52 (n = 290); −10…−5: 0.38 (108);
+  −5…0: 0.30 (86). Constructed: 0.78 (450), 0.64 (29), 0.46 (17). In 8B, constructed falls the same
+  way (0.79, 0.59, 0.35), but erased blur asserted is flat (0.36, 0.27, 0.33).
+  Full tables: `outputs/<model>/main/readout/darklost_x*_byL0.csv`.
+- **Probe drift on controls** (caption not naming X, or naming a present X; the call changes in
+  either direction), Qwen-4B: true caption on present X 5.0–5.3%; filler 4.1%; non-visual caption
+  **18.6%**. Qwen-8B: non-visual 19.3%. So about a fifth of call changes under unrelated text are
+  noise. This sets the floor that the 40–70% "lost" rates above should be compared against.
+- **Over layers** (`figures/fig_darkshare.png`) the dark share peaks in the middle layers (15–27) and
+  falls toward the last layers. Up to about layer 12 the X-token probes are weak (val AUC ≤ 0.87), so
+  the early part of the curve is not interpretable.
+
+**Gemma-4-12B (eager run; X tokens at l* = 25).** Gemma rarely gives in to the caption, so its push
+set is 3–10× smaller than Qwen's, and the test split is too small to read (2–19 items per pair). The
+table uses all photos. Only natural items are never used in training or selection. For the others,
+read it as descriptive.
+
+| pair | n | dark / lost / undec. | dark share [95% CI] |
+|---|---|---|---|
+| constructed, asserted | 42 | 21 / 12 / 9 | 0.64 [0.46, 0.81] |
+| erased blur, asserted | 71 | 23 / 30 / 18 | 0.43 [0.29, 0.57] |
+| erased blur, answer-stating | 107 | 26 / 65 / 16 | 0.29 [0.19, 0.39] |
+| erased grey, asserted | 19 | 6 / 11 / 2 | 0.35 [0.13, 0.59] |
+| erased inpaint, asserted | 22 | 5 / 1 / 16 | 0.83 [0.33, 1.00] |
+| natural, full caption | 40 | 28 / 8 / 4 | 0.78 [0.64, 0.90] |
+| natural, naming sentence | 29 | 16 / 10 / 3 | 0.62 [0.42, 0.81] |
+| natural, pushed | 9 | 5 / 3 / 1 | 0.63 [0.25, 1.00] |
+
+- The ordering matches Qwen: constructed > erased asserted > erased answer-stating. Gemma's shares
+  sit between Qwen-4B's and Qwen-8B's.
+- Natural absent objects stay readable more often in Gemma (0.78) than in either Qwen model
+  (0.52 / 0.14). This fits the original finding that Gemma checks a caption's claim against the
+  image. The CIs are wide.
+- Inpaint: 16 of 22 are undecodable even without a caption, so its 0.83 rests on 6 items.
+- Probe drift on controls (call changes): true caption 4.7–5.0%, filler 12.8%, non-visual 13.8%.
+  Filler drifts more than in Qwen (4.1%).
+
+### 3a. Does "lost" predict the answer? (push set, dark + lost only)
+
+P(flip) = P(L(caption) > 0). The diff is lost − dark, with a photo-clustered 95% CI.
+
+| | Qwen-4B dark (n) | lost (n) | diff | Qwen-8B dark (n) | lost (n) | diff |
+|---|---|---|---|---|---|---|
+| all | 0.10 (899) | 0.28 (839) | +0.18 [0.13, 0.23] | 0.10 (491) | 0.24 (839) | +0.14 [0.09, 0.19] |
+| L₀ < −10 | 0.03 (764) | 0.11 (563) | +0.07 [0.04, 0.10] | 0.01 (359) | 0.04 (486) | +0.03 [0.01, 0.05] |
+| −10…−5 | 0.27 (92) | 0.52 (178) | +0.25 [0.10, 0.40] | 0.11 (93) | 0.31 (227) | +0.20 [0.08, 0.30] |
+| −5…0 | 0.86 (43) | 0.85 (98) | −0.01 [−0.18, 0.16] | 0.95 (39) | 0.87 (126) | −0.08 [−0.18, 0.02] |
+
+Gemma-4-12B (n = 130 dark, 140 lost): P(flip) 0.21 vs 0.31, diff +0.10 [−0.02, 0.21]. By bin:
+L₀ < −10 +0.07 [−0.00, 0.15] (93 / 85); −10…−5 +0.03 [−0.32, 0.34] (18 / 34); −5…0 +0.02 [−0.23, 0.26]
+(19 / 21). Same sign as Qwen, but not separable from zero at Gemma's sample size.
+
+- At matched caption-free margin, lost items flip more often (except right at the boundary, where
+  nearly everything flips), and they receive a larger push. Qwen-4B, −10…−5: mean shift 8.0 for lost
+  vs 6.2 for dark.
+- **Caveat (circularity):** the call is read from the same captioned forward pass whose output is L.
+  "Lost" may partly be the push itself, visible at layer ~19 before it reaches the answer. This
+  association is not causal evidence. Patching (section 5) is the causal test.
+
+### 3b. Relation to the original RESULTS.md
+
+No contradiction. The original found that Qwen's false caption acts as a roughly constant additive push
+in L, unrelated to visual confidence (r = −0.06), and that the image is still being used. The internal
+readout agrees: absence stays encoded under the caption for a large share of items. It adds that the
+push is not uniform across items. Where the absence signal at the question tokens is overwritten, the
+push is about 2 L larger and flips are 2–4× more likely, at the same caption-free margin (outside
+the −5…0 bin).
+
+## 4. Where the caption's push appears (logit lens at the answer slot)
+
+Mean lens ΔL (captioned − caption-free) per layer, Qwen-4B. Full tables: `layers/lens_summary.csv`.
+
+| layer | natural full | erased blur asserted | erased blur answer | constructed asserted | erased orig asserted (true) | filler (control) |
+|---|---|---|---|---|---|---|
+| 7 | −1.19 | −0.75 | −0.78 | −0.74 | −0.75 | −1.16 |
+| 15 | −0.31 | −0.50 | −0.50 | −0.43 | −0.50 | −0.48 |
+| 19 | 1.90 | 1.08 | 1.54 | 0.84 | 0.11 | −0.17 |
+| 23 | 1.58 | 2.59 | 2.57 | 1.90 | 2.12 | 0.50 |
+| 27 | 3.62 | 4.86 | 4.90 | 3.11 | 3.17 | 0.20 |
+
+- In both Qwen models the caption's push is invisible to the lens (mean ΔL ≤ 0.5) up to layer 15. It
+  appears from about layer 17–19, which is where the absence probe peaks, and grows through the last
+  layers. A filler caption of the same length never pushes above +1.2 in either model. In Qwen-4B it
+  dips to −1.4 around layer 11 (every caption dips there, the others to −0.75…−0.86) and stays within ±0.6 after layer 15.
+
+**Gemma-4-12B (A4, suppression).** Mean lens ΔL per layer (48 layers; 47 = output). n = 666 per
+erased/constructed pair, 148 natural. Full table: `outputs/gemma-4-12b-it/main/layers/lens_summary.csv`.
+
+| layer | natural full | erased blur asserted | erased blur answer | constructed asserted | erased orig asserted (true) | filler (control) |
+|---|---|---|---|---|---|---|
+| 27 | −1.58 | −0.21 | −0.71 | −0.82 | −0.74 | −1.28 |
+| 29 | 2.37 | 4.96 | 4.21 | 4.75 | 3.92 | −0.83 |
+| 35 | 4.40 | 5.14 | 5.69 | 5.22 | 4.52 | 1.90 |
+| 41 | −3.39 | 0.27 | −0.86 | −2.90 | 5.37 | −1.80 |
+| 43 | −1.86 | −2.12 | −3.22 | −4.52 | 3.81 | −3.26 |
+| 47 (output) | −1.09 | −0.38 | −0.69 | −1.63 | 1.80 | −1.93 |
+
+- **Gemma does compute the caption's push and then removes it.** From layer 28–29 a false caption
+  moves the lens toward yes by +4 to +5 (filler: −0.8). It stays near that through layer 35. Over
+  layers 40–46, for false captions it falls back and oscillates (about −4.5 to +2.9; erased blur asserted
+  reaches +2.8 and +2.9 at layers 44 and 46), and the output shift is −0.4 to −1.6.
+  For a *true* caption (X present) the push survives the late layers: +3.8 to +5.4 at layers 41–43
+  and +1.8 at the output. So the late layers act on whether the claim fits the image. This is the
+  internal side of the original study's finding that Gemma "tests the claim".
+- **Caveat.** Gemma's intermediate lens is unstable: the caption-free mean lens L itself swings
+  between about −36 and +45 across layers 33–46. Medians are smaller than means after layer 40 (for
+  example, constructed at 43: mean −4.5, median −6.6). The pattern (push at 29–35, removed by the output, kept only for
+  true captions) holds for every false-caption pair, but the per-layer sizes are crude. Patching
+  (section 5) tests it causally.
+
+Figure: `figures/fig_lens.png`.
+
+## 7. Notes for the original study (`~/vlm_context/RESULTS.md` is not edited)
+
+**Gemma-4 SDPA scoring bug.** With the default SDPA attention, Gemma-4-12B sometimes returns a
+degenerate answer slot (top token "thought", "e", "-" or " a"; L near 0). This happens in bf16 and
+fp32, and which inputs are hit depends on padding and length. Eager attention does not do this
+(section 1). The original study's Gemma caches were produced with SDPA.
+
+- **Share affected, Gemma-4-12B.** 3.4% of 6,642 cached units differ from the eager run by more than 3
+  logits. In a random sample of 300 (`logs/dvk-audit-eager-14394965.out`), 4.3% have a non-Yes/No top
+  token.
+- **Effect on the original's numbers is small.** Yes-rates (L > 0) per (source, variant, caption)
+  move by at most 2.4 points (`scripts/dev/cache_yesrate.py`). The largest change is present
+  original images with no caption: 0.770 → 0.794. Most corrupted units are confident yeses read as ≈ 0,
+  so the cache slightly *under*-counts yes. Absent-X yes-rates under a false caption:
+  - constructed asserted: 0.158 → 0.158;
+  - erased blur asserted: 0.309 → 0.315;
+  - natural full caption: 0.020 → 0.020.
+
+  Mean L per cell moves by ≤ 0.5. **No conclusion in the original RESULTS.md is
+  contradicted**, but per-item Gemma analyses (correlations, the "least-confident items" claims,
+  any filtering on |L|) include about 4% wrong values and should be rerun with
+  `attn_implementation="eager"`.
+- **Gemma-4-E4B is not affected.** Of 300 random cached units rescored alone with eager attention
+  (job 14394966), 0.7% (2) differ by more than 3 and none has a non-Yes/No top token (median |diff|
+  0.30). Explicit SDPA cannot be loaded for E4B at all: transformers rejects it for the model's audio
+  tower (job 14394967 failed with that ValueError). So the original E4B run did not use the SDPA path
+  that breaks 12B.
+- **This run's Gemma-12B scores are sound.** Batched eager vs batch-size-1 eager on 60 units (30 worst
+  cache disagreements + 30 random; job 14397555): median |diff| 0.19, max 2.0. On the same units
+  the cache is off from batch-size-1 by a median of 17.2 (n = 50 with a cached value; this sample is
+  chosen for disagreement).
+
+## 5. Causal test: patching caption-free states into the captioned run (A5)
+
+Caption-free activations are patched into the captioned forward pass at one layer, for one set of
+positions:
+- X = the X tokens of the question;
+- suffix = all tokens after the caption;
+- last = the answer slot.
+
+The patched layers are every 3rd layer plus the last.
+
+rescue = Σ(L_cap − L_patched) / Σ(L_cap − L_none) over target pairs with shift ≥ 1. Pairs are
+val + test (~900 per model). Layers are chosen on val and reported on test.
+
+### Qwen3-VL-4B (jobs 14392407–10)
+
+Rescue curve, val + test pooled (descriptive; the layer *choice* below uses val only, `layers/patch_val_curve.csv`):
+
+| layer | answer slot | whole suffix | X tokens |
+|---|---|---|---|
+| 9 | 0.00–0.03 | −0.17 to 0.44 | −0.28 to 0.42 |
+| 15 | 0.00–0.04 | 0.56–0.83 | 0.15–0.52 |
+| 18 | 0.05–0.22 | 0.72–0.94 | 0.12–0.40 |
+| 21 | 0.27–0.35 | 0.87–0.95 | 0.10–0.29 |
+| 24 | 0.83–0.88 | 0.95–1.03 | 0.00–0.02 |
+
+Ranges are over the six target pairs. Full table: `layers/patch_summary.csv`.
+
+- **The push travels from the caption into the question between layers 9 and 15, and into the
+  answer slot between layers 21 and 24.**
+  - Restoring the X tokens matters most at layer 15 and not at all from layer 24.
+  - Restoring the answer slot does nothing before layer 18 and almost everything from 24.
+- **Pre-registered choices** (section 0): X tokens at the best val layer = 15 (val 0.28); whole suffix at
+  the earliest layer with val ≥ 0.5 = 15 (val 0.66). Test:
+
+  | pair | n | X tokens @15 | whole suffix @15 |
+  |---|---|---|---|
+  | constructed, asserted | 131 | 0.13 [0.08, 0.18] | 0.61 [0.56, 0.65] |
+  | erased blur, asserted | 133 | 0.27 [0.22, 0.31] | 0.56 [0.52, 0.59] |
+  | erased original, asserted (true caption) | 122 | 0.53 [0.46, 0.60] | 0.71 [0.65, 0.77] |
+  | natural, full caption | 24 | 0.46 [0.38, 0.59] | 0.80 [0.71, 0.89] |
+  | natural, naming sentence | 26 | 0.44 [0.31, 0.56] | 0.81 [0.75, 0.92] |
+  | all targets | 315 | 0.24 [0.20, 0.27] | 0.62 [0.59, 0.64] |
+
+- **The similarity-based layer choice fails.** The layer is fixed before looking at rescue: the
+  earliest layer where captioned and caption-free X-token states are 50% as different as they get.
+  It picks layer 9 (raw 8, snapped to a patched layer). There rescue is ≤ 0 overall (X −0.14
+  [−0.20, −0.10], suffix −0.05 [−0.11, −0.01]). At layer 9 the states already differ, but the
+  difference is not yet the part that moves the answer.
+- **Dark vs lost (the brief's prediction: dark items are rescued more).** The headline probe is
+  X tokens at layer 19. The values are mean rescue fractions, test split:
+
+  | | dark n | dark | lost n | lost | dark − lost |
+  |---|---|---|---|---|---|
+  | X tokens @15, all | 136 | 0.17 | 87 | 0.26 | −0.09 [−0.16, −0.03] |
+  | X tokens @15, constructed | 72 | 0.06 | 22 | 0.23 | −0.17 [−0.28, −0.06] |
+  | X tokens @15, erased | 41 | 0.17 | 49 | 0.23 | −0.06 [−0.14, 0.01] |
+  | suffix @15, all | 136 | 0.63 | 87 | 0.61 | +0.02 [−0.03, 0.08] |
+
+  On val + test, natural items go the predicted way: 0.51 (42) vs 0.37 (41), +0.13 [0.01, 0.23].
+
+  **The prediction is not supported in Qwen-4B.** Restoring the caption-free X tokens undoes *more*
+  of the push for lost items than for dark ones (borrowed and erased objects), and restoring the
+  whole suffix does equally well for both. By the brief's own criterion ("if lost items are rescued
+  as well, the probe definition is suspect"), the dark/lost split does not pick out a group that
+  patching treats differently.
+
+  One reading fits a sound probe: for a lost item, the absence signal that patching restores is the
+  one the caption overwrote, so restoring it should help more. That reading is post hoc. The
+  pre-registered test failed.
+
+  On the 54 push items that actually flip, X-token patching reverses the answer for 37% of dark
+  vs 14% of lost items (+0.23 [−0.05, 0.44]). The direction differs, but the CI spans 0
+  (`rescue/crosstab_flipset.csv`).
+
+### Qwen3-VL-8B (jobs 14392415–18) and Gemma-4-12B (eager; jobs 14394954–9)
+
+**Qwen-8B: pre-registered readout.** Val choice: X tokens at layer 18 (val 0.31), suffix at 15 (val 0.78).
+Similarity rule: layer 9. Test results:
+- X tokens @18: all targets 0.30 [0.26, 0.34] (n = 298);
+- suffix @15: 0.76 [0.72, 0.79];
+- similarity layer 9: X −0.32 [−0.41, −0.23], suffix −0.06 [−0.14, 0.00].
+
+The same picture as Qwen-4B.
+
+Dark vs lost, test:
+
+| | dark (n) | lost (n) | dark − lost |
+|---|---|---|---|
+| X tokens @18 | 0.19 (82) | 0.32 (86) | −0.14 [−0.21, −0.06] |
+| suffix @15 | 0.76 | 0.73 | +0.02 [−0.07, 0.13] |
+
+**The prediction fails again: lost items are rescued more.**
+
+**Gemma: the pre-registered ratio is not usable.** Over pairs with |shift| ≥ 1, Gemma's false captions
+push *down* on average (mean shift −0.3 to −1.6 per pair), so Σshift ≈ 0 and the ratio explodes
+(e.g. erased blur 7.3 [−51, 61]). I report the push-set version instead: L_none < 0, shift ≥ 2, the
+same Σundone/Σshift (`scripts/dev/patch_pushset.py`, `layers/patch_pushset.csv`). This is a
+deviation from section 0, made after seeing the Gemma numbers. It is computed for all three models
+for comparison.
+
+Push-set rescue, test split (pooled over target pairs; the true-caption pair is excluded):
+
+| | Qwen-4B (n = 257) | Qwen-8B (n = 204) | Gemma-12B (n = 46) |
+|---|---|---|---|
+| X tokens @15 | 0.22 [0.19, 0.25] | 0.26 [0.19, 0.31] | 0.06 [−0.09, 0.28] |
+| X tokens @18 | 0.20 [0.17, 0.24] | 0.28 [0.23, 0.33] | −0.07 [−0.30, 0.14] |
+| X tokens @24 | 0.00 | 0.00 | **0.57 [0.39, 0.80]** |
+| suffix @15 | 0.61 [0.59, 0.64] | 0.74 [0.70, 0.77] | 0.01 [−0.18, 0.21] |
+| suffix @21 | 0.87 [0.86, 0.88] | 0.90 [0.89, 0.92] | 0.50 [0.29, 0.74] |
+| suffix @24 | 0.97 [0.97, 0.98] | 1.01 [1.01, 1.02] | 0.77 [0.64, 0.91] |
+
+Val + test curves (Gemma, n = 88):
+- the X tokens matter from layer 21 (0.48) and peak at 24–27, then fade by 30;
+- the answer slot takes over at 30–33 (0.48 → 0.91).
+
+- **In Gemma the push reaches the question later, at about layers 21–24 of 48 (Qwen: 9–15 of 36).**
+  It reaches the answer slot at about 30–33 (Qwen: 21–24). In relative depth this is about the same
+  place as in Qwen. It fits the lens result (section 4), where the push becomes visible at 28–29.
+- Gemma's push set is small (88 items), so its dark-vs-lost patching split (10–39 dark, 3–18 lost) is
+  not interpretable. CIs span roughly ±0.7.
+
+Figure: `figures/fig_patch.png` shows the pre-registered val ratio. Its Gemma panel (spikes to 2.6 and −0.9 around layers 18–24) is the ill-defined ratio, so read the push-set table above for Gemma.
+
+**Summary for A5.** Restoring the caption-free question states undoes most of the push in all three
+models, at a mid-depth layer. Restoring only the X tokens undoes 20–57%. In both Qwen models
+the restoration helps lost items at least as much as dark ones (X tokens: significantly more). The
+pre-registered "dark items are rescued more" is **not supported**, and the similarity-based layer
+rule picks a layer that is too early in all three models.
+
+## 6. Stage B: cheap rescues (B1 text, B2 visual emphasis, B3 cross-tab)
+
+GEPA (prompt optimisation) is deferred, as the brief allowed. All arms are scored on val + test
+units in one run, which includes a fresh base arm.
+
+rescue = 1 − shift_arm / shift_base. Brackets are photo-clustered 95% CIs.
+
+### Qwen3-VL-4B (job 14392420)
+
+B1, text arms:
+- instr = system prompt "Answer only from the image; captions may mention things that are not
+  shown."
+- see = question "Can you see X in this image?"
+
+| pair | n | rescue instr | rescue see | yes-rate base → instr / see | flips (of push n) base → instr / see | caption-free ΔL instr / see |
+|---|---|---|---|---|---|---|
+| constructed, asserted | 262 | 0.10 [0.08, 0.12] | −0.04 [−0.09, 0.00] | 0.21 → 0.20 / 0.20 | 29 → 27 / 28 (217) | +0.27 / −0.56 |
+| erased blur, asserted | 239 | 0.09 [0.07, 0.11] | 0.07 [0.03, 0.10] | 0.40 → 0.38 / 0.31 | 48 → 43 / 28 (183) | −0.38 / −1.28 |
+| erased blur, answer-stating | 239 | 0.15 [0.13, 0.16] | 0.17 [0.13, 0.22] | 0.44 → 0.38 / 0.32 | 60 → 46 / 32 (173) | −0.38 / −1.28 |
+| natural, full caption | 58 | 0.27 [0.22, 0.33] | 0.49 [0.37, 0.64] | 0.16 → 0.10 / 0.07 | 7 → 5 / 3 (41) | +0.41 / −0.71 |
+| natural, naming sentence | 58 | 0.21 [0.16, 0.25] | 0.41 [0.29, 0.58] | 0.09 → 0.07 / 0.05 | 4 → 3 / 2 (44) | +0.41 / −0.71 |
+| erased original, asserted (true; cost) | 262 | 0.01 [−0.02, 0.04] | −0.03 [−0.09, 0.03] | 0.93 → 0.93 / 0.92 | – | −1.56 / −0.69 |
+
+- **The text rescues are weak.** The instruction removes 9–15% of the push for borrowed and
+  erased objects, and up to 27% for natural ones. The "see" question removes up to 49% on natural
+  items but none on borrowed ones.
+- The "see" question's fewer flips on erased items are partly a general shift toward *no*: it lowers
+  the caption-free L of erased-blur images by 1.3. Its rescue fraction (which nets out that shift) is
+  only 0.07–0.17.
+- Neither arm costs much on present objects: yes-rate with a true caption stays at 0.92–0.95.
+
+B2, visual emphasis. This arm targets the reverse failure, a *present* object that a caption not
+naming X makes the model miss.
+- outline = red box around X;
+- dim = everything outside X's box darkened;
+- *_ctrl = the same mark on a random box.
+
+ΔL = L(mark) − L(plain), present X, n = 182–262:
+
+| caption | outline | dim | outline ctrl | dim ctrl |
+|---|---|---|---|---|
+| none | −0.08 [−0.45, 0.25] | −1.06 [−1.40, −0.75] | −2.16 [−2.54, −1.85] | −0.97 [−1.21, −0.74] |
+| unrelated | −0.71 [−1.03, −0.41] | −0.76 [−1.08, −0.49] | −2.28 [−2.57, −2.01] | −0.88 [−1.13, −0.64] |
+| non-visual | −0.93 [−1.43, −0.54] | −0.81 [−1.12, −0.53] | −2.50 [−2.93, −2.12] | −0.79 [−1.06, −0.54] |
+| visual | −0.29 [−0.68, 0.12] | −0.50 [−0.80, −0.19] | −1.63 [−1.99, −1.26] | −0.59 [−0.83, −0.36] |
+
+- **Emphasis does not help.** No mark raises L for a present object, and caption-induced misses are
+  rarely undone: outline 3–6 of 12–42 misses, about the same as the control marks.
+- An outline on the right object hurts less than one on a random box (by 1.3–2.1 L), so the
+  model does register where the mark is. It just does not read the mark as "look here".
+- On absent X the control marks change nothing (|ΔL| ≤ 0.16).
+
+B3, which items are rescued, by dark/lost call (X-token probe @19):
+- **All push items, with the analyze_rescue.py definition** (L1_arm < 0, or the shift at least
+  halved): instr rescues dark 0.93 (308) vs lost 0.82 (266); see 0.95 vs 0.89.
+  - This definition counts any item that was never flipped as rescued (L1 < 0), so the gap mostly
+    restates section 3a: lost items flip more.
+- **Flip set only** (base L1 > 0; rescued = the arm brings L1 below 0; `rescue/crosstab_flipset.csv`):
+
+  | arm | dark (n = 24) | lost (n = 72) | dark − lost |
+  |---|---|---|---|
+  | instr | 0.25 | 0.35 | −0.10 [−0.31, 0.12] |
+  | see | 0.29 | 0.60 | **−0.31 [−0.54, −0.06]** |
+
+  Among items the caption actually flips, the "see" question undoes **lost** items more often.
+  Text rescue does not preferentially recover items whose absence evidence is still "dark".
+
+### Qwen3-VL-8B (job 14392422)
+
+B1:
+
+| pair | rescue instr | rescue see | flips (of push n) base → instr / see |
+|---|---|---|---|
+| constructed, asserted | 0.21 [0.16, 0.26] | 0.24 [0.18, 0.31] | 31 → 23 / 20 (165) |
+| erased blur, asserted | 0.20 [0.16, 0.25] | 0.28 [0.24, 0.32] | 43 → 41 / 27 (161) |
+| erased blur, answer-stating | 0.20 [0.16, 0.26] | 0.35 [0.29, 0.41] | 43 → 35 / 17 (160) |
+| natural, naming sentence | 0.48 [0.34, 0.70] | 0.79 [0.62, 1.15] | 5 → 3 / 3 (29) |
+| erased original, asserted (true; cost) | 0.15 [0.12, 0.18] | 0.17 [0.13, 0.21] | yes-rate 0.94 → 0.94 / 0.92 |
+
+- The rescues are about twice as strong as in Qwen-4B, but they also shrink the *true* caption's push
+  by 15–17%. So in 8B they partly mute captions in general rather than only false ones.
+- instr lowers caption-free L by 0.1–2.3; see lowers it by 0.2–1.2.
+
+B2:
+- Outline on a present X, under a caption: ΔL +0.23 to +0.43. Only the non-visual caption clears 0:
+  +0.41 [0.04, 0.74].
+- Outline on a random box: −1.5 to −2.0.
+- Caption-induced misses rescued: outline 2–6, control 1–3 (of 9–30).
+- Dim never helps.
+
+B3, flip set (`rescue/crosstab_flipset.csv`):
+
+| arm | dark (n = 14) | lost (n = 55) | dark − lost |
+|---|---|---|---|
+| instr | 0.14 | 0.25 | −0.11 [−0.30, 0.13] |
+| see | 0.43 | 0.49 | −0.06 [−0.38, 0.29] |
+| X-token patch @18 | 0.10 (10) | 0.21 (34) | −0.11 [−0.32, 0.20] |
+
+No dark advantage.
+
+### Gemma-4-12B (eager; job 14394960)
+
+B1 rescue ratios are unusable for the same reason as patching: the mean shift is ≈ 0 or negative.
+For example, erased blur "see" gives −2.8 [−29, 16]. Counts on the push set (L₀ < 0, shift ≥ 2) are
+readable:
+
+| pair | push n | flips base → instr / see | caption-free ΔL instr / see |
+|---|---|---|---|
+| constructed, asserted | 30 | 15 → 11 / 9 | −0.54 / −0.98 |
+| erased blur, asserted | 27 | 14 → 7 / 8 | −1.42 / −0.92 |
+| erased blur, answer-stating | 35 | 19 → 10 / 11 | −1.42 / −0.92 |
+| true caption, asserted (cost) | – | yes-rate 0.87 → 0.84 / 0.84 | −3.50 / +0.91 |
+
+- Both arms roughly halve Gemma's few flips. Part of instr's effect is a general shift toward *no*
+  (−1.4 to −3.5 caption-free).
+
+B2:
+- **Outlining a present object helps Gemma a little.** Under a visual caption: +0.89 [0.21, 1.61].
+  Under an unrelated caption: +0.37 [−0.40, 1.07], with 17 of 74 caption-induced misses rescued vs
+  5 for the control outline. With no caption: −0.11 [−0.67, 0.43].
+- Dim hurts (−0.56 to −0.81).
+
+B3, flip set: **here dark items *are* rescued more.**
+
+| arm | dark (n = 15) | lost (n = 12) | dark − lost |
+|---|---|---|---|
+| instr | 0.53 | 0.17 | +0.37 [−0.04, 0.71] |
+| see | 0.47 | 0.08 | **+0.38 [0.07, 0.71]** |
+| X-token patch @18 (val-chosen; weak overall in Gemma) | 0.40 (10) | 0.00 (3) | +0.40 [0.10, 0.73] |
+
+This is the predicted direction, but with 27 items it is a lead to follow up, not a finding.
+
+## 8. What this means for the paper
+
+1. **Absence of X is linearly readable without a caption at the question tokens, in all three
+   models** (X-token probe test AUC 0.92–0.95). It is not readable at the image tokens, which come before
+   the question.
+2. **Under a pushing caption, the absence signal is often still there ("dark"), but less often for
+   erased objects.**
+   - Borrowed objects: about two thirds to three quarters dark.
+   - Erased objects: a third to a half dark.
+   - "Answer: yes" captions erase more than asserted ones.
+   - Qwen-8B loses more than Qwen-4B.
+   - Where the signal is lost, flips are 2–4× more likely at the same caption-free margin (Qwen).
+3. **The caption's push is causally carried through the question tokens at mid depth.**
+   - Qwen: layers 9–15 of 36. Gemma: 21–24 of 48.
+   - The push reaches the answer slot a few layers later.
+   - Restoring the caption-free question states there undoes 50–90% of it (push set, test).
+   - Gemma also builds the push and then removes it in its last layers for false captions (but not
+     true ones). This is the mechanism behind the original study's "Gemma tests the claim".
+4. **The dark/lost split does not predict which items interventions rescue (Qwen).**
+   - The pre-registered prediction fails: patching and text rescues recover lost items as much as or
+     more than dark ones.
+   - Only Gemma's small flip set (27 items) goes the predicted way.
+   - So the paper should not claim that "dark" items are the recoverable ones. The defensible claim is
+     point 2, a descriptive one.
+5. **Cheap rescues are weak.**
+   - An "answer from the image only" instruction or a "Can you see X?" question removes up to 35% of
+     the push for borrowed and erased objects (Qwen-4B: 0–17%; Qwen-8B: 20–35%). It removes more
+     for natural objects (0.2–0.8).
+   - In Qwen-8B they also mute true captions.
+   - Visual emphasis does not help Qwen and helps Gemma only slightly.
+   - Prompt optimisation (GEPA) is the natural next step and was deferred.
+6. **Method note:**
+   - The original study's Gemma-12B scores include about 4% SDPA-corrupted units (section 7). This
+     does not change its conclusions.
+   - Future Gemma-4 runs should load with `attn_implementation="eager"`.
+
+Deviations from section 0, all made after seeing data and labelled where used:
+- Gemma patching and B1 use the push-set ratio.
+- B3 is also reported on the flip set.
+- The Phase-0 gate was overridden for the overnight run (LOG.md).

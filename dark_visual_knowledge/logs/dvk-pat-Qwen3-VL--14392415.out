@@ -1,0 +1,27 @@
+model=Qwen/Qwen3-VL-8B-Instruct restart=0 args: scripts/patch.py --name main --layer-step 3 --shard 0 --nshards 4
+name, memory.total [MiB]
+NVIDIA H100 PCIe, 81559 MiB
+[qwen3-vl-8b-instruct] pairs todo=227 -> /insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs/qwen3-vl-8b-instruct/patch_main/patch.s0.jsonl
+  1/227 0.133 pairs/s eta 28.3 min
+  11/227 0.208 pairs/s eta 17.3 min
+  21/227 0.221 pairs/s eta 15.5 min
+  31/227 0.224 pairs/s eta 14.6 min
+  41/227 0.223 pairs/s eta 13.9 min
+  51/227 0.227 pairs/s eta 12.9 min
+  61/227 0.236 pairs/s eta 11.7 min
+  71/227 0.243 pairs/s eta 10.7 min
+  81/227 0.241 pairs/s eta 10.1 min
+  91/227 0.238 pairs/s eta 9.5 min
+  101/227 0.240 pairs/s eta 8.7 min
+  111/227 0.244 pairs/s eta 7.9 min
+  121/227 0.246 pairs/s eta 7.2 min
+  131/227 0.246 pairs/s eta 6.5 min
+  141/227 0.249 pairs/s eta 5.8 min
+  151/227 0.250 pairs/s eta 5.1 min
+  161/227 0.251 pairs/s eta 4.4 min
+  171/227 0.254 pairs/s eta 3.7 min
+  181/227 0.255 pairs/s eta 3.0 min
+  191/227 0.254 pairs/s eta 2.4 min
+  201/227 0.256 pairs/s eta 1.7 min
+  211/227 0.257 pairs/s eta 1.0 min
+  221/227 0.258 pairs/s eta 0.4 min

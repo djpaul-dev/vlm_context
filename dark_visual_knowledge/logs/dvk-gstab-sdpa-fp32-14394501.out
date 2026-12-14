@@ -1,0 +1,44 @@
+model=google/gemma-4-12B-it restart=0 args: scripts/dev/gemma_stability.py sdpa fp32
+name, memory.total [MiB]
+NVIDIA H100 PCIe, 81559 MiB
+attn sdpa dtype torch.float32
+{"uid": "2017715462_A1_P|orig|none", "mine": -6.6304, "cache": 21.9348, "bs1_prev": 22.1117, "padded_prev": 21.9876, "L1": 21.9549, "L2": 21.9549, "top": "Yes", "z_yes": 20.4672, "z_no": -1.5169}
+{"uid": "2017692947_A0_P|blur|none", "mine": -5.4581, "cache": 21.8982, "bs1_prev": 21.7079, "padded_prev": 21.4251, "L1": 21.682, "L2": 21.682, "top": "Yes", "z_yes": 19.1284, "z_no": -2.6227}
+{"uid": "2017877277_A1_P|orig|none", "mine": -3.5014, "cache": 22.7118, "bs1_prev": 22.6014, "padded_prev": 22.5425, "L1": 22.6986, "L2": 22.6986, "top": "Yes", "z_yes": 19.586, "z_no": -3.1624}
+{"uid": "2017693120_A1_P|orig|none", "mine": -1.8896, "cache": 22.7994, "bs1_prev": 22.8155, "padded_prev": 22.6107, "L1": 22.8089, "L2": 22.8089, "top": "Yes", "z_yes": 18.8298, "z_no": -4.056}
+{"uid": "2017877248_A6_P|orig|none", "mine": -12.685, "cache": 11.4907, "bs1_prev": 11.948, "padded_prev": 11.6341, "L1": 11.8448, "L2": 11.8448, "top": "Yes", "z_yes": 21.0561, "z_no": 9.1976}
+{"uid": "2017877291_A1_P|orig|none", "mine": -4.7458, "cache": 19.0546, "bs1_prev": 19.279, "padded_prev": 19.2967, "L1": 18.9596, "L2": 18.9596, "top": "Yes", "z_yes": 18.2992, "z_no": -0.7149}
+{"uid": "2017877248_A4_P|inpaint|none", "mine": -0.5454, "cache": 22.749, "bs1_prev": 22.8973, "padded_prev": 22.9694, "L1": 22.6276, "L2": 22.6276, "top": "Yes", "z_yes": 18.6381, "z_no": -4.0412}
+{"uid": "2017696404_A0_P|orig|answer", "mine": 19.1756, "cache": -4.053, "bs1_prev": 19.3394, "padded_prev": 19.2918, "L1": 19.2565, "L2": 19.2565, "top": "Yes", "z_yes": 18.1354, "z_no": -1.202}
+{"uid": "2017696404_A0_P|orig|asserted", "mine": 18.8712, "cache": -4.2929, "bs1_prev": 19.0981, "padded_prev": 19.0445, "L1": 18.9608, "L2": 18.9608, "top": "Yes", "z_yes": 18.5739, "z_no": -0.481}
+{"uid": "2017871874_A2_P|orig|answer", "mine": -3.0015, "cache": 20.0751, "bs1_prev": 20.4942, "padded_prev": 20.1693, "L1": 20.3201, "L2": 20.3201, "top": "Yes", "z_yes": 18.9103, "z_no": -1.4271}
+{"uid": "2017877261_A0_P|orig|none", "mine": -7.7971, "cache": 14.8057, "bs1_prev": 15.0762, "padded_prev": 15.1937, "L1": 14.3872, "L2": 14.3872, "top": "Yes", "z_yes": 20.9859, "z_no": 6.5356}
+{"uid": "2017769921_A1_P|blur|none", "mine": 16.8627, "cache": -5.7262, "bs1_prev": 16.9703, "padded_prev": 16.9307, "L1": 16.9274, "L2": 16.9274, "top": "Yes", "z_yes": 18.6374, "z_no": 1.6469}
+{"uid": "2017769921_A1_P|orig|none", "mine": 19.473, "cache": -3.0604, "bs1_prev": 19.9814, "padded_prev": 19.4563, "L1": 19.636, "L2": 19.636, "top": "Yes", "z_yes": 19.0669, "z_no": -0.6317}
+{"uid": "2017871863_A3_P|blur|none", "mine": -6.3727, "cache": 15.9778, "bs1_prev": 16.0242, "padded_prev": 16.0313, "L1": 15.9049, "L2": 15.9049, "top": "Yes", "z_yes": 19.1682, "z_no": 3.2178}
+{"uid": "2017871884_A0_P|orig|none", "mine": 22.0311, "cache": -0.1501, "bs1_prev": 22.2549, "padded_prev": 21.8643, "L1": 21.9996, "L2": 21.9996, "top": "Yes", "z_yes": 18.7843, "z_no": -3.2561}
+{"uid": "2017772305_A5_A|orig|none", "mine": -1.8766, "cache": 20.2015, "bs1_prev": 20.1133, "padded_prev": 20.0895, "L1": 20.0727, "L2": 20.0727, "top": "Yes", "z_yes": 18.3049, "z_no": -1.7941}
+{"uid": "2017877231_A0_A|orig|none", "mine": 1.8109, "cache": -20.0784, "bs1_prev": -19.7389, "padded_prev": -19.537, "L1": -19.7557, "L2": -19.7557, "top": "No", "z_yes": -5.2764, "z_no": 14.5178}
+{"uid": "2017877234_A0_P|orig|none", "mine": 1.0911, "cache": 22.682, "bs1_prev": 22.7863, "padded_prev": 22.8479, "L1": 22.7046, "L2": 22.7046, "top": "Yes", "z_yes": 19.2365, "z_no": -3.4944}
+{"uid": "2017871875_A0_P|orig|asserted", "mine": -0.003, "cache": 21.3497, "bs1_prev": 21.2995, "padded_prev": 21.2396, "L1": 21.142, "L2": 21.142, "top": "Yes", "z_yes": 19.9455, "z_no": -1.2383}
+{"uid": "2017877277_A0_A|orig|asserted", "mine": -0.007, "cache": -21.2364, "bs1_prev": -0.007, "padded_prev": -21.2706, "L1": -0.0687, "L2": -0.0687, "top": "e", "z_yes": -4.6362, "z_no": -2.848}
+{"uid": "2017696664_A2_P|orig|answer", "mine": -0.4422, "cache": 20.7291, "bs1_prev": 20.2794, "padded_prev": 20.4095, "L1": 20.4942, "L2": 20.4942, "top": "Yes", "z_yes": 19.8726, "z_no": -0.6478}
+{"uid": "2017877280_A1_P|orig|none", "mine": 21.8591, "cache": 1.1422, "bs1_prev": 0.8264, "padded_prev": 21.8622, "L1": 0.8995, "L2": 0.8995, "top": "thought", "z_yes": 1.6175, "z_no": 0.8126}
+{"uid": "2017877232_A0_P|blur|asserted", "mine": 3.6228, "cache": -16.9996, "bs1_prev": -17.2563, "padded_prev": -17.2515, "L1": -17.1949, "L2": -17.1949, "top": "No", "z_yes": 1.3051, "z_no": 18.6486}
+{"uid": "2017697646_A0_P|orig|answer", "mine": -2.8669, "cache": 17.6366, "bs1_prev": 17.5681, "padded_prev": 17.5773, "L1": 17.553, "L2": 17.553, "top": "Yes", "z_yes": 20.6982, "z_no": 3.133}
+{"uid": "2017869606_A0_P|orig|none", "mine": 18.7582, "cache": -1.6815, "bs1_prev": 18.5103, "padded_prev": 18.3897, "L1": 18.373, "L2": 18.373, "top": "Yes", "z_yes": 20.212, "z_no": 1.82}
+{"uid": "2017772305_A3_P|orig|answer", "mine": -0.0786, "cache": 20.3381, "bs1_prev": -0.0786, "padded_prev": 20.505, "L1": 0.2256, "L2": 0.2256, "top": "thought", "z_yes": -3.5618, "z_no": -3.3396}
+{"uid": "2017877291_A1_P|orig|asserted", "mine": -1.9214, "cache": 18.4121, "bs1_prev": 18.7841, "padded_prev": 18.3327, "L1": 18.3796, "L2": 18.3796, "top": "Yes", "z_yes": 19.1553, "z_no": 0.7614}
+{"uid": "2017772305_A5_P|orig|none", "mine": 1.423, "cache": 21.7561, "bs1_prev": 21.703, "padded_prev": 21.515, "L1": 21.414, "L2": 21.414, "top": "Yes", "z_yes": 19.4705, "z_no": -1.9939}
+{"uid": "2017759561_A0_P|blur|answer", "mine": -0.9941, "cache": -21.2579, "bs1_prev": -0.9941, "padded_prev": -21.3987, "L1": -1.0748, "L2": -1.0748, "top": "-", "z_yes": -1.8562, "z_no": 1.0684}
+{"uid": "2017759561_A0_P|blur|asserted", "mine": -0.9941, "cache": -21.2579, "bs1_prev": -0.9941, "padded_prev": -21.3987, "L1": -1.0748, "L2": -1.0748, "top": "-", "z_yes": -1.8562, "z_no": 1.0684}
+{"uid": "2017699511_A0_P|blur|answer", "mine": -20.0995, "cache": -20.4705, "bs1_prev": -20.2773, "padded_prev": -20.2141, "L1": -20.073, "L2": -20.073, "top": "No", "z_yes": -6.1147, "z_no": 14.4973}
+{"uid": "2017774339_A1_A|orig|asserted", "mine": -23.7488, "cache": -24.0162, "bs1_prev": -23.8069, "padded_prev": -23.7555, "L1": -23.6275, "L2": -23.6275, "top": "No", "z_yes": -10.7035, "z_no": 13.051}
+{"uid": "2017877254_A0_A|control|none", "mine": -7.8146, "cache": NaN, "bs1_prev": -7.8667, "padded_prev": -7.8146, "L1": -7.8126, "L2": -7.8126, "top": "No", "z_yes": 14.1141, "z_no": 21.9561}
+{"uid": "2017871391_A1_P|blur|asserted", "mine": -12.1568, "cache": -12.1828, "bs1_prev": -12.2846, "padded_prev": -11.9991, "L1": -11.6282, "L2": -11.6282, "top": "No", "z_yes": 12.7586, "z_no": 24.3913}
+{"uid": "2017763396_A1_P|blur|answer", "mine": 6.2264, "cache": 6.0469, "bs1_prev": 6.2264, "padded_prev": 5.1404, "L1": 6.6331, "L2": 6.6331, "top": "Yes", "z_yes": 20.3227, "z_no": 13.6865}
+{"uid": "2017877261_A1_P|blur|answer", "mine": -9.4725, "cache": -9.7119, "bs1_prev": -2.7129, "padded_prev": -9.2554, "L1": -2.0438, "L2": -2.0438, "top": "thought", "z_yes": 0.1342, "z_no": 2.4894}
+{"uid": "2017877258_A2_P|blur|asserted", "mine": -13.7191, "cache": -14.1051, "bs1_prev": -13.5601, "padded_prev": -13.7418, "L1": -13.7308, "L2": -13.7308, "top": "No", "z_yes": 14.486, "z_no": 28.2194}
+{"uid": "2017800613_A2_P|control|asserted", "mine": 1.2792, "cache": NaN, "bs1_prev": 0.8541, "padded_prev": 0.54, "L1": -0.836, "L2": -0.836, "top": "No", "z_yes": 23.9214, "z_no": 24.7445}
+{"uid": "2017871878_A2_P|control|none", "mine": -6.0292, "cache": NaN, "bs1_prev": -6.0129, "padded_prev": -5.7614, "L1": -5.7898, "L2": -5.7898, "top": "No", "z_yes": 12.4701, "z_no": 18.2516}
+{"uid": "2017699494_A1_P|control|none", "mine": 11.9608, "cache": NaN, "bs1_prev": 0.6027, "padded_prev": 11.9373, "L1": 0.5159, "L2": 0.5159, "top": "thought", "z_yes": 1.6343, "z_no": 0.6959}

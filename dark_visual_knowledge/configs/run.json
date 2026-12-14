@@ -1,0 +1,15 @@
+{
+  "models": {
+    "Qwen/Qwen3-VL-4B-Instruct": {"revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17", "role": "main (all of Stage A and B)"},
+    "google/gemma-4-12B-it": {"revision": "43c9d014b231474fa7212dbb48a762566c2b255d", "role": "second family; suppression analysis"},
+    "Qwen/Qwen3-VL-8B-Instruct": {"revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b", "role": "scale check"}
+  },
+  "software": {"transformers": "5.26.0", "torch": "2.11.0+cu128", "numpy": "2.4.6"},
+  "seeds": {"splits": 0, "probe": 0, "bootstrap": 0, "control_boxes": "vlm_context config.SEED:item_id", "handcheck": 0},
+  "splits": {"photos": 350, "train": 210, "val": 70, "test": 70, "file": "data/splits.json"},
+  "probe": {"lambdas": [0.001, 0.01, 0.1, 1.0], "train_contrast": "mixed", "threshold": "Youden on val"},
+  "push_set": {"L0_max": 0, "min_shift": 2.0},
+  "patching": {"layer_step": 3, "layers": "0,3,...,n-1 (last layer always included)", "sets": ["last", "x", "suffix"], "min_abs_shift": 1.0, "splits": ["val", "test"]},
+  "bootstrap": {"resamples": 1000, "cluster": "photo (lccn)", "ci": 0.95},
+  "outputs": "/insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs (symlinked as outputs/)"
+}

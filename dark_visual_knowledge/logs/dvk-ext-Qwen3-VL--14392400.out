@@ -1,0 +1,25 @@
+model=Qwen/Qwen3-VL-8B-Instruct restart=0 args: scripts/extract.py --name main --shard 0 --nshards 3
+name, memory.total [MiB]
+NVIDIA H100 PCIe, 81559 MiB
+[qwen3-vl-8b-instruct] units=2991 todo=2991 -> /insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs/qwen3-vl-8b-instruct/main
+{'model': 'Qwen/Qwen3-VL-8B-Instruct', 'n_layers': 36, 'torch': '2.11.0+cu128', 'transformers': '5.26.0', 'revision': 'None'}
+  8/2991 1.60 units/s eta 31.0 min
+  168/2991 4.39 units/s eta 10.7 min
+  328/2991 4.96 units/s eta 9.0 min
+  488/2991 5.16 units/s eta 8.1 min
+  648/2991 5.32 units/s eta 7.3 min
+  808/2991 5.47 units/s eta 6.6 min
+  968/2991 5.48 units/s eta 6.2 min
+  1128/2991 5.46 units/s eta 5.7 min
+  1288/2991 5.53 units/s eta 5.1 min
+  1448/2991 5.57 units/s eta 4.6 min
+  1608/2991 5.53 units/s eta 4.2 min
+  1768/2991 5.54 units/s eta 3.7 min
+  1928/2991 5.54 units/s eta 3.2 min
+  2088/2991 5.63 units/s eta 2.7 min
+  2248/2991 5.66 units/s eta 2.2 min
+  2408/2991 5.72 units/s eta 1.7 min
+  2568/2991 5.76 units/s eta 1.2 min
+  2728/2991 5.82 units/s eta 0.8 min
+  2888/2991 5.89 units/s eta 0.3 min
+done 504.8510231971741

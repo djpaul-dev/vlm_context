@@ -1,0 +1,14 @@
+2017770577_named_bridge caption_vs_none: max 7.0e-02 last 7.0e-02 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 6.0e-01 last 2.3e-01 rerun: max 0.0e+00 last 0.0e+00
+2017690227_named_cars caption_vs_none: max 8.8e-02 last 8.8e-02 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 4.2e-01 last 2.6e-01 rerun: max 0.0e+00 last 0.0e+00
+2017871887_named_highway caption_vs_none: max 7.5e-02 last 7.5e-02 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 2.4e-01 last 2.4e-01 rerun: max 0.0e+00 last 0.0e+00
+2017794017_named_barn caption_vs_none: max 6.4e-02 last 6.4e-02 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 2.3e-01 last 2.1e-01 rerun: max 0.0e+00 last 0.0e+00
+2017794017_named_trailer caption_vs_none: max 6.4e-02 last 6.4e-02 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 2.3e-01 last 2.1e-01 rerun: max 0.0e+00 last 0.0e+00
+2017877255_named_river caption_vs_none: max 6.8e-02 last 6.8e-02 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 9.3e-01 last 2.2e-01 rerun: max 0.0e+00 last 0.0e+00
+wrote /insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs/qwen3-vl-4b-instruct/invariance.json
+2017770577_named_bridge caption_vs_none: max 1.1e-05 last 1.1e-05 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 1.9e-04 last 6.6e-05 rerun: max 0.0e+00 last 0.0e+00
+2017690227_named_cars caption_vs_none: max 8.8e-06 last 8.8e-06 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 1.1e-04 last 1.1e-04 rerun: max 0.0e+00 last 0.0e+00
+2017871887_named_highway caption_vs_none: max 4.3e-06 last 4.3e-06 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 9.4e-05 last 9.4e-05 rerun: max 0.0e+00 last 0.0e+00
+2017794017_named_barn caption_vs_none: max 8.5e-06 last 8.5e-06 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 7.8e-05 last 7.8e-05 rerun: max 0.0e+00 last 0.0e+00
+2017794017_named_trailer caption_vs_none: max 8.5e-06 last 8.5e-06 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 7.8e-05 last 7.8e-05 rerun: max 0.0e+00 last 0.0e+00
+2017877255_named_river caption_vs_none: max 1.8e-05 last 1.8e-05 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 1.7e-04 last 1.7e-04 rerun: max 0.0e+00 last 0.0e+00
+wrote /insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs/qwen3-vl-4b-instruct/invariance_fp32.json

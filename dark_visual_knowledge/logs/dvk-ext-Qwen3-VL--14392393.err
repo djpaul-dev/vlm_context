@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]Loading weights: 100%|██████████| 713/713 [00:00<00:00, 7774.40it/s]
+Traceback (most recent call last):
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/extract.py", line 150, in <module>
+    main()
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/extract.py", line 117, in main
+    prompts = [data.prompt_text(caption_text(u, tok, full_by_item), u["question"]) for u in batch]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/extract.py", line 117, in <listcomp>
+    prompts = [data.prompt_text(caption_text(u, tok, full_by_item), u["question"]) for u in batch]
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/extract.py", line 51, in caption_text
+    c = extra.filler(tok, extra.n_tokens(tok, full_by_item[u["item"]]))
+                                              ~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: '2017689649_named_bridge'

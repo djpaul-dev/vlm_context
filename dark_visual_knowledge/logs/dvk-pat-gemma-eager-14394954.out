@@ -1,0 +1,20 @@
+model=google/gemma-4-12B-it restart=0 args: scripts/patch.py --name main --layer-step 3 --shard 0 --nshards 6
+name, memory.total [MiB]
+NVIDIA H100 PCIe, 81559 MiB
+[gemma-4-12b-it] pairs todo=151 -> /insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs/gemma-4-12b-it/patch_main/patch.s0.jsonl
+  1/151 0.208 pairs/s eta 12.0 min
+  11/151 0.362 pairs/s eta 6.5 min
+  21/151 0.379 pairs/s eta 5.7 min
+  31/151 0.382 pairs/s eta 5.2 min
+  41/151 0.385 pairs/s eta 4.8 min
+  51/151 0.384 pairs/s eta 4.3 min
+  61/151 0.383 pairs/s eta 3.9 min
+  71/151 0.384 pairs/s eta 3.5 min
+  81/151 0.384 pairs/s eta 3.0 min
+  91/151 0.384 pairs/s eta 2.6 min
+  101/151 0.384 pairs/s eta 2.2 min
+  111/151 0.384 pairs/s eta 1.7 min
+  121/151 0.384 pairs/s eta 1.3 min
+  131/151 0.385 pairs/s eta 0.9 min
+  141/151 0.384 pairs/s eta 0.4 min
+  151/151 0.384 pairs/s eta 0.0 min

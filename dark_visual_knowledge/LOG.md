@@ -1,0 +1,149 @@
+# LOG
+
+Chronological log of runs, estimates, failures and decisions (newest at the bottom).
+
+## 2026-12-13
+
+- Read the brief and ~/vlm_context/RESULTS.md (rounds 1-3) in full.
+- LatentLens (arXiv 2602.00462, github.com/McGill-NLP/latentlens) checked: a training-free
+  nearest-neighbour lens against a precomputed index of contextual text-token embeddings. Pre-built
+  index exists for Qwen3-VL-8B only (32 GB); none for Qwen3-VL-4B or Gemma-4. It returns phrase
+  descriptions, not a presence decision. Decision: linear probes + logit-lens readout (see AUDIT.md).
+- Disk: /insomnia001 (shared) 2.9T/3.0T used, 149 GB free. Activations kept in bf16, mean-pooled,
+  image positions only for caption-free units. Budget < 25 GB.
+- sklearn is not in the env; probes are written in torch (no package installs).
+- build_items.py: 6973 units; splits 210/70/70 photos (seed 0).
+- Smoke (job 14392141, Qwen-4B, 42 units, L40): lens L at the last layer = L (max diff 5e-4);
+  L vs vlm_context cache r = 0.9999, median |diff| 0.13 (batch composition), signs all agree.
+  Image-token states captioned vs none differ by up to 2% (relative) in padded batches: added
+  scripts/invariance.py (batch size 1 vs padded-batch noise reference) to settle it.
+- Pilot jobs (invariance + extract 50 items/source + patch 6 items/source, layer step 4):
+  Qwen-4B 14392204, Gemma-12B 14392205, Qwen-8B 14392206. Estimate ~0.3 GPU-h each.
+- Pilot Qwen-4B (job 14392237, 5.6 min, 768 units at ~6 units/s; 36 patch pairs at 0.22 pairs/s).
+  Gemma/8B pilots (14392238/9) crashed after the invariance step (output dir not created) - fixed.
+- Invariance (Qwen-4B, job 14392322): image-position states caption vs none, relative Frobenius
+  per layer: bf16 7-9%, fp32 0.4-1.8e-5; asking about another object: exactly 0; exact rerun: 0;
+  padded batch (bf16) 20-90%, fp32 1e-4. => the image positions are caption-invariant up to
+  floating-point precision; bf16 differences are numerical and grow with sequence length/padding.
+- Pilot readout found a confound: a probe trained on original vs object-blurred images learns
+  "a region is blurred" (image-mean probe calls 50-76% of unedited natural-absent photos present).
+  Fix: added random-box-blur control variants (present stays present, borrowed-absent stays
+  absent) and train on {orig, control} (present) vs {object-blurred, borrowed absent orig/control}
+  (absent). The blur-only probe is kept as a documented contrast (readout.py --train blur_only).
+- Proceeding past the Phase-0 gate without review, per the overnight instruction ("get this done
+  without supervision"); AUDIT/PLAN written first, pilot numbers recorded in AUDIT.md section 4.
+- Main extraction submitted: 8971 units x 3 models, 3 shards each (est. Qwen-4B 0.4, Gemma 0.5,
+  Qwen-8B 0.7 GPU-h; ~28 GB of activations). Gemma/8B invariance checks submitted.
+- Patching submitted: val+test pairs (~900/model), layer step 3, sets last/x/suffix, 4 shards per model (est. ~1.5 GPU-h per model).
+- Rescue jobs (base/instr/see/visual, val+test) submitted for 3 models; est. ~0.5 GPU-h each.
+- extract shard bug (filler lookup built after sharding) killed Qwen-4B shard 0 (14392393); fixed, resubmitted.
+- RESULTS.md section 0 (pre-registered rules) written ~03:20 before any main-run readout. Caveat: the Phase-0 pilot readout (blur-only contrast, 50 items) printed a test AUC on 6 test pairs; no rule was tuned on it.
+
+## 2026-12-13 (morning)
+- Queue: ~2,900 jobs pending in short; my jobs sat 3 h before any started. Priority order set with
+  `nice` on my own jobs only: extraction 0, Qwen-4B patch 10, Gemma patch 20, rescue 30, 8B patch 40.
+- Qwen-4B extract shard 2 (14392395) COMPLETED, 8:53. Gemma extract shards 0/1 (14392396/7) started
+  06:14 on H100s, ~7 units/s.
+- Added scripts/analyze_patch.py (val->test layer choice per the section-0 rule; similarity-based
+  layer choice, rule fixed before looking at data: earliest layer where the X-token cosine distance
+  captioned vs caption-free reaches 50% of its max; dark vs lost rescue). Added the B3 cross-tab to
+  analyze_rescue.py. Both smoke-tested on the pilot outputs (n far too small to read).
+- build_handcheck.py rerun: same 280 rows (task/ref hash unchanged); span rows now list `misc`.
+  Wrote handcheck/README.md, README.md, configs/run.json.
+- Note: meta.json from extract records revision 'None' (the env does not pin it); the revisions in
+  configs/run.json come from the local HF cache snapshot ids.
+- cpu_run.sh launched 2 identical tasks per srun (8 hyperthreads allocated, no -n). Outputs are
+  deterministic, so both wrote the same bytes, but to be safe: added `-n 1`, reran Qwen-8B Stage A and
+  compared checksums with the double-task run. Gemma Stage A will be rerun the same way.
+- Gemma sanity: L vs the vlm_context cache, n=6642: median |diff| 0.25 but p95 11.0, max 28.6, sign
+  agreement 0.966. About 9% of erased/constructed units differ by > 3 logits, including caption-free
+  original images (e.g. 2017715462_A1_P orig/none: -6.63 here vs +21.93 cached). Natural items agree
+  (p95 0.8). The big differences cluster by photo. The prompts are identical; suspect: left padding
+  in mixed-length batches (Gemma's image tokens use bidirectional attention). Batch-size-1 rescoring
+  jobs submitted (Gemma 14393755, 8B 14393756) to settle which run is right. Gemma numbers are on
+  hold until then.
+- Qwen-8B: no overlap with the vlm_context cache (sanity step 2), so its L cannot be checked that way;
+  the bs1 job checks it directly.
+- Qwen-8B single-task rerun vs the double-task run: darklost tables, headline.json and lens_summary
+  are byte-identical; probe_auc/validation/item_calls/thresholds differ in checksum (full-precision
+  floats; the thread count changed from 8 to 4, so BLAS reduction order differs). The dark/lost counts
+  are identical, so no call changed. The single-task outputs are the ones kept.
+- Gemma bs1 check (14393755, 1.5 min): for 60 units, three readings were compared with batch-size-1
+  scoring: my batched L, the vlm_context cache, and the unit in a 2-row padded batch. All four agree
+  for most random units. Among the 30 worst disagreements:
+  (a) mine wrong, bs1 = padded = cache (e.g. 2017715462_A1_P orig/none: mine -6.63, others ~+22);
+  (b) **cache wrong**, mine = bs1 = padded (e.g. 2017696404_A0_P orig/answer: cache -4.05, others
+      ~+19.2; 2017769921_A1_P blur/none: cache -5.73, others ~+16.9);
+  (c) bs1 itself odd: 2017877277_A0_A orig/asserted bs1 = mine = -0.01 vs padded = cache = -21.2;
+      2017759561_A0_P blur answer and asserted both exactly -0.99 at bs1 vs -21.3 padded/cache.
+  So Gemma-4-12B scoring (bf16, default attention) is unstable on some inputs. The same input can
+  give a confident answer or a near-zero degenerate one depending on batch composition. This also
+  affects the original study's cached Gemma scores. Diagnosis jobs (same units, alone, twice): sdpa
+  bf16 14394499, eager bf16 14394500, sdpa fp32 on H100 14394501 (~0.25 GPU-h total).
+- Qwen-8B bs1 check (14393756): 60 random units, batched vs batch-size-1 |diff| median 0.13, max 0.34. Qwen-8B scores are sound.
+- **Gemma diagnosis** (14394499 sdpa bf16, 14394500 eager bf16, 14394501 sdpa fp32 on H100; 40 units,
+  each scored alone twice):
+  - Every setting is deterministic.
+  - Eager attention gives a confident Yes/No top token for all 40 units and matches the majority
+    reading wherever the readings disagree.
+  - SDPA (bf16 **and** fp32) returns degenerate outputs for some inputs: the answer-slot top token is
+    'thought', 'e' or '-', with L near 0 (e.g. 2017877280_A1_P orig/none: sdpa 0.83, eager 21.99;
+    2017877277_A0_A orig/asserted: sdpa -0.01, eager -21.27).
+  - Which inputs are hit depends on sequence length and padding, so a batch can rescue or break a
+    unit. It is not precision: fp32 does not fix it.
+  - Conclusion: Gemma-4 with SDPA attention in transformers 5.26 is unreliable. The vlm_context cache
+    (default attention) has wrong units too: 7 of these 40 differ from eager by > 3.
+- Fix: dvk/common.py wraps the model loader when DVK_ATTN=eager is set (vlm_context code untouched);
+  extract meta.json now records the attention implementation. Old Gemma run moved to
+  outputs/gemma-4-12b-it/main_sdpa (kept for the record, not analysed). Cancelled my Gemma patch
+  (14392411-14) and held rescue (14392421) jobs. Resubmitted with DVK_ATTN=eager: extract 14394951-3,
+  patch 6 shards 14394954-9, rescue 14394960. Est. GPU: extract 0.6, patch 2.5, rescue 0.6 GPU-h.
+
+## 2026-12-13 14:20 — Gemma eager extraction complete
+- 14394951/2/3 all COMPLETED (~4.3 min each on GPU; ≈0.22 GPU-h total). meta.json records attn=eager.
+- Launched Gemma Stage A CPU analyses (sanity vs original cache, cache_diff, readout, darklost, layers, flip) → logs/gemma_eager_stageA.log.
+- Audit 14394965 (12B eager) running; 14394966 (E4B eager), 14394967 (E4B sdpa) pending.
+
+## 2026-12-13 ~14:25 — Audit 14394965 (Gemma-4-12B original cache vs eager rescore, bs1)
+- COMPLETED in 0:51. 300 random cached erased units, rescored singly with DVK_ATTN=eager.
+- n=300 |cache−rescored|>3: 0.037 (11); sign disagreement 0.030; median |diff| 0.291.
+- Degenerate (non-Yes/No-family) top token: rescored 0.000; original cache 0.043.
+- Reading: ~4% of the original 12B cache is SDPA-corrupted (L near 0, top token ' a' etc.); the rest agrees with eager.
+
+## 2026-12-13 ~14:45 — Gemma Stage A (eager) done; RESULTS updated
+- CPU job 14397432: sanity, cache_diff, readout, darklost, layers, flip. Log: logs/gemma_eager_stageA.log.
+  - lens last vs L max 0.0015. Versus the original cache: median 0.257, p95 1.677, max 23.5, sign agreement 0.983; 224/6642 (3.4%) |diff| > 3.
+  - Headline probe x layer 25: val 0.913, test 0.921.
+- scripts/dev/cache_yesrate.py (CPU job 14397552): cache vs eager yes-rates move ≤ 2.4 pp per cell.
+- Submitted 14397555 (Gemma batched-eager vs bs1-eager check, bs1_check.py with DVK_ATTN=eager, 30 min).
+- RESULTS sections 1–4 now include Gemma; section 7 started (original-study notes).
+- 14:50 Queue is congested (852 pending in short). Slurm's start estimates put patching and rescue at Dec 15–16. Reordered my own jobs:
+  set Gemma patch shards 14394954–9 to nice 35, so the three rescue jobs (nice 30) run before them. The order is now
+  Qwen-4B patch (10) → rescues (30) → Gemma patch (35) → Qwen-8B patch (40).
+
+## 2026-12-13 17:00 — bs1 eager and E4B audits
+- 14397555 (Gemma-12B bs1 check, eager, 1:06): mine vs bs1 median 0.188, max 2.002; padded vs bs1 median 0.201, max 2.154. Cache vs bs1 median 17.2 (n=50, a sample chosen for disagreement).
+- 14394966 (E4B audit, eager, 3:19): n=300, |cache−rescored| > 3 0.007 (2), sign disagreement 0.010, median 0.296; degenerate top token 0 in both.
+- 14394967 (E4B audit, sdpa) FAILED after 13 s: ValueError, Gemma4AudioModel does not support SDPA. Not resubmitted, because the result shows E4B cannot run the SDPA path.
+- GPU time so far today for the checks: ≈0.1 GPU-h.
+
+## 2026-12-13 18:50 — Qwen-4B patching and rescue done
+- Patch 14392407–10 COMPLETED (11:12–11:38 each, ≈0.75 GPU-h total). Rescue 14392420 COMPLETED (23:46, ≈0.4 GPU-h).
+- The queue moved much faster than squeue --start predicted (estimates said Dec 15).
+- Qwen-8B rescue 14392422 is running. Running Qwen-4B analyze_layers, analyze_patch and analyze_rescue on CPU → logs/q4b_patch_rescue.log.
+- 19:20 Qwen-4B analyses done (logs/q4b_patch_rescue.log). Added scripts/dev/crosstab_flipset.py (B3 on the flip set; CPU job 14399767).
+  Wrote RESULTS sections 5 and 6 for Qwen-4B.
+  The pre-registered dark > lost patching prediction is NOT supported, and the pre-registered similarity layer choice (9) gives ≤ 0 rescue.
+
+## 2026-12-14 00:40 — all GPU jobs complete
+- Qwen-8B patch 14392415–18: COMPLETED, 14:30–15:14 each (≈1.0 GPU-h). Qwen-8B rescue 14392422: 29:24 (≈0.5 GPU-h).
+- Gemma patch 14394954–9: COMPLETED, 6:49–17:45 (≈1.1 GPU-h). Gemma rescue 14394960: 14:04 (≈0.25 GPU-h).
+- All three models: 905 patch records each. Running the analyses for 8B and Gemma → logs/q8b_patch_rescue.log, logs/gemma_patch_rescue.log.
+
+## 2026-12-14 ~01:00 — analyses complete
+- 8B and Gemma analyze_layers, analyze_patch, analyze_rescue and crosstab_flipset ran → logs/q8b_patch_rescue.log, logs/gemma_patch_rescue.log.
+- Gemma's pre-registered patch and B1 ratios are ill-defined (mean shift < 0, so Σshift ≈ 0).
+  Added scripts/dev/patch_pushset.py (push-set ratio; all 3 models, CPU jobs) and reported it as a labelled deviation.
+- Figures re-rendered, including fig_patch. RESULTS sections 5, 6 and 8 written.
+- GPU total for this brief: 5.82 GPU-h over 47 dvk-* GPU jobs (sacct, elapsed × 1 GPU, from 2026-12-12).
+- Not done: GEPA (deferred per brief); hand-check sheet awaits human labels (handcheck/); nothing committed or pushed.

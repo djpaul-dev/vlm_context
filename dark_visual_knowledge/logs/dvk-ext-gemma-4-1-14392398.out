@@ -1,0 +1,25 @@
+model=google/gemma-4-12B-it restart=0 args: scripts/extract.py --name main --shard 2 --nshards 3
+name, memory.total [MiB]
+NVIDIA H100 PCIe, 81559 MiB
+[gemma-4-12b-it] units=2990 todo=2990 -> /insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs/gemma-4-12b-it/main
+{'model': 'google/gemma-4-12B-it', 'n_layers': 48, 'torch': '2.11.0+cu128', 'transformers': '5.26.0', 'revision': 'None'}
+  8/2990 2.53 units/s eta 19.6 min
+  168/2990 4.62 units/s eta 10.2 min
+  328/2990 5.22 units/s eta 8.5 min
+  488/2990 5.66 units/s eta 7.4 min
+  648/2990 5.84 units/s eta 6.7 min
+  808/2990 6.16 units/s eta 5.9 min
+  968/2990 6.58 units/s eta 5.1 min
+  1128/2990 6.65 units/s eta 4.7 min
+  1288/2990 6.91 units/s eta 4.1 min
+  1448/2990 7.00 units/s eta 3.7 min
+  1608/2990 7.13 units/s eta 3.2 min
+  1768/2990 7.21 units/s eta 2.8 min
+  1928/2990 7.20 units/s eta 2.5 min
+  2088/2990 7.18 units/s eta 2.1 min
+  2248/2990 7.21 units/s eta 1.7 min
+  2408/2990 7.17 units/s eta 1.4 min
+  2568/2990 7.26 units/s eta 1.0 min
+  2728/2990 7.36 units/s eta 0.6 min
+  2888/2990 7.45 units/s eta 0.2 min
+done 399.17764544487

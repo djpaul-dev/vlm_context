@@ -1,0 +1,23 @@
+model=Qwen/Qwen3-VL-4B-Instruct restart=0
+name, memory.total [MiB]
+NVIDIA L40, 46068 MiB
+2017770577_named_bridge caption vs none (bs1): max 9.76e-01   none bs1 vs none padded batch: max 1.06e+02
+2017690227_named_cars caption vs none (bs1): max 1.23e+00   none bs1 vs none padded batch: max 6.24e+01
+2017871887_named_highway caption vs none (bs1): max 1.12e+00   none bs1 vs none padded batch: max 1.33e+00
+2017794017_named_barn caption vs none (bs1): max 7.58e-01   none bs1 vs none padded batch: max 1.36e+00
+2017794017_named_trailer caption vs none (bs1): max 7.58e-01   none bs1 vs none padded batch: max 1.36e+00
+2017877255_named_river caption vs none (bs1): max 1.65e+00   none bs1 vs none padded batch: max 5.98e+01
+wrote /insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs/qwen3-vl-4b-instruct/invariance.json
+[qwen3-vl-4b-instruct] units=768 todo=768 -> /insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs/qwen3-vl-4b-instruct/pilot
+{'model': 'Qwen/Qwen3-VL-4B-Instruct', 'n_layers': 36, 'torch': '2.11.0+cu128', 'transformers': '5.26.0', 'revision': 'None'}
+  8/768 3.81 units/s eta 3.3 min
+  168/768 5.78 units/s eta 1.7 min
+  328/768 5.89 units/s eta 1.2 min
+  488/768 5.97 units/s eta 0.8 min
+  648/768 5.94 units/s eta 0.3 min
+done 129.26841616630554
+[qwen3-vl-4b-instruct] pairs todo=36 -> /insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs/qwen3-vl-4b-instruct/patch_pilot/patch.jsonl
+  1/36 0.197 pairs/s eta 3.0 min
+  11/36 0.223 pairs/s eta 1.9 min
+  21/36 0.223 pairs/s eta 1.1 min
+  31/36 0.218 pairs/s eta 0.4 min

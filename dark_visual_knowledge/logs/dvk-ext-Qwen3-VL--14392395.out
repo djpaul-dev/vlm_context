@@ -1,0 +1,25 @@
+model=Qwen/Qwen3-VL-4B-Instruct restart=0 args: scripts/extract.py --name main --shard 2 --nshards 3
+name, memory.total [MiB]
+NVIDIA L40, 46068 MiB
+[qwen3-vl-4b-instruct] units=2990 todo=2990 -> /insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs/qwen3-vl-4b-instruct/main
+{'model': 'Qwen/Qwen3-VL-4B-Instruct', 'n_layers': 36, 'torch': '2.11.0+cu128', 'transformers': '5.26.0', 'revision': 'None'}
+  8/2990 4.50 units/s eta 11.0 min
+  168/2990 5.77 units/s eta 8.2 min
+  328/2990 5.82 units/s eta 7.6 min
+  488/2990 5.74 units/s eta 7.3 min
+  648/2990 5.78 units/s eta 6.8 min
+  808/2990 5.86 units/s eta 6.2 min
+  968/2990 5.88 units/s eta 5.7 min
+  1128/2990 5.80 units/s eta 5.4 min
+  1288/2990 5.80 units/s eta 4.9 min
+  1448/2990 5.77 units/s eta 4.5 min
+  1608/2990 5.78 units/s eta 4.0 min
+  1768/2990 5.72 units/s eta 3.6 min
+  1928/2990 5.71 units/s eta 3.1 min
+  2088/2990 5.72 units/s eta 2.6 min
+  2248/2990 5.73 units/s eta 2.2 min
+  2408/2990 5.72 units/s eta 1.7 min
+  2568/2990 5.73 units/s eta 1.2 min
+  2728/2990 5.73 units/s eta 0.8 min
+  2888/2990 5.74 units/s eta 0.3 min
+done 520.0818881988525

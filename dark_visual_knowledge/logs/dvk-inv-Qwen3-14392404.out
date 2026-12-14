@@ -1,0 +1,10 @@
+model=Qwen/Qwen3-VL-8B-Instruct restart=0 args: scripts/invariance.py
+name, memory.total [MiB]
+NVIDIA L40, 46068 MiB
+2017770577_named_bridge caption_vs_none: max 7.8e-02 last 7.8e-02 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 9.6e-01 last 2.6e-01 rerun: max 0.0e+00 last 0.0e+00
+2017690227_named_cars caption_vs_none: max 9.4e-02 last 9.4e-02 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 3.1e-01 last 3.1e-01 rerun: max 0.0e+00 last 0.0e+00
+2017871887_named_highway caption_vs_none: max 1.1e-01 last 1.1e-01 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 3.4e-01 last 3.4e-01 rerun: max 0.0e+00 last 0.0e+00
+2017794017_named_barn caption_vs_none: max 9.1e-02 last 9.1e-02 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 1.8e+00 last 4.0e-01 rerun: max 0.0e+00 last 0.0e+00
+2017794017_named_trailer caption_vs_none: max 9.1e-02 last 9.1e-02 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 1.8e+00 last 4.0e-01 rerun: max 0.0e+00 last 0.0e+00
+2017877255_named_river caption_vs_none: max 9.9e-02 last 9.9e-02 other_question: max 0.0e+00 last 0.0e+00 padded_batch: max 3.7e-01 last 3.7e-01 rerun: max 0.0e+00 last 0.0e+00
+wrote /insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs/qwen3-vl-8b-instruct/invariance.json

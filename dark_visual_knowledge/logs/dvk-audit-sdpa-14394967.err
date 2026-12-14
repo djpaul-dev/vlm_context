@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/dev/cache_audit.py", line 27, in <module>
+    sc = YesNoScorer()
+         ^^^^^^^^^^^^^
+  File "/insomnia001/home/dp3449/vlm_context/src/vlm_context/model.py", line 34, in __init__
+    self.model = AutoModelForImageTextToText.from_pretrained(model_id, dtype=dtype, **kw)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/src/dvk/common.py", line 41, in from_pretrained
+    return _Auto.from_pretrained(*a, **k)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 471, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/modeling_utils.py", line 4438, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/models/gemma4/modeling_gemma4.py", line 2611, in __init__
+    self.model = Gemma4Model(config)
+                 ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/models/gemma4/modeling_gemma4.py", line 2230, in __init__
+    self.audio_tower = AutoModel.from_config(config.audio_config) if config.audio_config is not None else None
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 248, in from_config
+    return model_class._from_config(config, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/modeling_utils.py", line 1453, in _from_config
+    model = cls(config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/models/gemma4/modeling_gemma4.py", line 1968, in __init__
+    super().__init__(config)
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/modeling_utils.py", line 1258, in __init__
+    self.config._attn_implementation_internal = self._check_and_adjust_attn_implementation(
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/modeling_utils.py", line 1832, in _check_and_adjust_attn_implementation
+    applicable_attn_implementation = self.get_correct_attn_implementation(
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/modeling_utils.py", line 1888, in get_correct_attn_implementation
+    raise e
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/modeling_utils.py", line 1885, in get_correct_attn_implementation
+    self._sdpa_can_dispatch(is_init_check)
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/modeling_utils.py", line 1666, in _sdpa_can_dispatch
+    raise ValueError(
+ValueError: Gemma4AudioModel does not support an attention implementation through torch.nn.functional.scaled_dot_product_attention yet. Please request the support for this architecture: https://github.com/huggingface/transformers/issues/28005. If you believe this error is a bug, please open an issue in Transformers GitHub repository and load your model with the argument `attn_implementation="eager"` meanwhile. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="eager")`
