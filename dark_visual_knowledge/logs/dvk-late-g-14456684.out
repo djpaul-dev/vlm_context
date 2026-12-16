@@ -1,0 +1,26 @@
+model=google/gemma-4-12B-it restart=0 args: scripts/latecheck.py --name groups --limit-per-kind 80 --groups mlp:32-43,mlp:29-35,mlp:36-43,mlp:29-43,mlp:44-47,attn:29-43,attn:44-47,mlp:24-28,attn:24-28
+name, memory.total [MiB]
+NVIDIA RTX A6000, 49140 MiB
+[gemma-4-12b-it] units=400 todo=400 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/gemma-4-12b-it/latecheck/groups/late.jsonl
+{'model': 'google/gemma-4-12B-it', 'attn': 'eager', 'n_layers': 48, 'split': 'val', 'configs': ['base', 'mlp:32-43', 'mlp:29-35', 'mlp:36-43', 'mlp:29-43', 'mlp:44-47', 'attn:29-43', 'attn:44-47', 'mlp:24-28', 'attn:24-28'], 'attn_module': 'Gemma4UnifiedRMSNorm', 'mlp_module': 'Gemma4UnifiedRMSNorm', 'torch': '2.11.0+cu128', 'transformers': '5.26.0'}
+  1/400 0.143 u/s eta 46.6 min
+  21/400 0.697 u/s eta 9.1 min
+  41/400 0.690 u/s eta 8.7 min
+  61/400 0.717 u/s eta 7.9 min
+  81/400 0.746 u/s eta 7.1 min
+  101/400 0.714 u/s eta 7.0 min
+  121/400 0.736 u/s eta 6.3 min
+  141/400 0.703 u/s eta 6.1 min
+  161/400 0.710 u/s eta 5.6 min
+  181/400 0.697 u/s eta 5.2 min
+  201/400 0.701 u/s eta 4.7 min
+  221/400 0.713 u/s eta 4.2 min
+  241/400 0.714 u/s eta 3.7 min
+  261/400 0.719 u/s eta 3.2 min
+  281/400 0.720 u/s eta 2.8 min
+  301/400 0.721 u/s eta 2.3 min
+  321/400 0.716 u/s eta 1.8 min
+  341/400 0.712 u/s eta 1.4 min
+  361/400 0.715 u/s eta 0.9 min
+  381/400 0.718 u/s eta 0.4 min
+done 553.7921957969666

@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-16",
+  "extends": "configs/run.json (models, splits, probe, push set, bootstrap unchanged)",
+  "added_models": {
+    "google/gemma-4-E4B-it": {"revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c", "attn": "eager", "role": "step 4: fourth model, Stage A"},
+    "OpenGVLab/InternVL3-8B-hf": {"revision": "259a3b64a14623c0ec91a045cb43f7c5af5fa6af", "role": "step 4: new family (queued)", "cache": "runs/hf_hub"},
+    "Qwen/Qwen3-VL-8B-Instruct (reflector)": {"role": "step 5: GEPA reflection LM, text only, T=0.7, top_p=0.95, torch seed 1000+call"}
+  },
+  "datasets": {"lmms-lab/POPE": {"revision": "4db1276663dfa5eb8ad16a52d24c31a09e470896", "category": "adversarial", "n_per_answer": 300, "seed": 0}},
+  "libraries_added": {"gepa": "0.1.4 (pip --target runs/pylib)", "pyarrow": "26.0.1 (runs/pylib; POPE conversion only)"},
+  "steering": {
+    "directions": "train photos; pooled suffix state; push = mean(false delta), conf = push - mean(true delta)",
+    "false_pairs": ["constructed/orig/asserted", "erased/blur/asserted"], "true_pairs": ["erased/orig/asserted", "erased/control/asserted"],
+    "val_grid": "layers 3,6,...,n-2; push/conf alpha {1,2}; rand alpha 2; val2: conf alpha {4,8,16} on mid layers",
+    "selection": "per direction, argmax net = fix - broken on val (pre-registered); conf L27 a16 for Qwen-4B added post hoc (labelled)",
+    "test_nulls": "10 seeded random directions (seeds 1-10) at |push| or |conf| norm per selected (layer, alpha)",
+    "random_seed_0": "torch.Generator().manual_seed(0) for 'rand'"
+  },
+  "latecheck": {"ablation": "zero block output (post-norm) at suffix positions", "units": "val, first 80 per kind sorted by uid"},
+  "gepa": {"component": "system prompt", "seed_prompt": "Answer with yes or no.", "train": "120+120 train flip-set false + true", "val": "60+60", "max_metric_calls": 2500, "minibatch": 6, "seed": 0},
+  "write_root": "dark_visual_knowledge/runs (home); free fileset over per-user quota"
+}

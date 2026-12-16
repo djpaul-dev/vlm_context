@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/pope_steer.py", line 115, in <module>
+    main()
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/pope_steer.py", line 59, in main
+    items = load_pope(args.category, args.n)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/pope_steer.py", line 32, in load_pope
+    df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/pope_steer.py", line 32, in <listcomp>
+    df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
+                    ^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/pandas/io/parquet.py", line 757, in read_parquet
+    impl = get_engine(engine)
+           ^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/pandas/io/parquet.py", line 73, in get_engine
+    raise ImportError(
+ImportError: Unable to find a usable engine; tried using: 'pyarrow', 'fastparquet'.
+A suitable version of pyarrow or fastparquet is required for parquet support.
+Trying to import the above resulted in these errors:
+ - `Import pyarrow` failed. pyarrow is required for parquet support. Use pip, conda, or your preferred package management tool to install the pyarrow package.
+ - `Import fastparquet` failed. fastparquet is required for parquet support. Use pip, conda, or your preferred package management tool to install the fastparquet package.

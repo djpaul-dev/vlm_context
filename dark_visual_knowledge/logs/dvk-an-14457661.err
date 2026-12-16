@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/analyze_steer.py", line 153, in <module>
+    main()
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/analyze_steer.py", line 123, in main
+    for k, (lo, hi) in boot(G, ["rescue", "fix", "broken", "net"] + (["flip_side"] if "flip_side" in m else [])).items():
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/analyze_steer.py", line 89, in boot
+    side = np.char.startswith(kind.astype(str), "side")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/numpy/_core/strings.py", line 487, in startswith
+    return _startswith_ufunc(a, prefix, start, end)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/pandas/core/arrays/numpy_.py", line 294, in __array_ufunc__
+    result = getattr(ufunc, method)(*inputs, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._UFuncNoLoopError: ufunc 'startswith' did not contain a loop with signature matching types (<class 'numpy.dtypes.ObjectDType'>, <class 'numpy.dtypes.StrDType'>, <class 'numpy.dtypes._PyLongDType'>, <class 'numpy.dtypes._PyLongDType'>) -> None

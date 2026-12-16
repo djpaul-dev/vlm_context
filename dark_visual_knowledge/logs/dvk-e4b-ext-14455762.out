@@ -1,0 +1,63 @@
+model=google/gemma-4-E4B-it restart=0 args: scripts/extract.py --name main
+name, memory.total [MiB]
+NVIDIA RTX A6000, 49140 MiB
+[gemma-4-e4b-it] units=8971 todo=8971 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/gemma-4-e4b-it/main
+{'model': 'google/gemma-4-E4B-it', 'attn': 'eager', 'n_layers': 42, 'torch': '2.11.0+cu128', 'transformers': '5.26.0', 'revision': 'None'}
+  8/8971 0.14 units/s eta 1074.9 min
+  168/8971 1.46 units/s eta 100.5 min
+  328/8971 2.09 units/s eta 68.8 min
+  488/8971 2.23 units/s eta 63.3 min
+  648/8971 2.39 units/s eta 58.0 min
+  808/8971 2.22 units/s eta 61.2 min
+  968/8971 2.37 units/s eta 56.3 min
+  1128/8971 2.41 units/s eta 54.3 min
+  1288/8971 2.44 units/s eta 52.6 min
+  1448/8971 2.48 units/s eta 50.6 min
+  1608/8971 2.54 units/s eta 48.3 min
+  1768/8971 2.64 units/s eta 45.5 min
+  1928/8971 2.72 units/s eta 43.1 min
+  2088/8971 2.77 units/s eta 41.5 min
+  2248/8971 2.85 units/s eta 39.4 min
+  2408/8971 2.84 units/s eta 38.5 min
+  2568/8971 2.87 units/s eta 37.2 min
+  2728/8971 2.88 units/s eta 36.1 min
+  2888/8971 2.85 units/s eta 35.6 min
+  3048/8971 2.88 units/s eta 34.3 min
+  3208/8971 2.86 units/s eta 33.5 min
+  3368/8971 2.88 units/s eta 32.4 min
+  3528/8971 2.89 units/s eta 31.4 min
+  3688/8971 2.89 units/s eta 30.5 min
+  3848/8971 2.92 units/s eta 29.2 min
+  4008/8971 2.91 units/s eta 28.4 min
+  4168/8971 2.91 units/s eta 27.6 min
+  4328/8971 2.89 units/s eta 26.8 min
+  4488/8971 2.89 units/s eta 25.9 min
+  4648/8971 2.88 units/s eta 25.0 min
+  4808/8971 2.88 units/s eta 24.1 min
+  4968/8971 2.88 units/s eta 23.1 min
+  5128/8971 2.86 units/s eta 22.4 min
+  5288/8971 2.86 units/s eta 21.5 min
+  5448/8971 2.86 units/s eta 20.6 min
+  5608/8971 2.86 units/s eta 19.6 min
+  5768/8971 2.88 units/s eta 18.5 min
+  5928/8971 2.87 units/s eta 17.7 min
+  6088/8971 2.88 units/s eta 16.7 min
+  6248/8971 2.89 units/s eta 15.7 min
+  6408/8971 2.89 units/s eta 14.8 min
+  6568/8971 2.90 units/s eta 13.8 min
+  6728/8971 2.92 units/s eta 12.8 min
+  6888/8971 2.92 units/s eta 11.9 min
+  7048/8971 2.93 units/s eta 10.9 min
+  7208/8971 2.94 units/s eta 10.0 min
+  7368/8971 2.93 units/s eta 9.1 min
+  7528/8971 2.94 units/s eta 8.2 min
+  7688/8971 2.95 units/s eta 7.3 min
+  7848/8971 2.96 units/s eta 6.3 min
+  8008/8971 2.94 units/s eta 5.5 min
+  8168/8971 2.95 units/s eta 4.5 min
+  8328/8971 2.96 units/s eta 3.6 min
+  8488/8971 2.95 units/s eta 2.7 min
+  8648/8971 2.96 units/s eta 1.8 min
+  8808/8971 2.96 units/s eta 0.9 min
+  8968/8971 2.97 units/s eta 0.0 min
+done 3035.8507854938507

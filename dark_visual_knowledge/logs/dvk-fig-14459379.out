@@ -1,0 +1,2 @@
+model=default restart=0 args: scripts/dev/fig_steer.py
+wrote /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/figures/fig_steer.png ['qwen3-vl-4b-instruct']

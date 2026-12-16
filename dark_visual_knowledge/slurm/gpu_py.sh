@@ -17,7 +17,7 @@ cd "$SLURM_SUBMIT_DIR"
 source ../slurm/env.sh
 export PYTHONPATH="$SLURM_SUBMIT_DIR/src:$SLURM_SUBMIT_DIR/scripts:$SLURM_SUBMIT_DIR/../src"
 export HF_HUB_OFFLINE=1
-export DVK_OUT=/insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs
+export DVK_OUT=${DVK_OUT_OVERRIDE:-/insomnia001/depts/free/users/dp3449/vlm_context/dvk_outputs}
 echo "model=${VLMCTX_MODEL:-default} restart=${SLURM_RESTART_COUNT:-0} args: $*"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 python "$@"

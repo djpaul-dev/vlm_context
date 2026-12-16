@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/torch/serialization.py", line 1004, in save
+    _save(
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/torch/serialization.py", line 1260, in _save
+    zip_file.write_record("data.pkl", data_value, len(data_value))
+RuntimeError: basic_ios::clear: iostream error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/steer_dirs.py", line 87, in <module>
+    main()
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/steer_dirs.py", line 82, in main
+    torch.save(out, d / "dirs.pt")
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/torch/serialization.py", line 1003, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/torch/serialization.py", line 835, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: [enforce fail at inline_container.cc:672] . unexpected pos 64 vs 0

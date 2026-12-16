@@ -1,0 +1,3 @@
+model=Qwen/Qwen3-VL-4B-Instruct restart=0 args: scripts/steer.py --name test --split test --side --configs push:21:2,rand1:21:2,rand2:21:2,rand3:21:2,rand4:21:2,rand5:21:2,rand6:21:2,rand7:21:2,rand8:21:2,rand9:21:2,rand10:21:2,push:21:0.5,push:21:1,push:21:3,conf:15:16,randc1:15:16,randc2:15:16,randc3:15:16,randc4:15:16,randc5:15:16,randc6:15:16,randc7:15:16,randc8:15:16,randc9:15:16,randc10:15:16,conf:15:4,conf:15:8,conf:15:24,conf:27:16,conf:27:8,randc1:27:16,randc2:27:16,randc3:27:16,randc4:27:16,randc5:27:16,randc6:27:16,randc7:27:16,randc8:27:16,randc9:27:16,randc10:27:16
+name, memory.total [MiB]
+NVIDIA RTX A6000, 49140 MiB

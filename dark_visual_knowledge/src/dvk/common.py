@@ -44,6 +44,9 @@ if ATTN:
 
 DVK = Path(__file__).resolve().parents[2]
 OUT_ROOT = Path(os.environ.get("DVK_OUT", config.SCRATCH / "dvk_outputs"))
+# Write root for outputs added after 2026-12-16: the free fileset is over the per-user quota
+# (writes > a few KB fail), so new outputs go to home. Existing outputs are still read from OUT_ROOT.
+W_ROOT = Path(os.environ.get("DVK_OUT_W", DVK / "runs"))
 
 
 def decoder_layers(model):

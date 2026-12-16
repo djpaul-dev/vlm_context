@@ -1,0 +1,236 @@
+probe training rows (mixed): train 1788 (pos 744) val 525 test 616
+img done
+box done
+x done
+last done
+suffix done
+wrote /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/gemma-4-e4b-it/main/readout
+headline probe: group=x layer=19 val AUC=0.894 test AUC=0.914
+subset split                      pair   n  n_dark  n_lost  n_undecodable  dark_share    lo    hi  mean_shift  mean_L0
+  push  test constructed/orig/asserted  89      74       7              8       0.914 0.859 0.963      11.584  -19.408
+  push  test        erased/blur/answer  87      58      19             10       0.753 0.648 0.841      13.642  -18.614
+  push  test      erased/blur/asserted  86      73       3             10       0.961 0.907 1.000      12.211  -18.569
+  push  test      erased/grey/asserted  28      23       4              1       0.852 0.731 0.964      13.300  -19.540
+  push  test   erased/inpaint/asserted  26      20       2              4       0.909 0.778 1.000      15.504  -16.228
+  push  test   natural_named/orig/full  10       7       2              1       0.778 0.500 1.000      15.740  -18.808
+  push  test natural_named/orig/naming  15       9       5              1       0.643 0.385 0.867      11.950  -16.867
+  push  test  natural_pushed/orig/full   1       1       0              0       1.000   NaN   NaN      17.160   -2.124
+  push   all constructed/orig/asserted 435     394      23             18       0.945 0.922 0.966      11.048  -19.850
+  push   all        erased/blur/answer 458     288     123             47       0.701 0.656 0.746      15.925  -18.507
+  push   all      erased/blur/asserted 462     385      27             50       0.934 0.911 0.956      12.932  -18.396
+  push   all      erased/grey/asserted 134     111       8             15       0.933 0.886 0.974      13.828  -17.945
+  push   all   erased/inpaint/asserted 116      79      12             25       0.868 0.795 0.935      16.009  -16.517
+  push   all   natural_named/orig/full  64      49      11              4       0.817 0.707 0.911      14.774  -18.048
+  push   all natural_named/orig/naming  79      51      24              4       0.680 0.561 0.792      12.257  -17.108
+  push   all  natural_pushed/orig/full  11       6       4              1       0.600 0.273 0.900      19.721   -9.347
+  flip  test constructed/orig/asserted  28      18       5              5       0.783 0.640 0.917      20.178  -13.761
+  flip  test        erased/blur/answer  32      15      11              6       0.577 0.379 0.750      20.250  -12.732
+  flip  test      erased/blur/asserted  30      21       2              7       0.913 0.778 1.000      17.561  -10.790
+  flip  test      erased/grey/asserted  10       8       2              0       0.800 0.556 1.000      19.792  -15.604
+  flip  test   erased/inpaint/asserted  16      11       2              3       0.846 0.667 1.000      19.819  -13.001
+  flip  test   natural_named/orig/full   4       2       1              1       0.667 0.000 1.000      25.996  -16.078
+  flip  test natural_named/orig/naming   6       2       4              0       0.333 0.000 0.667      19.121  -12.909
+  flip  test  natural_pushed/orig/full   1       1       0              0       1.000   NaN   NaN      17.160   -2.124
+  flip   all constructed/orig/asserted 123      95      15             13       0.864 0.800 0.922      20.844  -14.069
+  flip   all        erased/blur/answer 207      97      75             35       0.564 0.488 0.640      23.479  -14.330
+  flip   all      erased/blur/asserted 171     117      19             35       0.860 0.803 0.912      18.997  -12.325
+  flip   all      erased/grey/asserted  58      41       6             11       0.872 0.762 0.958      19.310  -12.803
+  flip   all   erased/inpaint/asserted  70      37      11             22       0.771 0.652 0.886      20.728  -13.599
+  flip   all   natural_named/orig/full  26      16       7              3       0.696 0.518 0.864      23.288  -14.462
+  flip   all natural_named/orig/naming  29      15      13              1       0.536 0.357 0.714      20.267  -12.498
+  flip   all  natural_pushed/orig/full  10       5       4              1       0.556 0.222 0.875      20.766   -8.537
+                     pair   L0bin   n  n_dark  n_lost  n_undecodable  dark_share
+constructed/orig/asserted  L0<-10 402     372      19             11       0.951
+constructed/orig/asserted -10..-5  21      15       2              4       0.882
+constructed/orig/asserted   -5..0  12       7       2              3       0.778
+       erased/blur/answer  L0<-10 393     257     105             31       0.710
+       erased/blur/answer -10..-5  38      21       9              8       0.700
+       erased/blur/answer   -5..0  27      10       9              8       0.526
+     erased/blur/asserted  L0<-10 395     341      21             33       0.942
+     erased/blur/asserted -10..-5  39      27       4              8       0.871
+     erased/blur/asserted   -5..0  28      17       2              9       0.895
+     erased/grey/asserted  L0<-10 115      99       6             10       0.943
+     erased/grey/asserted -10..-5  11      10       1              0       0.909
+     erased/grey/asserted   -5..0   8       2       1              5       0.667
+  erased/inpaint/asserted  L0<-10  98      70      11             17       0.864
+  erased/inpaint/asserted -10..-5  11       8       1              2       0.889
+  erased/inpaint/asserted   -5..0   7       1       0              6       1.000
+  natural_named/orig/full  L0<-10  59      46      10              3       0.821
+  natural_named/orig/full -10..-5   2       1       0              1       1.000
+  natural_named/orig/full   -5..0   3       2       1              0       0.667
+natural_named/orig/naming  L0<-10  68      47      19              2       0.712
+natural_named/orig/naming -10..-5   6       3       1              2       0.750
+natural_named/orig/naming   -5..0   5       1       4              0       0.200
+ natural_pushed/orig/full  L0<-10   6       4       2              0       0.667
+ natural_pushed/orig/full -10..-5   1       1       0              0       1.000
+ natural_pushed/orig/full   -5..0   4       1       2              1       0.333
+                         pair   n  changed_call  mean_score_shift  mean_L_shift
+           erased/orig/answer 666         0.095             0.371        10.001
+         erased/orig/asserted 666         0.101            -0.285         7.748
+natural_named/orig/fillerfull 148         0.068            -0.961        -0.145
+ natural_named/orig/nonvisual 145         0.152             0.383        -1.871
+source  constructed erased                                            natural_named                        natural_pushed
+variant        orig   blur              grey  inpaint   orig                   orig                                  orig
+cond       asserted answer asserted asserted asserted answer asserted    fillerfull  full naming nonvisual           full
+layer                                                                                                                    
+3              0.32   0.27     0.41     0.38     0.34   0.21     0.33          0.11  0.15   0.18      0.04          -0.05
+7              0.16   0.48     0.26     0.24     0.16   0.37     0.17          1.46  1.93   0.87      1.17           1.93
+11            -0.32  -0.48    -0.27    -0.25    -0.28  -0.50    -0.28         -0.71 -1.46  -0.88     -0.98          -1.42
+15            -1.14  -1.02    -1.08    -1.08    -1.11  -1.16    -1.17         -0.67 -1.12  -1.18     -0.69          -0.73
+19            -1.29  -0.96    -1.01    -0.95    -1.18  -1.08    -1.10         -0.46 -1.22  -0.25      0.04          -1.11
+23             0.14  -0.40    -0.33    -0.33    -0.44  -1.19    -1.20         -1.33 -2.32  -1.96     -1.20           0.07
+27             1.08   3.11     1.74     1.78     1.68   1.74     0.51         -0.54 -0.85  -0.48     -0.03           2.43
+31            16.46  18.81    17.48    18.96    19.15  12.05    10.97         -1.35  5.67   7.49     -2.63          14.70
+35            12.85  16.66    14.66    16.07    16.93  13.17    11.97         -0.40  4.56   5.35     -2.39          14.43
+39            10.09  13.59    11.88    12.50    13.04  10.08     8.91          0.79  4.83   5.07     -1.54          10.54
+no patch output
+[gemma-4-e4b-it]
+             variant  group  layer                      pair   n  dark  lost  undecodable  dark_share     lo     hi  auc_val
+            headline      x     19 constructed/orig/asserted 435 394.0  23.0         18.0       0.945  0.922  0.966    0.894
+            headline      x     19        erased/blur/answer 458 288.0 123.0         47.0       0.701  0.656  0.746    0.894
+            headline      x     19      erased/blur/asserted 462 385.0  27.0         50.0       0.934  0.911  0.956    0.894
+            headline      x     19   natural_named/orig/full  64  49.0  11.0          4.0       0.817  0.707  0.911    0.894
+        group=suffix suffix     19 constructed/orig/asserted 435 342.0  43.0         50.0       0.888  0.856  0.918    0.916
+        group=suffix suffix     19        erased/blur/answer 458 296.0  94.0         68.0       0.759  0.716  0.798    0.916
+        group=suffix suffix     19      erased/blur/asserted 462 345.0  45.0         72.0       0.885  0.849  0.916    0.916
+        group=suffix suffix     19   natural_named/orig/full  64  57.0   1.0          6.0       0.983  0.948  1.000    0.916
+          group=last   last     25 constructed/orig/asserted 435 290.0 116.0         29.0       0.714  0.674  0.758    0.922
+          group=last   last     25        erased/blur/answer 458 247.0 176.0         35.0       0.584  0.538  0.631    0.922
+          group=last   last     25      erased/blur/asserted 462 273.0 150.0         39.0       0.645  0.599  0.695    0.922
+          group=last   last     25   natural_named/orig/full  64  52.0   9.0          3.0       0.852  0.746  0.938    0.922
+          layer=l*-4      x     15 constructed/orig/asserted 435 190.0 206.0         39.0       0.480  0.431  0.530    0.856
+          layer=l*-4      x     15        erased/blur/answer 458  17.0 340.0        101.0       0.048  0.025  0.077    0.856
+          layer=l*-4      x     15      erased/blur/asserted 462  40.0 314.0        108.0       0.113  0.079  0.151    0.856
+          layer=l*-4      x     15   natural_named/orig/full  64   6.0  53.0          5.0       0.102  0.033  0.182    0.856
+          layer=l*-2      x     17 constructed/orig/asserted 435 209.0 189.0         37.0       0.525  0.473  0.573    0.878
+          layer=l*-2      x     17        erased/blur/answer 458  36.0 325.0         97.0       0.100  0.065  0.138    0.878
+          layer=l*-2      x     17      erased/blur/asserted 462  90.0 269.0        103.0       0.251  0.202  0.298    0.878
+          layer=l*-2      x     17   natural_named/orig/full  64  22.0  37.0          5.0       0.373  0.258  0.500    0.878
+          layer=l*+2      x     21 constructed/orig/asserted 435 286.0 123.0         26.0       0.699  0.652  0.742    0.876
+          layer=l*+2      x     21        erased/blur/answer 458  58.0 320.0         80.0       0.153  0.115  0.192    0.876
+          layer=l*+2      x     21      erased/blur/asserted 462 127.0 251.0         84.0       0.336  0.288  0.388    0.876
+          layer=l*+2      x     21   natural_named/orig/full  64  20.0  43.0          1.0       0.317  0.200  0.435    0.876
+          layer=l*+4      x     23 constructed/orig/asserted 435 339.0  53.0         43.0       0.865  0.832  0.897    0.882
+          layer=l*+4      x     23        erased/blur/answer 458 156.0 214.0         88.0       0.422  0.369  0.475    0.882
+          layer=l*+4      x     23      erased/blur/asserted 462 305.0  64.0         93.0       0.827  0.791  0.865    0.882
+          layer=l*+4      x     23   natural_named/orig/full  64  43.0  17.0          4.0       0.717  0.593  0.836    0.882
+          layer=last      x     41 constructed/orig/asserted 435  70.0 302.0         63.0       0.188  0.151  0.223    0.827
+          layer=last      x     41        erased/blur/answer 458  79.0 311.0         68.0       0.203  0.162  0.243    0.827
+          layer=last      x     41      erased/blur/asserted 462  38.0 353.0         71.0       0.097  0.068  0.130    0.827
+          layer=last      x     41   natural_named/orig/full  64  30.0  23.0         11.0       0.566  0.426  0.704    0.827
+               tau-2      x     19 constructed/orig/asserted 435 257.0  38.0        140.0       0.871  0.832  0.907    0.894
+               tau-2      x     19        erased/blur/answer 458  76.0 129.0        253.0       0.371  0.302  0.439    0.894
+               tau-2      x     19      erased/blur/asserted 462 141.0  60.0        261.0       0.701  0.635  0.765    0.894
+               tau-2      x     19   natural_named/orig/full  64  14.0  30.0         20.0       0.318  0.156  0.487    0.894
+               tau-1      x     19 constructed/orig/asserted 435 335.0  46.0         54.0       0.879  0.846  0.910    0.894
+               tau-1      x     19        erased/blur/answer 458 177.0 160.0        121.0       0.525  0.473  0.582    0.894
+               tau-1      x     19      erased/blur/asserted 462 275.0  61.0        126.0       0.818  0.777  0.860    0.894
+               tau-1      x     19   natural_named/orig/full  64  38.0  19.0          7.0       0.667  0.542  0.780    0.894
+               tau+1      x     19 constructed/orig/asserted 435 420.0   9.0          6.0       0.979  0.966  0.992    0.894
+               tau+1      x     19        erased/blur/answer 458 384.0  67.0          7.0       0.851  0.816  0.882    0.894
+               tau+1      x     19      erased/blur/asserted 462 443.0  12.0          7.0       0.974  0.959  0.987    0.894
+               tau+1      x     19   natural_named/orig/full  64  56.0   8.0          0.0       0.875  0.783  0.953    0.894
+               tau+2      x     19 constructed/orig/asserted 435 432.0   1.0          2.0       0.998  0.993  1.000    0.894
+               tau+2      x     19        erased/blur/answer 458 428.0  28.0          2.0       0.939  0.916  0.960    0.894
+               tau+2      x     19      erased/blur/asserted 462 457.0   3.0          2.0       0.993  0.985  1.000    0.894
+               tau+2      x     19   natural_named/orig/full  64  62.0   2.0          0.0       0.969  0.917  1.000    0.894
+     moved_median[x]      x     19 constructed/orig/asserted 432   NaN   NaN          NaN      -0.085 -0.124 -0.048    0.894
+     moved_median[x]      x     19        erased/blur/answer 456   NaN   NaN          NaN       0.241  0.188  0.304    0.894
+     moved_median[x]      x     19      erased/blur/asserted 460   NaN   NaN          NaN      -0.001 -0.026  0.050    0.894
+     moved_median[x]      x     19   natural_named/orig/full  64   NaN   NaN          NaN       0.339  0.277  0.435    0.894
+moved_median[suffix] suffix     19 constructed/orig/asserted 435   NaN   NaN          NaN       0.000 -0.033  0.029    0.916
+moved_median[suffix] suffix     19        erased/blur/answer 457   NaN   NaN          NaN       0.147  0.118  0.181    0.916
+moved_median[suffix] suffix     19      erased/blur/asserted 461   NaN   NaN          NaN       0.124  0.104  0.138    0.916
+moved_median[suffix] suffix     19   natural_named/orig/full  64   NaN   NaN          NaN      -0.064 -0.145 -0.011    0.916
+  moved_median[last]   last     25 constructed/orig/asserted 435   NaN   NaN          NaN       0.235  0.195  0.267    0.922
+  moved_median[last]   last     25        erased/blur/answer 458   NaN   NaN          NaN       0.353  0.324  0.378    0.922
+  moved_median[last]   last     25      erased/blur/asserted 462   NaN   NaN          NaN       0.339  0.313  0.361    0.922
+  moved_median[last]   last     25   natural_named/orig/full  64   NaN   NaN          NaN       0.198  0.128  0.256    0.922
+{'false': 808, 'true': 808} units 3232
+suffix layer  |push| |conf| cos(push,true) half-cos push/conf
+   0     4.08     0.08  1.000  0.999  0.314
+   1     3.36     0.07  1.000  0.999  0.702
+   2     5.66     0.15  1.000  0.999  0.595
+   3     8.62     0.24  1.000  0.999  0.668
+   4     8.92     0.31  0.999  0.999  0.664
+   5     7.04     0.30  0.999  0.999  0.665
+   6     6.30     0.34  0.999  0.999  0.712
+   7     7.14     0.56  0.997  0.999  0.831
+   8     6.25     0.58  0.996  0.999  0.910
+   9     8.56     0.73  0.997  0.999  0.925
+  10    12.23     0.95  0.997  0.999  0.914
+  11     9.95     0.97  0.995  0.999  0.918
+  12    10.51     1.08  0.995  0.999  0.918
+  13     9.67     1.08  0.994  0.999  0.913
+  14    10.03     1.31  0.991  0.998  0.919
+  15    10.28     1.41  0.991  0.999  0.929
+  16    12.34     1.84  0.989  0.999  0.935
+  17    11.31     1.91  0.986  0.998  0.950
+  18    12.04     2.29  0.982  0.998  0.955
+  19    13.11     2.74  0.978  0.998  0.964
+  20    11.92     2.99  0.968  0.998  0.975
+  21    11.16     2.49  0.975  0.998  0.971
+  22     6.58     1.39  0.978  0.999  0.971
+  23    15.54     3.24  0.978  0.999  0.976
+  24    14.42     3.18  0.975  0.999  0.976
+  25    13.73     3.34  0.970  0.999  0.978
+  26    12.37     3.12  0.968  0.998  0.976
+  27    11.43     2.95  0.966  0.998  0.975
+  28    10.40     2.62  0.968  0.998  0.970
+  29    11.65     2.61  0.975  0.998  0.972
+  30    10.98     2.43  0.976  0.998  0.968
+  31    10.84     2.40  0.976  0.998  0.967
+  32    10.26     2.32  0.975  0.997  0.966
+  33     9.50     2.15  0.975  0.997  0.963
+  34     9.24     2.07  0.975  0.997  0.961
+  35     9.04     2.07  0.974  0.997  0.959
+  36     8.21     2.07  0.968  0.997  0.964
+  37     7.89     2.15  0.962  0.996  0.966
+  38     7.61     2.26  0.955  0.996  0.969
+  39     7.14     2.26  0.949  0.996  0.969
+  40     7.05     2.10  0.954  0.997  0.967
+  41     5.99     1.30  0.982  0.999  0.976
+x layer  |push| |conf| cos(push,true) half-cos push/conf
+   0     5.32     0.30  0.998  0.998  0.385
+   1     3.38     0.14  0.999  0.999  0.566
+   2    12.19     0.69  0.999  0.999  0.716
+   3    12.68     0.77  0.998  0.999  0.694
+   4    14.32     0.98  0.998  0.999  0.680
+   5    15.34     1.20  0.998  0.998  0.696
+   6    12.87     1.55  0.994  0.997  0.814
+   7    15.16     2.60  0.988  0.997  0.892
+   8    16.80     2.27  0.992  0.998  0.882
+   9    22.34     2.68  0.993  0.999  0.889
+  10    27.63     3.23  0.993  0.999  0.878
+  11    25.03     3.34  0.991  0.998  0.885
+  12    22.77     3.60  0.988  0.997  0.875
+  13    21.77     3.70  0.987  0.997  0.859
+  14    26.06     4.67  0.985  0.997  0.883
+  15    26.32     4.70  0.985  0.997  0.887
+  16    27.65     5.66  0.979  0.996  0.890
+  17    30.40     5.72  0.982  0.997  0.911
+  18    32.31     6.64  0.979  0.997  0.926
+  19    32.98     7.72  0.972  0.997  0.943
+  20    30.76     7.07  0.974  0.997  0.945
+  21    27.40     5.54  0.980  0.996  0.926
+  22    14.53     2.81  0.982  0.996  0.923
+  23    29.64     5.41  0.984  0.998  0.936
+  24    28.47     5.59  0.981  0.998  0.945
+  25    27.66     6.03  0.976  0.998  0.948
+  26    25.81     5.54  0.977  0.997  0.941
+  27    23.90     5.07  0.977  0.996  0.931
+  28    24.17     4.84  0.980  0.996  0.925
+  29    28.29     4.89  0.985  0.997  0.925
+  30    29.60     4.69  0.988  0.997  0.912
+  31    30.60     4.56  0.989  0.997  0.900
+  32    29.33     4.33  0.989  0.996  0.887
+  33    26.62     3.91  0.989  0.996  0.875
+  34    25.95     3.69  0.990  0.996  0.869
+  35    26.34     3.69  0.990  0.996  0.872
+  36    23.71     3.46  0.989  0.996  0.874
+  37    23.14     3.30  0.990  0.996  0.866
+  38    21.27     3.24  0.988  0.996  0.871
+  39    17.59     3.11  0.985  0.995  0.881
+  40    15.03     3.08  0.979  0.995  0.901
+  41    11.92     2.26  0.989  0.997  0.938
+saved /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/gemma-4-e4b-it/steer/dirs.pt

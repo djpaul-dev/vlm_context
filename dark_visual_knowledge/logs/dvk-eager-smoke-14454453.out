@@ -1,0 +1,5 @@
+model=google/gemma-4-12B-it restart=0 args: scripts/rerun_eager.py run.py --exp erase --limit 2 --out runs/eager_rerun/smoke
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[gemma-4-12b-it erase exist] items=4 todo=54 already_done=0 -> runs/eager_rerun/smoke/erase.jsonl
+torch 2.11.0+cu128 cuda_available=True

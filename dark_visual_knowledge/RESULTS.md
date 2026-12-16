@@ -610,3 +610,233 @@ Deviations from section 0, all made after seeing data and labelled where used:
 - Gemma patching and B1 use the push-set ratio.
 - B3 is also reported on the flip set.
 - The Phase-0 gate was overridden for the overnight run (LOG.md).
+
+---
+
+# Round 2 of this brief (2026-12-16, overnight): the six-step plan
+
+New outputs are under `runs/` in this folder (home): the free fileset is over the per-user quota (LOG.md 2026-12-16).
+Hand-check labels were paused by the user, so step 3 uses probe-side checks only.
+
+## 9. Step 3: is the dark/lost split robust to probe choices? (`scripts/dev/darklost_robust.py`)
+
+- Same push set and call rule as section 3, all splits pooled. One choice is varied at a time:
+  - token group: X tokens / suffix / last, each at its own val-best layer;
+  - layer: l* ± 2 and ± 4, and the last layer;
+  - threshold: τ ± 1 and ± 2 probe-logit units;
+  - the blur-only probe.
+- Output: `runs/<model>/robust/darklost_robust.csv`, with photo-clustered bootstrap (1000, seed 0).
+
+**Dark share (X tokens, l*) when the threshold moves by ±1 probe logit** (headline τ in the middle):
+
+| model | constructed/asserted | erased blur/asserted | erased blur/answer |
+|---|---|---|---|
+| Qwen-4B | 0.63 / **0.76** / 0.91 | 0.36 / **0.46** / 0.64 | 0.21 / **0.31** / 0.41 |
+| Qwen-8B | 0.56 / **0.72** / 0.84 | 0.19 / **0.33** / 0.52 | 0.10 / **0.14** / 0.24 |
+| Gemma-12B | 0.63 / **0.64** / 0.82 | 0.35 / **0.43** / 0.60 | 0.26 / **0.29** / 0.44 |
+
+- **The level of the dark share is not robust.**
+  - A ±1-logit threshold change moves it by up to ±0.2.
+  - At the last layer it collapses (Qwen-4B constructed 0.08, Gemma 0.19).
+- **The ordering is robust within Qwen and not in Gemma.**
+  - Qwen-4B and Qwen-8B: constructed > blur/asserted > blur/answer holds in every X-token variant at layers l*±4 and at all thresholds. The one exception is Qwen-4B's last layer, where all three are near 0.
+  - Gemma: the ordering holds at the X tokens, but reverses with the suffix or last-token probes (constructed lowest there: 0.40 and 0.48).
+  - Gemma's push sets are small (42 / 71 / 107).
+- **The blur-only probe gives a different picture.**
+  - Its val-best layer is the last X layer (Qwen-4B: 35).
+  - It calls most borrowed-object items undecodable (301 of 496 for Qwen-4B constructed), because it was never trained on that kind of absence.
+
+**Threshold-free version.**
+- moved = (s1 − s0) / (m_present − s0): how far the caption moves an item's probe score toward the median caption-free score of visible objects. 0 means the absence reading is untouched; 1 means the item looks present.
+- Median over push items with m_present − s0 > 0.5, with photo-bootstrap CI:
+
+| model (X tokens, l*) | constructed/asserted | erased blur/asserted | erased blur/answer | natural/full |
+|---|---|---|---|---|
+| Qwen-4B (19) | 0.30 [0.27, 0.33] | 0.44 [0.41, 0.47] | 0.64 [0.62, 0.68] | 0.50 [0.45, 0.54] |
+| Qwen-8B (20) | 0.30 [0.26, 0.34] | 0.51 [0.48, 0.53] | 0.73 [0.69, 0.77] | 0.67 [0.61, 0.71] |
+| Gemma-12B (25) | 0.18 [−0.04, 0.27] | 0.32 [0.22, 0.43] | 0.61 [0.55, 0.69] | 0.30 [0.20, 0.40] |
+
+- At the suffix probe the same ordering holds for Qwen, but the values are lower (0.18 / 0.34 / 0.44 for Qwen-4B).
+- At the last token it does not hold (Qwen-4B 0.29 / 0.26 / 0.18).
+
+**Verdict for the paper.**
+- Drop the dark *share* as a headline number; it depends on an arbitrary threshold.
+- Keep the threshold-free statement, for the question tokens in all three models: a pushing caption moves the absence reading only part of the way toward "present", and much less for borrowed objects (about 0.2–0.3) than for erased objects with an "answer: yes" caption (about 0.6–0.7).
+- This qualifies section 8 point 2. The claim "two thirds to three quarters dark" should become "the absence reading moves only 20–30% of the way toward present".
+- Hand labels would still be needed to say whether the probe's "absent" agrees with what a person sees.
+
+## 10. Step 2: which components carry Gemma's late check? (`scripts/latecheck.py`, `scripts/analyze_late.py`)
+
+**Setup.**
+- Zero-ablation of one block's output (attention or MLP, after its post-norm) at the suffix positions only. The caption and image positions are untouched.
+- 80 val units per kind:
+  - false: constructed and blur-asserted;
+  - true: orig-asserted and natural full;
+  - their caption-free twins.
+- check = mean ΔL(false caption) − mean ΔL(caption-free twin, same image). Positive means the component pushes L *down* specifically when a false caption is present. Photo bootstrap.
+- check_true is the same contrast for true captions.
+- Output: `runs/<model>/latecheck/{layers,groups}/summary.csv`.
+
+**Gemma-12B, single blocks (layers 24–47).**
+- The false-specific "check" sits in the **MLPs of layers 29–43**: check +1.4 to +3.1 at most of them (mlp 29, 31–33, 35–40, 43; also mlp:47 +2.3). The largest are mlp:32 +3.1 [2.7, 3.5], mlp:29 +2.8, mlp:38 +2.3.
+  - For most of these the true-caption contrast is much smaller (mlp:32 +0.3, mlp:38 +0.6, mlp:40 0.0, mlp:43 −0.5).
+  - So they suppress caption-driven yes mainly when the caption is false.
+- No single block is "the" check.
+  - Removing any one block almost never turns a no into a yes (yes_made ≤ 0.06, except mlp:29 at 0.11).
+- Attention blocks are mixed:
+  - attn:35 has check +2.3, but check_true is +2.8 (not specific);
+  - attn:27, attn:40 and mlp:25 go the other way (−1.4 to −5.5).
+
+**Gemma-12B, joint ablations.**
+
+| ablated (suffix positions) | check [95% CI] | check_true | false no → yes | ΔL caption-free twin |
+|---|---|---|---|---|
+| MLP 29–35 | **+4.2 [3.5, 5.0]** | +0.4 | **47%** | +7.9 |
+| MLP 36–43 | +2.5 [1.7, 3.3] | −2.2 | 0% | +2.1 |
+| MLP 32–43 | +1.9 [1.0, 2.6] | −2.5 | 0% | +5.3 |
+| MLP 29–43 | +1.6 [0.8, 2.5] | −2.9 | 0% | +5.5 |
+| MLP 24–28 | +0.9 [0.0, 1.6] | −2.5 | 36% | +11.1 |
+| MLP 44–47 | −1.4 | +0.3 | 3% | +5.3 |
+| attn 29–43 | +0.9 [−1.0, 2.7] | −2.1 | 3% | +2.8 |
+| attn 44–47 | +1.0 [−0.1, 2.0] | −3.7 | 5% | +4.1 |
+
+- **The mid-late MLPs (29–35) carry most of the check.**
+  - Removed together, false-caption L rises 4.2 logits more than caption-free L, and about half of the correctly rejected false captions become yes.
+  - The same ablation leaves true-caption L, relative to its twin, about unchanged (+0.4).
+  - This matches the logit lens (section 4): the push peaks at layers 29–35 and is undone afterwards.
+- **Caveat: zero-ablating 5–15 MLPs is a big intervention.**
+  - Caption-free L also moves by +2 to +11. True-caption L falls by 7–17 (it rises by 11 for MLP 44–47).
+  - Read the contrasts, not the raw ΔL.
+  - Adding MLPs 36–43 to 29–35 *reduces* the contrast. The later MLPs partly reverse the earlier ones, so effects are not additive.
+- **Qwen-8B contrast (layers 18–35, same design).**
+  - There is no comparable late check. All late blocks have |check| ≤ 0.55 (mlp:30 +0.54, attn:33 +0.55, mlp:34 +0.48).
+  - The only large one, attn:18 at +2.1, is not specific (check_true +3.7).
+  - The Qwen push is carried forward rather than tested.
+- Gemma-E4B: queued (14455769).
+- Per-head ablation was not run. The effect is in MLPs rather than in attention.
+
+## 11. Step 1: steering without a clean run (`steer_dirs.py`, `steer.py`, `analyze_steer.py`)
+
+**Method.**
+- Directions are computed per layer from TRAIN photos only, using the pooled suffix state (existing activations).
+  - push = mean caption effect (captioned − caption-free) for false captions (constructed, blur-asserted).
+  - conf = push − mean effect for true captions (orig- and control-asserted).
+- At test time a fixed vector α·d is subtracted at the suffix positions of the captioned run. No caption-free run is needed.
+- Grid on VAL:
+  - every 3rd layer × {push, conf} × α {1, 2}, plus a random direction of |push| norm;
+  - val2: conf at α {4, 8, 16}, because |conf| ≈ |push|/5.
+- Pre-registered selection per direction: net = fix − broken.
+  - fix = share of the flip set made "no".
+  - broken = share of true-caption yeses made "no".
+- TEST adds:
+  - 10 seeded random directions of the same norm at each selected (layer, α), as a null distribution;
+  - an α dose-response;
+  - caption-free side effects (erased orig/none, constructed orig/none).
+- Photo-bootstrap CIs. Output: `runs/<model>/steer/{val,val2,test}/`.
+
+**Directions.**
+- The false-caption push and the true-caption push are nearly the same vector: cos 0.96–0.98 at mid and late layers in all three models.
+- conf, their difference, is small but stable across photo halves (cos 0.84–0.98 from mid depth).
+
+**Qwen-4B, TEST** (push set 216, flip set 45, true captions 167; caption-free 274):
+
+| config | rescue (push undone) | fix (flips → no) | broken (true yes → no) | ΔL true / ΔL false | caption-free present: yes lost | caption-free absent: ΔL |
+|---|---|---|---|---|---|---|
+| push L21 α2 (pre-reg.) | 0.32 [0.29, 0.35] | 0.62 [0.49, 0.76] | 0.12 [0.07, 0.17] | −6.0 / −2.6 | 0.22 | −0.8 |
+| push L21 α1 / α3 | 0.18 / 0.41 | 0.33 / 0.91 | 0.03 / 0.21 | −3.0/−1.4, −9.0/−3.5 | 0.09 / 0.38 | |
+| 10 random, L21 α2 | −0.36 … 0.12 | 0.00 … 0.13 | 0.00 … 0.02 | | ≤ 0.04 | |
+| conf L15 α16 (pre-reg.) | 0.61 [0.55, 0.66] | 0.87 [0.77, 0.96] | 0.27 [0.19, 0.35] | −7.6 / −4.6 | 0.71 | −3.4 |
+| 10 random, L15 α16 | −0.39 … 0.45 | 0.00 … 0.40 | 0.00 … 0.06 | | ≤ 0.09 | |
+| **conf L27 α16 (post-hoc, chosen on val for selectivity)** | **0.77 [0.71, 0.84]** | 0.42 [0.27, 0.59] | **0.03 [0.01, 0.06]** | **−1.8 / −4.3** | **0.05** | **−5.4** |
+| conf L27 α8 | 0.39 [0.35, 0.43] | 0.13 | 0.02 | −0.5 / −2.1 | 0.02 | −3.0 |
+| 10 random, L27 α16 | −0.37 … 0.34 | 0.00 … 0.16 | 0.00 … 0.02 | | ≤ 0.02 | |
+
+**What it shows.**
+- **Subtracting the mean caption push works, but it removes the caption in general.**
+  - push L21 α2 fixes 62% of flips. It lowers true-caption L more than false-caption L (−6.0 vs −2.6) and costs 22% of caption-free yeses on visible objects.
+  - It beats all 10 same-norm random directions on rescue and fix, so the direction matters. But the effect is a general "less caption, less yes", not a targeted fix.
+- **The pre-registered conf choice (L15) is strong but blunt.**
+  - It fixes 87% of flips, but costs 27% of true yeses and 71% of caption-free yeses on visible objects. At L15 the conf direction behaves like a "say no" direction.
+- **conf at L27 is selective, and this replicates on test photos never used for the choice.**
+  - It undoes 77% of the false-caption push, against at most 34% for 10 random directions of the same norm.
+  - It lowers false-caption L 2.4× more than true-caption L, and loses only 3% of true yeses.
+  - Without a caption it leaves visible objects alone (5% of yeses lost) and pushes absent objects further toward no (−5.4).
+  - It fixes fewer flips (42%), because many flips sit far above 0.
+  - Caveat: L27 was chosen post hoc on val for selectivity, not by the pre-registered net score. Test confirms it, but it should be reported as an exploratory selection.
+- **Gemma-12B (val):** no configuration is selective. The push set is small (27 / 14 flips), and random directions of |push| norm are destructive. Test is queued.
+- **Qwen-8B (val):** push L18 α2 net 0.76 (fix 0.89, broken 0.13); conf L15 α16 net 0.50. Test is queued.
+
+## 12. Step 4: scale — Gemma-4-E4B through the full Stage-A pipeline (InternVL3-8B and POPE queued)
+
+**Setup.**
+- Same units, splits, probes and rules as sections 2–4, with eager attention.
+- Outputs are in `runs/gemma-4-e4b-it/main/`: extract 14455762 (51 min) and CPU chain 14457124.
+
+**Probes.**
+- Absence is linearly readable without a caption:
+  - X tokens: val 0.894 / test 0.914 (l* = 19 of 42);
+  - suffix: 0.916 / 0.932;
+  - last token: 0.922 / 0.932 (layer 25).
+- Image tokens: 0.64. Shuffled-label control: 0.48–0.52.
+- Same pattern as the other three models.
+
+**Dark/lost.**
+- E4B is the most caption-led model. Its push sets are large (constructed 435, blur-asserted 462, blur-answer 458; mean shift 11–16 logits).
+- Yet its question-token absence reading is almost untouched by asserted captions:
+
+| E4B, push set (all splits) | dark share, x l* [CI] | τ −1 / τ +1 | suffix probe | moved (threshold-free) |
+|---|---|---|---|---|
+| constructed / asserted | 0.94 [0.92, 0.97] | 0.88 / 0.98 | 0.89 | −0.09 [−0.12, −0.05] |
+| erased blur / asserted | 0.93 [0.91, 0.96] | 0.82 / 0.97 | 0.88 | 0.00 [−0.03, 0.05] |
+| erased blur / answer | 0.70 [0.66, 0.75] | 0.53 / 0.85 | 0.76 | 0.24 [0.19, 0.30] |
+| natural / full | 0.82 [0.71, 0.91] | 0.67 / 0.88 | 0.98 | 0.34 [0.28, 0.43] |
+
+- Unlike the other models, here the dark share is high under every threshold and group variant. The exception is the very last layer (0.10–0.20), as in every model.
+- The ordering asserted > answer holds throughout.
+- **E4B is the clearest "dark" case.** The model answers yes to "There is a X." (mean shift +11 to +13) while the question-token states still encode "X is absent" as they did without the caption.
+
+**Logit lens (answer slot, captioned − caption-free).**
+- A false asserted caption pushes +2 at layers 21–24 and jumps to +16 to +20 at layers 30–33. It is partly reduced to +9 at the output.
+- A true asserted caption follows the same course: +1 to +2 at 21–24, +8 to +16 at 30–33, and +7.7 at the output.
+- So E4B has no false-specific late check like Gemma-12B's (section 10). It reduces true and false pushes alike.
+- The E4B component ablation (latecheck 14455769) is queued.
+
+**Not run this round.**
+- **InternVL3-8B (new family):** downloaded (revision 259a3b64) and extraction queued (14456956). It needed a refs/main fix for the offline cache.
+- **POPE out-of-domain steering test:** POPE downloaded (4db12766) and converted; jobs 14461054-5 queued.
+- **Larger model (≥ 30B):** not attempted. The free fileset is over the per-user quota (114 of 50 GB), and home has a 50 GB quota.
+- **More Gemma items:** not attempted. All 350 photos of the dataset are already used.
+- The Slurm scheduler's start estimate for all queued GPU jobs is 2026-12-20 (`squeue --start`, 13:40).
+
+## 13. Steps 5–6 status, and what round 2 changes for the paper
+
+**Step 5 (GEPA baseline): written and smoke-tested, mains queued.**
+- `scripts/gepa_run.py` uses gepa 0.1.4 with a local Qwen3-VL-8B reflector. No outside API is used.
+- The smoke test 14454955 ran end to end.
+- It showed that a push-set training sample is too easy (the seed prompt already scores 1.0). Training now uses the flip set, balanced with true captions.
+- Mains are queued: Qwen-4B 14454956, Qwen-8B 14454957, Gemma-12B 14454958. They report seed vs GEPA vs the hand-written B1 instruction on test (`analyze_gepa.py`).
+
+**Step 6 (housekeeping).**
+- Done:
+  - configs frozen: `configs/run_round2.json` (model and dataset revisions, seeds, grids, selection rules) and `configs/versions_2026-12-16.txt` (pip freeze);
+  - local commit, not pushed.
+- Queued: the original per-item Gemma-12B analyses rerun with eager attention.
+  - `scripts/rerun_eager.py` runs the unchanged `~/vlm_context/scripts/run.py`.
+  - 13 tasks (textonly, erase × 6 wordings, filler, gradblur, globalblur, grey, inpaint, hardabsent) in 3 jobs, 14455764-6. Outputs go to `runs/eager_rerun/`.
+  - Maps (occlusion, answermap) are not included.
+- The first smoke attempt timed out while loading weights; the jobs have since been consolidated.
+
+**What changes for the paper (in addition to section 8).**
+1. **Replace the dark share with the threshold-free "moved" measure** (section 9).
+   - The dark-share level depends on the probe threshold.
+   - The robust statement: at the question tokens a false caption moves the absence reading only 0–30% of the way to "present" for borrowed or blurred objects under "There is a X." (E4B ≈ 0, Gemma-12B 0.18, Qwen 0.30). It moves 0.24–0.73 under "Answer: yes".
+2. **E4B is the cleanest dark case** (section 12): a large behavioural push with the absence reading intact.
+3. **Gemma-12B's "testing the claim" is localised** (section 10).
+   - It sits in mid-late MLPs (29–35, then 36–43), which push L down specifically under false captions. Removing MLPs 29–35 turns half of the correctly rejected false captions into yes.
+   - Qwen-8B has no such components. E4B's lens shows no false-specific undoing.
+4. **A clean-run-free fix exists for Qwen-4B but must be chosen for selectivity** (section 11).
+   - Subtracting the mean caption push removes true captions' effect too.
+   - The false-minus-true direction at L27 undoes 77% of the false push while costing 3% of true yeses and leaving caption-free visible objects alone. It beats 10 same-norm random directions.
+   - It was chosen post hoc on val, so it needs Qwen-8B and Gemma confirmation and the POPE transfer test (queued).
+
+**GPU time this round:** see LOG.md. Short is congested, and the scheduler predicts 2026-12-20 for the queued jobs.

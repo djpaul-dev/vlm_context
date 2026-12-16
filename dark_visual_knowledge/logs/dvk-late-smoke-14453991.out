@@ -1,0 +1,4 @@
+model=google/gemma-4-12B-it restart=0 args: scripts/latecheck.py --name smoke --limit-per-kind 1 --layer-step 8
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[gemma-4-12b-it] units=5 todo=5 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/gemma-4-12b-it/latecheck/smoke/late.jsonl

@@ -1,0 +1,61 @@
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]Loading weights: 100%|██████████| 713/713 [00:00<00:00, 8805.70it/s]
+Traceback (most recent call last):
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/pope_steer.py", line 112, in <module>
+    main()
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/pope_steer.py", line 99, in main
+    o = R.forward_capture(inb, posb, [], layer_ids=[], patch=patch)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/src/dvk/common.py", line 165, in forward_capture
+    out = self.model.model(**inputs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1229, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 810, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1846, in inner
+    hook_result = hook(self, args, result)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/src/dvk/common.py", line 148, in hook
+    patch(li, t)
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/pope_steer.py", line 97, in patch
+    t[r, posb[r]["suffix"], :] -= (a * vecs[d][li]).to(t.dtype)
+                                       ~~~~^^^
+KeyError: 'randc1'

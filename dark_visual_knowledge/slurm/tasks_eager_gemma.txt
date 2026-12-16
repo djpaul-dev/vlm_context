@@ -1,0 +1,13 @@
+--exp textonly --wording exist,visible_def,visible_indef,see,contain,tag --out runs/eager_rerun/gemma-4-12b-it
+--exp erase --wording exist --out runs/eager_rerun/gemma-4-12b-it
+--exp erase --wording visible_def --out runs/eager_rerun/gemma-4-12b-it
+--exp erase --wording visible_indef --out runs/eager_rerun/gemma-4-12b-it
+--exp erase --wording see --out runs/eager_rerun/gemma-4-12b-it
+--exp erase --wording contain --out runs/eager_rerun/gemma-4-12b-it
+--exp erase --wording tag --out runs/eager_rerun/gemma-4-12b-it
+--exp erase --conds none,filler25,filler50,filler100,filler200,fillernv --name erase_filler --out runs/eager_rerun/gemma-4-12b-it
+--exp gradblur --out runs/eager_rerun/gemma-4-12b-it
+--exp globalblur --out runs/eager_rerun/gemma-4-12b-it
+--exp grey --out runs/eager_rerun/gemma-4-12b-it
+--exp inpaint --out runs/eager_rerun/gemma-4-12b-it
+--exp hardabsent --out runs/eager_rerun/gemma-4-12b-it

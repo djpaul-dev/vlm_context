@@ -1,0 +1,55 @@
+model=Qwen/Qwen3-VL-4B-Instruct restart=0 args: scripts/dev/darklost_robust.py
+[qwen3-vl-4b-instruct]
+     variant  group  layer                      pair   n  dark  lost  undecodable  dark_share    lo    hi  auc_val
+    headline      x     19 constructed/orig/asserted 496   364   114           18       0.762 0.723 0.800    0.917
+    headline      x     19        erased/blur/answer 462   125   279           58       0.309 0.265 0.355    0.917
+    headline      x     19      erased/blur/asserted 484   192   228           64       0.457 0.404 0.507    0.917
+    headline      x     19   natural_named/orig/full 114    57    52            5       0.523 0.426 0.617    0.917
+group=suffix suffix     20 constructed/orig/asserted 496   353    97           46       0.784 0.745 0.821    0.935
+group=suffix suffix     20        erased/blur/answer 462   118   250           94       0.321 0.272 0.369    0.935
+group=suffix suffix     20      erased/blur/asserted 484   175   205          104       0.461 0.406 0.511    0.935
+group=suffix suffix     20   natural_named/orig/full 114    89    17            8       0.840 0.766 0.906    0.935
+  group=last   last     21 constructed/orig/asserted 496   383   100           13       0.793 0.758 0.830    0.948
+  group=last   last     21        erased/blur/answer 462   368    69           25       0.842 0.806 0.877    0.948
+  group=last   last     21      erased/blur/asserted 484   379    78           27       0.829 0.795 0.863    0.948
+  group=last   last     21   natural_named/orig/full 114    97    10            7       0.907 0.849 0.955    0.948
+  layer=l*-4      x     15 constructed/orig/asserted 496   441    44           11       0.909 0.883 0.935    0.899
+  layer=l*-4      x     15        erased/blur/answer 462   124   282           56       0.305 0.263 0.351    0.899
+  layer=l*-4      x     15      erased/blur/asserted 484   240   180           64       0.571 0.523 0.622    0.899
+  layer=l*-4      x     15   natural_named/orig/full 114    63    48            3       0.568 0.483 0.660    0.899
+  layer=l*-2      x     17 constructed/orig/asserted 496   383    80           33       0.827 0.796 0.859    0.903
+  layer=l*-2      x     17        erased/blur/answer 462    83   273          106       0.233 0.192 0.276    0.903
+  layer=l*-2      x     17      erased/blur/asserted 484   156   215          113       0.420 0.368 0.472    0.903
+  layer=l*-2      x     17   natural_named/orig/full 114    36    74            4       0.327 0.245 0.417    0.903
+  layer=l*+2      x     21 constructed/orig/asserted 496   314   158           24       0.665 0.619 0.710    0.915
+  layer=l*+2      x     21        erased/blur/answer 462    99   295           68       0.251 0.208 0.297    0.915
+  layer=l*+2      x     21      erased/blur/asserted 484   157   252           75       0.384 0.334 0.433    0.915
+  layer=l*+2      x     21   natural_named/orig/full 114    68    39            7       0.636 0.538 0.728    0.915
+  layer=l*+4      x     23 constructed/orig/asserted 496   382    77           37       0.832 0.798 0.867    0.901
+  layer=l*+4      x     23        erased/blur/answer 462   115   246          101       0.319 0.273 0.370    0.901
+  layer=l*+4      x     23      erased/blur/asserted 484   196   181          107       0.520 0.468 0.571    0.901
+  layer=l*+4      x     23   natural_named/orig/full 114    42    65            7       0.393 0.302 0.490    0.901
+  layer=last      x     35 constructed/orig/asserted 496    32   390           74       0.076 0.052 0.100    0.859
+  layer=last      x     35        erased/blur/answer 462    11   343          108       0.031 0.015 0.049    0.859
+  layer=last      x     35      erased/blur/asserted 484     7   364          113       0.019 0.008 0.033    0.859
+  layer=last      x     35   natural_named/orig/full 114    14    68           32       0.171 0.096 0.256    0.859
+       tau-2      x     19 constructed/orig/asserted 496   166   199          131       0.455 0.401 0.507    0.917
+       tau-2      x     19        erased/blur/answer 462    25   182          255       0.121 0.078 0.166    0.917
+       tau-2      x     19      erased/blur/asserted 484    45   169          270       0.210 0.157 0.269    0.917
+       tau-2      x     19   natural_named/orig/full 114    20    62           32       0.244 0.159 0.338    0.917
+       tau-1      x     19 constructed/orig/asserted 496   271   161           64       0.627 0.581 0.672    0.917
+       tau-1      x     19        erased/blur/answer 462    66   246          150       0.212 0.166 0.260    0.917
+       tau-1      x     19      erased/blur/asserted 484   116   210          158       0.356 0.300 0.410    0.917
+       tau-1      x     19   natural_named/orig/full 114    33    66           15       0.333 0.245 0.429    0.917
+       tau+1      x     19 constructed/orig/asserted 496   446    46            4       0.907 0.882 0.929    0.917
+       tau+1      x     19        erased/blur/answer 462   186   263           13       0.414 0.369 0.460    0.917
+       tau+1      x     19      erased/blur/asserted 484   300   168           16       0.641 0.594 0.683    0.917
+       tau+1      x     19   natural_named/orig/full 114    79    35            0       0.693 0.600 0.778    0.917
+       tau+2      x     19 constructed/orig/asserted 496   470    25            1       0.949 0.930 0.967    0.917
+       tau+2      x     19        erased/blur/answer 462   281   178            3       0.612 0.563 0.659    0.917
+       tau+2      x     19      erased/blur/asserted 484   394    87            3       0.819 0.785 0.853    0.917
+       tau+2      x     19   natural_named/orig/full 114    97    17            0       0.851 0.780 0.913    0.917
+    bluronly      x     35 constructed/orig/asserted 496    37   158          301       0.190 0.132 0.247    0.963
+    bluronly      x     35        erased/blur/answer 462   176   272           14       0.393 0.351 0.437    0.963
+    bluronly      x     35      erased/blur/asserted 484   194   273           17       0.415 0.369 0.461    0.963
+    bluronly      x     35   natural_named/orig/full 114    10    32           72       0.238 0.119 0.368    0.963

@@ -1,0 +1,4 @@
+model=Qwen/Qwen3-VL-8B-Instruct restart=0 args: scripts/pope_steer.py --name adv --configs push:18:2,conf:15:16,rand1:18:2,randc1:15:16
+name, memory.total [MiB]
+NVIDIA RTX A6000, 49140 MiB
+[qwen3-vl-8b-instruct] items=600 done=0 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/qwen3-vl-8b-instruct/pope/adv/pope.jsonl

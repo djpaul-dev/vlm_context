@@ -1,0 +1,27 @@
+model=Qwen/Qwen3-VL-4B-Instruct restart=0 args: scripts/steer.py --name val2 --split val --configs conf:12:4,conf:12:8,conf:12:16,conf:15:4,conf:15:8,conf:15:16,conf:18:4,conf:18:8,conf:18:16,conf:21:4,conf:21:8,conf:21:16,conf:24:4,conf:24:8,conf:24:16,conf:27:4,conf:27:8,conf:27:16
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[qwen3-vl-4b-instruct] units=403 todo=403 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/qwen3-vl-4b-instruct/steer/val2/steer.jsonl
+{'model': 'Qwen/Qwen3-VL-4B-Instruct', 'attn': 'sdpa', 'n_layers': 36, 'configs': ['base', 'conf:12:4', 'conf:12:8', 'conf:12:16', 'conf:15:4', 'conf:15:8', 'conf:15:16', 'conf:18:4', 'conf:18:8', 'conf:18:16', 'conf:21:4', 'conf:21:8', 'conf:21:16', 'conf:24:4', 'conf:24:8', 'conf:24:16', 'conf:27:4', 'conf:27:8', 'conf:27:16'], 'split': 'val', 'side': False, 'torch': '2.11.0+cu128', 'transformers': '5.26.0'}
+  1/403 0.041 u/s eta 164.4 min
+  21/403 0.363 u/s eta 17.6 min
+  41/403 0.471 u/s eta 12.8 min
+  61/403 0.541 u/s eta 10.5 min
+  81/403 0.570 u/s eta 9.4 min
+  101/403 0.606 u/s eta 8.3 min
+  121/403 0.627 u/s eta 7.5 min
+  141/403 0.631 u/s eta 6.9 min
+  161/403 0.632 u/s eta 6.4 min
+  181/403 0.618 u/s eta 6.0 min
+  201/403 0.625 u/s eta 5.4 min
+  221/403 0.635 u/s eta 4.8 min
+  241/403 0.634 u/s eta 4.3 min
+  261/403 0.621 u/s eta 3.8 min
+  281/403 0.630 u/s eta 3.2 min
+  301/403 0.637 u/s eta 2.7 min
+  321/403 0.646 u/s eta 2.1 min
+  341/403 0.655 u/s eta 1.6 min
+  361/403 0.658 u/s eta 1.1 min
+  381/403 0.662 u/s eta 0.6 min
+  401/403 0.671 u/s eta 0.0 min
+done 601.6141986846924

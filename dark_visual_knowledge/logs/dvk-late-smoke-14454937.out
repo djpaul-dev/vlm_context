@@ -1,0 +1,7 @@
+model=google/gemma-4-12B-it restart=0 args: scripts/latecheck.py --name smoke --limit-per-kind 1 --layer-step 8
+name, memory.total [MiB]
+NVIDIA RTX A6000, 49140 MiB
+[gemma-4-12b-it] units=5 todo=5 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/gemma-4-12b-it/latecheck/smoke/late.jsonl
+{'model': 'google/gemma-4-12B-it', 'attn': 'eager', 'n_layers': 48, 'split': 'val', 'configs': ['base', 'attn:24', 'attn:32', 'attn:40', 'mlp:24', 'mlp:32', 'mlp:40'], 'attn_module': 'Gemma4UnifiedRMSNorm', 'mlp_module': 'Gemma4UnifiedRMSNorm', 'torch': '2.11.0+cu128', 'transformers': '5.26.0'}
+  1/5 0.305 u/s eta 0.2 min
+done 6.191883087158203

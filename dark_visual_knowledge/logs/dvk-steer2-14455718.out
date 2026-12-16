@@ -1,0 +1,27 @@
+model=Qwen/Qwen3-VL-8B-Instruct restart=0 args: scripts/steer.py --name val2 --split val --configs conf:12:4,conf:12:8,conf:12:16,conf:15:4,conf:15:8,conf:15:16,conf:18:4,conf:18:8,conf:18:16,conf:21:4,conf:21:8,conf:21:16,conf:24:4,conf:24:8,conf:24:16,conf:27:4,conf:27:8,conf:27:16
+name, memory.total [MiB]
+NVIDIA L40, 46068 MiB
+[qwen3-vl-8b-instruct] units=403 todo=403 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/qwen3-vl-8b-instruct/steer/val2/steer.jsonl
+{'model': 'Qwen/Qwen3-VL-8B-Instruct', 'attn': 'sdpa', 'n_layers': 36, 'configs': ['base', 'conf:12:4', 'conf:12:8', 'conf:12:16', 'conf:15:4', 'conf:15:8', 'conf:15:16', 'conf:18:4', 'conf:18:8', 'conf:18:16', 'conf:21:4', 'conf:21:8', 'conf:21:16', 'conf:24:4', 'conf:24:8', 'conf:24:16', 'conf:27:4', 'conf:27:8', 'conf:27:16'], 'split': 'val', 'side': False, 'torch': '2.11.0+cu128', 'transformers': '5.26.0'}
+  1/403 0.231 u/s eta 29.0 min
+  21/403 0.247 u/s eta 25.7 min
+  41/403 0.245 u/s eta 24.6 min
+  61/403 0.245 u/s eta 23.2 min
+  81/403 0.245 u/s eta 21.9 min
+  101/403 0.251 u/s eta 20.1 min
+  121/403 0.252 u/s eta 18.7 min
+  141/403 0.254 u/s eta 17.2 min
+  161/403 0.251 u/s eta 16.1 min
+  181/403 0.250 u/s eta 14.8 min
+  201/403 0.250 u/s eta 13.5 min
+  221/403 0.250 u/s eta 12.1 min
+  241/403 0.249 u/s eta 10.9 min
+  261/403 0.248 u/s eta 9.5 min
+  281/403 0.248 u/s eta 8.2 min
+  301/403 0.248 u/s eta 6.9 min
+  321/403 0.248 u/s eta 5.5 min
+  341/403 0.247 u/s eta 4.2 min
+  361/403 0.247 u/s eta 2.8 min
+  381/403 0.247 u/s eta 1.5 min
+  401/403 0.246 u/s eta 0.1 min
+done 1637.2145895957947

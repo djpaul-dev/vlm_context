@@ -1,0 +1,27 @@
+model=google/gemma-4-12B-it restart=0 args: scripts/steer.py --name val2 --split val --configs conf:18:4,conf:18:8,conf:18:16,conf:21:4,conf:21:8,conf:21:16,conf:24:4,conf:24:8,conf:24:16,conf:27:4,conf:27:8,conf:27:16,conf:30:4,conf:30:8,conf:30:16,conf:33:4,conf:33:8,conf:33:16,conf:36:4,conf:36:8,conf:36:16,conf:39:4,conf:39:8,conf:39:16
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[gemma-4-12b-it] units=403 todo=403 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/gemma-4-12b-it/steer/val2/steer.jsonl
+{'model': 'google/gemma-4-12B-it', 'attn': 'eager', 'n_layers': 48, 'configs': ['base', 'conf:18:4', 'conf:18:8', 'conf:18:16', 'conf:21:4', 'conf:21:8', 'conf:21:16', 'conf:24:4', 'conf:24:8', 'conf:24:16', 'conf:27:4', 'conf:27:8', 'conf:27:16', 'conf:30:4', 'conf:30:8', 'conf:30:16', 'conf:33:4', 'conf:33:8', 'conf:33:16', 'conf:36:4', 'conf:36:8', 'conf:36:16', 'conf:39:4', 'conf:39:8', 'conf:39:16'], 'split': 'val', 'side': False, 'torch': '2.11.0+cu128', 'transformers': '5.26.0'}
+  1/403 0.072 u/s eta 92.9 min
+  21/403 0.460 u/s eta 13.8 min
+  41/403 0.559 u/s eta 10.8 min
+  61/403 0.590 u/s eta 9.7 min
+  81/403 0.586 u/s eta 9.2 min
+  101/403 0.629 u/s eta 8.0 min
+  121/403 0.662 u/s eta 7.1 min
+  141/403 0.690 u/s eta 6.3 min
+  161/403 0.692 u/s eta 5.8 min
+  181/403 0.693 u/s eta 5.3 min
+  201/403 0.690 u/s eta 4.9 min
+  221/403 0.664 u/s eta 4.6 min
+  241/403 0.672 u/s eta 4.0 min
+  261/403 0.682 u/s eta 3.5 min
+  281/403 0.694 u/s eta 2.9 min
+  301/403 0.701 u/s eta 2.4 min
+  321/403 0.706 u/s eta 1.9 min
+  341/403 0.709 u/s eta 1.5 min
+  361/403 0.713 u/s eta 1.0 min
+  381/403 0.713 u/s eta 0.5 min
+  401/403 0.720 u/s eta 0.0 min
+done 564.9688386917114

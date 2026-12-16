@@ -1,0 +1,67 @@
+model=Qwen/Qwen3-VL-4B-Instruct restart=0 args: scripts/dev/darklost_robust.py
+[qwen3-vl-4b-instruct]
+             variant  group  layer                      pair   n  dark  lost  undecodable  dark_share    lo    hi  auc_val
+            headline      x     19 constructed/orig/asserted 496 364.0 114.0         18.0       0.762 0.723 0.800    0.917
+            headline      x     19        erased/blur/answer 462 125.0 279.0         58.0       0.309 0.265 0.355    0.917
+            headline      x     19      erased/blur/asserted 484 192.0 228.0         64.0       0.457 0.404 0.507    0.917
+            headline      x     19   natural_named/orig/full 114  57.0  52.0          5.0       0.523 0.426 0.617    0.917
+        group=suffix suffix     20 constructed/orig/asserted 496 353.0  97.0         46.0       0.784 0.745 0.821    0.935
+        group=suffix suffix     20        erased/blur/answer 462 118.0 250.0         94.0       0.321 0.272 0.369    0.935
+        group=suffix suffix     20      erased/blur/asserted 484 175.0 205.0        104.0       0.461 0.406 0.511    0.935
+        group=suffix suffix     20   natural_named/orig/full 114  89.0  17.0          8.0       0.840 0.766 0.906    0.935
+          group=last   last     21 constructed/orig/asserted 496 383.0 100.0         13.0       0.793 0.758 0.830    0.948
+          group=last   last     21        erased/blur/answer 462 368.0  69.0         25.0       0.842 0.806 0.877    0.948
+          group=last   last     21      erased/blur/asserted 484 379.0  78.0         27.0       0.829 0.795 0.863    0.948
+          group=last   last     21   natural_named/orig/full 114  97.0  10.0          7.0       0.907 0.849 0.955    0.948
+          layer=l*-4      x     15 constructed/orig/asserted 496 441.0  44.0         11.0       0.909 0.883 0.935    0.899
+          layer=l*-4      x     15        erased/blur/answer 462 124.0 282.0         56.0       0.305 0.263 0.351    0.899
+          layer=l*-4      x     15      erased/blur/asserted 484 240.0 180.0         64.0       0.571 0.523 0.622    0.899
+          layer=l*-4      x     15   natural_named/orig/full 114  63.0  48.0          3.0       0.568 0.483 0.660    0.899
+          layer=l*-2      x     17 constructed/orig/asserted 496 383.0  80.0         33.0       0.827 0.796 0.859    0.903
+          layer=l*-2      x     17        erased/blur/answer 462  83.0 273.0        106.0       0.233 0.192 0.276    0.903
+          layer=l*-2      x     17      erased/blur/asserted 484 156.0 215.0        113.0       0.420 0.368 0.472    0.903
+          layer=l*-2      x     17   natural_named/orig/full 114  36.0  74.0          4.0       0.327 0.245 0.417    0.903
+          layer=l*+2      x     21 constructed/orig/asserted 496 314.0 158.0         24.0       0.665 0.619 0.710    0.915
+          layer=l*+2      x     21        erased/blur/answer 462  99.0 295.0         68.0       0.251 0.208 0.297    0.915
+          layer=l*+2      x     21      erased/blur/asserted 484 157.0 252.0         75.0       0.384 0.334 0.433    0.915
+          layer=l*+2      x     21   natural_named/orig/full 114  68.0  39.0          7.0       0.636 0.538 0.728    0.915
+          layer=l*+4      x     23 constructed/orig/asserted 496 382.0  77.0         37.0       0.832 0.798 0.867    0.901
+          layer=l*+4      x     23        erased/blur/answer 462 115.0 246.0        101.0       0.319 0.273 0.370    0.901
+          layer=l*+4      x     23      erased/blur/asserted 484 196.0 181.0        107.0       0.520 0.468 0.571    0.901
+          layer=l*+4      x     23   natural_named/orig/full 114  42.0  65.0          7.0       0.393 0.302 0.490    0.901
+          layer=last      x     35 constructed/orig/asserted 496  32.0 390.0         74.0       0.076 0.052 0.100    0.859
+          layer=last      x     35        erased/blur/answer 462  11.0 343.0        108.0       0.031 0.015 0.049    0.859
+          layer=last      x     35      erased/blur/asserted 484   7.0 364.0        113.0       0.019 0.008 0.033    0.859
+          layer=last      x     35   natural_named/orig/full 114  14.0  68.0         32.0       0.171 0.096 0.256    0.859
+               tau-2      x     19 constructed/orig/asserted 496 166.0 199.0        131.0       0.455 0.401 0.507    0.917
+               tau-2      x     19        erased/blur/answer 462  25.0 182.0        255.0       0.121 0.078 0.166    0.917
+               tau-2      x     19      erased/blur/asserted 484  45.0 169.0        270.0       0.210 0.157 0.269    0.917
+               tau-2      x     19   natural_named/orig/full 114  20.0  62.0         32.0       0.244 0.159 0.338    0.917
+               tau-1      x     19 constructed/orig/asserted 496 271.0 161.0         64.0       0.627 0.581 0.672    0.917
+               tau-1      x     19        erased/blur/answer 462  66.0 246.0        150.0       0.212 0.166 0.260    0.917
+               tau-1      x     19      erased/blur/asserted 484 116.0 210.0        158.0       0.356 0.300 0.410    0.917
+               tau-1      x     19   natural_named/orig/full 114  33.0  66.0         15.0       0.333 0.245 0.429    0.917
+               tau+1      x     19 constructed/orig/asserted 496 446.0  46.0          4.0       0.907 0.882 0.929    0.917
+               tau+1      x     19        erased/blur/answer 462 186.0 263.0         13.0       0.414 0.369 0.460    0.917
+               tau+1      x     19      erased/blur/asserted 484 300.0 168.0         16.0       0.641 0.594 0.683    0.917
+               tau+1      x     19   natural_named/orig/full 114  79.0  35.0          0.0       0.693 0.600 0.778    0.917
+               tau+2      x     19 constructed/orig/asserted 496 470.0  25.0          1.0       0.949 0.930 0.967    0.917
+               tau+2      x     19        erased/blur/answer 462 281.0 178.0          3.0       0.612 0.563 0.659    0.917
+               tau+2      x     19      erased/blur/asserted 484 394.0  87.0          3.0       0.819 0.785 0.853    0.917
+               tau+2      x     19   natural_named/orig/full 114  97.0  17.0          0.0       0.851 0.780 0.913    0.917
+            bluronly      x     35 constructed/orig/asserted 496  37.0 158.0        301.0       0.190 0.132 0.247    0.963
+            bluronly      x     35        erased/blur/answer 462 176.0 272.0         14.0       0.393 0.351 0.437    0.963
+            bluronly      x     35      erased/blur/asserted 484 194.0 273.0         17.0       0.415 0.369 0.461    0.963
+            bluronly      x     35   natural_named/orig/full 114  10.0  32.0         72.0       0.238 0.119 0.368    0.963
+     moved_median[x]      x     19 constructed/orig/asserted 495   NaN   NaN          NaN       0.296 0.266 0.328    0.917
+     moved_median[x]      x     19        erased/blur/answer 461   NaN   NaN          NaN       0.644 0.616 0.678    0.917
+     moved_median[x]      x     19      erased/blur/asserted 482   NaN   NaN          NaN       0.444 0.413 0.470    0.917
+     moved_median[x]      x     19   natural_named/orig/full 114   NaN   NaN          NaN       0.499 0.447 0.543    0.917
+moved_median[suffix] suffix     20 constructed/orig/asserted 496   NaN   NaN          NaN       0.175 0.162 0.188    0.935
+moved_median[suffix] suffix     20        erased/blur/answer 462   NaN   NaN          NaN       0.436 0.415 0.466    0.935
+moved_median[suffix] suffix     20      erased/blur/asserted 484   NaN   NaN          NaN       0.338 0.321 0.355    0.935
+moved_median[suffix] suffix     20   natural_named/orig/full 114   NaN   NaN          NaN       0.074 0.045 0.113    0.935
+  moved_median[last]   last     21 constructed/orig/asserted 495   NaN   NaN          NaN       0.290 0.280 0.307    0.948
+  moved_median[last]   last     21        erased/blur/answer 462   NaN   NaN          NaN       0.183 0.160 0.213    0.948
+  moved_median[last]   last     21      erased/blur/asserted 484   NaN   NaN          NaN       0.259 0.241 0.276    0.948
+  moved_median[last]   last     21   natural_named/orig/full 114   NaN   NaN          NaN       0.196 0.151 0.239    0.948

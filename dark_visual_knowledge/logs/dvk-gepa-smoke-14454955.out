@@ -1,0 +1,40 @@
+model=Qwen/Qwen3-VL-4B-Instruct restart=0 args: scripts/gepa_run.py --name smoke --n-train 6 --n-val 4 --max-metric-calls 40 --minibatch 3
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+[qwen3-vl-4b-instruct] train=12 val=8
+Iteration 0: Base program full valset score: 1.0 over 8 / 8 examples
+Iteration 1: Selected program 0 score: 1.0
+Iteration 1: All subsample scores perfect for parent 0. Skipping.
+Iteration 1: Reflective mutation did not propose a new candidate
+Iteration 2: Selected program 0 score: 1.0
+Iteration 2: All subsample scores perfect for parent 0. Skipping.
+Iteration 2: Reflective mutation did not propose a new candidate
+Iteration 3: Selected program 0 score: 1.0
+Iteration 3: All subsample scores perfect for parent 0. Skipping.
+Iteration 3: Reflective mutation did not propose a new candidate
+Iteration 4: Selected program 0 score: 1.0
+Iteration 4: All subsample scores perfect for parent 0. Skipping.
+Iteration 4: Reflective mutation did not propose a new candidate
+Iteration 5: Selected program 0 score: 1.0
+Iteration 5: All subsample scores perfect for parent 0. Skipping.
+Iteration 5: Reflective mutation did not propose a new candidate
+Iteration 6: Selected program 0 score: 1.0
+Iteration 6: All subsample scores perfect for parent 0. Skipping.
+Iteration 6: Reflective mutation did not propose a new candidate
+Iteration 7: Selected program 0 score: 1.0
+Iteration 7: All subsample scores perfect for parent 0. Skipping.
+Iteration 7: Reflective mutation did not propose a new candidate
+Iteration 8: Selected program 0 score: 1.0
+Iteration 8: All subsample scores perfect for parent 0. Skipping.
+Iteration 8: Reflective mutation did not propose a new candidate
+Iteration 9: Selected program 0 score: 1.0
+Iteration 9: All subsample scores perfect for parent 0. Skipping.
+Iteration 9: Reflective mutation did not propose a new candidate
+Iteration 10: Selected program 0 score: 1.0
+Iteration 10: All subsample scores perfect for parent 0. Skipping.
+Iteration 10: Reflective mutation did not propose a new candidate
+Iteration 11: Selected program 0 score: 1.0
+Iteration 11: All subsample scores perfect for parent 0. Skipping.
+Iteration 11: Reflective mutation did not propose a new candidate
+BEST "Answer with yes or no." val 1.0
+done 26.794770085811614 min

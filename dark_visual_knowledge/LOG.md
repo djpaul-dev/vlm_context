@@ -147,3 +147,69 @@ Chronological log of runs, estimates, failures and decisions (newest at the bott
 - Figures re-rendered, including fig_patch. RESULTS sections 5, 6 and 8 written.
 - GPU total for this brief: 5.82 GPU-h over 47 dvk-* GPU jobs (sacct, elapsed × 1 GPU, from 2026-12-12).
 - Not done: GEPA (deferred per brief); hand-check sheet awaits human labels (handcheck/); nothing committed or pushed.
+
+## 2026-12-14 10:35 — hand-check labelling UI
+- handcheck/ui/: build.py (blind sheet → rows.json and resized images), pack.py (images → 8 JSON packs), site/index.html.
+  Only the BLIND sheet is used; no current labels reach the UI.
+- Published as a private claude.ai artifact "Hand-check labeller" (slug dcbf5388-6c2c-4ed5-a5bb-7de3cd3cb80e).
+  Labels are saved in its db, collection "labels", doc ids h1_<row> / h2_<row>, plus a TSV export.
+  I reviewed all 289 images (contact sheets in handcheck/ui/review/) before publishing.
+
+## 2026-12-16 ~02:45 — six-step plan, overnight (hand-check labelling paused by the user)
+- Step 1 (steering without a clean run): scripts/steer_dirs.py (train-photo caption-push directions per layer, CPU),
+  scripts/steer.py (subtract alpha*d at suffix positions, GPU), scripts/analyze_steer.py.
+- Step 2 (Gemma late check): scripts/latecheck.py (zero-ablate attn/MLP block output, then single heads, at suffix positions).
+- Step 3 (dark/lost robustness without hand labels): scripts/dev/darklost_robust.py (group, layer, threshold, blur-only probe).
+- src/dvk/store.py: load_acts(mmap=True) option, so only the needed tensors are read (first srun attempts took >25 min loading; cancelled my own jobs 14453872-4).
+- **Shared filesystem problems.**
+  - Python imports took 10+ min on compute nodes (GPFS wait, cxiWaitEventWait).
+  - The dvk-dirs jobs 14454049/50 computed the directions but FAILED at torch.save ("unexpected pos 64 vs 0").
+    Cause: my user quota on the free fileset is 50 GB and usage is 114 GB (mmlsquota -u: hf cache 66 GB, dvk_outputs 41 GB).
+    Writes larger than a few KB fail. Nothing was deleted.
+  - Fix: new outputs go to dark_visual_knowledge/runs/ (home; W_ROOT / DVK_OUT_W in dvk/common.py).
+    Existing outputs are still read from dvk_outputs. runs/ is in a new dark_visual_knowledge/.gitignore.
+  - Cancelled my own 14454051 and 14454222-30 (dependants), plus 14454308-10 (would fail at write). Resubmitted as 14454436-50.
+- Direction stats (Qwen-4B and 8B, from the failed-save log):
+  - The mean caption effect at the suffix for FALSE captions is nearly parallel to that for TRUE captions (cos 0.96–0.98 at mid/late layers).
+  - The conf direction (false − true) is stable across photo halves (cos ≈ 0.84–0.96).
+
+## 2026-12-16 ~05:00 — all six steps queued
+- Step 3 done (CPU, 14454739-41): RESULTS section 9. The dark-share level depends on the threshold; the threshold-free "moved" metric is added.
+- Latecheck smoke 14453991 TIMEOUT at 20 min, still loading Gemma weights (slow GPFS). Resubmitted as 14454937 (1 h).
+  - Mains chained after it: Gemma-12B 14454938-40, Qwen-8B 14454941-2, E4B 14454943-4 (val, 80 units per kind).
+- Raised the time limits of my pending steer (3.5 h) and E4B extract (4 h) jobs. The eager array 14454454 now depends afterany on its smoke test.
+- Step 4:
+  - E4B pipeline: DVK_OUT_OVERRIDE=runs → smoke 14454683, then extract 14454684-7.
+  - Downloads (14454679) into runs/hf_hub: lmms-lab/POPE 4db1276663df (parquet, 255 MB) and OpenGVLab/InternVL3-8B-hf (15.9 GB).
+  - The larger-model arm is not possible this round: the free fileset is over quota and home has 50 GB.
+  - scripts/pope_steer.py: POPE out-of-domain test with steering.
+- Step 5: gepa 0.1.4 installed with pip --target runs/pylib (14454885).
+  - scripts/gepa_run.py uses a local reflector (Qwen3-VL-8B, text only, T 0.7, seeded), so no data leaves the cluster.
+  - Smoke 14454955, then mains for Qwen-4B 14454956, Qwen-8B 14454957 and Gemma-12B 14454958.
+- Step 6: scripts/rerun_eager.py wraps the original run.py unchanged with eager attention. Smoke 14454453; array 14454454 (13 tasks, %4); outputs in runs/eager_rerun/.
+- ~07:30 GPU queue: short has ~2000 pending jobs and only one of mine runs at a time; each job also spends 10–20 min loading weights from GPFS.
+  To cut queue waits I consolidated my own jobs:
+  - E4B extract 4 shards + smoke and InternVL extract 4 shards + smoke → one job each (14455762, 14455763).
+  - Eager array 14454454 → 3 sequential jobs (14455764-6, slurm/eager_seq.sh).
+  - Latecheck shards 14454938-44 → one job per model (14455767-9).
+  - Lower-value jobs have Nice=50/100.
+- Steering val preview (Qwen-4B, 269/403 units): conf direction at alpha ≤ 2 barely moves L (its norm is ~1/5 of push).
+  Added val2 (conf alpha 4/8/16; 14455717-9). Pre-registered selection score: net = fix − broken. Added sel = dL_true − dL_false as a diagnostic.
+- ~08:45 Qwen-4B val selection (analyze_steer --name val,val2 --select; pre-registered net = fix − broken):
+  - push:21:2 — net 0.62, fix 0.71, broken 0.08;
+  - conf:15:16 — net 0.69, fix 0.94, broken 0.25.
+  - Post-hoc and labelled: conf:27:16 has the best selectivity (dL_false −4.3 vs dL_true −1.7, rescue 0.80, broken 0.03). It is added to the test configs.
+  - Test 14456334: 40 configs, including 10 seeded random directions per selected config (null distribution), with --side.
+  - POPE adversarial for Qwen-4B: 14456336.
+- Gemma val steering: push set 27 / flip set 14. No config is selective. Random directions of |push| norm are destructive (true yes → no).
+- GEPA smoke 14454955 OK (26 min). The seed prompt scored 1.0 on the tiny push-set sample, so gepa_run.py now trains on the FLIP set (balanced with true captions). The mains read the updated script.
+- ~10:00 Failures, all fixed and resubmitted:
+  - steer test 14456334/14456464/14456465 FAILED: --side merged dicts with tuple keys via dict(**). Fixed with {**a, **b}.
+  - InternVL extract 14455763 FAILED: offline cache had no refs/main (downloaded by commit hash). Added refs/main for InternVL and POPE.
+  - POPE 14456466 FAILED: no pyarrow in the env. pyarrow 26.0.1 installed to runs/pylib; POPE converted once to runs/pope/pope.jsonl + img/ (9000 rows, 3000 per category; scripts/dev/pope_convert.py). pope_steer.py reads those files.
+- Gemma latecheck layers (14455767, 37 min): single-block zero ablations, 80 units per kind (val). Group ablations submitted: 14456684.
+- ~13:00 Done:
+  - Qwen-4B steer test 14456958 (75 min). Analysis rewritten with a vectorised photo bootstrap (the pandas version was too slow; I cancelled my own 14457528). RESULTS section 11.
+  - Gemma latecheck groups 14456684 and Qwen-8B latecheck layers 14455768: RESULTS section 10.
+  - E4B CPU chain 14457124 (readout, darklost, layers, robust, dirs; 2 h 11 min).
+- Queued and waiting on the GPU queue: Qwen-8B/Gemma steer test, GEPA ×3, E4B steer val/val2, E4B latecheck, InternVL extract, POPE ×2, eager ×3.

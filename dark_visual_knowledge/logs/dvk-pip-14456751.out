@@ -1,0 +1,7 @@
+Collecting pyarrow
+  Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 2.4 MB/s  0:00:23
+Installing collected packages: pyarrow
+Successfully installed pyarrow-26.0.1
+9000 rows {'popular': 3000, 'random': 3000, 'adversarial': 3000}

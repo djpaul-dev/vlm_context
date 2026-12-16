@@ -1,0 +1,2 @@
+model=google/gemma-4-12B-it restart=0 args: scripts/steer_dirs.py
+{'false': 808, 'true': 808} units 3232

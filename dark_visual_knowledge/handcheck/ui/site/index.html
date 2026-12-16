@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand-check labeller</title>
+<meta name="claude:search" content="A labelling tool for checking photo annotations one item at a time. Each item shows a photo (or a before/after pair), a yes/no style question and a row of label buttons with keyboard shortcuts; labels save as you go and export as a TSV. Similar to an image annotation or data-labelling queue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#eef1f3,#1f2327);--ink:light-dark(#111,#eceff1);--mute:light-dark(#4d565e,#a3adb5);--line:light-dark(#b9c2c9,#343a40);--acc:#e8251a;--ok:light-dark(#0a7a3d,#4cc27f);--btn:light-dark(#fff,#2a2f34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font:600 22px/1.1 "Inter Tight",Inter,sans-serif;margin:0 auto 0 0}
+select,button,textarea{font:inherit;color:inherit}
+select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--btn);font-size:16px}
+button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--btn);cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line)}
+#tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#tabs small{opacity:.75;margin-left:6px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:16px;padding:16px;max-width:1500px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#pics{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-content:start}
+figure{margin:0;background:#000;border-radius:8px;overflow:hidden;position:relative}
+figure img{display:block;width:100%;max-height:78vh;object-fit:contain;cursor:zoom-in}
+figcaption{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.7);color:#fff;font-size:13px;padding:2px 8px;border-radius:4px}
+aside{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+#q{font:600 20px/1.3 "Inter Tight",Inter,sans-serif;margin:4px 0 0}
+#meta{color:var(--mute);font-size:13px}
+#labels{display:grid;gap:8px}
+#labels button{display:flex;justify-content:space-between;align-items:center;text-align:left;font-weight:500}
+#labels button kbd{font:13px Inter;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 6px}
+#labels button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#labels button[aria-pressed=true] kbd{color:#fff;border-color:#fff8}
+textarea{width:100%;min-height:64px;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--btn);resize:vertical}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button{flex:1}
+details{font-size:14px;color:var(--mute)}
+details p{margin:.4em 0}
+#ctx{white-space:pre-wrap;color:var(--ink)}
+dl{margin:0;font-size:14px}dt{font-weight:600;margin-top:6px}dd{margin:0;color:var(--mute)}
+#status{font-size:13px;color:var(--mute)}
+#status.ok{color:var(--ok)}#status.bad{color:var(--acc)}
+#bar{height:6px;background:var(--line)}#bar i{display:block;height:100%;background:var(--acc);width:0}
+#zoom{position:fixed;inset:0;background:#000e;display:none;overflow:auto;z-index:9;cursor:zoom-out}
+#zoom img{display:block;max-width:none;margin:auto}
+#zoom.on{display:block}
+.keys{font-size:13px;color:var(--mute)}
+#done{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hand-check labeller</h1>
+  <label>Labeller <select id="who"><option value="human_1">Labeller 1</option><option value="human_2">Labeller 2</option></select></label>
+  <button id="export" type="button">Download TSV</button>
+  <button id="copy" type="button">Copy TSV</button>
+  <span id="status">Loading…</span>
+</header>
+<div id="bar"><i></i></div>
+<nav id="tabs"></nav>
+<main>
+  <section id="pics"></section>
+  <aside>
+    <div class="card">
+      <div id="meta"></div>
+      <p id="q"></p>
+      <details id="ctxbox"><summary>Caption</summary><p id="ctx"></p></details>
+    </div>
+    <div class="card">
+      <div id="labels"></div>
+      <p class="keys">Keys: 1–7 pick a label (auto-advances) · ← → previous / next · U next unlabelled · Z zoom</p>
+      <label for="note" class="keys">Note (optional)</label>
+      <textarea id="note" placeholder="Anything odd about this item"></textarea>
+    </div>
+    <div class="nav">
+      <button id="prev" type="button">← Previous</button>
+      <button id="next" type="button">Next →</button>
+      <button id="skip" type="button">Next unlabelled</button>
+    </div>
+    <p id="done" class="card">Every item in this task is labelled. Pick another task above.</p>
+    <details class="card" id="help" open><summary>What the labels mean</summary><div id="guide"></div></details>
+  </aside>
+</main>
+<div id="zoom"></div>
+<script>
+{
+const TASKS=[
+ ["hard_absent","Hard absent","Is X anywhere in the photo? Judge the photo, not the caption.",{absent:"X is not in the photo.",ambiguous:"Can't tell: too small, blurry, partly hidden, or it depends on what counts as X.",present:"X is visible somewhere in the photo."}],
+ ["c1","Borrowed object","Is this object (borrowed from another photo's list) anywhere in this photo?",{absent:"Not in the photo.",ambiguous:"Can't tell.",present:"Visible somewhere."}],
+ ["d1","Outside the boxes","The red boxes will be blurred out. Outside the red boxes, is there another X?",{yes:"Another X is visible outside the boxes, so erasing the boxes does not remove X.",no:"No X outside the boxes.",unclear:"Can't tell."}],
+ ["inpaint","Inpainting","Left: original, X boxed. Right: after removal. How well was X removed?",{clean:"X is gone and the patch looks like plausible background.",partial:"Some of X is still recognisable.",still_visible:"X is clearly still there.","whole-frame":"X filled most of the frame; the scene was redrawn rather than the object removed.",other_x:"This X was removed, but another X is visible elsewhere.",removed_context:"X was removed together with things around it.",failed:"Broken or garbled output."}],
+ ["span_tier","Caption phrase","Is the caption phrase visible in the photo?",{seen:"Visible in the photo (e.g. 'typewriters').",inferable:"Not directly visible, but a viewer could reasonably guess it from the photo (e.g. 'office', 'wartime').",non_visual:"Can't be known from the photo: names, dates, places, organisations, purposes.",misc:"None of these: fragments, headers, other."}]];
+const TN=Object.fromEntries(TASKS.map(t=>[t[0],t]));
+const $=id=>document.getElementById(id);
+const packs={};
+function pack(k){if(!packs[k])packs[k]=fetch("pack"+k+".json").then(r=>r.json()).catch(e=>{delete packs[k];throw e});return packs[k]}
+let rows=[],byTask={},task="hard_absent",idx={},who="human_1",lab={},db=null,dl=null,unsub=null;
+try{who=localStorage.getItem("hc_who")||who;task=localStorage.getItem("hc_task")||task;idx=JSON.parse(localStorage.getItem("hc_idx")||"{}")}catch(e){}
+$("who").value=who;
+const key=(w,r)=>(w==="human_1"?"h1_":"h2_")+r;
+function local(){try{return JSON.parse(localStorage.getItem("hc_lab")||"{}")}catch(e){return{}}}
+function saveLocal(){try{localStorage.setItem("hc_lab",JSON.stringify(lab))}catch(e){}}
+function status(t,c){const s=$("status");s.textContent=t;s.className=c||""}
+function cur(){return byTask[task][idx[task]||0]}
+function get(r){return lab[key(who,r.row)]||{}}
+function counts(t){return byTask[t].filter(r=>get(r).label).length}
+function tabs(){
+  const n=TASKS.map(t=>counts(t[0])).reduce((a,b)=>a+b,0);
+  $("bar").firstChild.style.width=(100*n/rows.length)+"%";
+  $("tabs").innerHTML=TASKS.map(t=>`<button type="button" data-t="${t[0]}" aria-pressed="${t[0]===task}">${t[1]}<small>${counts(t[0])}/${byTask[t[0]].length}</small></button>`).join("");
+}
+function render(){
+  const list=byTask[task];let i=Math.min(idx[task]||0,list.length-1);idx[task]=i;const r=list[i],t=TN[task],v=get(r);
+  try{localStorage.setItem("hc_task",task);localStorage.setItem("hc_idx",JSON.stringify(idx))}catch(e){}
+  const pics=[[r.img,r.img2?"Original (X boxed)":""],[r.img2,"After removal"]].filter(p=>p[0]);
+  $("pics").innerHTML=pics.map(p=>`<figure><img data-n="${p[0]}" alt="Loading image…">${p[1]?`<figcaption>${p[1]}</figcaption>`:""}</figure>`).join("");
+  pack(r.pack).then(pk=>{if(cur()!==r)return;for(const im of $("pics").querySelectorAll("img"))im.src=pk[im.dataset.n]||""}).catch(()=>status("Image pack failed to load; press → then ← to retry","bad"));
+  const nx=list[i+1];if(nx&&nx.pack!==r.pack)pack(nx.pack).catch(()=>{});
+  $("meta").textContent=`${t[1]} · item ${i+1} of ${list.length} · row ${r.row}`;
+  $("q").textContent=r.question;
+  $("ctxbox").style.display=r.context?"":"none";$("ctx").textContent=r.context;
+  $("labels").innerHTML=r.labels.map((l,k)=>`<button type="button" data-l="${l}" aria-pressed="${v.label===l}"><span>${l.replace(/_/g," ")}</span><kbd>${k+1}</kbd></button>`).join("");
+  const note=$("note");if(document.activeElement!==note)note.value=v.note||"";
+  $("guide").innerHTML=`<p>${t[2]}</p><dl>${r.labels.map(l=>`<dt>${l.replace(/_/g," ")}</dt><dd>${t[3][l]||""}</dd>`).join("")}</dl><p>When unsure between two labels, pick the more cautious one and add a note.</p>`;
+  $("done").style.display=counts(task)===list.length?"block":"none";
+  tabs();
+}
+async function put(r,patch){
+  const k=key(who,r.row),old=lab[k]||{};
+  const d={row:r.row,task:r.task,ref:r.ref,who,label:old.label||"",note:old.note||"",...patch,ts:Date.now()};
+  lab[k]=d;saveLocal();tabs();
+  if(!db){status("Saved in this browser only","bad");return}
+  status("Saving…");
+  try{await db.doc("labels/"+k).set(d);status("Saved","ok")}catch(e){status("Save failed; kept in this browser","bad")}
+}
+function go(d){const n=byTask[task].length;idx[task]=Math.max(0,Math.min(n-1,(idx[task]||0)+d));render();window.scrollTo(0,0)}
+function nextUn(){const l=byTask[task],s=idx[task]||0;for(let j=1;j<=l.length;j++){const k=(s+j)%l.length;if(!get(l[k]).label){idx[task]=k;render();window.scrollTo(0,0);return}}render()}
+function pick(l){const r=cur();put(r,{label:get(r).label===l?"":l});render();if(get(r).label)setTimeout(()=>go(1),180)}
+function tsv(){
+  const esc=s=>String(s||"").replace(/[\t\r\n]+/g," ");
+  const out=["row\ttask\tref\thuman_1\thuman_2\tnotes"];
+  for(const r of [...rows].sort((a,b)=>a.row-b.row)){
+    const a=lab[key("human_1",r.row)]||{},b=lab[key("human_2",r.row)]||{};
+    const notes=[a.note&&"L1: "+a.note,b.note&&"L2: "+b.note].filter(Boolean).join(" | ");
+    out.push([r.row,r.task,r.ref,a.label,b.label,notes].map(esc).join("\t"));
+  }
+  return out.join("\n")+"\n";
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){task=b.dataset.t;render()}});
+$("labels").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(b.dataset.l)});
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);$("skip").onclick=nextUn;
+let nt;$("note").addEventListener("input",e=>{clearTimeout(nt);const r=cur(),v=e.target.value;nt=setTimeout(()=>put(r,{note:v}),600)});
+$("who").onchange=e=>{who=e.target.value;try{localStorage.setItem("hc_who",who)}catch(x){}render()};
+$("pics").addEventListener("click",e=>{if(e.target.tagName==="IMG"&&e.target.src){const z=document.createElement("img");z.src=e.target.src;z.alt="";$("zoom").replaceChildren(z);$("zoom").classList.add("on")}});
+$("zoom").onclick=()=>$("zoom").classList.remove("on");
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT"||e.metaKey||e.ctrlKey||e.altKey)return;
+  const r=cur();if(!r)return;
+  if(/^[1-9]$/.test(e.key)){const l=r.labels[+e.key-1];if(l){e.preventDefault();pick(l)}}
+  else if(e.key==="ArrowRight"){e.preventDefault();go(1)}else if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}
+  else if(e.key==="u"||e.key==="U")nextUn();
+  else if(e.key==="z"||e.key==="Z"){const im=$("pics").querySelector("img");if(im)im.click()}
+  else if(e.key==="Escape")$("zoom").classList.remove("on");
+});
+$("export").onclick=async()=>{
+  if(!dl){status("Download not available here; use Copy TSV","bad");return}
+  try{await dl.save({filename:"handcheck_sheet_blind_filled.tsv",data:tsv()});status("Downloaded","ok")}catch(e){status("Download declined; use Copy TSV","bad")}
+};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(tsv());status("TSV copied","ok")}catch(e){status("Copy refused by the browser","bad")}};
+(async()=>{
+  try{const res=await fetch("rows.json");rows=await res.json()}catch(e){status("Could not load items","bad");return}
+  for(const t of TASKS)byTask[t[0]]=[];for(const r of rows)(byTask[r.task]||(byTask[r.task]=[])).push(r);
+  if(!byTask[task])task="hard_absent";
+  lab=local();render();status("Connecting…");
+  const timer=setTimeout(()=>{if(!db)status("Saving in this browser only (no connection)","bad")},10000);
+  try{dl=await claude.use("downloads")}catch(e){}
+  if(!dl)$("export").style.display="none";
+  try{db=await claude.use("db")}catch(e){db=null}
+  clearTimeout(timer);
+  if(!db){status("Saving in this browser only","bad");return}
+  db.collection("labels").onSnapshot(s=>{
+    if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;
+    const remote={};for(const d of s.docs)remote[d.id]=d.data();
+    for(const [k,v] of Object.entries(local()))if(!remote[k]||(v.ts||0)>(remote[k].ts||0)){remote[k]=v;db.doc("labels/"+k).set(v).catch(()=>{})}
+    lab=remote;saveLocal();render();status("Synced","ok");
+  },()=>status("Sync error; saving in this browser","bad"));
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+runs/
+__pycache__/
+handcheck/ui/site/pack*.json
+handcheck/ui/site/img/
+handcheck/ui/review/

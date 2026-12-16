@@ -1,0 +1,13 @@
+model=google/gemma-4-12B-it restart=0 args: scripts/steer.py --name val --split val --shard 2 --nshards 3
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[gemma-4-12b-it] units=134 todo=134 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/gemma-4-12b-it/steer/val/steer.s2.jsonl
+{'model': 'google/gemma-4-12B-it', 'attn': 'eager', 'n_layers': 48, 'configs': ['base', 'push:3:1', 'push:3:2', 'push:6:1', 'push:6:2', 'push:9:1', 'push:9:2', 'push:12:1', 'push:12:2', 'push:15:1', 'push:15:2', 'push:18:1', 'push:18:2', 'push:21:1', 'push:21:2', 'push:24:1', 'push:24:2', 'push:27:1', 'push:27:2', 'push:30:1', 'push:30:2', 'push:33:1', 'push:33:2', 'push:36:1', 'push:36:2', 'push:39:1', 'push:39:2', 'push:42:1', 'push:42:2', 'push:45:1', 'push:45:2', 'conf:3:1', 'conf:3:2', 'conf:6:1', 'conf:6:2', 'conf:9:1', 'conf:9:2', 'conf:12:1', 'conf:12:2', 'conf:15:1', 'conf:15:2', 'conf:18:1', 'conf:18:2', 'conf:21:1', 'conf:21:2', 'conf:24:1', 'conf:24:2', 'conf:27:1', 'conf:27:2', 'conf:30:1', 'conf:30:2', 'conf:33:1', 'conf:33:2', 'conf:36:1', 'conf:36:2', 'conf:39:1', 'conf:39:2', 'conf:42:1', 'conf:42:2', 'conf:45:1', 'conf:45:2', 'rand:3:2', 'rand:6:2', 'rand:9:2', 'rand:12:2', 'rand:15:2', 'rand:18:2', 'rand:21:2', 'rand:24:2', 'rand:27:2', 'rand:30:2', 'rand:33:2', 'rand:36:2', 'rand:39:2', 'rand:42:2', 'rand:45:2'], 'split': 'val', 'side': False, 'torch': '2.11.0+cu128', 'transformers': '5.26.0'}
+  1/134 0.260 u/s eta 8.5 min
+  21/134 0.261 u/s eta 7.2 min
+  41/134 0.264 u/s eta 5.9 min
+  61/134 0.252 u/s eta 4.8 min
+  81/134 0.251 u/s eta 3.5 min
+  101/134 0.246 u/s eta 2.2 min
+  121/134 0.250 u/s eta 0.9 min
+done 530.4178984165192
