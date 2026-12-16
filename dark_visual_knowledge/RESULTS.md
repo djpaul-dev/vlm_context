@@ -951,3 +951,11 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
 - Removing either one turns about half of the correctly rejected false captions into yes (yes_made 0.47 and 0.51).
 - mlp:29 has the largest raw check (+13.7), but it is not specific (check_true +6.7).
 - So both Gemma sizes have components that act against a false caption: MLPs 29–43 in 12B, attention at 24 and 29 in E4B. Qwen-8B has none (section 10).
+
+### 14f. InternVL3-8B steering, VAL selection (test 14472068 and POPE 14472069 queued)
+- 64 configurations (val 14466160, 93 min). Val push set 43, flip set 28, true 153.
+- Pre-registered selections:
+  - push L15 α2: rescue 0.67, fix 0.68, broken 0.08;
+  - conf L15 α16: rescue 0.65, fix 0.79, broken 0.18, ΔL true −2.9 vs false −0.3. Not selective: it lowers true-caption L more.
+- Best same-norm random on val: rand L18 α2, fix 0.25.
+- Test numbers will follow once the jobs run.
