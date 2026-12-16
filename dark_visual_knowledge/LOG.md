@@ -222,7 +222,7 @@ Chronological log of runs, estimates, failures and decisions (newest at the bott
   - Done: InternVL extract 14456956 (42 min) and CPU chain 14463207; Gemma steer test 14456960 (15 min); E4B steer val 14457125; POPE 14461054/5 (4 min each).
   - Analyses: RESULTS 14a–c.
 - Queued: InternVL steer val 14466160 (64 configs). Running: Qwen-8B steer test 14456959, E4B val2 14457126.
-- ~20:30 Done:
+- ~17:50 Done:
   - Qwen-8B steer test 14456959 (78 min);
   - E4B steer test 14467065, POPE 14467066, latecheck 14455769;
   - InternVL steer val 14466160 (93 min).
