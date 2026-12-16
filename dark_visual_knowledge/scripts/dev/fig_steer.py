@@ -25,18 +25,22 @@ for ax, (s, lab) in zip(axs[0], have):
     R = T[T.dir.str.startswith("rand")]
     ax.scatter(R.broken, R.rescue, s=18, color="#b5b5b5", zorder=2, label="random, same norm (10 per config)")
     real = T[~T.dir.str.startswith("rand")]
-    i = 0
+    nconf = 0
     for (d, l), G in real.groupby(["dir", "layer"]):
         G = G.sort_values("alpha")
-        c = SERIES[i % len(SERIES)]
+        # colour follows the direction (push orange, first conf blue, second conf green), not plotting order
+        if d == "push":
+            c = SERIES[1]
+        else:
+            c = SERIES[0] if nconf == 0 else SERIES[2]
+            nconf += 1
         ax.plot(G.broken, G.rescue, color=c, lw=2, zorder=3)
         ax.scatter(G.broken, G.rescue, s=12 + 6 * G.alpha.rank().values ** 1.6, color=c, edgecolor="white", linewidth=1.5, zorder=4,
                    label=f"{d} direction, layer {l} (α {', '.join(f'{a:g}' for a in G.alpha)})")
-        i += 1
     ax.axhline(0, color=INK2, lw=0.8)
     ax.set_title(lab, loc="left", fontsize=10, color=INK)
     ax.set_xlabel("true-caption yeses lost (broken)")
-    ax.set_xlim(-0.02, 1.0)
+    ax.set_xlim(-0.02, 1.04)
 ax0 = axs[0][0]
 ax0.set_ylabel("false-caption push undone (rescue)")
 for ax in axs[0]:
