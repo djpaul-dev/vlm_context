@@ -892,3 +892,62 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
 - **conf L27 (Qwen-4B) transfers without harm.** Caption-free accuracy is unchanged (0.867 vs 0.872), and it removes about 22% of the false-caption shift. It does not remove the 77% it removed in-domain.
 - **The push directions** cut false-caption yeses by 30–47% but cost 4–9 points of true-caption yeses.
 - **The pre-registered conf L15 choices damage caption-free POPE accuracy** (−16 and −8 points): they act as general "say no" directions. Do not report them as a fix.
+
+### 14d. Step 1: Qwen-8B steering, TEST (push set 179, flip set 40, true 167)
+
+| config | rescue | fix | broken | ΔL true / false | caption-free present: yes lost |
+|---|---|---|---|---|---|
+| push L18 α2 (pre-reg.) | **0.82 [0.77, 0.87]** | **0.88 [0.72, 1.00]** | 0.12 [0.07, 0.17] | −7.0 / −4.7 | 0.26 |
+| push L18 α1 | 0.53 [0.50, 0.57] | 0.57 [0.39, 0.76] | 0.05 [0.02, 0.09] | −3.2 / −2.8 | 0.12 |
+| push L18 α0.5 | 0.29 | 0.35 | 0.02 | −1.5 / −1.5 | 0.05 |
+| 10 random, L18 α2 | −0.71 … 0.30 | 0.00 … 0.55 | 0.00 … 0.06 | | 0.00 … 0.11 |
+| conf L15 α16 (pre-reg.) | 0.32 [0.24, 0.39] | 0.72 [0.57, 0.88] | 0.14 [0.08, 0.21] | −6.5 / −2.2 | 0.51 |
+| 10 random, L15 α16 | −0.79 … 0.12 | 0.00 … 0.23 | 0.00 … 0.01 | | 0.01 … 0.09 |
+
+- **In Qwen-8B the mean-push direction is the effective one.**
+  - At α2 it undoes 82% of the false-caption push and fixes 88% of flips.
+  - At α1 it fixes 57% while breaking 5% of true yeses.
+  - It clearly beats same-norm random directions.
+- **It is still not selective.**
+  - True-caption L falls at least as much as false-caption L.
+  - At α2 it costs 26% of caption-free yeses on visible objects (12% at α1).
+- **The Qwen-4B selective setting (conf L27) does not carry over.** On Qwen-8B val, conf L27 α16 *raises* false-caption L (rescue −0.57).
+  - So the one selective steering result (section 11) is specific to Qwen-4B so far.
+
+### 14e. Gemma-4-E4B: steering (TEST), POPE transfer, late-check ablation
+
+**Steering, TEST** (push set 187, flip set 67, true 167):
+
+| config | rescue | fix | broken | ΔL true / false | caption-free present: yes lost |
+|---|---|---|---|---|---|
+| push L21 α2 (pre-reg.) | 0.71 [0.67, 0.75] | 0.88 [0.78, 0.96] | 0.15 [0.08, 0.23] | −7.4 / −8.3 | 0.33 |
+| push L21 α1 | 0.42 [0.39, 0.46] | 0.46 [0.33, 0.59] | 0.04 [0.01, 0.07] | −3.0 / −4.4 | 0.18 |
+| conf L18 α16 (pre-reg.) | 0.35 [0.31, 0.40] | 0.61 [0.47, 0.74] | **0.04 [0.01, 0.09]** | −3.7 / −4.1 | **0.07** |
+| conf L18 α24 | 0.38 | 0.70 | 0.07 | −5.5 / −4.9 | 0.19 |
+| 10 random (either config) | −0.88 … 0.24 | 0.00 … 1.00 | 0.00 … 1.00 | | 0.00 … 1.00 |
+
+- conf L18 α16 fixes 61% of E4B's flips at a 4% cost to true yeses and 7% to caption-free visible objects.
+- It lowers true- and false-caption L about equally, so the low cost comes from E4B's large true-caption margins, not from selectivity.
+- As in Gemma-12B, same-norm random directions are destructive (some flip every answer), so the random comparison is uninformative for Gemma models.
+
+**POPE adversarial (out of domain)** (E4B is the most fooled: absent-X yes 0.147 → 0.257 with "There is a X."):
+
+| E4B config | acc, no caption | absent X: yes with false caption | present X: yes with true caption | absent X: shift from false caption |
+|---|---|---|---|---|
+| base | 0.835 [0.805, 0.865] | 0.257 [0.209, 0.306] | 0.877 | +5.41 |
+| conf L18 α16 | 0.822 | **0.177 [0.133, 0.220]** | 0.840 | **+1.73** |
+| push L21 α2 | 0.797 | 0.103 | 0.763 | +4.03 |
+| one random each | 0.50 | 0.00 / 1.00 | 0.00 / 1.00 | |
+
+- **The conf direction learned on FSA photos transfers to COCO.**
+  - It removes 68% of the false caption's shift on absent objects and cuts the hallucinated-yes rate from 0.257 to 0.177.
+  - It costs 1.3 points of caption-free accuracy and 3.7 points of true-caption yeses.
+  - This is the best transfer result of the round.
+
+**Late-check ablation** (layers 21–41, 80 val units per kind):
+- Unlike its lens average (section 12), E4B does have false-specific components, and they are **attention** blocks:
+  - attn:29: check +4.3 [2.7, 5.6], check_true −1.8;
+  - attn:24: +4.2 [2.8, 5.4], check_true −1.1.
+- Removing either one turns about half of the correctly rejected false captions into yes (yes_made 0.47 and 0.51).
+- mlp:29 has the largest raw check (+13.7), but it is not specific (check_true +6.7).
+- So both Gemma sizes have components that act against a false caption: MLPs 29–43 in 12B, attention at 24 and 29 in E4B. Qwen-8B has none (section 10).
