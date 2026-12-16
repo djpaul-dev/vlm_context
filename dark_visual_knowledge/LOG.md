@@ -213,3 +213,8 @@ Chronological log of runs, estimates, failures and decisions (newest at the bott
   - Gemma latecheck groups 14456684 and Qwen-8B latecheck layers 14455768: RESULTS section 10.
   - E4B CPU chain 14457124 (readout, darklost, layers, robust, dirs; 2 h 11 min).
 - Queued and waiting on the GPU queue: Qwen-8B/Gemma steer test, GEPA ×3, E4B steer val/val2, E4B latecheck, InternVL extract, POPE ×2, eager ×3.
+- ~14:15 GPU use since 2026-12-16 00:00 (sacct -X, jobs with gres/gpu, elapsed × 1 GPU): 29 jobs, 14.26 GPU-h.
+  This includes timeouts spent loading weights and the failed jobs listed above.
+- Configs frozen: configs/run_round2.json and configs/versions_2026-12-16.txt (pip freeze from job 14462265).
+- Local commit a6e6250 on a new branch dvk-round2: no co-author line, not pushed. runs/ is gitignored; the handcheck packs and images are gitignored.
+- The scheduler estimates 2026-12-20 for all 14 queued GPU jobs (squeue --start). They stay queued and resume from their outputs.
