@@ -218,3 +218,7 @@ Chronological log of runs, estimates, failures and decisions (newest at the bott
 - Configs frozen: configs/run_round2.json and configs/versions_2026-12-16.txt (pip freeze from job 14462265).
 - Local commit a6e6250 on a new branch dvk-round2: no co-author line, not pushed. runs/ is gitignored; the handcheck packs and images are gitignored.
 - The scheduler estimates 2026-12-20 for all 14 queued GPU jobs (squeue --start). They stay queued and resume from their outputs.
+- ~15:30 The queue moved after I lowered the time limits.
+  - Done: InternVL extract 14456956 (42 min) and CPU chain 14463207; Gemma steer test 14456960 (15 min); E4B steer val 14457125; POPE 14461054/5 (4 min each).
+  - Analyses: RESULTS 14a–c.
+- Queued: InternVL steer val 14466160 (64 configs). Running: Qwen-8B steer test 14456959, E4B val2 14457126.

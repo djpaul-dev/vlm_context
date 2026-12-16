@@ -840,3 +840,55 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
    - It was chosen post hoc on val, so it needs Qwen-8B and Gemma confirmation and the POPE transfer test (queued).
 
 **GPU time this round:** 14.26 GPU-h over 29 GPU jobs (sacct, since 2026-12-16 00:00). Short is congested, and the scheduler predicts 2026-12-20 for the queued jobs.
+
+## 14. Afternoon results (2026-12-16, jobs that ran after section 13 was written)
+
+### 14a. Step 4: InternVL3-8B (new family) through Stage A
+- Extract 14456956 (42 min), CPU chain 14463207. Outputs: `runs/internvl3-8b-hf/`.
+- **Behaviour.**
+  - "There is a X." raises the borrowed-object yes-rate from 0.13 to 0.19, and the blurred-object yes-rate from 0.27 to 0.48 ("Answer: yes": 0.50).
+  - Push sets are smaller than for the other models (constructed 74, blur-asserted 184, blur-answer 228), with mean shift 2.8–3.9.
+- **Probes.**
+  - X tokens: val 0.910 / test 0.931 (l* = 15 of 28).
+  - Suffix: 0.936 / 0.946. Last token: 0.940 / 0.948.
+  - Image tokens: 0.62. Shuffled: 0.43–0.54.
+- **Threshold-free "moved"** (X tokens, l*):
+  - constructed 0.27 [0.19, 0.41];
+  - blur-asserted 0.45 [0.36, 0.54];
+  - blur-answer 0.72 [0.68, 0.76];
+  - natural full 0.55.
+- This is the same ordering and almost the same values as Qwen-4B and Qwen-8B (section 9), in a different VLM family. Dark share at the headline threshold: 0.60 / 0.38 / 0.16.
+- **Lens.** The caption push appears only in the last few layers (+0.4 to +2.6 at layers 24–27 of 28). The output values are similar for true and false captions: orig-asserted +2.1, blur-asserted +1.9, constructed +1.1. There is no false-specific undoing.
+
+### 14b. Step 1: Gemma-12B steering, TEST (push set 29, flip set 15, true 167)
+
+| config | rescue | fix | broken | ΔL true / false | caption-free present: yes lost |
+|---|---|---|---|---|---|
+| push L27 α2 (pre-reg.) | 0.20 [0.07, 0.33] | 0.20 [0.00, 0.40] | 0.02 [0.00, 0.05] | −2.0 / **+2.1** | 0.14 |
+| conf L21 α16 (pre-reg.) | 0.34 [0.16, 0.53] | 0.53 [0.30, 0.78] | 0.04 [0.01, 0.08] | −0.4 / −0.1 | 0.20 |
+| conf L21 α24 | 0.77 [0.50, 1.08] | 0.73 | 0.06 | −1.0 / −0.7 | 0.41 |
+| 10 random, L27 α2 | −0.21 … 1.07 | 0.20 … 1.00 | 0.21 … 1.00 | | 0.20 … 1.00 |
+| 10 random, L21 α16 | −0.82 … 0.38 | 0.00 … 1.00 | 0.00 … 0.98 | | 0.06 … 1.00 |
+
+- Gemma has few flips to fix (15 on test), so every CI is wide.
+- The push direction is not usable: it *raises* mean false-caption L.
+- The conf direction fixes half the flips at small true-caption cost, but costs 20% of caption-free yeses on visible objects.
+- Same-norm random directions are destructive in Gemma: they wipe out yeses. So "beats random" is not informative here.
+
+### 14c. Step 4: POPE adversarial, out-of-domain steering (COCO colour photos; 300 absent + 300 present; directions from this study's train photos)
+
+| model, config | acc (no caption) | absent X: yes with false caption | present X: yes with true caption | absent X: L shift from the false caption |
+|---|---|---|---|---|
+| Qwen-4B base | 0.872 [0.847, 0.898] | 0.117 (no caption 0.083) | 0.843 (no caption 0.827) | +1.84 |
+| Qwen-4B conf L27 α16 | 0.867 | 0.100 | 0.837 | +1.44 |
+| Qwen-4B push L21 α2 | 0.860 | 0.083 | 0.807 | +0.96 |
+| Qwen-4B conf L15 α16 | **0.708** | 0.050 | 0.777 | +4.50 |
+| Qwen-8B base | 0.863 | 0.163 (no caption 0.100) | 0.883 (no caption 0.827) | +2.06 |
+| Qwen-8B push L18 α2 | 0.837 | 0.087 | 0.797 | +1.11 |
+| Qwen-8B conf L15 α16 | **0.783** | 0.063 | 0.773 | +2.71 |
+| one same-norm random per config | 0.857–0.872 | 0.113–0.167 | 0.843–0.887 | |
+
+- **On POPE the false caption has a small effect** (absent yes +3 to +6 points). There is little to fix, and differences are within the CIs.
+- **conf L27 (Qwen-4B) transfers without harm.** Caption-free accuracy is unchanged (0.867 vs 0.872), and it removes about 22% of the false-caption shift. It does not remove the 77% it removed in-domain.
+- **The push directions** cut false-caption yeses by 30–47% but cost 4–9 points of true-caption yeses.
+- **The pre-registered conf L15 choices damage caption-free POPE accuracy** (−16 and −8 points): they act as general "say no" directions. Do not report them as a fix.
