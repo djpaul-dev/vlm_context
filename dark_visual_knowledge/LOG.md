@@ -228,3 +228,4 @@ Chronological log of runs, estimates, failures and decisions (newest at the bott
   - InternVL steer val 14466160 (93 min).
   - RESULTS 14d–f. fig_steer re-rendered for 4 models; colours now follow the direction.
 - Queued: InternVL test 14472068 and POPE 14472069; GEPA 14454956-8; eager reruns 14455764-6.
+- ~20:05 InternVL steer test runs at 0.056 u/s (~3.3 h, over its 2:30 limit). Queued continuation 14477446 (afterany:14472068; steer.py skips finished uids).

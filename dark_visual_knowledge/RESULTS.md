@@ -959,3 +959,19 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
   - conf L15 α16: rescue 0.65, fix 0.79, broken 0.18, ΔL true −2.9 vs false −0.3. Not selective: it lowers true-caption L more.
 - Best same-norm random on val: rand L18 α2, fix 0.25.
 - Test numbers will follow once the jobs run.
+
+### 14g. InternVL3-8B on POPE adversarial (job 14472069)
+
+| config | acc, no caption | absent X: yes with false caption | present X: yes with true caption | absent X: shift from false caption |
+|---|---|---|---|---|
+| base | 0.873 [0.847, 0.898] | 0.133 [0.095, 0.172] (no caption 0.080) | 0.877 | +1.54 |
+| push L15 α2 | 0.863 | 0.087 [0.055, 0.116] | 0.827 | **−0.44** |
+| conf L15 α16 | 0.870 | 0.190 | 0.890 | +1.48 |
+| one random each | 0.868 | 0.100–0.107 | 0.853 | +1.17 to +1.52 |
+
+- **Push transfers.** It removes the whole false-caption shift on COCO, at a cost of 5 points of true-caption yeses and 1 point of caption-free accuracy.
+- **Conf does nothing out of domain.** If anything it raises false-caption yeses.
+- **Comparison across models.** The direction that transfers to POPE is not the same across models:
+  - conf for E4B (and weakly for conf L27 in Qwen-4B);
+  - push for InternVL, Qwen-4B and Qwen-8B.
+- Single random draws already lower false-caption yeses a little on POPE (0.13 → 0.10), so improvements of a few points are within noise.
