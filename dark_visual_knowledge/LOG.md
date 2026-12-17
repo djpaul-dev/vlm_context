@@ -237,3 +237,9 @@ Chronological log of runs, estimates, failures and decisions (newest at the bott
 - ~23:50 FAILURE, InternVL steer-test continuation 14477446 on ins047: no unit finished in 85 min after loading. GPU at 0% util with 24.9 GB held; main thread at 100% CPU with no I/O (looks like a CUDA spin-wait).
   - CPU diagnostic scripts/dev/hang_diag.py (14483802): render + processor for the stuck unit take < 1 s, so the inputs are fine.
   - Cancelled my own 14477446. Resubmitted as 14483826 with --exclude=ins047; it resumes from 519/715 done units.
+- ~00:20 Step 6 done:
+  - eager reruns 14455764-6 (59.9 + 48.8 + 24.6 min);
+  - original analyze.py / analyze_round3.py run unchanged with --out runs/eager_rerun/... (14483840);
+  - comparison scripts eager_compare.py and eager_report_diff.py → RESULTS §16.
+  - Two claims in ~/vlm_context/RESULTS.md weaken under eager attention (l.432 visual captions, l.275 Q1 conformity). Not edited; flagged to the user.
+- GEPA results: RESULTS §15 (analyze 14483125-7).
