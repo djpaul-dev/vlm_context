@@ -1230,9 +1230,9 @@ Deviations from the brief, decided before any V1 job:
 - GPU hours: none. Total for V1: 0.04 of 16.
 - Control flips. The brief gives 0.0% under `answer` and does not say how an item with several control sets is counted. Control set 1 alone gives 0.0% (127 items), and so does the mean score of an item's valid sets (150 items). The scoring notes of version 5, frozen before this, average over every valid set: 0.22% of 150 items, from one set of one item (`2017877268_A0_P`, set 2, score -0.07). The check now tests the two readings that can give the brief's number. T2 and P1 keep the frozen reading, which counts every valid set and so can only be stricter for P1's limit than control set 1 alone here.
 - T6 bug, fixed before this commit: the pooled absent group and the 25 partners with the verdict `absent` had the same name, so the pooled numbers were printed twice and the checked group not at all. The pooled group is now "every absent item", the verdict groups "not checked", "checked: absent", "checked: ambiguous".
-- Audit pack, in `internals/audit/`: `fsa_audit.zip` (not in git; 55.0 MB, `index.html` and 286 JPEGs, 78 photos), `fsa_audit_blind.tsv` (416 rows: 208 with boxes, 162 of them with control boxes; 208 as text), `fsa_audit_blind_dj.tsv` (142 rows, 26 photos), `fsa_audit_key.tsv`. Every picture on the page is in the zip; three boxed photos were looked at. An invalid control set is never used, so its boxes are not drawn.
-- The sheet asks about the same X twice on the same photo in 5 cases (4 present pairs: community center, plane, cargo, housing; 1 absent pair: letter). These are separate items in DJ's data, with their own captions and boxes.
-- To fetch the pack, on the Mac: `scp 'ryc2126@insomnia.rcs.columbia.edu:/insomnia001/home/ryc2126/vlm_context/internals/audit/{fsa_audit.zip,fsa_audit_blind.tsv,fsa_audit_blind_dj.tsv}' .`
+- Audit pack (replaced on 17 December, see that entry), in `internals/audit/`: `fsa_audit.zip` (not in git; 55.0 MB, `index.html` and 286 JPEGs, 78 photos), `fsa_audit_blind.tsv` (416 rows: 208 with boxes, 162 of them with control boxes; 208 as text), `fsa_audit_blind_dj.tsv` (142 rows, 26 photos), `fsa_audit_key.tsv`. Every picture on the page is in the zip; three boxed photos were looked at. An invalid control set is never used, so its boxes are not drawn.
+- The sheet asks about the same X twice on the same photo in 5 cases (which ones are present is in the key; the list that stood here was taken out on 17 December because annotators read this log). These are separate items in DJ's data, with their own captions and boxes.
+- The command to fetch the pack is in the entry of 17 December.
 
 Changes to shared code in this commit:
 
@@ -1396,3 +1396,32 @@ Changed after the first numbers were seen (display only; no number, set or limit
 | T0, T6 | T0 also counts the FSA partners left out as checked and found present; T6 also has the pooled push of every caption on absent items |
 | F4, F5, F6 | note on what "all" holds; attention in percent; items per panel |
 | Limits | one added (the size of a push depends on where the score starts), one reworded after measuring it (median box area 10.4% of the image with `human_names`, 5.9% without) |
+
+## 17 Dec. Audit pack rebuilt in two pages (Rach)
+
+Why: the first pack gave away the expected answer to `x_visible`. Its sheets had a `kind` column, and only the present questions came with a boxed picture. No answer had been filled in yet. This replaces the pack described in section 6 of the V1 brief.
+
+| Job (CPU) | What | Result |
+|---|---|---|
+| 14485352 | `v1_audit_pack.py`, first build, 3 min 24 s | `AUDIT PACK OK`. Replaced: next to a square photo the questions stood far from the picture |
+| 14485371 (srun) | check of that build | one line failed: the red lines read as only 49% red at the lowest box |
+| 14485372 (srun) | test of the reader on that build | cancelled in the queue, because the pack was about to be built again |
+| 14485380 (srun) | that line again | the check was wrong, not the picture: it read the outermost pixel of the line, where JPEG dims the colour. Read 1.5 px further in, the lowest box is 100% red in the final check |
+| 14485397 (srun) | final build, check of the pack, test of the reader, 9 min 10 s | `AUDIT PACK OK`, `PACK CHECK OK`. Reader test: 26 of 27 lines pass, the other is the next job. The files in `internals/audit/` are from this job |
+| 14485428 (srun) | why `v1_fsa_tables.py` without `--audit` no longer gave the committed `fsa_r2` tables | not from today: the script of 16 December gives the same three files. `v1_tables.py` changed in Stage 7 and these tables were not made again. The job is marked failed: my script stopped on an error of its own after printing this |
+| 14485433 | `v1_fsa_tables.py` | `FSA TABLES OK`, 26 of 26 check values. `fsa_r2.csv` and `fsa_r2_tables.md` are from this job: the 828 earlier numbers are unchanged, 16 are new (T6, pooled push of four captions), and differences of shares are printed in points |
+
+- GPU hours: none. Total for V1: 7.67 of 16.
+- Page 1, `page1.html`: 416 questions on 78 photos, each photo plain with its questions beside it. Photos and questions are shuffled with seed 0. The function that writes the page is given row, photo, LCCN and X, and nothing else.
+- Page 2, `page2.html`: the 208 rows that have boxes, 162 of them with control boxes. It opens folded, with only the note to finish and save page 1 first. It has its own row numbers.
+- Sheets: `fsa_audit_p1.tsv` (`row, photo, lccn, x, x_visible, notes`, 416 rows), `fsa_audit_p2.tsv` (`row, photo, lccn, x, all_instances_boxed, controls_clean, notes`, 208 rows), and `fsa_audit_p1_dj.tsv` and `fsa_audit_p2_dj.tsv` for the same 26 photos as before (142 and 71 rows). `photo` is new, so that DJ can find the 26. The two old sheets are deleted.
+- `fsa_audit_key.tsv` holds both row numbers and the number of control sets drawn. It is not in the zip, and the `scp` pattern leaves it out.
+- New rules on the pages: an X that is asked twice on a photo gets the same answer twice; `all_instances_boxed` is `unclear` if no X is seen at all; page 1 answers stay as they are once page 2 is open.
+- Checked on the finished files against DJ's item list: with row and X taken out, all 416 questions of page 1 have the same markup; its only pictures are the 78 plain photos; pages, sheets and key agree row by row; all 281 red and 585 blue boxes are where they should be. A present question comes before an absent one in 47% of the pairs on a photo (random orders: 43% to 57%). Both pages were looked at in Firefox, cut down to three photos. That ran on the login node, 7 times for 6 to 9 s, because the compute nodes have no browser.
+- What is left: every photo has as many present as absent questions, because the items are matched. The pages do not say so, but an annotator who knows the design could use it.
+- `v1_fsa_tables.py --audit PAGE1 PAGE2 [--audit2 PAGE1 PAGE2]` reads both sheets of an annotator and joins them through the key. The rule for a verified item is unchanged. It also reads sheets saved with commas or semicolons or as UTF-16, prints the rows with an empty answer, and stops on swapped or mixed-up sheets, missing or repeated rows and values other than yes, no, unclear.
+- Test with made-up answers: the old script on the old sheets and the new script on the new sheets give byte-identical tables and the same kappas. Without `--audit` the two scripts also give the same files.
+- `v1_audit_pack.py` stops if a sheet in `internals/audit/` is no longer blank, so a rebuild cannot overwrite answers.
+- `--audit` recomputes T0 to T6 of R2's table. The FSA rows of `V1_RESULTS.md` come from `v1_analyze.py`, which does not read the audit.
+- To fetch the pack, on the Mac: `scp 'ryc2126@insomnia.rcs.columbia.edu:/insomnia001/home/ryc2126/vlm_context/internals/audit/fsa_audit[._][zp]*' .` The earlier command, with `{a,b}` inside the quotes, fails with OpenSSH 9, which does not expand braces; this one was tried in both of scp's modes.
+- After the audit, with the four sheets copied back to `internals/audit/`: `sbatch internals/slurm/cpu_py.sh internals/scripts/v1_fsa_tables.py --audit internals/audit/fsa_audit_p1.tsv internals/audit/fsa_audit_p2.tsv --audit2 internals/audit/fsa_audit_p1_dj.tsv internals/audit/fsa_audit_p2_dj.tsv`

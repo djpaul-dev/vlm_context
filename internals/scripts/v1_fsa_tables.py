@@ -6,17 +6,20 @@ Prints the check values of section 1 of internals/V1_BRIEF.md and asserts that e
 within 0.01, interval ends within 0.15, shares within 0.1 points.
 
     sbatch internals/slurm/cpu_py.sh internals/scripts/v1_fsa_tables.py
-    ... v1_fsa_tables.py --audit internals/audit/fsa_audit_rach.tsv [--audit2 internals/audit/fsa_audit_dj.tsv]
+    ... v1_fsa_tables.py --audit internals/audit/fsa_audit_p1.tsv internals/audit/fsa_audit_p2.tsv \
+                         [--audit2 internals/audit/fsa_audit_p1_dj.tsv internals/audit/fsa_audit_p2_dj.tsv]
 
-With --audit every table is computed again on verified items only (present: x_visible = yes and
-all_instances_boxed = yes; absent: x_visible = no), from the first file. With --audit2 Cohen's kappa
-is printed per column over the rows both files answer.
+--audit takes the first annotator's two sheets, page 1 (x_visible) and then page 2 (the box checks), as
+v1_audit_pack.py made them, and joins them through fsa_audit_key.tsv. Every table is computed again on
+verified items only (present: x_visible = yes and all_instances_boxed = yes; absent: x_visible = no).
+--audit2 takes the second annotator's two sheets: Cohen's kappa is printed per column over the rows both answer.
 
 Output: internals/report/v1/tables/fsa_r2.csv (long: one row per number, with set, items and images) and
 internals/report/v1/fsa_r2_tables.md; with --audit the names end in _audited.
 """
 import argparse
 import csv
+import io
 import sys
 from pathlib import Path
 
@@ -44,17 +47,40 @@ def load_table():
     return T.derive(df)
 
 
-def read_audit(path):
-    """One audit file, joined to the key by row number: {item: {column: value}}."""
-    key = {r["row"]: r for r in csv.DictReader(open(KEY), delimiter="\t")}
-    out = {}
-    for r in csv.DictReader(open(path), delimiter="\t"):
-        k = key[r["row"]]
-        assert (r["lccn"], r["kind"], r["x"]) == (k["lccn"], k["kind"], k["x"]), f"row {r['row']} of {path} does not match the key"
-        vals = {c: (r.get(c) or "").strip().lower() for c in COLS}
-        bad = {c: v for c, v in vals.items() if v not in ("", "yes", "no", "unclear")}
-        assert not bad, f"row {r['row']} of {path}: allowed values are yes, no, unclear; got {bad}"
-        out[k["item"]] = dict(vals, kind=k["kind"])
+def read_sheet(path):
+    """The rows of a filled-in sheet. A spreadsheet program may save it with commas or semicolons, or as UTF-16."""
+    raw = Path(path).read_bytes()
+    text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", errors="replace")
+    sep = max("\t,;", key=(text.splitlines() or [""])[0].count)
+    rows = csv.DictReader(io.StringIO(text, newline=""), delimiter=sep)
+    return [{c: (v or "").strip() for c, v in r.items() if c} for r in rows if (r.get("row") or "").strip()]
+
+
+def read_audit(page1, page2):
+    """One annotator's two sheets, joined to the key by row number: {item: {column: value}}. An item with an
+    empty answer does not count as verified, so the rows with one are printed."""
+    key = list(csv.DictReader(open(KEY), delimiter="\t"))
+    out, photos = {}, None
+    for path, row, cols in ((page1, "row_p1", COLS[:1]), (page2, "row_p2", COLS[1:])):
+        by_row, rows = {k[row]: k for k in key if k[row]}, read_sheet(path)
+        assert rows and {"photo", "x", *cols} <= set(rows[0]), f"{path} has no column {' or '.join(cols)}: give the page 1 sheet, then the page 2 sheet"
+        done, empty = {}, []
+        for r in rows:
+            k = by_row.get(r["row"])
+            assert k and (r["photo"], r["x"]) == (k["photo"], k["x"]), f"row {r['row']} of {path} does not match the key"
+            assert k["item"] not in done, f"row {r['row']} is in {path} twice"
+            vals = {c: r[c].lower() for c in cols}
+            bad = {c: v for c, v in vals.items() if v not in ("", "yes", "no", "unclear")}
+            assert not bad, f"row {r['row']} of {path}: allowed values are yes, no, unclear; got {bad}"
+            if any(not v and not (c == "controls_clean" and k["blue_boxes"] == "0") for c, v in vals.items()):
+                empty.append(r["row"])
+            done[k["item"]] = dict(vals, kind=k["kind"])
+        photos = photos or {r["photo"] for r in rows}            # page 2 must cover the photos of page 1
+        want = {k["item"] for k in key if k[row] and k["photo"] in photos}
+        assert set(done) == want, f"{path}: {len(want - set(done))} rows are missing and {len(set(done) - want)} are from photos that the page 1 sheet does not have"
+        print(f"{path}: {len(done)} rows on {len(photos)} photos, {len(empty)} with an empty answer" + (f" (rows {', '.join(empty)})" if empty else ""))
+        for i, vals in done.items():
+            out.setdefault(i, dict.fromkeys(COLS, "")).update(vals)
     return out
 
 
@@ -151,16 +177,16 @@ def check_values(df, res):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--audit", type=Path)
-    ap.add_argument("--audit2", type=Path)
+    ap.add_argument("--audit", type=Path, nargs=2, metavar=("PAGE1", "PAGE2"), help="the first annotator's two sheets")
+    ap.add_argument("--audit2", type=Path, nargs=2, metavar=("PAGE1", "PAGE2"), help="the second annotator's two sheets")
     args = ap.parse_args()
     B.require_free_space()
     df = load_table()
     aud, tail, label = None, "", "FSA, model-made labels, exploratory"
     if args.audit:
-        aud, tail, label = read_audit(args.audit), "_audited", "FSA, items verified by hand"
+        aud, tail, label = read_audit(*args.audit), "_audited", "FSA, items verified by hand"
         if args.audit2:
-            other = read_audit(args.audit2)
+            other = read_audit(*args.audit2)
             print("\n#### Agreement of the two annotators\n\n| Column | Rows both answered | Agreement | Cohen's kappa |\n|---|---|---|---|")
             for c in COLS:
                 both = [i for i in aud if i in other and aud[i][c] and other[i][c]]
@@ -171,7 +197,7 @@ def main():
                     print(f"| `{c}` | 0 | n/a | n/a |")
         ok_p, ok_a = verified(aud)
         df = df[df.item.isin(ok_p | ok_a)]
-        assert len(ok_p) > 0, "no present item is verified in this file"
+        assert len(ok_p) > 0, "no present item is verified in these sheets"
     o = T.Out(dataset="fsa", source="R2 table", model="qwen3-vl-4b")
     drop_present = None if aud is not None else (lambda n: n[n.c1 != "present"])
     present, _ = T.core_tables(o, df, "c1", C1_GROUPS[:3] if aud is None else C1_GROUPS, extra_absent=drop_present)

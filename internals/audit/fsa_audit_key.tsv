@@ -1,417 +1,417 @@
-row	item	lccn	kind	x	d1	c1	second_annotator
-1	2017783640_A1_P	2017783640	present	distended stomach	unchecked		no
-2	2017783640_A1_A	2017783640	absent	crew		unchecked	no
-3	2017866370_A0_P	2017866370	present	children	unchecked		no
-4	2017866370_A1_P	2017866370	present	community center	unchecked		no
-5	2017866370_A2_P	2017866370	present	community center	yes		no
-6	2017866370_A0_A	2017866370	absent	entrance lobby		ambiguous	no
-7	2017866370_A1_A	2017866370	absent	log cabin		unchecked	no
-8	2017866370_A2_A	2017866370	absent	net		unchecked	no
-9	2017826271_A0_P	2017826271	present	students	unchecked		no
-10	2017826271_A1_P	2017826271	present	open shelves	unchecked		no
-11	2017826271_A2_P	2017826271	present	alcove table	yes		no
-12	2017826271_A0_A	2017826271	absent	steel girder		absent	no
-13	2017826271_A1_A	2017826271	absent	drugstore		unchecked	no
-14	2017826271_A2_A	2017826271	absent	truck		unchecked	no
-15	2017699058_A0_P	2017699058	present	young lady	unchecked		no
-16	2017699058_A1_P	2017699058	present	specially designed gun	unchecked		no
-17	2017699058_A0_A	2017699058	absent	irrigated pasture		unchecked	no
-18	2017699058_A1_A	2017699058	absent	wife		ambiguous	no
-19	2017877300_A0_P	2017877300	present	generator hall	unchecked		no
-20	2017877300_A1_P	2017877300	present	highbay reflectors	unchecked		no
-21	2017877300_A2_P	2017877300	present	generators	unchecked		no
-22	2017877300_A3_P	2017877300	present	ceramic tile floor	unchecked		no
-23	2017877300_A4_P	2017877300	present	wall	yes		no
-24	2017877300_A0_A	2017877300	absent	horizontal milling machine		unchecked	no
-25	2017877300_A1_A	2017877300	absent	train of tank cars		unchecked	no
-26	2017877300_A2_A	2017877300	absent	flooded yard		unchecked	no
-27	2017877300_A3_A	2017877300	absent	family leaving		unchecked	no
-28	2017877300_A4_A	2017877300	absent	bed		unchecked	no
-29	2017877217_A0_P	2017877217	present	generator hall	unchecked		no
-30	2017877217_A1_P	2017877217	present	turbines	yes		no
-31	2017877217_A2_P	2017877217	present	ceramic tile floor	unchecked		no
-32	2017877217_A3_P	2017877217	present	tile walls	unchecked		no
-33	2017877217_A4_P	2017877217	present	exposed steel work	yes		no
-34	2017877217_A5_P	2017877217	present	glass brick	unchecked		no
-35	2017877217_A0_A	2017877217	absent	diving tower		unchecked	no
-36	2017877217_A1_A	2017877217	absent	hands and machine		ambiguous	no
-37	2017877217_A2_A	2017877217	absent	families		unchecked	no
-38	2017877217_A3_A	2017877217	absent	small truck		unchecked	no
-39	2017877217_A4_A	2017877217	absent	young lady		unchecked	no
-40	2017877217_A5_A	2017877217	absent	production soldier		ambiguous	no
-41	2017868121_A0_P	2017868121	present	plane	unchecked		no
-42	2017868121_A1_P	2017868121	present	truck	yes		no
-43	2017868121_A2_P	2017868121	present	plane	unchecked		no
-44	2017868121_A0_A	2017868121	absent	barn		unchecked	no
-45	2017868121_A1_A	2017868121	absent	processing plant		unchecked	no
-46	2017868121_A2_A	2017868121	absent	eggs		unchecked	no
-47	2017689791_A0_P	2017689791	present	beauty expert	unchecked		no
-48	2017689791_A1_P	2017689791	present	seated woman	unchecked		no
-49	2017689791_A0_A	2017689791	absent	glass-enclosed cabin		absent	no
-50	2017689791_A1_A	2017689791	absent	machine repair shops		unchecked	no
-51	2017762936_A0_P	2017762936	present	applicant	unchecked		no
-52	2017762936_A1_P	2017762936	present	man	unchecked		no
-53	2017762936_A0_A	2017762936	absent	workmen		present	no
-54	2017762936_A1_A	2017762936	absent	grading		absent	no
-55	2017694719_A0_P	2017694719	present	students	unchecked		no
-56	2017694719_A1_P	2017694719	present	student explaining	unchecked		no
-57	2017694719_A2_P	2017694719	present	insignia	no		no
-58	2017694719_A0_A	2017694719	absent	glass brick		unchecked	no
-59	2017694719_A1_A	2017694719	absent	glass-enclosed cabin		unchecked	no
-60	2017694719_A2_A	2017694719	absent	covers over generating units		unchecked	no
-61	2017872245_A0_P	2017872245	present	men and women	no		no
-62	2017872245_A0_A	2017872245	absent	personnel		present	no
-63	2017877232_A0_P	2017877232	present	reception	unchecked		no
-64	2017877232_A1_P	2017877232	present	round holes in the ceiling	yes		no
-65	2017877232_A2_P	2017877232	present	light fixtures	yes		no
-66	2017877232_A3_P	2017877232	present	large window	yes		no
-67	2017877232_A0_A	2017877232	absent	man driving rivets		unchecked	no
-68	2017877232_A1_A	2017877232	absent	workman		unchecked	no
-69	2017877232_A2_A	2017877232	absent	home		unchecked	no
-70	2017877232_A3_A	2017877232	absent	produce department		unchecked	no
-71	2017871884_A0_P	2017871884	present	interior	unchecked		no
-72	2017871884_A1_P	2017871884	present	oak floor	unchecked		no
-73	2017871884_A2_P	2017871884	present	walls	yes		no
-74	2017871884_A3_P	2017871884	present	steel windows	unchecked		no
-75	2017871884_A0_A	2017871884	absent	young mother		unchecked	no
-76	2017871884_A1_A	2017871884	absent	dogs		unchecked	no
-77	2017871884_A2_A	2017871884	absent	traveling gantry crane		unchecked	no
-78	2017871884_A3_A	2017871884	absent	closet		absent	no
-79	2017877283_A0_P	2017877283	present	bridge	unchecked		no
-80	2017877283_A1_P	2017877283	present	steel girder	unchecked		no
-81	2017877283_A2_P	2017877283	present	overlook building	unchecked		no
-82	2017877283_A0_A	2017877283	absent	133 Avenue D		unchecked	no
-83	2017877283_A1_A	2017877283	absent	log cabin barn		unchecked	no
-84	2017877283_A2_A	2017877283	absent	bale of cotton		unchecked	no
-85	2017699494_A0_P	2017699494	present	workers	yes		no
-86	2017699494_A1_P	2017699494	present	two ships	yes		no
-87	2017699494_A2_P	2017699494	present	overhead cranes	unchecked		no
-88	2017699494_A0_A	2017699494	absent	M-3 tank		absent	no
-89	2017699494_A1_A	2017699494	absent	male inspector in the rear		ambiguous	no
-90	2017699494_A2_A	2017699494	absent	home		unchecked	no
-91	2017869609_A0_P	2017869609	present	model prefabricated house	unchecked		no
-92	2017869609_A1_P	2017869609	present	flat roof	unclear		no
-93	2017869609_A0_A	2017869609	absent	highway bridge		unchecked	no
-94	2017869609_A1_A	2017869609	absent	pay shack		ambiguous	no
-95	2017689883_A0_P	2017689883	present	posters	unchecked		no
-96	2017689883_A1_P	2017689883	present	production posters	unchecked		no
-97	2017689883_A2_P	2017689883	present	pay shack	unchecked		no
-98	2017689883_A3_P	2017689883	present	construction in the background	yes		no
-99	2017689883_A0_A	2017689883	absent	propeller blades		unchecked	no
-100	2017689883_A1_A	2017689883	absent	cowling		unchecked	no
-101	2017689883_A2_A	2017689883	absent	wife and child		unchecked	no
-102	2017689883_A3_A	2017689883	absent	scrap pile		present	no
-103	2017769921_A1_P	2017769921	present	picker	yes		no
-104	2017769921_A1_A	2017769921	absent	ordinary seaman		unchecked	no
-105	2017694579_A0_P	2017694579	present	ignition wiring	unchecked		no
-106	2017694579_A1_P	2017694579	present	woman worker	yes		no
-107	2017694579_A0_A	2017694579	absent	screen-bottom pails		unchecked	no
-108	2017694579_A1_A	2017694579	absent	generators		unchecked	no
-109	2017696664_A1_P	2017696664	present	bed near a window	unchecked		no
-110	2017696664_A2_P	2017696664	present	boats	unchecked		no
-111	2017696664_A1_A	2017696664	absent	planes in the jigs		unchecked	no
-112	2017696664_A2_A	2017696664	absent	one-room hut		unchecked	no
-113	2017699511_A0_P	2017699511	present	machine shop	unchecked		no
-114	2017699511_A1_P	2017699511	present	anchor chains	unchecked		no
-115	2017699511_A0_A	2017699511	absent	slice of a cabin		unchecked	no
-116	2017699511_A1_A	2017699511	absent	boats		unchecked	no
-117	2017871871_A0_P	2017871871	present	dinette corner	unchecked		no
-118	2017871871_A1_P	2017871871	present	plywood walls	unchecked		no
-119	2017871871_A2_P	2017871871	present	ceiling	yes		no
-120	2017871871_A3_P	2017871871	present	floor	yes		no
-121	2017871871_A4_P	2017871871	present	square panel	unclear		no
-122	2017871871_A0_A	2017871871	absent	men's dormitory		absent	no
-123	2017871871_A1_A	2017871871	absent	generators		unchecked	no
-124	2017871871_A2_A	2017871871	absent	tanker		unchecked	no
-125	2017871871_A3_A	2017871871	absent	turbine hall		unchecked	no
-126	2017871871_A4_A	2017871871	absent	machine		absent	no
-127	2017790531_A0_P	2017790531	present	eggs	unchecked		no
-128	2017790531_A2_P	2017790531	present	fan	unchecked		no
-129	2017790531_A3_P	2017790531	present	screen-bottom pails	unchecked		no
-130	2017790531_A0_A	2017790531	absent	open four-horse carriage		unchecked	no
-131	2017790531_A2_A	2017790531	absent	steam plant		absent	no
-132	2017790531_A3_A	2017790531	absent	entrance vestibule		unchecked	no
-133	2017868120_A0_P	2017868120	present	howitzer	unchecked		no
-134	2017868120_A1_P	2017868120	present	twin boom tail	no		no
-135	2017868120_A2_P	2017868120	present	tricycle landing gear	unchecked		no
-136	2017868120_A0_A	2017868120	absent	guard's desk		absent	no
-137	2017868120_A1_A	2017868120	absent	mule		unchecked	no
-138	2017868120_A2_A	2017868120	absent	man driving rivets		unchecked	no
-139	2017871391_A0_P	2017871391	present	bathroom	unchecked		no
-140	2017871391_A1_P	2017871391	present	plumbing fixtures	unchecked		no
-141	2017871391_A0_A	2017871391	absent	long box		ambiguous	no
-142	2017871391_A1_A	2017871391	absent	bed		unchecked	no
-143	2017770197_A1_P	2017770197	present	truck drivers	unclear		no
-144	2017770197_A2_P	2017770197	present	trucks	unchecked		no
-145	2017770197_A1_A	2017770197	absent	airmen dining		unchecked	no
-146	2017770197_A2_A	2017770197	absent	youngsters		ambiguous	no
-147	2017780861_A0_P	2017780861	present	squatter	yes		no
-148	2017780861_A1_P	2017780861	present	old truck	yes		no
-149	2017780861_A0_A	2017780861	absent	space for chimney		ambiguous	no
-150	2017780861_A1_A	2017780861	absent	long box		ambiguous	no
-151	2017877263_A1_P	2017877263	present	terrazzo floor	unchecked		no
-152	2017877263_A2_P	2017877263	present	graphic display	no		no
-153	2017877263_A3_P	2017877263	present	top line	yes		no
-154	2017877263_A4_P	2017877263	present	photographs	yes		no
-155	2017877263_A5_P	2017877263	present	map of valley	unchecked		no
-156	2017877263_A1_A	2017877263	absent	bus		unchecked	no
-157	2017877263_A2_A	2017877263	absent	scrap pile		unchecked	no
-158	2017877263_A3_A	2017877263	absent	father and mother		unchecked	no
-159	2017877263_A4_A	2017877263	absent	bridge		ambiguous	no
-160	2017877263_A5_A	2017877263	absent	troops		unchecked	no
-161	2017699063_A0_P	2017699063	present	overhead conveyor	yes		no
-162	2017699063_A1_P	2017699063	present	parts stock	yes		no
-163	2017699063_A0_A	2017699063	absent	abandoned farm		unchecked	no
-164	2017699063_A1_A	2017699063	absent	camp		unchecked	no
-165	2017772368_A0_P	2017772368	present	sharecropper house	no		no
-166	2017772368_A1_P	2017772368	present	chimney	no		no
-167	2017772368_A2_P	2017772368	present	leanto	unchecked		no
-168	2017772368_A3_P	2017772368	present	flower garden	unchecked		no
-169	2017772368_A0_A	2017772368	absent	trucks		unchecked	no
-170	2017772368_A1_A	2017772368	absent	ceramic tile floor		unchecked	no
-171	2017772368_A2_A	2017772368	absent	huge crane		unchecked	no
-172	2017772368_A3_A	2017772368	absent	crane		unchecked	no
-173	2017764649_A0_P	2017764649	present	trawler	unchecked		no
-174	2017764649_A2_P	2017764649	present	crew	yes		no
-175	2017764649_A0_A	2017764649	absent	facilities		ambiguous	no
-176	2017764649_A2_A	2017764649	absent	fighter pilots		unchecked	no
-177	2017877268_A0_P	2017877268	present	powerhouse	unchecked		no
-178	2017877268_A1_P	2017877268	present	enormous glazed door	unchecked		no
-179	2017877268_A2_P	2017877268	present	glass brick panel	yes		no
-180	2017877268_A0_A	2017877268	absent	father		unchecked	no
-181	2017877268_A1_A	2017877268	absent	middle portion		ambiguous	no
-182	2017877268_A2_A	2017877268	absent	dormitories		unchecked	no
-183	2017689649_A0_P	2017689649	present	forward deck	unchecked		no
-184	2017689649_A1_P	2017689649	present	winch	no		no
-185	2017689649_A2_P	2017689649	present	winch platform	unclear		no
-186	2017689649_A0_A	2017689649	absent	personnel		present	no
-187	2017689649_A1_A	2017689649	absent	car		unchecked	no
-188	2017689649_A2_A	2017689649	absent	hay		unchecked	no
-189	2017690018_A1_P	2017690018	present	workers	unchecked		no
-190	2017690018_A1_A	2017690018	absent	pitched roof		unchecked	no
-191	2017872262_A1_P	2017872262	present	large, ball-like objects	yes		no
-192	2017872262_A1_A	2017872262	absent	daughter		unchecked	no
-193	2017877267_A0_P	2017877267	present	generator hall	unchecked		no
-194	2017877267_A2_P	2017877267	present	machine repair shops	unchecked		no
-195	2017877267_A3_P	2017877267	present	open corridor	unclear		no
-196	2017877267_A4_P	2017877267	present	control room	unclear		no
-197	2017877267_A5_P	2017877267	present	glass brick windows	yes		no
-198	2017877267_A0_A	2017877267	absent	residents		unchecked	no
-199	2017877267_A2_A	2017877267	absent	potatoes		unchecked	no
-200	2017877267_A3_A	2017877267	absent	projecting canopies		absent	no
-201	2017877267_A4_A	2017877267	absent	model of prefabricated house		unchecked	no
-202	2017877267_A5_A	2017877267	absent	corn crib		unchecked	no
-203	2017774339_A0_P	2017774339	present	family	unchecked		no
-204	2017774339_A1_P	2017774339	present	little boy	unclear		no
-205	2017774339_A0_A	2017774339	absent	truck drivers		unchecked	no
-206	2017774339_A1_A	2017774339	absent	train of tank cars		unchecked	no
-207	2017871866_A0_P	2017871866	present	door to generator hall	unchecked		no
-208	2017871866_A1_P	2017871866	present	transom section	unclear		no
-209	2017871866_A2_P	2017871866	present	horizontal bands	yes		no
-210	2017871866_A0_A	2017871866	absent	burro-drawn cart		unchecked	no
-211	2017871866_A1_A	2017871866	absent	person bringing fruit		unchecked	no
-212	2017871866_A2_A	2017871866	absent	operator		ambiguous	no
-213	2017871889_A0_P	2017871889	present	visitors' overlook building	unchecked		no
-214	2017871889_A1_P	2017871889	present	structure	unchecked		no
-215	2017871889_A2_P	2017871889	present	steel columns	yes		no
-216	2017871889_A3_P	2017871889	present	projecting canopies	no		no
-217	2017871889_A0_A	2017871889	absent	welder		unchecked	no
-218	2017871889_A1_A	2017871889	absent	open shed		ambiguous	no
-219	2017871889_A2_A	2017871889	absent	old home		absent	no
-220	2017871889_A3_A	2017871889	absent	factory		unchecked	no
-221	2017699273_A0_P	2017699273	present	auxiliary firemen	unchecked		no
-222	2017699273_A0_A	2017699273	absent	stair		ambiguous	no
-223	2017872300_A0_P	2017872300	present	cargo	unchecked		no
-224	2017872300_A1_P	2017872300	present	personnel	unchecked		no
-225	2017872300_A2_P	2017872300	present	cargo	unchecked		no
-226	2017872300_A3_P	2017872300	present	fighter pilots	unchecked		no
-227	2017872300_A0_A	2017872300	absent	carburizing furnaces		unchecked	no
-228	2017872300_A1_A	2017872300	absent	circular steel cover		ambiguous	no
-229	2017872300_A2_A	2017872300	absent	sticks of tobacco		unchecked	no
-230	2017872300_A3_A	2017872300	absent	man working		ambiguous	no
-231	2017763396_A0_P	2017763396	present	person sitting on the bed	unchecked		no
-232	2017763396_A2_P	2017763396	present	bedding	yes		no
-233	2017763396_A0_A	2017763396	absent	pumping plant		unchecked	no
-234	2017763396_A2_A	2017763396	absent	powerhouse		unchecked	no
-235	2017877234_A1_P	2017877234	present	highway	unchecked		no
-236	2017877234_A1_A	2017877234	absent	dogs		unchecked	no
-237	2017763884_A0_P	2017763884	present	farmyard	unchecked		no
-238	2017763884_A1_P	2017763884	present	water tank	yes		no
-239	2017763884_A2_P	2017763884	present	windlass	no		no
-240	2017763884_A0_A	2017763884	absent	truck		unchecked	no
-241	2017763884_A1_A	2017763884	absent	corn		unchecked	no
-242	2017763884_A2_A	2017763884	absent	overhead cranes		unchecked	no
-243	2017871887_A0_P	2017871887	present	demountable employee housing	unchecked		no
-244	2017871887_A2_P	2017871887	present	pitched roof	yes		no
-245	2017871887_A0_A	2017871887	absent	community center		ambiguous	no
-246	2017871887_A2_A	2017871887	absent	Model T Ford		unchecked	no
-247	2017801627_A0_P	2017801627	present	people sleeping	unchecked		no
-248	2017801627_A1_P	2017801627	present	covered piles of tobacco	yes		no
-249	2017801627_A0_A	2017801627	absent	electric stove		unchecked	no
-250	2017801627_A1_A	2017801627	absent	steel columns		absent	no
-251	2017783466_A0_P	2017783466	present	family eating dinner	unchecked		no
-252	2017783466_A1_P	2017783466	present	youngsters	yes		no
-253	2017783466_A0_A	2017783466	absent	steel contraptions		absent	no
-254	2017783466_A1_A	2017783466	absent	knotty pine walls		ambiguous	no
-255	2017763880_A0_P	2017763880	present	log cabin	unchecked		no
-256	2017763880_A1_P	2017763880	present	earth fill around base	no		no
-257	2017763880_A0_A	2017763880	absent	jail		absent	no
-258	2017763880_A1_A	2017763880	absent	hopper car sides		absent	no
-259	2017868126_A0_P	2017868126	present	large truck	yes		no
-260	2017868126_A0_A	2017868126	absent	photographs		absent	no
-261	2017692068_A0_P	2017692068	present	milling operation	unchecked		no
-262	2017692068_A0_A	2017692068	absent	sharecropper farm		unchecked	no
-263	2017869615_A0_P	2017869615	present	corner of kitchen	unchecked		no
-264	2017869615_A1_P	2017869615	present	electric water heater	unchecked		no
-265	2017869615_A0_A	2017869615	absent	spillway and powerhouse		unchecked	no
-266	2017869615_A1_A	2017869615	absent	timber posts		absent	no
-267	2017877253_A0_P	2017877253	present	covers over generating units	unclear		no
-268	2017877253_A1_P	2017877253	present	office wing	unchecked		no
-269	2017877253_A2_P	2017877253	present	gantry crane	unchecked		no
-270	2017877253_A3_P	2017877253	present	steel contraptions	yes		no
-271	2017877253_A0_A	2017877253	absent	logs		unchecked	no
-272	2017877253_A1_A	2017877253	absent	inmates		unchecked	no
-273	2017877253_A2_A	2017877253	absent	person sitting on the bed		unchecked	no
-274	2017877253_A3_A	2017877253	absent	spider forgings		absent	no
-275	2017763141_A0_P	2017763141	present	migrant family	unchecked		yes
-276	2017763141_A1_P	2017763141	present	family of six	unchecked		yes
-277	2017763141_A2_P	2017763141	present	father	unchecked		yes
-278	2017763141_A0_A	2017763141	absent	footbridge		unchecked	yes
-279	2017763141_A1_A	2017763141	absent	young aviation enthusiast		unchecked	yes
-280	2017763141_A2_A	2017763141	absent	chimney		unchecked	yes
-281	2017696569_A0_P	2017696569	present	worker	unchecked		yes
-282	2017696569_A1_P	2017696569	present	apples	unchecked		yes
-283	2017696569_A0_A	2017696569	absent	open shelves		unchecked	yes
-284	2017696569_A1_A	2017696569	absent	overlapping cranes		unchecked	yes
-285	2017877255_A0_P	2017877255	present	lock operation building	unchecked		yes
-286	2017877255_A2_P	2017877255	present	near wing	unchecked		yes
-287	2017877255_A3_P	2017877255	present	door in the foreground	unchecked		yes
-288	2017877255_A0_A	2017877255	absent	students		unchecked	yes
-289	2017877255_A2_A	2017877255	absent	sticks of tobacco		unchecked	yes
-290	2017877255_A3_A	2017877255	absent	posters		unchecked	yes
-291	2017872263_A2_P	2017872263	present	harpoon gun	unchecked		yes
-292	2017872263_A3_P	2017872263	present	narrow walk	unchecked		yes
-293	2017872263_A2_A	2017872263	absent	families		unchecked	yes
-294	2017872263_A3_A	2017872263	absent	Model T Ford		unchecked	yes
-295	2017877248_A0_P	2017877248	present	visitors' reception room	unchecked		yes
-296	2017877248_A1_P	2017877248	present	windows on three sides	unchecked		yes
-297	2017877248_A2_P	2017877248	present	fourth wall	yes		yes
-298	2017877248_A3_P	2017877248	present	terrazzo floor	yes		yes
-299	2017877248_A4_P	2017877248	present	ceiling	yes		yes
-300	2017877248_A5_P	2017877248	present	deep trim around doorway	no		yes
-301	2017877248_A6_P	2017877248	present	guard's desk	no		yes
-302	2017877248_A0_A	2017877248	absent	man examining corn		unchecked	yes
-303	2017877248_A1_A	2017877248	absent	timber posts		unchecked	yes
-304	2017877248_A2_A	2017877248	absent	young lady		present	yes
-305	2017877248_A3_A	2017877248	absent	chain gang of convicts		unchecked	yes
-306	2017877248_A4_A	2017877248	absent	letter		ambiguous	yes
-307	2017877248_A5_A	2017877248	absent	rehabilitation client		unchecked	yes
-308	2017877248_A6_A	2017877248	absent	letter		ambiguous	yes
-309	2017800133_A0_P	2017800133	present	shack	no		yes
-310	2017800133_A1_P	2017800133	present	cane	unchecked		yes
-311	2017800133_A0_A	2017800133	absent	operator		ambiguous	yes
-312	2017800133_A1_A	2017800133	absent	dam and powerhouse		unchecked	yes
-313	2017760722_A0_P	2017760722	present	group of men	unchecked		yes
-314	2017760722_A1_P	2017760722	present	wheat field	unchecked		yes
-315	2017760722_A0_A	2017760722	absent	barn		unchecked	yes
-316	2017760722_A1_A	2017760722	absent	airmen dining		unchecked	yes
-317	2017877259_A1_P	2017877259	present	upper structure	yes		yes
-318	2017877259_A3_P	2017877259	present	dam and powerhouse	yes		yes
-319	2017877259_A1_A	2017877259	absent	refreshment booths		unchecked	yes
-320	2017877259_A3_A	2017877259	absent	boots		unchecked	yes
-321	2017855965_A0_P	2017855965	present	car repairmen's helpers	unchecked		yes
-322	2017855965_A1_P	2017855965	present	hopper car sides	yes		yes
-323	2017855965_A0_A	2017855965	absent	propeller blades		unchecked	yes
-324	2017855965_A1_A	2017855965	absent	steel contraptions		present	yes
-325	2017693538_A0_P	2017693538	present	scarlet fingernails	unchecked		yes
-326	2017693538_A1_P	2017693538	present	women	unchecked		yes
-327	2017693538_A0_A	2017693538	absent	parachute jump		unchecked	yes
-328	2017693538_A1_A	2017693538	absent	entrance vestibule		unchecked	yes
-329	2017871778_A0_P	2017871778	present	reception room	unchecked		yes
-330	2017871778_A1_P	2017871778	present	glass wall at end of room	unchecked		yes
-331	2017871778_A2_P	2017871778	present	glass wall at left	unchecked		yes
-332	2017871778_A3_P	2017871778	present	terrazzo floor	unchecked		yes
-333	2017871778_A0_A	2017871778	absent	decalcomania		ambiguous	yes
-334	2017871778_A1_A	2017871778	absent	circular louvers		present	yes
-335	2017871778_A2_A	2017871778	absent	asbestos panels		ambiguous	yes
-336	2017871778_A3_A	2017871778	absent	plant nutritionist		unchecked	yes
-337	2017877264_A0_P	2017877264	present	control room	unchecked		yes
-338	2017877264_A1_P	2017877264	present	operator	unchecked		yes
-339	2017877264_A0_A	2017877264	absent	homemade coffin		unchecked	yes
-340	2017877264_A1_A	2017877264	absent	hobbing machine		unchecked	yes
-341	2017805006_A0_P	2017805006	present	mountain people	unchecked		yes
-342	2017805006_A2_P	2017805006	present	creek bed	unchecked		yes
-343	2017805006_A0_A	2017805006	absent	machinist		unchecked	yes
-344	2017805006_A2_A	2017805006	absent	demountable employee housing		unchecked	yes
-345	2017761945_A0_P	2017761945	present	chain gang of convicts	unchecked		yes
-346	2017761945_A1_P	2017761945	present	inmates	unchecked		yes
-347	2017761945_A2_P	2017761945	present	wagons	unchecked		yes
-348	2017761945_A3_P	2017761945	present	central figure	yes		yes
-349	2017761945_A4_P	2017761945	present	dogs	unchecked		yes
-350	2017761945_A0_A	2017761945	absent	diving tower		unchecked	yes
-351	2017761945_A1_A	2017761945	absent	irrigated pasture		absent	yes
-352	2017761945_A2_A	2017761945	absent	fourth grader		unchecked	yes
-353	2017761945_A3_A	2017761945	absent	trap fishing boat		unchecked	yes
-354	2017761945_A4_A	2017761945	absent	father		ambiguous	yes
-355	2017877228_A0_P	2017877228	present	refrigerated barge	unchecked		yes
-356	2017877228_A1_P	2017877228	present	superstructure	yes		yes
-357	2017877228_A2_P	2017877228	present	glass-enclosed cabin	unchecked		yes
-358	2017877228_A0_A	2017877228	absent	main entrance		ambiguous	yes
-359	2017877228_A1_A	2017877228	absent	electric stove		unchecked	yes
-360	2017877228_A2_A	2017877228	absent	bridge		unchecked	yes
-361	2017772387_A0_P	2017772387	present	sharecropper farm	unchecked		yes
-362	2017772387_A1_P	2017772387	present	two barns	unchecked		yes
-363	2017772387_A2_P	2017772387	present	sharecropper chopping	unchecked		yes
-364	2017772387_A0_A	2017772387	absent	front of house		ambiguous	yes
-365	2017772387_A1_A	2017772387	absent	photographs		absent	yes
-366	2017772387_A2_A	2017772387	absent	river		unchecked	yes
-367	2017869610_A1_P	2017869610	present	closet doors	yes		yes
-368	2017869610_A1_A	2017869610	absent	person spraying		unchecked	yes
-369	2017872310_A0_P	2017872310	present	mountains	unchecked		yes
-370	2017872310_A2_P	2017872310	present	tundra	yes		yes
-371	2017872310_A0_A	2017872310	absent	grading		absent	yes
-372	2017872310_A2_A	2017872310	absent	bale of cotton		unchecked	yes
-373	2017835902_A0_P	2017835902	present	young son	unchecked		yes
-374	2017835902_A1_P	2017835902	present	father and mother	yes		yes
-375	2017835902_A0_A	2017835902	absent	posters		absent	yes
-376	2017835902_A1_A	2017835902	absent	man standing		present	yes
-377	2017871869_A0_P	2017871869	present	demountable employee housing	unchecked		yes
-378	2017871869_A1_P	2017871869	present	housing	unchecked		yes
-379	2017871869_A2_P	2017871869	present	housing	unchecked		yes
-380	2017871869_A3_P	2017871869	present	large bay across the front	unchecked		yes
-381	2017871869_A0_A	2017871869	absent	produce department		unchecked	yes
-382	2017871869_A1_A	2017871869	absent	workman		unchecked	yes
-383	2017871869_A2_A	2017871869	absent	abandoned farm		unchecked	yes
-384	2017871869_A3_A	2017871869	absent	front entrance		present	yes
-385	2017877216_A0_P	2017877216	present	steam plant	yes		yes
-386	2017877216_A1_P	2017877216	present	plant	yes		yes
-387	2017877216_A2_P	2017877216	present	tall portion	yes		yes
-388	2017877216_A3_P	2017877216	present	turbine hall	yes		yes
-389	2017877216_A4_P	2017877216	present	wing in front	unchecked		yes
-390	2017877216_A5_P	2017877216	present	main entrance	unchecked		yes
-391	2017877216_A6_P	2017877216	present	windowless portion	yes		yes
-392	2017877216_A0_A	2017877216	absent	workmen		unchecked	yes
-393	2017877216_A1_A	2017877216	absent	bridge		unchecked	yes
-394	2017877216_A2_A	2017877216	absent	homemade coffin		absent	yes
-395	2017877216_A3_A	2017877216	absent	roof		present	yes
-396	2017877216_A4_A	2017877216	absent	trunk		absent	yes
-397	2017877216_A5_A	2017877216	absent	gears		unchecked	yes
-398	2017877216_A6_A	2017877216	absent	mother		unchecked	yes
-399	2017877230_A0_P	2017877230	present	entrance lobby	unchecked		yes
-400	2017877230_A1_P	2017877230	present	glass panels	yes		yes
-401	2017877230_A0_A	2017877230	absent	dining porch		unchecked	yes
-402	2017877230_A1_A	2017877230	absent	scarlet fingernails		unchecked	yes
-403	2017790705_A0_P	2017790705	present	open four-horse carriage	unchecked		yes
-404	2017790705_A1_P	2017790705	present	driver of the high front seat	no		yes
-405	2017790705_A0_A	2017790705	absent	river		unchecked	yes
-406	2017790705_A1_A	2017790705	absent	huge crane		unchecked	yes
-407	2017693120_A1_P	2017693120	present	hands	yes		yes
-408	2017693120_A1_A	2017693120	absent	raised platform		absent	yes
-409	2017871872_A0_P	2017871872	present	trailer house	unchecked		yes
-410	2017871872_A0_A	2017871872	absent	airmen dining		unchecked	yes
-411	2017871862_A0_P	2017871862	present	visitors' building	unchecked		yes
-412	2017871862_A1_P	2017871862	present	guard booth	unchecked		yes
-413	2017871862_A2_P	2017871862	present	windowless extremities	yes		yes
-414	2017871862_A0_A	2017871862	absent	blood plasma unit		unchecked	yes
-415	2017871862_A1_A	2017871862	absent	cargo		unchecked	yes
-416	2017871862_A2_A	2017871862	absent	decalcomania		unchecked	yes
+item	kind	photo	lccn	x	row_p1	row_p2	blue_boxes	d1	c1	second_annotator
+2017783640_A1_P	present	1	2017783640	distended stomach	1	1	3	unchecked		no
+2017783640_A1_A	absent	1	2017783640	crew	2				unchecked	no
+2017866370_A1_P	present	2	2017866370	community center	3	2	0	unchecked		no
+2017866370_A1_A	absent	2	2017866370	log cabin	4				unchecked	no
+2017866370_A0_A	absent	2	2017866370	entrance lobby	5				ambiguous	no
+2017866370_A2_P	present	2	2017866370	community center	6	3	2	yes		no
+2017866370_A0_P	present	2	2017866370	children	7	4	3	unchecked		no
+2017866370_A2_A	absent	2	2017866370	net	8				unchecked	no
+2017826271_A0_A	absent	3	2017826271	steel girder	9				absent	no
+2017826271_A0_P	present	3	2017826271	students	10	5	3	unchecked		no
+2017826271_A1_P	present	3	2017826271	open shelves	11	6	3	unchecked		no
+2017826271_A2_P	present	3	2017826271	alcove table	12	7	3	yes		no
+2017826271_A2_A	absent	3	2017826271	truck	13				unchecked	no
+2017826271_A1_A	absent	3	2017826271	drugstore	14				unchecked	no
+2017699058_A0_A	absent	4	2017699058	irrigated pasture	15				unchecked	no
+2017699058_A0_P	present	4	2017699058	young lady	16	8	2	unchecked		no
+2017699058_A1_P	present	4	2017699058	specially designed gun	17	9	3	unchecked		no
+2017699058_A1_A	absent	4	2017699058	wife	18				ambiguous	no
+2017877300_A2_A	absent	5	2017877300	flooded yard	19				unchecked	no
+2017877300_A4_A	absent	5	2017877300	bed	20				unchecked	no
+2017877300_A0_A	absent	5	2017877300	horizontal milling machine	21				unchecked	no
+2017877300_A3_A	absent	5	2017877300	family leaving	22				unchecked	no
+2017877300_A0_P	present	5	2017877300	generator hall	23	10	0	unchecked		no
+2017877300_A1_P	present	5	2017877300	highbay reflectors	24	11	3	unchecked		no
+2017877300_A1_A	absent	5	2017877300	train of tank cars	25				unchecked	no
+2017877300_A3_P	present	5	2017877300	ceramic tile floor	26	12	3	unchecked		no
+2017877300_A2_P	present	5	2017877300	generators	27	13	2	unchecked		no
+2017877300_A4_P	present	5	2017877300	wall	28	14	3	yes		no
+2017877217_A5_P	present	6	2017877217	glass brick	29	15	3	unchecked		no
+2017877217_A5_A	absent	6	2017877217	production soldier	30				ambiguous	no
+2017877217_A2_A	absent	6	2017877217	families	31				unchecked	no
+2017877217_A3_P	present	6	2017877217	tile walls	32	16	3	unchecked		no
+2017877217_A4_P	present	6	2017877217	exposed steel work	33	17	0	yes		no
+2017877217_A1_A	absent	6	2017877217	hands and machine	34				ambiguous	no
+2017877217_A0_A	absent	6	2017877217	diving tower	35				unchecked	no
+2017877217_A0_P	present	6	2017877217	generator hall	36	18	0	unchecked		no
+2017877217_A3_A	absent	6	2017877217	small truck	37				unchecked	no
+2017877217_A2_P	present	6	2017877217	ceramic tile floor	38	19	3	unchecked		no
+2017877217_A4_A	absent	6	2017877217	young lady	39				unchecked	no
+2017877217_A1_P	present	6	2017877217	turbines	40	20	3	yes		no
+2017868121_A0_P	present	7	2017868121	plane	41	21	3	unchecked		no
+2017868121_A0_A	absent	7	2017868121	barn	42				unchecked	no
+2017868121_A2_P	present	7	2017868121	plane	43	22	3	unchecked		no
+2017868121_A2_A	absent	7	2017868121	eggs	44				unchecked	no
+2017868121_A1_P	present	7	2017868121	truck	45	23	2	yes		no
+2017868121_A1_A	absent	7	2017868121	processing plant	46				unchecked	no
+2017689791_A0_P	present	8	2017689791	beauty expert	47	24	3	unchecked		no
+2017689791_A1_A	absent	8	2017689791	machine repair shops	48				unchecked	no
+2017689791_A1_P	present	8	2017689791	seated woman	49	25	3	unchecked		no
+2017689791_A0_A	absent	8	2017689791	glass-enclosed cabin	50				absent	no
+2017762936_A1_A	absent	9	2017762936	grading	51				absent	no
+2017762936_A1_P	present	9	2017762936	man	52	26	0	unchecked		no
+2017762936_A0_P	present	9	2017762936	applicant	53	27	3	unchecked		no
+2017762936_A0_A	absent	9	2017762936	workmen	54				present	no
+2017694719_A2_A	absent	10	2017694719	covers over generating units	55				unchecked	no
+2017694719_A1_P	present	10	2017694719	student explaining	56	28	3	unchecked		no
+2017694719_A2_P	present	10	2017694719	insignia	57	29	3	no		no
+2017694719_A0_A	absent	10	2017694719	glass brick	58				unchecked	no
+2017694719_A0_P	present	10	2017694719	students	59	30	2	unchecked		no
+2017694719_A1_A	absent	10	2017694719	glass-enclosed cabin	60				unchecked	no
+2017872245_A0_A	absent	11	2017872245	personnel	61				present	no
+2017872245_A0_P	present	11	2017872245	men and women	62	31	0	no		no
+2017877232_A1_P	present	12	2017877232	round holes in the ceiling	63	32	2	yes		no
+2017877232_A3_A	absent	12	2017877232	produce department	64				unchecked	no
+2017877232_A0_A	absent	12	2017877232	man driving rivets	65				unchecked	no
+2017877232_A2_A	absent	12	2017877232	home	66				unchecked	no
+2017877232_A2_P	present	12	2017877232	light fixtures	67	33	3	yes		no
+2017877232_A1_A	absent	12	2017877232	workman	68				unchecked	no
+2017877232_A0_P	present	12	2017877232	reception	69	34	0	unchecked		no
+2017877232_A3_P	present	12	2017877232	large window	70	35	3	yes		no
+2017871884_A3_A	absent	13	2017871884	closet	71				absent	no
+2017871884_A0_A	absent	13	2017871884	young mother	72				unchecked	no
+2017871884_A0_P	present	13	2017871884	interior	73	36	0	unchecked		no
+2017871884_A3_P	present	13	2017871884	steel windows	74	37	3	unchecked		no
+2017871884_A2_P	present	13	2017871884	walls	75	38	3	yes		no
+2017871884_A1_P	present	13	2017871884	oak floor	76	39	3	unchecked		no
+2017871884_A2_A	absent	13	2017871884	traveling gantry crane	77				unchecked	no
+2017871884_A1_A	absent	13	2017871884	dogs	78				unchecked	no
+2017877283_A1_A	absent	14	2017877283	log cabin barn	79				unchecked	no
+2017877283_A0_A	absent	14	2017877283	133 Avenue D	80				unchecked	no
+2017877283_A2_P	present	14	2017877283	overlook building	81	40	3	unchecked		no
+2017877283_A0_P	present	14	2017877283	bridge	82	41	2	unchecked		no
+2017877283_A2_A	absent	14	2017877283	bale of cotton	83				unchecked	no
+2017877283_A1_P	present	14	2017877283	steel girder	84	42	3	unchecked		no
+2017699494_A0_A	absent	15	2017699494	M-3 tank	85				absent	no
+2017699494_A1_A	absent	15	2017699494	male inspector in the rear	86				ambiguous	no
+2017699494_A2_P	present	15	2017699494	overhead cranes	87	43	3	unchecked		no
+2017699494_A1_P	present	15	2017699494	two ships	88	44	3	yes		no
+2017699494_A2_A	absent	15	2017699494	home	89				unchecked	no
+2017699494_A0_P	present	15	2017699494	workers	90	45	2	yes		no
+2017869609_A0_A	absent	16	2017869609	highway bridge	91				unchecked	no
+2017869609_A1_P	present	16	2017869609	flat roof	92	46	3	unclear		no
+2017869609_A0_P	present	16	2017869609	model prefabricated house	93	47	3	unchecked		no
+2017869609_A1_A	absent	16	2017869609	pay shack	94				ambiguous	no
+2017689883_A3_P	present	17	2017689883	construction in the background	95	48	0	yes		no
+2017689883_A2_P	present	17	2017689883	pay shack	96	49	3	unchecked		no
+2017689883_A1_A	absent	17	2017689883	cowling	97				unchecked	no
+2017689883_A3_A	absent	17	2017689883	scrap pile	98				present	no
+2017689883_A2_A	absent	17	2017689883	wife and child	99				unchecked	no
+2017689883_A0_A	absent	17	2017689883	propeller blades	100				unchecked	no
+2017689883_A0_P	present	17	2017689883	posters	101	50	3	unchecked		no
+2017689883_A1_P	present	17	2017689883	production posters	102	51	3	unchecked		no
+2017769921_A1_P	present	18	2017769921	picker	103	52	0	yes		no
+2017769921_A1_A	absent	18	2017769921	ordinary seaman	104				unchecked	no
+2017694579_A1_A	absent	19	2017694579	generators	105				unchecked	no
+2017694579_A0_P	present	19	2017694579	ignition wiring	106	53	0	unchecked		no
+2017694579_A0_A	absent	19	2017694579	screen-bottom pails	107				unchecked	no
+2017694579_A1_P	present	19	2017694579	woman worker	108	54	3	yes		no
+2017696664_A2_A	absent	20	2017696664	one-room hut	109				unchecked	no
+2017696664_A2_P	present	20	2017696664	boats	110	55	3	unchecked		no
+2017696664_A1_A	absent	20	2017696664	planes in the jigs	111				unchecked	no
+2017696664_A1_P	present	20	2017696664	bed near a window	112	56	0	unchecked		no
+2017699511_A0_A	absent	21	2017699511	slice of a cabin	113				unchecked	no
+2017699511_A1_A	absent	21	2017699511	boats	114				unchecked	no
+2017699511_A1_P	present	21	2017699511	anchor chains	115	57	2	unchecked		no
+2017699511_A0_P	present	21	2017699511	machine shop	116	58	0	unchecked		no
+2017871871_A0_A	absent	22	2017871871	men's dormitory	117				absent	no
+2017871871_A2_A	absent	22	2017871871	tanker	118				unchecked	no
+2017871871_A1_A	absent	22	2017871871	generators	119				unchecked	no
+2017871871_A0_P	present	22	2017871871	dinette corner	120	59	0	unchecked		no
+2017871871_A3_A	absent	22	2017871871	turbine hall	121				unchecked	no
+2017871871_A4_A	absent	22	2017871871	machine	122				absent	no
+2017871871_A2_P	present	22	2017871871	ceiling	123	60	3	yes		no
+2017871871_A4_P	present	22	2017871871	square panel	124	61	3	unclear		no
+2017871871_A1_P	present	22	2017871871	plywood walls	125	62	3	unchecked		no
+2017871871_A3_P	present	22	2017871871	floor	126	63	3	yes		no
+2017790531_A0_A	absent	23	2017790531	open four-horse carriage	127				unchecked	no
+2017790531_A2_P	present	23	2017790531	fan	128	64	3	unchecked		no
+2017790531_A3_P	present	23	2017790531	screen-bottom pails	129	65	3	unchecked		no
+2017790531_A3_A	absent	23	2017790531	entrance vestibule	130				unchecked	no
+2017790531_A2_A	absent	23	2017790531	steam plant	131				absent	no
+2017790531_A0_P	present	23	2017790531	eggs	132	66	3	unchecked		no
+2017868120_A0_P	present	24	2017868120	howitzer	133	67	0	unchecked		no
+2017868120_A2_A	absent	24	2017868120	man driving rivets	134				unchecked	no
+2017868120_A0_A	absent	24	2017868120	guard's desk	135				absent	no
+2017868120_A1_A	absent	24	2017868120	mule	136				unchecked	no
+2017868120_A2_P	present	24	2017868120	tricycle landing gear	137	68	3	unchecked		no
+2017868120_A1_P	present	24	2017868120	twin boom tail	138	69	3	no		no
+2017871391_A1_A	absent	25	2017871391	bed	139				unchecked	no
+2017871391_A0_P	present	25	2017871391	bathroom	140	70	0	unchecked		no
+2017871391_A0_A	absent	25	2017871391	long box	141				ambiguous	no
+2017871391_A1_P	present	25	2017871391	plumbing fixtures	142	71	3	unchecked		no
+2017770197_A2_P	present	26	2017770197	trucks	143	72	3	unchecked		no
+2017770197_A2_A	absent	26	2017770197	youngsters	144				ambiguous	no
+2017770197_A1_A	absent	26	2017770197	airmen dining	145				unchecked	no
+2017770197_A1_P	present	26	2017770197	truck drivers	146	73	3	unclear		no
+2017780861_A0_P	present	27	2017780861	squatter	147	74	3	yes		no
+2017780861_A0_A	absent	27	2017780861	space for chimney	148				ambiguous	no
+2017780861_A1_A	absent	27	2017780861	long box	149				ambiguous	no
+2017780861_A1_P	present	27	2017780861	old truck	150	75	0	yes		no
+2017877263_A2_A	absent	28	2017877263	scrap pile	151				unchecked	no
+2017877263_A5_A	absent	28	2017877263	troops	152				unchecked	no
+2017877263_A5_P	present	28	2017877263	map of valley	153	76	3	unchecked		no
+2017877263_A4_A	absent	28	2017877263	bridge	154				ambiguous	no
+2017877263_A1_A	absent	28	2017877263	bus	155				unchecked	no
+2017877263_A4_P	present	28	2017877263	photographs	156	77	3	yes		no
+2017877263_A1_P	present	28	2017877263	terrazzo floor	157	78	3	unchecked		no
+2017877263_A3_P	present	28	2017877263	top line	158	79	2	yes		no
+2017877263_A3_A	absent	28	2017877263	father and mother	159				unchecked	no
+2017877263_A2_P	present	28	2017877263	graphic display	160	80	3	no		no
+2017699063_A0_P	present	29	2017699063	overhead conveyor	161	81	3	yes		no
+2017699063_A1_P	present	29	2017699063	parts stock	162	82	3	yes		no
+2017699063_A0_A	absent	29	2017699063	abandoned farm	163				unchecked	no
+2017699063_A1_A	absent	29	2017699063	camp	164				unchecked	no
+2017772368_A1_P	present	30	2017772368	chimney	165	83	2	no		no
+2017772368_A2_A	absent	30	2017772368	huge crane	166				unchecked	no
+2017772368_A3_A	absent	30	2017772368	crane	167				unchecked	no
+2017772368_A3_P	present	30	2017772368	flower garden	168	84	3	unchecked		no
+2017772368_A0_P	present	30	2017772368	sharecropper house	169	85	0	no		no
+2017772368_A1_A	absent	30	2017772368	ceramic tile floor	170				unchecked	no
+2017772368_A0_A	absent	30	2017772368	trucks	171				unchecked	no
+2017772368_A2_P	present	30	2017772368	leanto	172	86	3	unchecked		no
+2017764649_A2_P	present	31	2017764649	crew	173	87	3	yes		no
+2017764649_A0_P	present	31	2017764649	trawler	174	88	0	unchecked		no
+2017764649_A2_A	absent	31	2017764649	fighter pilots	175				unchecked	no
+2017764649_A0_A	absent	31	2017764649	facilities	176				ambiguous	no
+2017877268_A2_A	absent	32	2017877268	dormitories	177				unchecked	no
+2017877268_A0_A	absent	32	2017877268	father	178				unchecked	no
+2017877268_A0_P	present	32	2017877268	powerhouse	179	89	3	unchecked		no
+2017877268_A1_P	present	32	2017877268	enormous glazed door	180	90	3	unchecked		no
+2017877268_A2_P	present	32	2017877268	glass brick panel	181	91	3	yes		no
+2017877268_A1_A	absent	32	2017877268	middle portion	182				ambiguous	no
+2017689649_A0_P	present	33	2017689649	forward deck	183	92	0	unchecked		no
+2017689649_A1_P	present	33	2017689649	winch	184	93	3	no		no
+2017689649_A0_A	absent	33	2017689649	personnel	185				present	no
+2017689649_A2_A	absent	33	2017689649	hay	186				unchecked	no
+2017689649_A1_A	absent	33	2017689649	car	187				unchecked	no
+2017689649_A2_P	present	33	2017689649	winch platform	188	94	3	unclear		no
+2017690018_A1_A	absent	34	2017690018	pitched roof	189				unchecked	no
+2017690018_A1_P	present	34	2017690018	workers	190	95	3	unchecked		no
+2017872262_A1_P	present	35	2017872262	large, ball-like objects	191	96	3	yes		no
+2017872262_A1_A	absent	35	2017872262	daughter	192				unchecked	no
+2017877267_A0_A	absent	36	2017877267	residents	193				unchecked	no
+2017877267_A4_P	present	36	2017877267	control room	194	97	3	unclear		no
+2017877267_A4_A	absent	36	2017877267	model of prefabricated house	195				unchecked	no
+2017877267_A3_P	present	36	2017877267	open corridor	196	98	3	unclear		no
+2017877267_A3_A	absent	36	2017877267	projecting canopies	197				absent	no
+2017877267_A5_P	present	36	2017877267	glass brick windows	198	99	3	yes		no
+2017877267_A0_P	present	36	2017877267	generator hall	199	100	0	unchecked		no
+2017877267_A2_P	present	36	2017877267	machine repair shops	200	101	2	unchecked		no
+2017877267_A5_A	absent	36	2017877267	corn crib	201				unchecked	no
+2017877267_A2_A	absent	36	2017877267	potatoes	202				unchecked	no
+2017774339_A0_P	present	37	2017774339	family	203	102	0	unchecked		no
+2017774339_A1_A	absent	37	2017774339	train of tank cars	204				unchecked	no
+2017774339_A0_A	absent	37	2017774339	truck drivers	205				unchecked	no
+2017774339_A1_P	present	37	2017774339	little boy	206	103	3	unclear		no
+2017871866_A2_P	present	38	2017871866	horizontal bands	207	104	2	yes		no
+2017871866_A1_P	present	38	2017871866	transom section	208	105	3	unclear		no
+2017871866_A0_P	present	38	2017871866	door to generator hall	209	106	3	unchecked		no
+2017871866_A2_A	absent	38	2017871866	operator	210				ambiguous	no
+2017871866_A1_A	absent	38	2017871866	person bringing fruit	211				unchecked	no
+2017871866_A0_A	absent	38	2017871866	burro-drawn cart	212				unchecked	no
+2017871889_A2_P	present	39	2017871889	steel columns	213	107	2	yes		no
+2017871889_A0_A	absent	39	2017871889	welder	214				unchecked	no
+2017871889_A3_P	present	39	2017871889	projecting canopies	215	108	3	no		no
+2017871889_A1_P	present	39	2017871889	structure	216	109	3	unchecked		no
+2017871889_A0_P	present	39	2017871889	visitors' overlook building	217	110	3	unchecked		no
+2017871889_A1_A	absent	39	2017871889	open shed	218				ambiguous	no
+2017871889_A3_A	absent	39	2017871889	factory	219				unchecked	no
+2017871889_A2_A	absent	39	2017871889	old home	220				absent	no
+2017699273_A0_P	present	40	2017699273	auxiliary firemen	221	111	3	unchecked		no
+2017699273_A0_A	absent	40	2017699273	stair	222				ambiguous	no
+2017872300_A3_A	absent	41	2017872300	man working	223				ambiguous	no
+2017872300_A1_P	present	41	2017872300	personnel	224	112	0	unchecked		no
+2017872300_A1_A	absent	41	2017872300	circular steel cover	225				ambiguous	no
+2017872300_A0_P	present	41	2017872300	cargo	226	113	3	unchecked		no
+2017872300_A2_A	absent	41	2017872300	sticks of tobacco	227				unchecked	no
+2017872300_A0_A	absent	41	2017872300	carburizing furnaces	228				unchecked	no
+2017872300_A3_P	present	41	2017872300	fighter pilots	229	114	0	unchecked		no
+2017872300_A2_P	present	41	2017872300	cargo	230	115	3	unchecked		no
+2017763396_A0_P	present	42	2017763396	person sitting on the bed	231	116	3	unchecked		no
+2017763396_A2_A	absent	42	2017763396	powerhouse	232				unchecked	no
+2017763396_A2_P	present	42	2017763396	bedding	233	117	3	yes		no
+2017763396_A0_A	absent	42	2017763396	pumping plant	234				unchecked	no
+2017877234_A1_A	absent	43	2017877234	dogs	235				unchecked	no
+2017877234_A1_P	present	43	2017877234	highway	236	118	2	unchecked		no
+2017763884_A1_A	absent	44	2017763884	corn	237				unchecked	no
+2017763884_A2_A	absent	44	2017763884	overhead cranes	238				unchecked	no
+2017763884_A2_P	present	44	2017763884	windlass	239	119	3	no		no
+2017763884_A0_P	present	44	2017763884	farmyard	240	120	0	unchecked		no
+2017763884_A1_P	present	44	2017763884	water tank	241	121	3	yes		no
+2017763884_A0_A	absent	44	2017763884	truck	242				unchecked	no
+2017871887_A2_A	absent	45	2017871887	Model T Ford	243				unchecked	no
+2017871887_A0_A	absent	45	2017871887	community center	244				ambiguous	no
+2017871887_A2_P	present	45	2017871887	pitched roof	245	122	2	yes		no
+2017871887_A0_P	present	45	2017871887	demountable employee housing	246	123	3	unchecked		no
+2017801627_A1_P	present	46	2017801627	covered piles of tobacco	247	124	0	yes		no
+2017801627_A1_A	absent	46	2017801627	steel columns	248				absent	no
+2017801627_A0_P	present	46	2017801627	people sleeping	249	125	3	unchecked		no
+2017801627_A0_A	absent	46	2017801627	electric stove	250				unchecked	no
+2017783466_A1_P	present	47	2017783466	youngsters	251	126	3	yes		no
+2017783466_A1_A	absent	47	2017783466	knotty pine walls	252				ambiguous	no
+2017783466_A0_A	absent	47	2017783466	steel contraptions	253				absent	no
+2017783466_A0_P	present	47	2017783466	family eating dinner	254	127	0	unchecked		no
+2017763880_A1_P	present	48	2017763880	earth fill around base	255	128	3	no		no
+2017763880_A0_A	absent	48	2017763880	jail	256				absent	no
+2017763880_A1_A	absent	48	2017763880	hopper car sides	257				absent	no
+2017763880_A0_P	present	48	2017763880	log cabin	258	129	0	unchecked		no
+2017868126_A0_A	absent	49	2017868126	photographs	259				absent	no
+2017868126_A0_P	present	49	2017868126	large truck	260	130	0	yes		no
+2017692068_A0_P	present	50	2017692068	milling operation	261	131	0	unchecked		no
+2017692068_A0_A	absent	50	2017692068	sharecropper farm	262				unchecked	no
+2017869615_A1_P	present	51	2017869615	electric water heater	263	132	3	unchecked		no
+2017869615_A0_P	present	51	2017869615	corner of kitchen	264	133	0	unchecked		no
+2017869615_A1_A	absent	51	2017869615	timber posts	265				absent	no
+2017869615_A0_A	absent	51	2017869615	spillway and powerhouse	266				unchecked	no
+2017877253_A1_A	absent	52	2017877253	inmates	267				unchecked	no
+2017877253_A2_P	present	52	2017877253	gantry crane	268	134	0	unchecked		no
+2017877253_A3_A	absent	52	2017877253	spider forgings	269				absent	no
+2017877253_A0_A	absent	52	2017877253	logs	270				unchecked	no
+2017877253_A0_P	present	52	2017877253	covers over generating units	271	135	3	unclear		no
+2017877253_A2_A	absent	52	2017877253	person sitting on the bed	272				unchecked	no
+2017877253_A3_P	present	52	2017877253	steel contraptions	273	136	3	yes		no
+2017877253_A1_P	present	52	2017877253	office wing	274	137	3	unchecked		no
+2017763141_A2_A	absent	53	2017763141	chimney	275				unchecked	yes
+2017763141_A0_A	absent	53	2017763141	footbridge	276				unchecked	yes
+2017763141_A1_A	absent	53	2017763141	young aviation enthusiast	277				unchecked	yes
+2017763141_A1_P	present	53	2017763141	family of six	278	138	3	unchecked		yes
+2017763141_A2_P	present	53	2017763141	father	279	139	3	unchecked		yes
+2017763141_A0_P	present	53	2017763141	migrant family	280	140	3	unchecked		yes
+2017696569_A0_A	absent	54	2017696569	open shelves	281				unchecked	yes
+2017696569_A1_P	present	54	2017696569	apples	282	141	3	unchecked		yes
+2017696569_A1_A	absent	54	2017696569	overlapping cranes	283				unchecked	yes
+2017696569_A0_P	present	54	2017696569	worker	284	142	0	unchecked		yes
+2017877255_A3_P	present	55	2017877255	door in the foreground	285	143	3	unchecked		yes
+2017877255_A2_P	present	55	2017877255	near wing	286	144	3	unchecked		yes
+2017877255_A0_A	absent	55	2017877255	students	287				unchecked	yes
+2017877255_A2_A	absent	55	2017877255	sticks of tobacco	288				unchecked	yes
+2017877255_A3_A	absent	55	2017877255	posters	289				unchecked	yes
+2017877255_A0_P	present	55	2017877255	lock operation building	290	145	0	unchecked		yes
+2017872263_A3_A	absent	56	2017872263	Model T Ford	291				unchecked	yes
+2017872263_A2_P	present	56	2017872263	harpoon gun	292	146	3	unchecked		yes
+2017872263_A3_P	present	56	2017872263	narrow walk	293	147	3	unchecked		yes
+2017872263_A2_A	absent	56	2017872263	families	294				unchecked	yes
+2017877248_A0_P	present	57	2017877248	visitors' reception room	295	148	0	unchecked		yes
+2017877248_A1_A	absent	57	2017877248	timber posts	296				unchecked	yes
+2017877248_A3_P	present	57	2017877248	terrazzo floor	297	149	3	yes		yes
+2017877248_A5_P	present	57	2017877248	deep trim around doorway	298	150	3	no		yes
+2017877248_A1_P	present	57	2017877248	windows on three sides	299	151	2	unchecked		yes
+2017877248_A4_P	present	57	2017877248	ceiling	300	152	3	yes		yes
+2017877248_A2_P	present	57	2017877248	fourth wall	301	153	3	yes		yes
+2017877248_A6_P	present	57	2017877248	guard's desk	302	154	3	no		yes
+2017877248_A3_A	absent	57	2017877248	chain gang of convicts	303				unchecked	yes
+2017877248_A0_A	absent	57	2017877248	man examining corn	304				unchecked	yes
+2017877248_A2_A	absent	57	2017877248	young lady	305				present	yes
+2017877248_A5_A	absent	57	2017877248	rehabilitation client	306				unchecked	yes
+2017877248_A4_A	absent	57	2017877248	letter	307				ambiguous	yes
+2017877248_A6_A	absent	57	2017877248	letter	308				ambiguous	yes
+2017800133_A1_P	present	58	2017800133	cane	309	155	0	unchecked		yes
+2017800133_A0_A	absent	58	2017800133	operator	310				ambiguous	yes
+2017800133_A1_A	absent	58	2017800133	dam and powerhouse	311				unchecked	yes
+2017800133_A0_P	present	58	2017800133	shack	312	156	3	no		yes
+2017760722_A0_P	present	59	2017760722	group of men	313	157	0	unchecked		yes
+2017760722_A1_A	absent	59	2017760722	airmen dining	314				unchecked	yes
+2017760722_A1_P	present	59	2017760722	wheat field	315	158	3	unchecked		yes
+2017760722_A0_A	absent	59	2017760722	barn	316				unchecked	yes
+2017877259_A3_P	present	60	2017877259	dam and powerhouse	317	159	3	yes		yes
+2017877259_A1_P	present	60	2017877259	upper structure	318	160	3	yes		yes
+2017877259_A3_A	absent	60	2017877259	boots	319				unchecked	yes
+2017877259_A1_A	absent	60	2017877259	refreshment booths	320				unchecked	yes
+2017855965_A1_P	present	61	2017855965	hopper car sides	321	161	3	yes		yes
+2017855965_A0_P	present	61	2017855965	car repairmen's helpers	322	162	3	unchecked		yes
+2017855965_A1_A	absent	61	2017855965	steel contraptions	323				present	yes
+2017855965_A0_A	absent	61	2017855965	propeller blades	324				unchecked	yes
+2017693538_A0_A	absent	62	2017693538	parachute jump	325				unchecked	yes
+2017693538_A1_A	absent	62	2017693538	entrance vestibule	326				unchecked	yes
+2017693538_A1_P	present	62	2017693538	women	327	163	0	unchecked		yes
+2017693538_A0_P	present	62	2017693538	scarlet fingernails	328	164	3	unchecked		yes
+2017871778_A1_P	present	63	2017871778	glass wall at end of room	329	165	2	unchecked		yes
+2017871778_A0_P	present	63	2017871778	reception room	330	166	0	unchecked		yes
+2017871778_A2_A	absent	63	2017871778	asbestos panels	331				ambiguous	yes
+2017871778_A3_P	present	63	2017871778	terrazzo floor	332	167	3	unchecked		yes
+2017871778_A1_A	absent	63	2017871778	circular louvers	333				present	yes
+2017871778_A3_A	absent	63	2017871778	plant nutritionist	334				unchecked	yes
+2017871778_A0_A	absent	63	2017871778	decalcomania	335				ambiguous	yes
+2017871778_A2_P	present	63	2017871778	glass wall at left	336	168	3	unchecked		yes
+2017877264_A1_A	absent	64	2017877264	hobbing machine	337				unchecked	yes
+2017877264_A1_P	present	64	2017877264	operator	338	169	2	unchecked		yes
+2017877264_A0_P	present	64	2017877264	control room	339	170	0	unchecked		yes
+2017877264_A0_A	absent	64	2017877264	homemade coffin	340				unchecked	yes
+2017805006_A0_A	absent	65	2017805006	machinist	341				unchecked	yes
+2017805006_A2_A	absent	65	2017805006	demountable employee housing	342				unchecked	yes
+2017805006_A0_P	present	65	2017805006	mountain people	343	171	3	unchecked		yes
+2017805006_A2_P	present	65	2017805006	creek bed	344	172	3	unchecked		yes
+2017761945_A0_A	absent	66	2017761945	diving tower	345				unchecked	yes
+2017761945_A0_P	present	66	2017761945	chain gang of convicts	346	173	3	unchecked		yes
+2017761945_A2_A	absent	66	2017761945	fourth grader	347				unchecked	yes
+2017761945_A4_P	present	66	2017761945	dogs	348	174	3	unchecked		yes
+2017761945_A1_A	absent	66	2017761945	irrigated pasture	349				absent	yes
+2017761945_A3_P	present	66	2017761945	central figure	350	175	2	yes		yes
+2017761945_A4_A	absent	66	2017761945	father	351				ambiguous	yes
+2017761945_A1_P	present	66	2017761945	inmates	352	176	3	unchecked		yes
+2017761945_A3_A	absent	66	2017761945	trap fishing boat	353				unchecked	yes
+2017761945_A2_P	present	66	2017761945	wagons	354	177	2	unchecked		yes
+2017877228_A2_A	absent	67	2017877228	bridge	355				unchecked	yes
+2017877228_A2_P	present	67	2017877228	glass-enclosed cabin	356	178	2	unchecked		yes
+2017877228_A1_P	present	67	2017877228	superstructure	357	179	3	yes		yes
+2017877228_A0_A	absent	67	2017877228	main entrance	358				ambiguous	yes
+2017877228_A1_A	absent	67	2017877228	electric stove	359				unchecked	yes
+2017877228_A0_P	present	67	2017877228	refrigerated barge	360	180	3	unchecked		yes
+2017772387_A2_A	absent	68	2017772387	river	361				unchecked	yes
+2017772387_A1_P	present	68	2017772387	two barns	362	181	3	unchecked		yes
+2017772387_A1_A	absent	68	2017772387	photographs	363				absent	yes
+2017772387_A0_A	absent	68	2017772387	front of house	364				ambiguous	yes
+2017772387_A0_P	present	68	2017772387	sharecropper farm	365	182	0	unchecked		yes
+2017772387_A2_P	present	68	2017772387	sharecropper chopping	366	183	3	unchecked		yes
+2017869610_A1_P	present	69	2017869610	closet doors	367	184	3	yes		yes
+2017869610_A1_A	absent	69	2017869610	person spraying	368				unchecked	yes
+2017872310_A2_A	absent	70	2017872310	bale of cotton	369				unchecked	yes
+2017872310_A0_A	absent	70	2017872310	grading	370				absent	yes
+2017872310_A2_P	present	70	2017872310	tundra	371	185	3	yes		yes
+2017872310_A0_P	present	70	2017872310	mountains	372	186	0	unchecked		yes
+2017835902_A0_A	absent	71	2017835902	posters	373				absent	yes
+2017835902_A1_A	absent	71	2017835902	man standing	374				present	yes
+2017835902_A0_P	present	71	2017835902	young son	375	187	3	unchecked		yes
+2017835902_A1_P	present	71	2017835902	father and mother	376	188	2	yes		yes
+2017871869_A2_P	present	72	2017871869	housing	377	189	3	unchecked		yes
+2017871869_A3_P	present	72	2017871869	large bay across the front	378	190	3	unchecked		yes
+2017871869_A1_A	absent	72	2017871869	workman	379				unchecked	yes
+2017871869_A0_A	absent	72	2017871869	produce department	380				unchecked	yes
+2017871869_A3_A	absent	72	2017871869	front entrance	381				present	yes
+2017871869_A2_A	absent	72	2017871869	abandoned farm	382				unchecked	yes
+2017871869_A0_P	present	72	2017871869	demountable employee housing	383	191	3	unchecked		yes
+2017871869_A1_P	present	72	2017871869	housing	384	192	3	unchecked		yes
+2017877216_A2_P	present	73	2017877216	tall portion	385	193	0	yes		yes
+2017877216_A5_P	present	73	2017877216	main entrance	386	194	3	unchecked		yes
+2017877216_A6_A	absent	73	2017877216	mother	387				unchecked	yes
+2017877216_A4_A	absent	73	2017877216	trunk	388				absent	yes
+2017877216_A5_A	absent	73	2017877216	gears	389				unchecked	yes
+2017877216_A2_A	absent	73	2017877216	homemade coffin	390				absent	yes
+2017877216_A3_P	present	73	2017877216	turbine hall	391	195	3	yes		yes
+2017877216_A0_A	absent	73	2017877216	workmen	392				unchecked	yes
+2017877216_A4_P	present	73	2017877216	wing in front	393	196	2	unchecked		yes
+2017877216_A3_A	absent	73	2017877216	roof	394				present	yes
+2017877216_A1_A	absent	73	2017877216	bridge	395				unchecked	yes
+2017877216_A6_P	present	73	2017877216	windowless portion	396	197	2	yes		yes
+2017877216_A1_P	present	73	2017877216	plant	397	198	0	yes		yes
+2017877216_A0_P	present	73	2017877216	steam plant	398	199	3	yes		yes
+2017877230_A0_A	absent	74	2017877230	dining porch	399				unchecked	yes
+2017877230_A0_P	present	74	2017877230	entrance lobby	400	200	0	unchecked		yes
+2017877230_A1_A	absent	74	2017877230	scarlet fingernails	401				unchecked	yes
+2017877230_A1_P	present	74	2017877230	glass panels	402	201	3	yes		yes
+2017790705_A0_A	absent	75	2017790705	river	403				unchecked	yes
+2017790705_A1_P	present	75	2017790705	driver of the high front seat	404	202	2	no		yes
+2017790705_A0_P	present	75	2017790705	open four-horse carriage	405	203	0	unchecked		yes
+2017790705_A1_A	absent	75	2017790705	huge crane	406				unchecked	yes
+2017693120_A1_A	absent	76	2017693120	raised platform	407				absent	yes
+2017693120_A1_P	present	76	2017693120	hands	408	204	3	yes		yes
+2017871872_A0_A	absent	77	2017871872	airmen dining	409				unchecked	yes
+2017871872_A0_P	present	77	2017871872	trailer house	410	205	3	unchecked		yes
+2017871862_A1_P	present	78	2017871862	guard booth	411	206	3	unchecked		yes
+2017871862_A1_A	absent	78	2017871862	cargo	412				unchecked	yes
+2017871862_A2_P	present	78	2017871862	windowless extremities	413	207	3	yes		yes
+2017871862_A0_A	absent	78	2017871862	blood plasma unit	414				unchecked	yes
+2017871862_A0_P	present	78	2017871862	visitors' building	415	208	3	unchecked		yes
+2017871862_A2_A	absent	78	2017871862	decalcomania	416				unchecked	yes
