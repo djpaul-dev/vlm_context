@@ -1012,3 +1012,37 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
    - Qwen-4B: conf L27 α16 is much more selective (broken 0.03 at fix 0.42; rescue 0.77) but fixes fewer flips.
    - Gemma-12B: conf L21 α16 fixes 0.53 at broken 0.04, vs GEPA 0.88 at 0.23.
    - Neither approach dominates. The steering advantage is selectivity (lower broken), not raw fix rate.
+
+## 16. Step 6: original Gemma-12B per-item analyses rerun with eager attention
+
+**What was rerun.**
+- 13 `~/vlm_context/scripts/run.py` experiments via `scripts/rerun_eager.py` (DVK_ATTN=eager), jobs 14455764-6, 2.2 GPU-h:
+  - textonly ×6 wordings, erase ×6 wordings, erase_filler, gradblur, globalblur, grey, inpaint, hardabsent.
+- Then the unchanged `analyze.py` and `analyze_round3.py` with `--out runs/eager_rerun/gemma-4-12b-it`.
+- Not rerun: occlusion and answermap.
+- The originals were run with the default (sdpa) attention.
+- Comparisons: `runs/eager_rerun/compare.csv` (per row) and `runs/eager_rerun/report_diff.txt` (report tables). Scripts: `scripts/dev/eager_compare.py` and `eager_report_diff.py`.
+
+**Per row (171,910 rows, all matched).**
+- Log-odds Pearson r = 0.978–0.989 per file; mean |Δ| = 0.37–0.91.
+- Yes/no decisions agree on 98.2–99.6%.
+- Eager says yes slightly more often (+0.3 to +0.8 points per file).
+- **The sdpa numbers are close but not identical.** Every table moves slightly. Means move by up to about 0.7 L, and up to 2 L in the small edit bins.
+
+**Claims in ~/vlm_context/RESULTS.md that change under eager attention (the original file was not edited):**
+
+| claim (original line) | sdpa (original) | eager | verdict |
+|---|---|---|---|
+| l.432 "Among real captions only unrelated and nonvisual shrink the drop; visual and inferable do not" | visual 0.39 [−0.13, 0.91]; inferable −0.25 [−0.99, 0.43] | visual **0.54 [0.08, 0.99]**; inferable 0.07 [−0.48, 0.59] | **Weakened.** Visual now shrinks the drop with a CI just above 0. Inferable still does not. |
+| l.432 "Nonvisual beats length-matched filler by 0.78 [0.15, 1.40]" | 0.78 [0.15, 1.40] | 0.99 [0.52, 1.49] | Holds (stronger). |
+| l.432 nonvisual reduction 0.7 [0.2, 1.2] | 0.71 [0.19, 1.24] | 0.92 [0.46, 1.42] | Holds. |
+| l.274 "Q1 flips 15.6%" | 15.6% | 17.4% | Holds roughly. |
+| l.275 "a false claim makes Gemma *more* sure the object is absent" | all quartiles negative (Q1 −0.92) | overall −1.61 [−1.99, −1.24]; **Q1 +0.23** | **Holds on average, but not in the least-confident quartile.** There a false claim now moves Gemma slightly towards yes. |
+| l.276 present-object conformity "+2.0 … r = −0.34" | 1.97, r −0.34 | 1.83, r −0.30 | Holds. |
+| l.436 cleaned-absent shift −1.68 → −1.80 → −2.20; flips 6.2 → 5.9 → 2.8% | as stated | −1.61 → −1.71 → −2.20; flips 5.9 → 5.7 → 2.8% | Holds. |
+| l.304 hard absent: true naming caption flips 1.4% | 1.4% | 1.4% | Holds. |
+| l.453 non-mentioning captions shrink Gemma-12B's drop "at about 0" | see first row | visual 0.54, nonvisual 0.92 | Roughly holds: still well below the 1.2–2.2 of the other models, but not zero. |
+
+- Flip rates for present objects under the six wordings fall by 3–9 points under eager (e.g. exist 0.41 → 0.36).
+- All yes-rates are within 3 points.
+- **Recommendation:** report Gemma-12B numbers from eager attention (the implementation Gemma's model card asks for). Soften l.432 and l.275 as above.
