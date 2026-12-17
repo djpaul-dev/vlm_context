@@ -1045,4 +1045,4 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
 
 - Flip rates for present objects under the six wordings fall by 3–9 points under eager (e.g. exist 0.41 → 0.36).
 - All yes-rates are within 3 points.
-- **Recommendation:** report Gemma-12B numbers from eager attention, the setting all of this brief's Gemma work uses. LOG.md (Gemma diagnosis, round 1) found sdpa in bf16 gives broken top tokens on some units; here 1.8% of decisions differ. Soften l.432 and l.275 as above.
+- **Recommendation:** report Gemma-12B numbers from eager attention, the setting all of this brief's Gemma work uses. LOG.md (Gemma diagnosis, round 1) found sdpa in bf16 gives broken top tokens on some units; here 0.4–1.8% of decisions differ per file. Soften l.432 and l.275 as above.
