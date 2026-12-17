@@ -1052,8 +1052,8 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
 **Models.** Five: Qwen3-VL-4B, Qwen3-VL-8B, Gemma-4-12B, Gemma-4-E4B and InternVL3-8B (two sizes in each of two families, plus a third family).
 
 1. **Absence stays readable after a false caption.**
-   - In all five models a linear probe on caption-free question-token states reads "X absent" (test AUC 0.91–0.95).
-   - The threshold-free "moved" measure (§9, §12, §14a) shows a false "There is a X." moves that reading only part of the way to "present": 0–0.30 for borrowed objects, 0.00–0.45 for blurred ones.
+   - In all five models a linear probe on caption-free question-token states reads "X absent" (best layer, test AUC 0.91–0.95 at X tokens, 0.93–0.97 at suffix and last token).
+   - The threshold-free "moved" measure (§9, §12, §14a) shows a false "There is a X." moves that reading only part of the way to "present": −0.09 to 0.30 for borrowed objects, 0.00 to 0.51 for blurred ones.
    - "Answer: yes" moves it much further (0.24–0.73).
    - E4B is the extreme: a big behavioural push with the probe reading essentially unchanged.
    - *Drop the "dark share" as a headline:* it is threshold-sensitive (§9).
