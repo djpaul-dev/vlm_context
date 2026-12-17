@@ -1425,3 +1425,43 @@ Why: the first pack gave away the expected answer to `x_visible`. Its sheets had
 - `--audit` recomputes T0 to T6 of R2's table. The FSA rows of `V1_RESULTS.md` come from `v1_analyze.py`, which does not read the audit.
 - To fetch the pack, on the Mac: `scp 'ryc2126@insomnia.rcs.columbia.edu:/insomnia001/home/ryc2126/vlm_context/internals/audit/fsa_audit[._][zp]*' .` The earlier command, with `{a,b}` inside the quotes, fails with OpenSSH 9, which does not expand braces; this one was tried in both of scp's modes.
 - After the audit, with the four sheets copied back to `internals/audit/`: `sbatch internals/slurm/cpu_py.sh internals/scripts/v1_fsa_tables.py --audit internals/audit/fsa_audit_p1.tsv internals/audit/fsa_audit_p2.tsv --audit2 internals/audit/fsa_audit_p1_dj.tsv internals/audit/fsa_audit_p2_dj.tsv`
+
+## 17 Dec. Audit: verified set fixed, `box_on_x` added, `v1_analyze.py` reads the sheets (Rach)
+
+No sheet was filled in before this: all four were blank, and the two page 1 sheets are unchanged.
+
+| Job (CPU) | What | Result |
+|---|---|---|
+| 14485896 (srun) | red boxes per item and plural X, for the wording of `box_on_x` | 164 items have one red box, 44 have two to six; 54 have a plural X |
+| 14485907 | `v1_audit_pack.py`, 4 min 11 s | `AUDIT PACK OK`. The files in `internals/audit/` are from this job |
+| 14485918 (srun) | check of the pack | `PACK CHECK OK` |
+| 14485919 (srun) | test of `--audit` on made-up answers, first run | every number agrees. One line of the test itself was wrong: it counted the header lines of two tables |
+| 14485969, 14485979 (srun) | the commands at the end of this entry, in a copy of the repo with made-up sheets | `FSA TABLES OK`, `V1 ANALYZE OK`. The copy is deleted |
+| 14486002, 14486005 (srun) | both scripts without `--audit`, in the repo | all 25 files in `internals/report/v1/` have the checksums they had before |
+| 14486001 (srun) | the test again, on the committed code | `T13 TEST OK`, 104 of 104 checks |
+
+- GPU hours: none. Total for V1: 7.67 of 16.
+- Rules: the addendum of 17 December at the end of `internals/predictions.md`. Nothing above it changed (same checksum).
+- `box_on_x` is a new question on page 2. The rule for a verified item needs to know whether the red box is on X, and the two old questions do not say it. Both page 2 sheets have one more column.
+- The pack of commit `4fdb140` is replaced: fetch the zip and the sheets again. The scripts stop at a page 2 sheet without `box_on_x`.
+- The line on answering from the photo alone is on both pages. No picture changed, and neither did the page 1 sheets and the key.
+- `internals/v1_audit.py` (new) reads the sheets, makes the sets `verified` and `strict` and computes the kappas, for both scripts.
+- `v1_analyze.py --audit PAGE1 PAGE2 [--audit2 PAGE1 PAGE2]` adds one section, T13, to `V1_RESULTS.md`: the 14 FSA rows of T12 that belong to C1 to C5, and P8's two yes rates on the absent items of FSA, for `main` and `all`, on every item, `verified` and `strict`. It also writes `tables/T13.csv`, `T13_sets.csv` and `T13_agreement.csv`. The only other change it makes to the report is the line on the audit under Limits.
+- `v1_fsa_tables.py --audit` now writes its tables twice, with names ending in `_verified` and `_strict` (before: `_audited`, with the rule that is now `strict`).
+- `v1_tables.py`: "present minus absent" can be held to pairs of which both items are there, and a set of one or no item no longer stops the script. Neither changes a number without `--audit`.
+- Test with made-up answers, nine cases (two annotators, one annotator, all as labelled, all blank, one pair, one item, few verified, only items that say no without a caption, only absent items): values, intervals, items and photos of all 576 audited rows equal those of separate code with its own reader, rule, formulas and bootstrap (largest gap 5e-6, the rounding of the CSV files). Kappas and counts agree too. In every case T0 to T12 are byte-identical, and the report without the new section and that one line is the committed report.
+- Swapped annotators, swapped pages and an old page 2 sheet stop the scripts before anything is written. Eight ways a spreadsheet program may save a sheet read the same.
+- Without `--audit2` the rows are computed too, and the report says that they are not yet the sets of the addendum.
+
+After the audit, on the Mac, in the folder with the filled-in sheets:
+
+    scp fsa_audit_p1.tsv fsa_audit_p2.tsv fsa_audit_p1_dj.tsv fsa_audit_p2_dj.tsv ryc2126@insomnia.rcs.columbia.edu:/insomnia001/home/ryc2126/vlm_context/internals/audit/
+
+Then on Insomnia:
+
+    cd ~/vlm_context
+    A=internals/audit/fsa_audit
+    for s in v1_fsa_tables v1_analyze; do
+      srun -n 1 -A edu -p short --cpus-per-task=2 --mem=8G --time=00:30:00 bash internals/slurm/cpu_py.sh \
+        internals/scripts/$s.py --audit ${A}_p1.tsv ${A}_p2.tsv --audit2 ${A}_p1_dj.tsv ${A}_p2_dj.tsv
+    done

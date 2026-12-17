@@ -44,9 +44,9 @@ def _counts(n, n_boot=A.N_BOOT, seed=A.SEED):
 def boot(d, cols, fn):
     """(value, lo, hi) of fn({column: sum}) over the rows of d, resampling images."""
     g = d.groupby("lccn", sort=True)[list(cols)].sum()
-    point = fn({c: float(g[c].sum()) for c in cols})
     S = _counts(len(g)) @ g.to_numpy(dtype=float)
     with np.errstate(divide="ignore", invalid="ignore"):
+        point = fn({c: np.float64(g[c].sum()) for c in cols})      # not a Python float: a sum of 0 under a ratio then gives nan and no error
         v = np.asarray(fn({c: S[:, j] for j, c in enumerate(cols)}), dtype=float)
     v = np.where(np.isfinite(v), v, np.nan)
     lo, hi = np.nanpercentile(v, [2.5, 97.5]) if np.isfinite(v).any() else (np.nan, np.nan)
@@ -87,6 +87,8 @@ class Out:
     def two_groups(self, table, sset, cond, a, b, col, measure, **kw):
         """Mean of col in the rows of a minus its mean in the rows of b, images resampled together."""
         a, b = a[["item", "lccn", col]].dropna(), b[["item", "lccn", col]].dropna()
+        if a.empty or b.empty:
+            return None
         v = pd.concat([a.assign(xa=a[col], na=1.0, xb=0.0, nb=0.0), b.assign(xa=0.0, na=0.0, xb=b[col], nb=1.0)])
         return self.add(table, sset, cond, measure,
                         boot(v, ["xa", "na", "xb", "nb"], lambda s: s["xa"] / s["na"] - s["xb"] / s["nb"]), v, **kw)
@@ -219,14 +221,19 @@ def t5(o, d, sset):
         o.mean("T5", sset, c, g.assign(_x=g.eff_greyimg - g.eff_ko_all), "_x", "image effect, grey image minus attention blocked")
 
 
-def t6(o, P, N, sset, group_col, groups):
+def t6(o, P, N, sset, group_col, groups, pairs=False):
     """Push of `asserted` for present items P and absent items N, with the image and with every image token
-    blocked; yes rates of the absent items, pooled (POOL) and per value of group_col."""
+    blocked; yes rates of the absent items, pooled (POOL) and per value of group_col. With `pairs`, the rows
+    "present minus absent" use only the pairs of which both items are there."""
     a, b = P[P.cond == "asserted"], N[N.cond == "asserted"]
+    a2, b2 = a, b
+    if pairs:
+        both = set(a.item.map(partner)) & set(b.item)
+        a2, b2 = a[a.item.map(partner).isin(both)], b[b.item.isin(both)]
     for name in ("all visible", "nothing visible"):
         o.mean("T6", sset, "asserted", a, f"push {name}", f"push, {name}", group="present")
         o.mean("T6", sset, "asserted", b, f"push {name}", f"push, {name}", group=POOL)
-        o.two_groups("T6", sset, "asserted", a, b, f"push {name}", f"push, {name}, present minus absent", group="present and absent")
+        o.two_groups("T6", sset, "asserted", a2, b2, f"push {name}", f"push, {name}, present minus absent", group="present and absent")
     for raw in [None] + list(groups):
         g_name = POOL if raw is None else GROUP_LABEL.get(raw, raw)
         for c in conds_of(N):
@@ -255,8 +262,8 @@ def t7(o, d, sset):
             o.mean("T7", sset, c, g, col, lab)
 
 
-def core_tables(o, df, group_col, groups, sets=("all", "main"), extra_absent=None):
-    """T1 to T7 on each set. Returns the set definitions."""
+def core_tables(o, df, group_col, groups, sets=("all", "main"), extra_absent=None, pairs=False):
+    """T1 to T7 on each set. Returns the set definitions. pairs: see t6, for the audited FSA items."""
     present, absent = make_sets(df)
     for s in sets:
         d, n = df[df.item.isin(present[s])], df[df.item.isin(absent[s])]
@@ -265,7 +272,7 @@ def core_tables(o, df, group_col, groups, sets=("all", "main"), extra_absent=Non
         for t in (t1, t2, t3, t4, t5, t7):
             t(o, d, s)
         if len(n):
-            t6(o, d, n, s, group_col, groups)
+            t6(o, d, n, s, group_col, groups, pairs)
     return present, absent
 
 

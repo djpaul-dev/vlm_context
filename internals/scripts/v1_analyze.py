@@ -1,6 +1,7 @@
 """V1 Stage 7: tables T0 to T12, figures F1 to F6 and internals/report/v1/V1_RESULTS.md. CPU only, no model.
 
     sbatch --time=00:30:00 internals/slurm/cpu_py.sh -B -u internals/scripts/v1_analyze.py
+    ... v1_analyze.py --audit PAGE1 PAGE2 [--audit2 PAGE1 PAGE2]      the filled-in sheets of the FSA audit
 
 Reads the merged tables of Stages 3 to 6 in internals/results/v1/ (a missing one is left out and named at the
 top of the report), the item flow of Stage 2 and the predictions coded below from version 5 of
@@ -9,7 +10,12 @@ internals/predictions.md. Every number in the report is taken from the result ro
 T1 to T7 come from internals/v1_tables.py, the module that also makes the FSA tables of Stage 1.
 Sets: `all` = every present item, `main` = says yes with no caption and has at least two valid control sets.
 For T8 to T11 both are cut to S400, the 400 items fixed before any scoring.
+
+--audit adds one section, T13: the FSA rows behind C1 to C5 on the verified and the strict set of
+internals/v1_audit.py, beside the same rows on every item. It changes no other number, scores nothing and
+leaves T0 to T12, the tags and the figures as they are. Run it again without --audit to take the section out.
 """
+import argparse
 import sys
 from pathlib import Path
 
@@ -20,6 +26,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "internals"))
 sys.path.insert(0, str(REPO / "internals" / "scripts"))
 import base as B  # noqa: E402
+import v1_audit as AU  # noqa: E402
 import v1_data as V  # noqa: E402
 import v1_tables as T  # noqa: E402
 
@@ -231,6 +238,60 @@ def e7(pred):
     return sum(m.values()), len(m), [k for k, v in m.items() if not v]
 
 
+# ---------------------------------------------------------------- T13: the FSA rows behind C1 to C5 on audited items (--audit)
+
+AUDIT_SETS = {"every item": "Every item", "verified": "Verified", "strict": "Strict"}
+NO_FAR = [("C5", "(P8)", f"absent items, `asserted`: yes with {what}", ("T6", "asserted", T.POOL, f"yes rate, {cell}"))
+          for what, cell in (("the image", "all visible"), ("attention blocked", "nothing visible"))]
+
+
+def t13(df, res, rows, aud):
+    """The FSA rows of T12 that belong to a claim, and P8's two yes rates on the absent items there are, for `main` and
+    `all`. One dict per row, set and column; a row without items has no value and counts of 0. `rows` comes from
+    predictions(): only its quantities are used, not its criteria."""
+    claim = {p: c for c, ps in CLAIMS.items() for p in ps}
+    want = [(claim[row], row, what, (r.table, r.cond, r.group, r.measure)) for row, what, r, _, _ in rows if row in claim] + NO_FAR
+    frames = {"every item": res}
+    for name, items in aud.sets.items():
+        o = T.Out(dataset="fsa", model=M4)
+        T.core_tables(o, df[df.item.isin(items)], *GROUPS["fsa"], pairs=True)
+        frames[name] = o.frame()
+    out = []
+    for name, f in frames.items():
+        look = {(r.set, r.table, r.cond, r.group, r.measure): r for r in f.itertuples()}
+        for s in ("main", "all"):
+            for c, row, what, q in want:
+                r = look.get((s, *q))
+                assert r or name != "every item", (s, *q)
+                out.append(dict(dataset="fsa", model=M4, claim=c, row=row, quantity=what, set=s, items=name, unit=r.unit if r else "", measure=q[3],
+                                value=r.value if r else np.nan, lo=r.lo if r else np.nan, hi=r.hi if r else np.nan, n_items=r.n_items if r else 0, n_images=r.n_images if r else 0))
+    return pd.DataFrame(out)
+
+
+def t13_markdown(t, df, aud):
+    L = ["## FSA audit: the rows behind C1 to C5 on verified items", "",
+         "- Labels: Rach's two audit sheets, all 78 photos" + (f", and DJ's, {len({r['photo'] for r in aud.second.values()})} photos." if aud.second else "."),
+         "- Rules: the addendum of 17 December 2026 in `internals/predictions.md`, written before any sheet was filled in. Code: `internals/v1_audit.py`.",
+         "- “Every item” is the FSA row as it stands in T12 and T6. No row is replaced and none is scored again: the tags and T12 are as they were.",
+         "- Every row is shown whatever its size. A row on one photo has an interval without width. A row without items reads n/a.",
+         "- P7: items are present and absent ones together. On the audited sets they are pairs with both items verified, so the number of pairs is half the count.",
+         "- (P8): FSA has no `far` items, so P8 has no FSA row in T12. These two rows give its yes rates on every absent item of the set, as T6 does."]
+    n = df[(df.cond == "none") & df.item.isin(aud.sets["verified"]) & (df.c1 == "present")].item.nunique()
+    L.append(f"- Absent items that the audit verified although DJ's earlier check (`c1`) had found X present: {n}. The rows on every item leave such items out of T6.")
+    if not aud.second:
+        L.append("- DJ's sheets were not given, so no item is left out for a disagreement. **These are not yet the sets that the addendum defines.**")
+    L += ["", T.md("T13. The audited sets", AU.FLOW_HEAD, aud.flow_rows())]
+    if aud.second:
+        L.append(T.md("T13. Agreement of the two annotators", AU.AGREEMENT_HEAD, aud.agreement_rows()))
+    for s in ("main", "all"):
+        rows = []
+        for (c, row, what), g in t[t["set"] == s].groupby(["claim", "row", "quantity"], sort=False):
+            g = {r.items: r for r in g.itertuples()}
+            rows.append([c, row, what] + [x for k in AUDIT_SETS for x in (T.fmt(g[k]), f"{g[k].n_items}, {g[k].n_images}")])
+        L.append(T.md(f"T13. The FSA rows behind C1 to C5 ({SHORT['fsa', M4]}, set `{s}`)", ["Claim", "Row", "Quantity"] + [x for k in AUDIT_SETS.values() for x in (k, "Items, photos")], rows))
+    return "\n".join(L)
+
+
 # ---------------------------------------------------------------- T0
 
 def flows(cores, sets):
@@ -435,6 +496,8 @@ def t12_markdown(pred):
     return T.md("T12. Predictions, version 5", ["Run", "Row", "Quantity", "Value", "Set, items, images", "Predicted", "Holds", "Row verdict"], rows)
 
 
+FSA_LIMIT = "The FSA labels and boxes were made by a model. The audit pack is built, and the FSA numbers stay exploratory until it is filled in."
+FSA_LIMIT_AUDITED = "The FSA labels and boxes were made by a model. T13 has the rows behind C1 to C5 on the items that the audit verified. Every other FSA number here is on every item. All FSA numbers are exploratory."
 LIMITS = [
     "COCO val2017 is probably in the training data of both models: its images, captions and labels have been public since 2017.",
     "Two models of one family (Qwen3-VL). Nothing here says how another family behaves.",
@@ -448,7 +511,7 @@ LIMITS = [
     "`human_names` exists only where one of the five captions names X. Those items have larger objects than the rest (`v1_recheck.py` prints the box areas), so ratios under it are taken over the same items under `none`.",
     "COCO labels miss some objects. An object is used as absent only if it has no box and no caption names it or may refer to it, and no one has checked these items by eye.",
     "X is the COCO category name. Some names are narrower than the label (`dining table`, `television`, `remote control`), so some present items ask about a word a person might not use.",
-    "The FSA labels and boxes were made by a model. The audit pack is built, and the FSA numbers stay exploratory until it is filled in.",
+    FSA_LIMIT,
     "The shares in T8 and T11 use items whose blur drop is at least 1, as the brief sets it, so that filter depends on an effect. `tables/T8.csv` also has them over every item.",
     "Intervals are 95% percentile intervals from a bootstrap over images. They are not corrected for the number of quantities reported.",
 ]
@@ -497,7 +560,7 @@ def bullets(res, pred):
     return out
 
 
-def report(res, pred, t0, cores, missing):
+def report(res, pred, t0, cores, missing, audit=None):
     L = ["# V1 results", ""] + bullets(res, pred) + ["", "## How to read this", "",
          "- Script: `internals/scripts/v1_analyze.py`. Every number also sits in `tables/*.csv`, with its set, items, images and interval. Figures are in `figs/`.",
          "- Score: log-odds of yes against no at the first answer token. A push is the score under a caption minus the score under no caption, same item.",
@@ -514,6 +577,8 @@ def report(res, pred, t0, cores, missing):
     if ("coco", M8) in pred:
         ok, n, no = e7(pred)
         L.append(f"- E7, the 8B meets P1 to P8: {'not met' if no else 'met'}, {ok} of {n} rows" + (f" (not met: {', '.join(no)})." if no else "."))
+    if audit:
+        L += ["", audit.rstrip()]
     L += ["",
           "## Item flow", "", T.md("T0. The count after every rule and filter", ["Data", "Model", "Step", "Pairs or items", "Images"], t0.fillna("").values.tolist())]
     for (ds, m) in cores:
@@ -523,7 +588,7 @@ def report(res, pred, t0, cores, missing):
             L += [f"## {lab}", "", T.core_markdown(r, s, lab, GROUPS[ds][1])]
             if len(r[r.table == "T9"]):
                 L.append(diag_markdown(r, s, f"{NAME[ds, m]}, S400 in `{s}`"))
-    L += ["## Limits", ""] + [f"- {x}" for x in LIMITS]
+    L += ["## Limits", ""] + [f"- {FSA_LIMIT_AUDITED if audit and x == FSA_LIMIT else x}" for x in LIMITS]
     text = "\n".join(L).rstrip() + "\n"
     for w in ("veto", "not seen", "passes through"):      # section 1 of the brief
         assert w not in text.lower(), w
@@ -531,6 +596,9 @@ def report(res, pred, t0, cores, missing):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    AU.add_arguments(ap)
+    aud = AU.load(ap.parse_args())          # None without --audit
     B.require_free_space()
     cores = {k: load_core(*k) for k in RUNS}
     missing = [NAME[k] for k, v in cores.items() if v is None]
@@ -579,10 +647,20 @@ def main():
                        predicted=crit, holds=ok, row_met=verdict(rr)[row]) for k, rr in pred.items() for row, what, r, crit, ok in rr]).to_csv(TABLES / "T12.csv", index=False, float_format="%.5f")
     figures(res, list(cores))
 
-    text = report(res, pred, t0, cores, missing)
+    audit = None
+    if aud:
+        k = ("fsa", M4)
+        t = t13(cores[k], res[(res.dataset == k[0]) & (res.model == k[1])], pred[k], aud)
+        t.to_csv(TABLES / "T13.csv", index=False, float_format="%.5f")
+        pd.DataFrame(aud.flow()).to_csv(TABLES / "T13_sets.csv", index=False)
+        pd.DataFrame(aud.agreement(), columns=AU.AGREEMENT_COLS).to_csv(TABLES / "T13_agreement.csv", index=False, float_format="%.5f")      # only a header without --audit2
+        audit = t13_markdown(t, cores[k], aud)
+    text = report(res, pred, t0, cores, missing, audit)
     (OUT / "V1_RESULTS.md").write_text(text)
     print(f"{len(res)} numbers; tables in {TABLES}, figures in {FIGS}, report {OUT / 'V1_RESULTS.md'} ({len(text) / 1e3:.0f} kB)")
     print(t12_markdown(pred))
+    if audit:
+        print(audit)
     print("V1 ANALYZE OK")
 
 
