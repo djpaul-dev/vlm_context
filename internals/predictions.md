@@ -120,3 +120,29 @@ Scoring notes. Added by Claude on 16 December, in the same commit, for points th
 - E5 is scored under `none`. The other captions are reported.
 - E7 is scored row by row.
 - Tags in `V1_RESULTS.md`: C1 is CONFIRMED if P1, P2 and P3 are met, C2 if P4, C3 if P5, C4 if P6, C5 if P7 and P8 are met, on COCO with the 4B model. Otherwise NOT CONFIRMED. Everything else is EXPLORATORY.
+
+## Addendum, 17 December 2026: the verified items of the FSA audit
+
+Rules by Rach, committed while all four sheets in `internals/audit/` were blank. Nothing above changes: no prediction, no scoring rule and no tag.
+
+| Set | A present item is in it if | An absent item is in it if |
+|---|---|---|
+| `verified` | `x_visible` is yes (page 1) and `box_on_x` is yes (page 2) | `x_visible` is no (page 1) |
+| `strict` | it is verified and `all_instances_boxed` is yes (page 2) | it is verified |
+
+- Unclear or empty means not verified.
+- Rach's sheets give the labels. On the 26 photos that DJ also labels, an item the two disagree on, on either page, is not verified.
+- Cohen's kappa is reported for each question.
+- The FSA rows behind C1 to C5 are reported on the verified and on the strict set, beside the same rows on every item, with items, photos and the same bootstrap over photos. Every row is reported whatever its size.
+- A row that compares matched present and absent items keeps a pair only if both are verified.
+- The frozen verdicts are not scored again, and no row is replaced.
+
+Notes on the addendum. Added by Claude in the same commit, for points the rules leave open.
+
+- `box_on_x` is a new question. Page 2 asked only `all_instances_boxed` and `controls_clean`, and neither says whether the red box is on X. Its wording: "Is the red box on X? If there are several red boxes, answer yes only if every one of them is on X. A box that is loose or cuts off part of X still counts, and so does a box on a single one when X is plural. If you see no X at all, answer no."
+- Two answers disagree when they are not the same. Yes against unclear counts, and so does an answer that one of the two left empty. This holds for every question on both pages, so a disagreement on `controls_clean` also leaves an item out. Otherwise `controls_clean` decides nothing. On the 46 rows without blue boxes it is not asked.
+- Kappa is computed on the items that both answered, with yes, no and unclear as three labels.
+- `main` keeps its definition. An audited row in `main` uses the present items of `main` that are in the set, and of their absent partners the verified ones.
+- DJ's earlier verdicts `c1` and `d1` play no part in the two sets. The rows on every item stay as they are, so T6 still leaves out the partners that `c1` found present.
+- FSA has no `far` items, so P8 has no FSA row. P8's two yes rates are shown on every absent item of the set instead, marked as not in T12.
+- The sets are made by `internals/v1_audit.py`.

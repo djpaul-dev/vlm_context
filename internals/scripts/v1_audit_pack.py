@@ -6,9 +6,10 @@ questions came with a boxed picture, so both gave away the expected answer to x_
 Page 1 asks x_visible for all 416 items, grouped by photo, with the plain photo only. Photos and questions are
 shuffled (seed 0). page1() and the page 1 sheet are given the row number, the photo and X and nothing else, so
 only the words of X can differ between a present and an absent row.
-Page 2 asks the two box checks for the 208 items that have boxes: X's boxes in red, the control boxes in dashed
+Page 2 asks the three box checks for the 208 items that have boxes: X's boxes in red, the control boxes in dashed
 blue. It shows which items are present, so it opens on a note to finish and save page 1 first, and it has its
-own row numbers and its own picture folder.
+own row numbers and its own picture folder. Its first check, box_on_x, decides together with x_visible which present
+items count as verified (internals/predictions.md, addendum of 17 December).
 
 Writes to internals/audit/:
   fsa_audit.zip                             page1.html, page2.html and the JPEGs (long side 1,000 px). Not in git.
@@ -41,13 +42,15 @@ OUT = REPO / "internals" / "audit"
 LONG, N_DJ, SEED = 1000, 26, 0
 RED, BLUE = (220, 30, 30), (30, 90, 230)
 P1 = ["row", "photo", "lccn", "x", "x_visible", "notes"]
-P2 = ["row", "photo", "lccn", "x", "all_instances_boxed", "controls_clean", "notes"]
+P2 = ["row", "photo", "lccn", "x", "box_on_x", "all_instances_boxed", "controls_clean", "notes"]
 KEY = ["item", "kind", "photo", "lccn", "x", "row_p1", "row_p2", "blue_boxes", "d1", "c1", "second_annotator"]
 # A quoted pattern, not {a,b}: scp has used SFTP since OpenSSH 9, which knows * and [] but no braces. It leaves out the key.
 SCP = "scp 'ryc2126@insomnia.rcs.columbia.edu:/insomnia001/home/ryc2126/vlm_context/internals/audit/fsa_audit[._][zp]*' ."
+ALONE = "Answer each question from the photo alone. Do not count the yes and no answers on a photo."      # Rach, 17 December: on both pages
 STEPS1 = [
     "Fill in your page 1 sheet (fsa_audit_p1.tsv, or fsa_audit_p1_dj.tsv for DJ), one line per question, by the row number shown here. Do the rows that are in your sheet. Allowed values: yes, no, unclear.",
     "x_visible: is at least one X visible anywhere in this photo? Judge only what you can see in the photo.",
+    ALONE,
     "The questions of a photo are in random order. If the same X is asked twice for one photo, give the same answer twice. Use notes for anything odd.",
     "Click a photo to see it at full size.",
     "Until this sheet is finished and saved, please do not open page 2, its sheet, the key file, the scores, the repo's eyecheck folder or the other annotator's files.",
@@ -56,6 +59,8 @@ STOP = ("<b>Finish and save page 1 before you go on.</b> This page draws boxes f
         "Go on only when every row of your page 1 sheet has an answer and the file is saved.")
 STEPS2 = [
     "Fill in your page 2 sheet (fsa_audit_p2.tsv, or fsa_audit_p2_dj.tsv for DJ), by the row number shown here. Page 2 has its own row numbers. Do the rows that are in your sheet. Allowed values: yes, no, unclear.",
+    ALONE,
+    "box_on_x: is the red box on X? If there are several red boxes, answer yes only if every one of them is on X. A box that is loose or cuts off part of X still counts, and so does a box on a single one when X is plural. If you see no X at all, answer no.",
     "all_instances_boxed: does every visible X lie inside the red boxes? Answer no if any X, or a clear part of one, is outside them. If you see no X at all, answer unclear.",
     "controls_clean: are the dashed blue boxes free of X? Answer no if any of them shows an X or part of one. Leave it empty if there are no blue boxes.",
     "Leave your page 1 answers as they are. If a box shows you an X that you had missed, say so in notes.",
@@ -147,7 +152,7 @@ def page2(rows):
         out += f"<section>{head}"
         for r in qs:
             row, x = r["row"], html.escape(r["x"])
-            ask = "all_instances_boxed and controls_clean." if r["blue_boxes"] else "all_instances_boxed. There are no blue boxes here: leave controls_clean empty."
+            ask = "box_on_x, all_instances_boxed and controls_clean." if r["blue_boxes"] else "box_on_x and all_instances_boxed. There are no blue boxes here: leave controls_clean empty."
             drawn = pic(f"page2_photos/{row:03d}.jpg", f"page 2, row {row}, boxes drawn")
             out += f'<div class="side">{drawn}<div><h3>Row {row}. X = {x}</h3><p>Fill in {ask}</p><p>The plain photo:</p>{photo}</div></div>\n'
         out += "</section>\n"
