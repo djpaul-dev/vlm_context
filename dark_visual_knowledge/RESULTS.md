@@ -975,3 +975,39 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
   - conf for E4B (and weakly for conf L27 in Qwen-4B);
   - push for InternVL, Qwen-4B and Qwen-8B.
 - Single random draws already lower false-caption yeses a little on POPE (0.13 → 0.10), so improvements of a few points are within noise.
+
+## 15. Step 5: GEPA prompt-optimisation baseline (TEST)
+
+**Setup.**
+- GEPA 0.1.4 optimises the system prompt.
+- Reflector: local Qwen3-VL-8B. Budget about 2,500 example evaluations, 11–13 min per model.
+- Train/val: train-split flip-set false captions balanced with true captions.
+- Test uses the same push, flip and true sets as the steering tests (sections 11, 14).
+- Jobs: Qwen-4B 14481663 (rerun after the bug in LOG), Qwen-8B 14454957, Gemma-12B 14454958.
+- Prompts are in `runs/<model>/gepa/main/best.json`.
+- All three best prompts say, in different words, "answer only from what is visible; the caption may be false". Gemma's also mentions "blurred out", learned from training feedback.
+- They quote a few object words as neutral examples. 1–5 of these also occur among test objects (e.g. "machine", "roof"); the examples carry no answer information.
+
+| model | prompt | rescue | fix | broken | ΔL true / false | false-caption yes | true-caption yes | caption-free: flips |
+|---|---|---|---|---|---|---|---|---|
+| Qwen-4B | GEPA (val 0.90, seed 0.50) | 0.91 [0.86, 0.97] | 0.74 [0.61, 0.86] | 0.14 [0.08, 0.21] | −4.8 / −5.7 | 0.32 → 0.16 | 0.80 → 0.69 | 0.055 |
+| Qwen-4B | B1 hand-written instruction | 0.08 | 0.15 | 0.01 | −1.4 / −0.6 | 0.30 | 0.80 | 0.015 |
+| Qwen-8B | GEPA (val 0.84) | 1.92 [1.79, 2.06] | 0.88 [0.76, 1.00] | 0.15 [0.09, 0.21] | −8.0 / −9.5 | 0.34 → 0.17 | 0.81 → 0.69 | 0.080 |
+| Qwen-8B | B1 | 0.21 | 0.24 | 0.02 | −3.2 / −1.5 | 0.32 | 0.80 | 0.029 |
+| Gemma-12B | GEPA (val 0.89) | 1.51 [1.21, 1.87] | 0.88 [0.71, 1.00] | 0.23 [0.15, 0.33] | −6.4 / −4.5 | 0.25 → 0.13 | 0.74 → 0.59 | 0.102 |
+| Gemma-12B | B1 | 0.31 | 0.31 | 0.02 | −2.6 / −0.5 | 0.21 | 0.74 | 0.062 |
+
+- Rescue > 1 means the prompt pushes L below its caption-free value: it adds a general lean towards "no".
+- "Caption-free: flips" = share of caption-free side units whose answer changes.
+
+**Reading.**
+1. **Prompt optimisation is a strong baseline.** It fixes 74–88% of flips, far more than the hand-written instruction (15–31%).
+2. **It is not selective.**
+   - It lowers true-caption L about as much as false-caption L (Gemma: more).
+   - It costs 11–15 points of true-caption yeses, and 4–8 points of caption-free yeses overall (yes_side 0.46 → 0.42 for Qwen-4B).
+   - So like the push-direction steering it mostly adds a lean towards "no".
+3. **Comparison with steering at matched fix.**
+   - Qwen-8B: push L18 α2 gets fix 0.88, broken 0.12, which is the same trade-off as GEPA (0.88 / 0.15).
+   - Qwen-4B: conf L27 α16 is much more selective (broken 0.03 at fix 0.42; rescue 0.77) but fixes fewer flips.
+   - Gemma-12B: conf L21 α16 fixes 0.53 at broken 0.04, vs GEPA 0.88 at 0.23.
+   - Neither approach dominates. The steering advantage is selectivity (lower broken), not raw fix rate.
