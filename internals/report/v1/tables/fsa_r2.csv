@@ -295,18 +295,26 @@ fsa,R2 table,qwen3-vl-4b,T6,all,visual,every absent item,"yes rate, all visible"
 fsa,R2 table,qwen3-vl-4b,T6,all,visual,every absent item,"score, all visible",log-odds,-14.79150,-15.77951,-13.74607,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,visual,every absent item,"yes rate, nothing visible",share,0.00505,0.00000,0.01596,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,visual,every absent item,"score, nothing visible",log-odds,-14.22021,-14.87782,-13.52024,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,every absent item,"push, all visible",log-odds,-0.99844,-1.37514,-0.61753,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,every absent item,"push, nothing visible",log-odds,-13.00051,-13.75430,-12.20589,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,inferable,every absent item,"yes rate, all visible",share,0.06566,0.03226,0.10497,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,inferable,every absent item,"score, all visible",log-odds,-13.99960,-15.01588,-12.93371,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,inferable,every absent item,"yes rate, nothing visible",share,0.05556,0.02315,0.09551,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,inferable,every absent item,"score, nothing visible",log-odds,-11.42176,-12.34334,-10.43431,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,every absent item,"push, all visible",log-odds,-0.20653,-0.57590,0.18512,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,every absent item,"push, nothing visible",log-odds,-10.20207,-11.18020,-9.15992,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,every absent item,"yes rate, all visible",share,0.03535,0.01005,0.06780,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,every absent item,"score, all visible",log-odds,-14.16376,-14.99672,-13.27001,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,every absent item,"yes rate, nothing visible",share,0.03030,0.00532,0.06030,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,every absent item,"score, nothing visible",log-odds,-12.06404,-12.77484,-11.29644,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,every absent item,"push, all visible",log-odds,-0.37069,-0.85197,0.10922,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,every absent item,"push, nothing visible",log-odds,-10.84434,-11.55719,-10.08618,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,every absent item,"yes rate, all visible",share,0.05556,0.02162,0.09605,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,every absent item,"score, all visible",log-odds,-14.31156,-15.26853,-13.27595,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,every absent item,"yes rate, nothing visible",share,0.00505,0.00000,0.01676,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,every absent item,"score, nothing visible",log-odds,-12.27504,-12.96334,-11.55029,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,every absent item,"push, all visible",log-odds,-0.51849,-1.00730,-0.04285,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,every absent item,"push, nothing visible",log-odds,-11.05535,-11.85976,-10.23583,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,asserted,every absent item,"yes rate, all visible",share,0.16162,0.11111,0.21531,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,asserted,every absent item,"score, all visible",log-odds,-8.62730,-9.77325,-7.43690,198,77
 fsa,R2 table,qwen3-vl-4b,T6,all,asserted,every absent item,"yes rate, nothing visible",share,0.97980,0.95897,0.99526,198,77
@@ -709,18 +717,26 @@ fsa,R2 table,qwen3-vl-4b,T6,main,visual,every absent item,"yes rate, all visible
 fsa,R2 table,qwen3-vl-4b,T6,main,visual,every absent item,"score, all visible",log-odds,-15.12990,-16.12674,-14.07966,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,visual,every absent item,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,visual,every absent item,"score, nothing visible",log-odds,-14.37835,-15.13142,-13.53875,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,every absent item,"push, all visible",log-odds,-0.94798,-1.47038,-0.41335,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,every absent item,"push, nothing visible",log-odds,-12.96456,-13.83456,-12.02764,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,inferable,every absent item,"yes rate, all visible",share,0.04762,0.01527,0.08850,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,inferable,every absent item,"score, all visible",log-odds,-14.31340,-15.39523,-13.18074,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,inferable,every absent item,"yes rate, nothing visible",share,0.04762,0.01527,0.08943,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,inferable,every absent item,"score, nothing visible",log-odds,-11.60327,-12.60172,-10.50299,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,every absent item,"push, all visible",log-odds,-0.13147,-0.61138,0.39591,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,every absent item,"push, nothing visible",log-odds,-10.18948,-11.24443,-9.05299,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,every absent item,"yes rate, all visible",share,0.02381,0.00000,0.05385,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,every absent item,"score, all visible",log-odds,-14.34693,-15.25846,-13.42623,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,every absent item,"yes rate, nothing visible",share,0.02381,0.00000,0.05310,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,every absent item,"score, nothing visible",log-odds,-11.96537,-12.94034,-10.95357,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,every absent item,"push, all visible",log-odds,-0.16500,-0.74885,0.42972,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,every absent item,"push, nothing visible",log-odds,-10.55158,-11.48921,-9.57457,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,every absent item,"yes rate, all visible",share,0.02381,0.00000,0.05358,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,every absent item,"score, all visible",log-odds,-14.62818,-15.55852,-13.65685,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,every absent item,"yes rate, nothing visible",share,0.00794,0.00000,0.02655,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,every absent item,"score, nothing visible",log-odds,-12.45330,-13.24845,-11.60074,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,every absent item,"push, all visible",log-odds,-0.44626,-1.11053,0.17555,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,every absent item,"push, nothing visible",log-odds,-11.03951,-11.95334,-10.07250,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,asserted,every absent item,"yes rate, all visible",share,0.14286,0.08594,0.20661,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,asserted,every absent item,"score, all visible",log-odds,-8.94974,-10.19841,-7.68709,126,66
 fsa,R2 table,qwen3-vl-4b,T6,main,asserted,every absent item,"yes rate, nothing visible",share,0.97619,0.94656,1.00000,126,66
