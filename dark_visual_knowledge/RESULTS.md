@@ -1004,7 +1004,8 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
 1. **Prompt optimisation is a strong baseline.** It fixes 74–88% of flips, far more than the hand-written instruction (15–31%).
 2. **It is not selective.**
    - It lowers true-caption L about as much as false-caption L (Gemma: more).
-   - It costs 11–15 points of true-caption yeses, and 4–8 points of caption-free yeses overall (yes_side 0.46 → 0.42 for Qwen-4B).
+   - It costs 11–15 points of true-caption yeses.
+   - The caption-free yes-rate falls 4–8 points (Qwen-4B 0.46 → 0.42). These side units mix present and absent objects and the present/absent split was not computed for GEPA, so this is not all damage.
    - So like the push-direction steering it mostly adds a lean towards "no".
 3. **Comparison with steering at matched fix.**
    - Qwen-8B: push L18 α2 gets fix 0.88, broken 0.12, which is the same trade-off as GEPA (0.88 / 0.15).
