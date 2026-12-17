@@ -243,3 +243,4 @@ Chronological log of runs, estimates, failures and decisions (newest at the bott
   - comparison scripts eager_compare.py and eager_report_diff.py → RESULTS §16.
   - Two claims in ~/vlm_context/RESULTS.md weaken under eager attention (l.432 visual captions, l.275 Q1 conformity). Not edited; flagged to the user.
 - GEPA results: RESULTS §15 (analyze 14483125-7).
+- ~02:20 InternVL steer test finished (14483826 on ins046, 21 min for the remaining 196 units; the earlier stall was node-specific). Random directions match the learned ones → RESULTS §14h; §14g and §17 corrected.

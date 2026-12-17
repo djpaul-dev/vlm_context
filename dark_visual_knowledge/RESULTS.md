@@ -1065,9 +1065,11 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
    - The one selective setting found (Qwen-4B conf L27: rescue 0.77, broken 0.03) was chosen post hoc and does not transfer to Qwen-8B.
    - Gemma-12B has too few flips (15 on test) for firm conclusions.
    - Same-norm random directions do nothing useful in Qwen. In Gemma they are destructive, so the random null is uninformative there.
+   - **In InternVL random directions work about as well as the learned ones** (§14h). Its steering result is generic sensitivity, not a caption direction.
 4. **Out of domain (POPE adversarial, COCO)** (§14c, e, g).
    - Captions matter less on POPE (+3 to +11 points of hallucinated yes).
-   - Directions learned on FSA photos transfer for E4B (conf: 0.257 → 0.177 yes on absent objects, −1.3 points caption-free accuracy) and InternVL (push: removes the whole shift).
+   - The direction learned on FSA photos transfers for E4B (conf: 0.257 → 0.177 yes on absent objects, −1.3 points caption-free accuracy).
+   - InternVL's push also removed the whole POPE shift, but on test same-norm random directions do about as well for InternVL (§14h), so this is not caption-specific.
    - The pre-registered Qwen conf L15 settings hurt caption-free accuracy (−8 to −16 points).
 5. **Prompt optimisation (GEPA) is a strong baseline** (§15).
    - It fixes 74–88% of flips, against 15–31% for a hand-written instruction.
@@ -1081,4 +1083,19 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
 - Hand-check labels (so dark/lost has no human validation yet; §9 uses probe-side checks only).
 - A ≥ 30B model (storage quota).
 - InternVL ablation; GEPA for E4B and InternVL.
-- The InternVL steering TEST is in progress (§14f).
+
+### 14h. InternVL3-8B steering, TEST (jobs 14472068 → 14483826 resumed; push set 61, flip set 33, true 167)
+
+| config | rescue | fix | broken | ΔL true / false | caption-free present: yes lost |
+|---|---|---|---|---|---|
+| push L15 α2 (pre-reg.) | 0.75 [0.67, 0.83] | 0.76 [0.59, 0.89] | 0.06 [0.02, 0.11] | −1.2 / −1.1 | 0.05 |
+| push L15 α3 | 0.85 | 0.91 | 0.12 | −1.9 / −1.1 | 0.03 |
+| 10 random, L15 α2 (\|push\| norm) | −0.58 … 1.10 (median ≈ 0.54) | 0.00 … 0.91 | 0.00 … 0.12 | | 0.00 … 0.22 |
+| conf L15 α16 (pre-reg.) | 0.54 [0.40, 0.67] | 0.85 [0.70, 0.97] | 0.16 [0.09, 0.24] | −2.7 / −0.1 | 0.22 |
+| 10 random, L15 α16 (\|conf\| norm) | −1.00 … 1.26 (median ≈ 0.68) | 0.00 … 1.00 | 0.00 … 0.16 | | 0.00 … 0.28 |
+
+- **For InternVL the learned directions are not better than random ones.**
+  - push α2 ranks 2nd of 11 on rescue; conf α16 ranks below the median of its random set.
+  - 8 of 10 random directions at |push| norm lower false-caption L; random seed 10 alone reaches rescue 1.10, fix 0.91.
+- So at this layer InternVL's yes/no margin shrinks under almost any perturbation of this size. That is not evidence for a caption-specific direction.
+- **Correction to §14g:** InternVL's POPE "transfer" of push L15 (shift +1.54 → −0.44) must be read the same way. Only one random draw was run on POPE (shift +1.52), so the POPE comparison is underpowered.
