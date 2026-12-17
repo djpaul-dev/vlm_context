@@ -229,3 +229,8 @@ Chronological log of runs, estimates, failures and decisions (newest at the bott
   - RESULTS 14d–f. fig_steer re-rendered for 4 models; colours now follow the direction.
 - Queued: InternVL test 14472068 and POPE 14472069; GEPA 14454956-8; eager reruns 14455764-6.
 - ~20:05 InternVL steer test runs at 0.056 u/s (~3.3 h, over its 2:30 limit). Queued continuation 14477446 (afterany:14472068; steer.py skips finished uids).
+- ~22:05 FAILURE, GEPA Qwen-4B 14454956: every reflection step failed with "'Adapter' object has no attribute 'propose_new_texts'".
+  - gepa 0.1.4 reads that attribute directly. The smoke test never reached reflection (its scores were perfect), so this was not caught.
+  - The output test.jsonl compares the seed prompt with itself and is unusable. It was renamed to runs/qwen3-vl-4b-instruct/gepa/main_noreflect_bug, not deleted.
+  - Fix: class attribute `propose_new_texts = None` in scripts/gepa_run.py. Checked with the CPU self-test scripts/dev/gepa_selftest.py (fake reflector → a new candidate is accepted).
+  - Qwen-4B resubmitted as 14481663. Qwen-8B and Gemma (still queued) will pick up the fixed script.

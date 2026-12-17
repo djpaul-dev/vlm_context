@@ -78,6 +78,9 @@ class Reflector:
 
 
 class Adapter:
+    # gepa 0.1.4 reads this attribute directly; None = use reflection_lm (the default protocol value)
+    propose_new_texts = None
+
     def __init__(self, R, full_by_item, bs):
         self.R, self.full, self.bs = R, full_by_item, bs
         self.n_eval = 0
