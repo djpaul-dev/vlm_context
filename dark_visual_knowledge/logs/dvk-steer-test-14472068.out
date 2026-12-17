@@ -1,0 +1,31 @@
+model=OpenGVLab/InternVL3-8B-hf restart=0 args: scripts/steer.py --name test --split test --side --configs push:15:2,rand1:15:2,rand2:15:2,rand3:15:2,rand4:15:2,rand5:15:2,rand6:15:2,rand7:15:2,rand8:15:2,rand9:15:2,rand10:15:2,push:15:0.5,push:15:1,push:15:3,conf:15:16,randc1:15:16,randc2:15:16,randc3:15:16,randc4:15:16,randc5:15:16,randc6:15:16,randc7:15:16,randc8:15:16,randc9:15:16,randc10:15:16,conf:15:4,conf:15:8,conf:15:24
+name, memory.total [MiB]
+NVIDIA RTX A6000, 49140 MiB
+[internvl3-8b-hf] units=715 todo=715 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/internvl3-8b-hf/steer/test/steer.jsonl
+{'model': 'OpenGVLab/InternVL3-8B-hf', 'attn': 'sdpa', 'n_layers': 28, 'configs': ['base', 'push:15:2', 'rand1:15:2', 'rand2:15:2', 'rand3:15:2', 'rand4:15:2', 'rand5:15:2', 'rand6:15:2', 'rand7:15:2', 'rand8:15:2', 'rand9:15:2', 'rand10:15:2', 'push:15:0.5', 'push:15:1', 'push:15:3', 'conf:15:16', 'randc1:15:16', 'randc2:15:16', 'randc3:15:16', 'randc4:15:16', 'randc5:15:16', 'randc6:15:16', 'randc7:15:16', 'randc8:15:16', 'randc9:15:16', 'randc10:15:16', 'conf:15:4', 'conf:15:8', 'conf:15:24'], 'split': 'test', 'side': True, 'torch': '2.11.0+cu128', 'transformers': '5.26.0'}
+  1/715 0.049 u/s eta 245.2 min
+  21/715 0.056 u/s eta 206.8 min
+  41/715 0.056 u/s eta 200.8 min
+  61/715 0.056 u/s eta 194.7 min
+  81/715 0.056 u/s eta 188.6 min
+  101/715 0.056 u/s eta 182.6 min
+  121/715 0.057 u/s eta 173.4 min
+  141/715 0.057 u/s eta 166.8 min
+  161/715 0.057 u/s eta 161.5 min
+  181/715 0.057 u/s eta 156.1 min
+  201/715 0.057 u/s eta 150.7 min
+  221/715 0.058 u/s eta 143.0 min
+  241/715 0.058 u/s eta 137.2 min
+  261/715 0.058 u/s eta 130.3 min
+  281/715 0.058 u/s eta 124.5 min
+  301/715 0.058 u/s eta 119.1 min
+  321/715 0.058 u/s eta 112.5 min
+  341/715 0.059 u/s eta 105.7 min
+  361/715 0.059 u/s eta 100.4 min
+  381/715 0.059 u/s eta 95.0 min
+  401/715 0.058 u/s eta 89.5 min
+  421/715 0.058 u/s eta 84.0 min
+  441/715 0.058 u/s eta 78.4 min
+  461/715 0.058 u/s eta 72.4 min
+  481/715 0.058 u/s eta 66.9 min
+  501/715 0.058 u/s eta 61.3 min

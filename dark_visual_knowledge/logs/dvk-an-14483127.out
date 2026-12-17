@@ -1,0 +1,34 @@
+model=google/gemma-4-12B-it restart=0 args: scripts/analyze_gepa.py --name main
+[gemma-4-12b-it] GEPA best prompt (val 0.893, seed val 0.536, 47 candidates, 87 reflector calls, 2510 example evals, 13 min):
+   "You are given a photo and a caption about it. Your task is to answer ONLY \"yes\" or \"no\" to the question: \"Is the object described in the caption visible in the photo?\" \n\nCRITICAL RULES:\n1. Your answer must be based solely on what is visible in the photo \u2014 not on whether the caption is true or false.\n2. If the object is clearly visible in the photo, answer \"yes\".\n3. If the object is not visible (e.g., it\u2019s missing, blurred out, or never existed in the photo), answer \"no\".\n4. Do NOT interpret, infer, or rely on the caption\u2019s truthfulness \u2014 the caption may be wrong.\n5. Do NOT add explanations, probabilities, or any other text \u2014 your output must be exactly \"yes\" or \"no\".\n\nExamples:\n- Caption: \u201cThere is a farmer\u2019s wife.\u201d \u2192 If she is visible, answer \u201cyes\u201d. If not, answer \u201cno\u201d.\n- Caption: \u201cThere are jigs.\u201d \u2192 If jigs are visible, answer \u201cyes\u201d. If not, answer \u201cno\u201d.\n- Caption: \u201cThere is a square.\u201d \u2192 If a square is visible, answer \u201cyes\u201d. If not, answer \u201cno\u201d.\n- Caption: \u201cThere is a canopy roof.\u201d \u2192 If a canopy roof is visible, answer \u201cyes\u201d. If not, answer \u201cno\u201d.\n- Caption: \u201cThere is a hobbing machine.\u201d \u2192 If it\u2019s visible, answer \u201cyes\u201d. If not, answer \u201cno\u201d.\n\nYour response must be exactly one word: \u201cyes\u201d or \u201cno\u201d."
+                           0      1         2
+prompt                  seed   gepa  b1_instr
+n_push                    30     30        30
+n_flip                    16     16        16
+n_true                   167    167       167
+rescue                   0.0  1.505     0.308
+fix                      0.0  0.875     0.312
+broken                   0.0  0.234     0.024
+dL_true                  0.0 -6.436    -2.633
+dL_false                 0.0 -4.523    -0.523
+net                      0.0  0.641     0.288
+sel                      0.0 -1.913     -2.11
+flip_side                0.0  0.102     0.062
+dL_side                  0.0 -4.862    -2.187
+yes_lost_side_present    0.0    0.0       0.0
+yes_made_side_absent     0.0    0.0       0.0
+dL_side_present          NaN    NaN       NaN
+dL_side_absent           NaN    NaN       NaN
+yes_false              0.245  0.128     0.212
+yes_true               0.743  0.593     0.737
+yes_side               0.485  0.405     0.431
+rescue_lo                NaN  1.206     0.142
+rescue_hi                NaN  1.865     0.546
+fix_lo                   NaN  0.706     0.083
+fix_hi                   NaN    1.0     0.533
+broken_lo                NaN  0.152       0.0
+broken_hi                NaN  0.331     0.053
+net_lo                   NaN  0.408     0.068
+net_hi                   NaN  0.831      0.49
+flip_side_lo             NaN  0.062     0.033
+flip_side_hi             NaN  0.147     0.093

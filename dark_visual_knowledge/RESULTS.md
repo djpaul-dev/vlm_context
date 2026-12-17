@@ -839,7 +839,7 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
    - The false-minus-true direction at L27 undoes 77% of the false push while costing 3% of true yeses and leaving caption-free visible objects alone. It beats 10 same-norm random directions.
    - It was chosen post hoc on val, so it needs Qwen-8B and Gemma confirmation and the POPE transfer test (queued).
 
-**GPU time this round:** 14.26 GPU-h over 29 GPU jobs (sacct, since 2026-12-16 00:00). Short is congested, and the scheduler predicts 2026-12-20 for the queued jobs.
+**GPU time this round:** 27.75 GPU-h over 51 GPU jobs (sacct, 2026-12-16 00:00 to 2026-12-17 02:30). All queued jobs ran; the 12-20 estimate was pessimistic.
 
 ## 14. Afternoon results (2026-12-16, jobs that ran after section 13 was written)
 

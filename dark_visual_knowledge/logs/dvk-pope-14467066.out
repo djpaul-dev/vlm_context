@@ -1,0 +1,29 @@
+model=google/gemma-4-E4B-it restart=0 args: scripts/pope_steer.py --name adv --configs push:21:2,conf:18:16,rand1:21:2,randc1:18:16
+name, memory.total [MiB]
+NVIDIA RTX A6000, 49140 MiB
+[gemma-4-e4b-it] items=600 done=0 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/gemma-4-e4b-it/pope/adv/pope.jsonl
+  1/600 0.273 it/s
+  26/600 0.612 it/s
+  51/600 0.627 it/s
+  76/600 0.632 it/s
+  101/600 0.631 it/s
+  126/600 0.633 it/s
+  151/600 0.635 it/s
+  176/600 0.636 it/s
+  201/600 0.621 it/s
+  226/600 0.624 it/s
+  251/600 0.617 it/s
+  276/600 0.620 it/s
+  301/600 0.621 it/s
+  326/600 0.623 it/s
+  351/600 0.625 it/s
+  376/600 0.626 it/s
+  401/600 0.627 it/s
+  426/600 0.628 it/s
+  451/600 0.629 it/s
+  476/600 0.630 it/s
+  501/600 0.631 it/s
+  526/600 0.632 it/s
+  551/600 0.633 it/s
+  576/600 0.634 it/s
+done 945.4591202735901

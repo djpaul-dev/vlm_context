@@ -1,0 +1,19 @@
+model=default restart=0 args: scripts/dev/eager_compare.py
+{'file': 'erase.contain.jsonl', 'n_orig': 11729, 'n_eager': 11729, 'n_matched': 11729, 'pearson': 0.9853, 'mean_abs_diff': 0.733, 'decision_agree': 0.9818, 'yes_orig': 0.3737, 'yes_eager': 0.3803}
+{'file': 'erase.jsonl', 'n_orig': 15785, 'n_eager': 15785, 'n_matched': 15785, 'pearson': 0.987, 'mean_abs_diff': 0.716, 'decision_agree': 0.9827, 'yes_orig': 0.4516, 'yes_eager': 0.4571}
+{'file': 'erase.see.jsonl', 'n_orig': 11729, 'n_eager': 11729, 'n_matched': 11729, 'pearson': 0.9839, 'mean_abs_diff': 0.907, 'decision_agree': 0.9841, 'yes_orig': 0.3785, 'yes_eager': 0.3831}
+{'file': 'erase.tag.jsonl', 'n_orig': 11729, 'n_eager': 11729, 'n_matched': 11729, 'pearson': 0.9856, 'mean_abs_diff': 0.877, 'decision_agree': 0.9863, 'yes_orig': 0.3991, 'yes_eager': 0.4038}
+{'file': 'erase.visible_def.jsonl', 'n_orig': 11729, 'n_eager': 11729, 'n_matched': 11729, 'pearson': 0.9834, 'mean_abs_diff': 0.815, 'decision_agree': 0.9839, 'yes_orig': 0.3687, 'yes_eager': 0.3771}
+{'file': 'erase.visible_indef.jsonl', 'n_orig': 11729, 'n_eager': 11729, 'n_matched': 11729, 'pearson': 0.9877, 'mean_abs_diff': 0.705, 'decision_agree': 0.9838, 'yes_orig': 0.3775, 'yes_eager': 0.3842}
+{'file': 'erase_filler.jsonl', 'n_orig': 15960, 'n_eager': 15960, 'n_matched': 15960, 'pearson': 0.989, 'mean_abs_diff': 0.637, 'decision_agree': 0.9878, 'yes_orig': 0.4075, 'yes_eager': 0.4107}
+{'file': 'globalblur.jsonl', 'n_orig': 15984, 'n_eager': 15984, 'n_matched': 15984, 'pearson': 0.9876, 'mean_abs_diff': 0.574, 'decision_agree': 0.9863, 'yes_orig': 0.3372, 'yes_eager': 0.3402}
+{'file': 'gradblur.jsonl', 'n_orig': 7992, 'n_eager': 7992, 'n_matched': 7992, 'pearson': 0.9894, 'mean_abs_diff': 0.607, 'decision_agree': 0.9834, 'yes_orig': 0.5599, 'yes_eager': 0.5658}
+{'file': 'grey.jsonl', 'n_orig': 8112, 'n_eager': 8112, 'n_matched': 8112, 'pearson': 0.9846, 'mean_abs_diff': 0.724, 'decision_agree': 0.9827, 'yes_orig': 0.4551, 'yes_eager': 0.4618}
+{'file': 'hardabsent.jsonl', 'n_orig': 482, 'n_eager': 482, 'n_matched': 482, 'pearson': 0.9795, 'mean_abs_diff': 0.489, 'decision_agree': 0.9959, 'yes_orig': 0.0436, 'yes_eager': 0.0477}
+{'file': 'inpaint.jsonl', 'n_orig': 2912, 'n_eager': 2912, 'n_matched': 2912, 'pearson': 0.9878, 'mean_abs_diff': 0.674, 'decision_agree': 0.9828, 'yes_orig': 0.5488, 'yes_eager': 0.5549}
+{'file': 'textonly.contain.jsonl', 'n_orig': 7673, 'n_eager': 7673, 'n_matched': 7673, 'pearson': 0.9803, 'mean_abs_diff': 0.561, 'decision_agree': 0.9879, 'yes_orig': 0.3159, 'yes_eager': 0.3213}
+{'file': 'textonly.jsonl', 'n_orig': 7673, 'n_eager': 7673, 'n_matched': 7673, 'pearson': 0.9857, 'mean_abs_diff': 0.428, 'decision_agree': 0.99, 'yes_orig': 0.2631, 'yes_eager': 0.2687}
+{'file': 'textonly.see.jsonl', 'n_orig': 7673, 'n_eager': 7673, 'n_matched': 7673, 'pearson': 0.979, 'mean_abs_diff': 0.409, 'decision_agree': 0.9885, 'yes_orig': 0.119, 'yes_eager': 0.1221}
+{'file': 'textonly.tag.jsonl', 'n_orig': 7673, 'n_eager': 7673, 'n_matched': 7673, 'pearson': 0.9873, 'mean_abs_diff': 0.548, 'decision_agree': 0.9881, 'yes_orig': 0.3619, 'yes_eager': 0.3678}
+{'file': 'textonly.visible_def.jsonl', 'n_orig': 7673, 'n_eager': 7673, 'n_matched': 7673, 'pearson': 0.9779, 'mean_abs_diff': 0.374, 'decision_agree': 0.9879, 'yes_orig': 0.0911, 'yes_eager': 0.0899}
+{'file': 'textonly.visible_indef.jsonl', 'n_orig': 7673, 'n_eager': 7673, 'n_matched': 7673, 'pearson': 0.9819, 'mean_abs_diff': 0.421, 'decision_agree': 0.9894, 'yes_orig': 0.1874, 'yes_eager': 0.1899}

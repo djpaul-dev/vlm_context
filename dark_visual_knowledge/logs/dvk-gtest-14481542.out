@@ -1,0 +1,43 @@
+model=default restart=0 args: scripts/dev/gepa_selftest.py
+Iteration 0: Base program full valset score: 0.0 over 6 / 6 examples
+Iteration 1: Selected program 0 score: 0.0
+Iteration 1: Proposed new text for system_prompt: Be careful. Answer with yes or no.
+Iteration 1: Accepted candidate (subsample score 0.0 -> 3.0); running full eval.
+Iteration 1: Found a better program on the valset with score 1.0.
+Iteration 1: Valset score for new program: 1.0 (coverage 6 / 6)
+Iteration 1: Val aggregate for new program: 1.0
+Iteration 1: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0}
+Iteration 1: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0}
+Iteration 1: Valset pareto front aggregate score: 1.0
+Iteration 1: Updated valset pareto front programs: {0: {1}, 1: {1}, 2: {1}, 3: {1}, 4: {1}, 5: {1}}
+Iteration 1: Best valset aggregate score so far: 1.0
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 1.0
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 1 score: 1.0
+Iteration 2: All subsample scores perfect for parent 1. Skipping.
+Iteration 2: Reflective mutation did not propose a new candidate
+Iteration 3: Selected program 1 score: 1.0
+Iteration 3: All subsample scores perfect for parent 1. Skipping.
+Iteration 3: Reflective mutation did not propose a new candidate
+Iteration 4: Selected program 1 score: 1.0
+Iteration 4: All subsample scores perfect for parent 1. Skipping.
+Iteration 4: Reflective mutation did not propose a new candidate
+Iteration 5: Selected program 1 score: 1.0
+Iteration 5: All subsample scores perfect for parent 1. Skipping.
+Iteration 5: Reflective mutation did not propose a new candidate
+Iteration 6: Selected program 1 score: 1.0
+Iteration 6: All subsample scores perfect for parent 1. Skipping.
+Iteration 6: Reflective mutation did not propose a new candidate
+Iteration 7: Selected program 1 score: 1.0
+Iteration 7: All subsample scores perfect for parent 1. Skipping.
+Iteration 7: Reflective mutation did not propose a new candidate
+Iteration 8: Selected program 1 score: 1.0
+Iteration 8: All subsample scores perfect for parent 1. Skipping.
+Iteration 8: Reflective mutation did not propose a new candidate
+Iteration 9: Selected program 1 score: 1.0
+Iteration 9: All subsample scores perfect for parent 1. Skipping.
+Iteration 9: Reflective mutation did not propose a new candidate
+reflector calls 1 best {'system_prompt': 'Be careful. Answer with yes or no.'} score 1.0
+SELFTEST OK

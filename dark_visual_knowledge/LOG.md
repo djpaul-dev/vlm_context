@@ -244,3 +244,4 @@ Chronological log of runs, estimates, failures and decisions (newest at the bott
   - Two claims in ~/vlm_context/RESULTS.md weaken under eager attention (l.432 visual captions, l.275 Q1 conformity). Not edited; flagged to the user.
 - GEPA results: RESULTS §15 (analyze 14483125-7).
 - ~02:20 InternVL steer test finished (14483826 on ins046, 21 min for the remaining 196 units; the earlier stall was node-specific). Random directions match the learned ones → RESULTS §14h; §14g and §17 corrected.
+- ~02:30 All queued work finished; no jobs left. GPU use since 2026-12-16 00:00: 51 GPU jobs, 27.75 GPU-h (sacct -X, elapsed × 1 GPU; includes the stalled 85 min on ins047 and the timed-out runs).

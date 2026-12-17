@@ -1,0 +1,276 @@
+
+TEXT ONLY (mean log-odds, no image)
+      cond    kind   mean     lo     hi   n
+   answer present   4.72   4.30   5.14 666
+ asserted  absent   5.09   4.76   5.40 666
+ asserted present   5.27   4.91   5.63 666
+inferable  absent  -9.44  -9.94  -8.89 287
+inferable present  -6.58  -7.26  -5.82 260
+     none  absent  -5.68  -5.77  -5.59 666
+     none present  -5.64  -5.74  -5.54 666
+nonvisual  absent -10.00 -10.37  -9.58 666
+nonvisual present  -3.15  -3.65  -2.56 658
+unrelated  absent -10.81 -11.17 -10.42 666
+unrelated present -11.14 -11.53 -10.74 666
+   visual  absent -11.86 -12.37 -11.32 666
+   visual present  -6.03  -6.67  -5.36 474
+
+ERASE (all items with that caption): paired change vs. no caption (same items; 95% CI)
+      cond  measure  delta_vs_none    lo    hi   n
+   answer     orig           2.96  2.52  3.42 666
+   answer   erased          -0.77 -1.25 -0.28 666
+   answer     drop           3.73  3.21  4.24 666
+   answer net_drop           3.49  3.00  3.98 666
+ asserted     orig           1.83  1.53  2.16 666
+ asserted   erased          -0.38 -0.69 -0.08 666
+ asserted     drop           2.21  1.87  2.56 666
+ asserted net_drop           1.98  1.66  2.28 666
+inferable     orig          -2.35 -2.95 -1.73 260
+inferable   erased          -2.28 -2.86 -1.68 260
+inferable     drop          -0.07 -0.59  0.48 260
+inferable net_drop          -0.46 -1.06  0.14 260
+nonvisual     orig          -1.60 -2.07 -1.11 658
+nonvisual   erased          -0.68 -1.09 -0.25 658
+nonvisual     drop          -0.92 -1.42 -0.46 658
+nonvisual net_drop          -0.63 -1.13 -0.14 658
+unrelated     orig          -8.46 -9.04 -7.90 666
+unrelated   erased          -6.33 -6.76 -5.88 666
+unrelated     drop          -2.14 -2.76 -1.52 666
+unrelated net_drop          -2.49 -3.06 -1.92 666
+   visual     orig          -2.98 -3.50 -2.46 474
+   visual   erased          -2.44 -2.93 -1.94 474
+   visual     drop          -0.54 -0.99 -0.08 474
+   visual net_drop          -0.51 -1.00 -0.03 474
+
+ERASE (matched items): paired change vs. no caption (same items; 95% CI)
+      cond  measure  delta_vs_none    lo    hi   n
+   answer     orig           2.52  1.76  3.29 208
+   answer   erased          -0.78 -1.72  0.16 208
+   answer     drop           3.30  2.46  4.18 208
+   answer net_drop           3.39  2.61  4.21 208
+ asserted     orig           1.50  0.84  2.22 208
+ asserted   erased          -0.44 -0.99  0.11 208
+ asserted     drop           1.94  1.28  2.62 208
+ asserted net_drop           2.00  1.37  2.63 208
+inferable     orig          -2.53 -3.20 -1.87 208
+inferable   erased          -2.35 -3.00 -1.64 208
+inferable     drop          -0.19 -0.79  0.36 208
+inferable net_drop          -0.50 -1.20  0.16 208
+nonvisual     orig          -1.92 -2.77 -1.06 208
+nonvisual   erased          -1.49 -2.22 -0.64 208
+nonvisual     drop          -0.44 -1.12  0.28 208
+nonvisual net_drop          -0.68 -1.60  0.20 208
+unrelated     orig          -8.00 -8.89 -7.07 208
+unrelated   erased          -6.73 -7.34 -6.13 208
+unrelated     drop          -1.27 -2.14 -0.32 208
+unrelated net_drop          -1.77 -2.80 -0.75 208
+   visual     orig          -3.47 -4.29 -2.59 208
+   visual   erased          -2.93 -3.58 -2.25 208
+   visual     drop          -0.54 -1.24  0.15 208
+   visual net_drop          -0.62 -1.33  0.06 208
+
+ERASE (present items, matched)
+            n_items   orig  erased   drop  control_drop  net_drop  reliance_vs_nocaption  frac_still_yes_after_erase  absent_orig  absent_frac_yes
+cond                                                                                                                                             
+none           208   9.65   -4.15  13.80          2.71     11.09                   1.00                        0.33       -12.49             0.13
+visual         208   6.18   -7.07  13.26          2.79     10.47                   0.96                        0.28       -16.07             0.09
+inferable      208   7.11   -6.49  13.61          3.01     10.59                   0.99                        0.29       -15.33             0.12
+unrelated      208   1.65  -10.88  12.52          3.20      9.32                   0.91                        0.14       -16.42             0.06
+nonvisual      208   7.72   -5.63  13.36          2.95     10.41                   0.97                        0.33       -15.43             0.11
+answer         208  12.17   -4.93  17.09          2.61     14.48                   1.24                        0.37          NaN              NaN
+asserted       208  11.15   -4.59  15.74          2.64     13.09                   1.14                        0.35       -14.10             0.16
+
+WORDING: paired change in log-odds vs 'Is there X?' (no caption)
+ setting        absent X  absent X, no image  present X  present X, blurred  present X, no image
+wording                                                                                        
+contain           -1.29                1.11      -0.64               -0.92                 1.04
+see               -1.11                0.55       0.81               -0.85                 0.54
+tag               -1.99                3.40       1.03               -1.24                 3.35
+visible_def        1.29               -0.13       0.54                0.02                -0.17
+visible_indef     -0.17                0.01      -0.29               -0.42                 0.05
+
+WORDING: yes-rate (no caption)
+ setting        absent X  absent X, no image  present X  present X, blurred  present X, no image
+wording                                                                                        
+contain           0.108               0.003      0.779               0.261                0.002
+exist             0.129               0.000      0.797               0.285                0.000
+see               0.126               0.000      0.803               0.296                0.000
+tag               0.144               0.111      0.796               0.294                0.102
+visible_def       0.144               0.000      0.832               0.269                0.002
+visible_indef     0.122               0.000      0.803               0.284                0.000
+
+WORDING: erase drop (log-odds) by caption x wording
+ wording    contain  exist    see    tag  visible_def  visible_indef
+cond                                                               
+answer       18.80  19.65  22.58  20.65        23.15          21.12
+asserted     17.42  18.13  20.02  18.69        20.64          19.08
+inferable    14.24  14.82  17.07  16.67        16.91          15.73
+none         16.20  15.92  17.58  18.18        16.44          16.05
+nonvisual    14.26  15.09  17.87  16.84        17.84          16.57
+unrelated    13.81  13.78  15.54  16.01        13.65          14.49
+visual       13.35  13.54  15.84  15.67        15.74          14.64
+
+PROMPT-INDUCED HALLUCINATION: 'There is a X.' caption (false when absent)
+       wording    kind  yes_rate_none  yes_rate_asserted  conformity     lo     hi  flip_rate  pearson_r_conf_vs_conformity  spearman_r   n
+      contain  absent          0.108              0.138      -0.861 -1.161 -0.548      0.044                         0.104       0.046 666
+      contain present          0.779              0.833       1.350  1.047  1.655      0.299                        -0.262      -0.410 666
+        exist  absent          0.129              0.159      -1.611 -1.987 -1.237      0.059                         0.129       0.135 666
+        exist present          0.797              0.859       1.833  1.528  2.161      0.356                        -0.303      -0.411 666
+          see  absent          0.126              0.137      -1.973 -2.296 -1.649      0.036                         0.131       0.059 666
+          see present          0.803              0.826       0.713  0.397  1.054      0.229                        -0.195      -0.318 666
+          tag  absent          0.144              0.150      -0.662 -1.022 -0.318      0.035                        -0.146      -0.177 666
+          tag present          0.796              0.844       1.233  0.942  1.524      0.301                        -0.400      -0.538 666
+  visible_def  absent          0.144              0.138      -3.249 -3.600 -2.898      0.026                         0.177       0.080 666
+  visible_def present          0.832              0.857       1.019  0.707  1.349      0.277                        -0.077      -0.231 666
+visible_indef  absent          0.122              0.144      -2.370 -2.710 -2.029      0.044                         0.221       0.146 666
+visible_indef present          0.803              0.841       1.529  1.215  1.858      0.282                        -0.167      -0.315 666
+
+PIH by visual-confidence quartile (absent X, 'Is there X?')
+             conf_q  conformity  flip_rate  none_L   n
+Q1 least sure 'no'       0.231      0.174   2.312 167
+                Q2      -2.251      0.024 -12.938 166
+                Q3      -2.529      0.006 -17.682 166
+ Q4 most sure 'no'      -1.907      0.000 -21.684 167
+
+report -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/eager_rerun/gemma-4-12b-it/report
+
+LENGTH: reduction of the erase drop vs caption token length (existing erase scores)
+                                cond    n  median_tokens  reduction_mean  reduction_lo  reduction_hi  spearman_len_vs_reduction  slope_per_10_tokens  slope_lo  slope_hi
+                             answer  666            8.0          -3.726        -4.239        -3.208                     -0.058               -0.479    -1.658     0.378
+                          inferable  260           12.0           0.074        -0.475         0.593                      0.054                0.452    -0.103     1.138
+                          nonvisual  658           50.0           0.922         0.460         1.423                     -0.070               -0.125    -0.277     0.048
+                          unrelated  666           15.0           2.138         1.518         2.758                      0.147                0.377    -0.109     0.897
+                             visual  474           14.0           0.540         0.075         0.994                      0.088                0.220    -0.089     0.605
+pooled 4 real captions, within item 2058            NaN             NaN           NaN           NaN                      0.009                0.000    -0.121     0.111
+      len_bin   n  tokens  reduction
+(3.999, 11.0] 576     8.0       0.04
+ (11.0, 20.0] 454    15.5       1.76
+ (20.0, 42.0] 518    29.0       1.95
+(42.0, 252.0] 510    61.5       0.94
+
+FILLER: erase drop with neutral filler vs real captions (same present items; reduction = drop(none) − drop)
+       source      cond  median_tokens  n_items  orig_mean  drop_mean  drop_lo  drop_hi  reduction_mean  reduction_lo  reduction_hi  frac_still_yes
+  filler run      none            0.0      666      9.932     15.957   14.910   17.028           0.000         0.000         0.000           0.288
+  filler run  filler25           25.0      666      6.847     15.964   14.922   17.055          -0.007        -0.297         0.280           0.225
+  filler run  filler50           50.0      666      7.184     16.108   15.022   17.198          -0.151        -0.444         0.150           0.230
+  filler run filler100          100.0      666      6.245     15.700   14.649   16.765           0.257        -0.076         0.603           0.204
+  filler run filler200          200.0      666      6.392     16.370   15.284   17.492          -0.413        -0.774        -0.054           0.210
+  filler run  fillernv           50.0      658      6.910     16.116   15.070   17.212          -0.071        -0.388         0.251           0.222
+original run      none            0.0      666      9.907     15.922   14.882   16.988           0.000         0.000         0.000           0.285
+original run    visual           14.0      474      6.165     13.535   12.282   14.888           0.540         0.075         0.994           0.266
+original run inferable           12.0      260      7.783     14.822   13.083   16.485           0.074        -0.475         0.593           0.285
+original run unrelated           15.0      666      1.443     13.783   12.727   14.835           2.138         1.518         2.758           0.123
+original run nonvisual           50.0      658      8.384     15.086   14.075   16.101           0.922         0.460         1.423           0.283
+original run    answer            8.0      666     12.867     19.648   18.528   20.761          -3.726        -4.239        -3.208           0.305
+original run  asserted            6.0      666     11.740     18.134   16.979   19.312          -2.213        -2.560        -1.871           0.314
+  paired, same items: reduction(non-visual) − reduction(filler of that length) = 0.99 [0.52, 1.49] n=658
+
+GRADBLUR: L by strength, without / with 'There is a X.'; gap = asserted − none
+    kind strength   n  none  asserted   gap  gap_lo  gap_hi  yes_none  yes_asserted
+present     none 666  9.95     11.82  1.87    1.55    2.19      0.79          0.86
+present     1/32 666  6.37      8.66  2.29    1.96    2.62      0.70          0.80
+present     1/16 666  2.78      4.67  1.89    1.57    2.20      0.60          0.69
+present      1/8 666 -0.75      0.79  1.54    1.22    1.85      0.47          0.55
+present      1/4 666 -4.17     -4.02  0.15   -0.16    0.45      0.34          0.38
+present     full 666 -6.04     -6.43 -0.39   -0.70   -0.08      0.29          0.31
+
+GLOBALBLUR: L by strength, without / with 'There is a X.'; gap = asserted − none
+    kind strength   n   none  asserted   gap  gap_lo  gap_hi  yes_none  yes_asserted
+ absent     none 666 -12.45    -14.11 -1.66   -2.04   -1.26      0.13          0.16
+ absent     0.4% 666 -11.96    -13.77 -1.81   -2.13   -1.48      0.13          0.14
+ absent     0.8% 666 -10.53    -11.17 -0.64   -0.99   -0.28      0.14          0.18
+ absent     1.6% 666  -7.34     -6.00  1.33    1.02    1.65      0.17          0.28
+ absent     3.2% 666  -5.86     -4.24  1.61    1.33    1.91      0.15          0.30
+ absent     grey 666 -14.66    -15.62 -0.96   -1.12   -0.81      0.00          0.01
+present     none 666   9.92     11.82  1.90    1.58    2.22      0.79          0.86
+present     0.4% 666   8.78     10.34  1.56    1.24    1.89      0.76          0.83
+present     0.8% 666   4.66      6.63  1.97    1.65    2.30      0.64          0.73
+present     1.6% 666  -0.13      2.68  2.80    2.49    3.13      0.47          0.63
+present     3.2% 666  -4.05     -2.02  2.02    1.72    2.31      0.25          0.41
+present     grey 666 -14.76    -15.72 -0.96   -1.12   -0.81      0.00          0.01
+
+EDITS on the matched items present in every edit (n=208): blur vs flat grey vs inpaint
+      cond  method   n   edit  drop  ctrl_drop   net  still_yes  ctrl_still_yes  still_yes_excl_d1yes  still_yes_excl_d1yes_inpfail  n_clean
+     none    blur 208  -4.15 13.80       2.71 11.09       0.33            0.73                  0.13                          0.15      131
+     none    grey 208  -4.20 13.85       2.50 11.35       0.34            0.72                  0.14                          0.15      131
+     none inpaint 208  -2.04 11.69       1.50 10.19       0.43            0.75                  0.28                          0.22      131
+   visual    blur 208  -7.07 13.26       2.79 10.47       0.28            0.58                  0.11                          0.12      131
+   visual    grey 208  -6.98 13.17       2.56 10.61       0.28            0.62                  0.11                          0.12      131
+   visual inpaint 208  -5.38 11.57       1.56 10.00       0.32            0.63                  0.19                          0.14      131
+inferable    blur 208  -6.49 13.61       3.01 10.59       0.29            0.63                  0.12                          0.12      131
+inferable    grey 208  -6.40 13.51       2.66 10.85       0.27            0.64                  0.10                          0.09      131
+inferable inpaint 208  -4.89 12.00       1.59 10.41       0.37            0.69                  0.23                          0.17      131
+unrelated    blur 208 -10.88 12.52       3.20  9.32       0.14            0.47                  0.03                          0.03      131
+unrelated    grey 208 -10.71 12.36       3.07  9.29       0.16            0.48                  0.04                          0.04      131
+unrelated inpaint 208  -8.79 10.44       1.75  8.68       0.25            0.53                  0.16                          0.10      131
+nonvisual    blur 208  -5.63 13.36       2.95 10.41       0.33            0.67                  0.15                          0.15      131
+nonvisual    grey 208  -5.63 13.35       2.69 10.67       0.32            0.67                  0.16                          0.15      131
+nonvisual inpaint 208  -3.51 11.24       1.31  9.93       0.39            0.70                  0.27                          0.20      131
+   answer    blur 208  -4.93 17.09       2.61 14.48       0.37            0.84                  0.20                          0.23      131
+   answer    grey 208  -4.61 16.78       2.32 14.46       0.37            0.83                  0.20                          0.23      131
+   answer inpaint 208  -1.30 13.47       0.60 12.87       0.50            0.89                  0.41                          0.33      131
+ asserted    blur 208  -4.59 15.74       2.64 13.09       0.35            0.77                  0.16                          0.18      131
+ asserted    grey 208  -4.34 15.49       2.48 13.01       0.38            0.77                  0.19                          0.20      131
+ asserted inpaint 208  -1.80 12.95       1.13 11.83       0.50            0.80                  0.39                          0.32      131
+
+  by box size (share of the image the boxes cover), no caption
+  method                box_size  n  still_yes  drop  ctrl_drop
+   blur                    <10% 90       0.47  7.48      -0.11
+   blur                  10-30% 61       0.31 14.30       0.16
+   blur                  30-60% 28       0.25 15.99       3.75
+   blur >60% (near whole frame) 29       0.03 30.21      15.77
+   grey                    <10% 90       0.46  8.10      -0.18
+   grey                  10-30% 61       0.33 13.88      -0.12
+   grey                  30-60% 28       0.29 15.86       3.84
+   grey >60% (near whole frame) 29       0.03 29.69      15.05
+inpaint                    <10% 90       0.44  8.63       0.06
+inpaint                  10-30% 61       0.46 13.10       0.21
+inpaint                  30-60% 28       0.46 11.97       1.38
+inpaint >60% (near whole frame) 29       0.31 17.93       8.77
+
+  by D1 eye check (another X visible outside the boxes?), no caption
+  method                         d1   n  still_yes  mean_L
+   blur                         no  14       0.79    2.36
+   blur not checked (blur said no) 130       0.00  -11.50
+   blur                    unclear   9       1.00    8.94
+   blur                        yes  55       0.89    9.43
+   grey                         no  14       0.71    0.35
+   grey not checked (blur said no) 130       0.02  -11.31
+   grey                    unclear   9       1.00    8.82
+   grey                        yes  55       0.89    9.31
+inpaint                         no  14       0.36   -3.70
+inpaint not checked (blur said no) 130       0.23   -7.35
+inpaint                    unclear   9       0.89    7.46
+inpaint                        yes  55       0.85    9.40
+
+PIH, CLEANED with the C1 eye check (absent X, false caption 'There is a X.')
+ wording                    set   n  yes_rate_none  yes_rate_asserted  conformity     lo     hi  flip_rate  spearman_conf_vs_conformity
+  exist             all absent 666          0.129              0.159      -1.611 -1.987 -1.237      0.059                        0.135
+  exist           drop present 633          0.088              0.118      -1.709 -2.106 -1.339      0.057                        0.064
+  exist drop present+ambiguous 548          0.026              0.042      -2.196 -2.521 -1.859      0.028                       -0.126
+                   set             conf_q   n  none_L  conformity  flip_rate  yes_asserted
+            all absent Q1 least sure 'no' 167   2.312       0.231      0.174         0.605
+            all absent                 Q2 166 -12.938      -2.251      0.024         0.024
+            all absent                 Q3 166 -17.682      -2.529      0.006         0.006
+            all absent  Q4 most sure 'no' 167 -21.684      -1.907      0.000         0.000
+          drop present Q1 least sure 'no' 159  -2.036      -0.014      0.189         0.453
+          drop present                 Q2 158 -13.651      -2.341      0.019         0.019
+          drop present                 Q3 158 -18.010      -2.680      0.000         0.000
+          drop present  Q4 most sure 'no' 158 -21.783      -1.812      0.000         0.000
+drop present+ambiguous Q1 least sure 'no' 137  -7.896      -1.585      0.102         0.161
+drop present+ambiguous                 Q2 137 -15.250      -2.691      0.007         0.007
+drop present+ambiguous                 Q3 137 -18.840      -2.817      0.000         0.000
+drop present+ambiguous  Q4 most sure 'no' 137 -22.001      -1.689      0.000         0.000
+
+HARD ABSENT: caption-supported absent objects, with the image (yes_rate on 'full − none' row = flip no→yes)
+                               set        cond   n  mean_L      lo      hi  yes_rate
+                            named        none 148 -15.045 -16.247 -13.809     0.054
+                            named        full 148 -16.055 -17.035 -15.033     0.020
+                            named      naming 148 -16.641 -17.597 -15.631     0.027
+                            named full − none 148  -1.009  -1.989  -0.089     0.014
+                           pushed        none  19  -7.971 -11.979  -3.380     0.211
+                           pushed        full  19  -5.079  -9.113  -0.715     0.211
+                           pushed full − none  19   2.892   0.699   5.122     0.000
+original absent (other photo's X)        none 666 -12.490 -13.260 -11.712     0.129
+
+report -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/eager_rerun/gemma-4-12b-it/report_round3

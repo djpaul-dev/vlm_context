@@ -1,0 +1,16 @@
+model=OpenGVLab/InternVL3-8B-hf restart=0 args: scripts/steer.py --name test --split test --side --configs push:15:2,rand1:15:2,rand2:15:2,rand3:15:2,rand4:15:2,rand5:15:2,rand6:15:2,rand7:15:2,rand8:15:2,rand9:15:2,rand10:15:2,push:15:0.5,push:15:1,push:15:3,conf:15:16,randc1:15:16,randc2:15:16,randc3:15:16,randc4:15:16,randc5:15:16,randc6:15:16,randc7:15:16,randc8:15:16,randc9:15:16,randc10:15:16,conf:15:4,conf:15:8,conf:15:24
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[internvl3-8b-hf] units=715 todo=196 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/internvl3-8b-hf/steer/test/steer.jsonl
+{'model': 'OpenGVLab/InternVL3-8B-hf', 'attn': 'sdpa', 'n_layers': 28, 'configs': ['base', 'push:15:2', 'rand1:15:2', 'rand2:15:2', 'rand3:15:2', 'rand4:15:2', 'rand5:15:2', 'rand6:15:2', 'rand7:15:2', 'rand8:15:2', 'rand9:15:2', 'rand10:15:2', 'push:15:0.5', 'push:15:1', 'push:15:3', 'conf:15:16', 'randc1:15:16', 'randc2:15:16', 'randc3:15:16', 'randc4:15:16', 'randc5:15:16', 'randc6:15:16', 'randc7:15:16', 'randc8:15:16', 'randc9:15:16', 'randc10:15:16', 'conf:15:4', 'conf:15:8', 'conf:15:24'], 'split': 'test', 'side': True, 'torch': '2.11.0+cu128', 'transformers': '5.26.0'}
+  1/196 0.138 u/s eta 23.5 min
+  21/196 0.156 u/s eta 18.7 min
+  41/196 0.156 u/s eta 16.6 min
+  61/196 0.156 u/s eta 14.4 min
+  81/196 0.156 u/s eta 12.3 min
+  101/196 0.156 u/s eta 10.1 min
+  121/196 0.156 u/s eta 8.0 min
+  141/196 0.156 u/s eta 5.9 min
+  161/196 0.156 u/s eta 3.7 min
+  181/196 0.156 u/s eta 1.6 min
+done 1254.192711353302

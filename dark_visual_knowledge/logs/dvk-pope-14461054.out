@@ -1,0 +1,29 @@
+model=Qwen/Qwen3-VL-4B-Instruct restart=0 args: scripts/pope_steer.py --name adv --configs push:21:2,conf:15:16,conf:27:16,rand1:21:2,randc1:15:16,randc1:27:16
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[qwen3-vl-4b-instruct] items=600 done=0 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/qwen3-vl-4b-instruct/pope/adv/pope.jsonl
+  1/600 0.370 it/s
+  26/600 2.333 it/s
+  51/600 2.734 it/s
+  76/600 2.845 it/s
+  101/600 2.919 it/s
+  126/600 2.990 it/s
+  151/600 3.024 it/s
+  176/600 3.061 it/s
+  201/600 3.059 it/s
+  226/600 3.077 it/s
+  251/600 3.078 it/s
+  276/600 3.099 it/s
+  301/600 3.102 it/s
+  326/600 3.121 it/s
+  351/600 3.134 it/s
+  376/600 3.138 it/s
+  401/600 3.140 it/s
+  426/600 3.123 it/s
+  451/600 3.098 it/s
+  476/600 3.075 it/s
+  501/600 3.073 it/s
+  526/600 3.051 it/s
+  551/600 3.021 it/s
+  576/600 3.025 it/s
+done 197.87397265434265

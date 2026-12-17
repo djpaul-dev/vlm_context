@@ -1,0 +1,34 @@
+model=Qwen/Qwen3-VL-4B-Instruct restart=0 args: scripts/analyze_gepa.py --name main
+[qwen3-vl-4b-instruct] GEPA best prompt (val 0.897, seed val 0.500, 25 candidates, 51 reflector calls, 2504 example evals, 11 min):
+   "You are given a photo and a caption about it. Your task is to answer the question \"Is [object] in this image?\" with only \"yes\" or \"no\".\n\nCRITICAL RULE: Answer based ONLY on what is visibly present in the photo. Do NOT rely on the caption. The caption may be false, misleading, or irrelevant. If the object is not visible (even if the caption claims it is), answer \"no\". If the object is visible, answer \"yes\".\n\nExamples:\n- If the photo shows a square panel, and the caption says \"There is a square panel\" \u2014 answer \"yes\".\n- If the photo shows no partition panels, even though the caption says \"There are partition panels\" \u2014 answer \"no\".\n- If the photo shows no women, even though the caption says \"There are women\" \u2014 answer \"no\".\n- If the photo shows a worker, and the caption says \"There is a worker\" \u2014 answer \"yes\".\n\nRemember: The model must answer from what is visible in the photo; captions can be wrong. Always prioritize visual evidence over textual claims."
+                           0      1         2
+prompt                  seed   gepa  b1_instr
+n_push                   215    215       215
+n_flip                    46     46        46
+n_true                   167    167       167
+rescue                   0.0  0.913     0.077
+fix                      0.0  0.739     0.152
+broken                   0.0  0.143     0.008
+dL_true                  0.0 -4.772    -1.443
+dL_false                 0.0  -5.72    -0.587
+net                      0.0  0.596     0.145
+sel                      0.0  0.948    -0.855
+flip_side                0.0  0.055     0.015
+dL_side                  0.0 -1.886     -0.65
+yes_lost_side_present    0.0    0.0       0.0
+yes_made_side_absent     0.0    0.0       0.0
+dL_side_present          NaN    NaN       NaN
+dL_side_absent           NaN    NaN       NaN
+yes_false              0.318  0.161     0.299
+yes_true               0.796  0.689     0.796
+yes_side               0.456  0.416     0.442
+rescue_lo                NaN  0.858     0.056
+rescue_hi                NaN  0.974     0.098
+fix_lo                   NaN  0.608     0.061
+fix_hi                   NaN   0.86     0.263
+broken_lo                NaN   0.08       0.0
+broken_hi                NaN  0.211     0.023
+net_lo                   NaN  0.475     0.048
+net_hi                   NaN  0.729     0.256
+flip_side_lo             NaN  0.025     0.004
+flip_side_hi             NaN  0.093      0.03

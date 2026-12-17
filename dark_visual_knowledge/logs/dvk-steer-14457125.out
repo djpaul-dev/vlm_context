@@ -1,0 +1,27 @@
+model=google/gemma-4-E4B-it restart=0 args: scripts/steer.py --name val --split val
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[gemma-4-e4b-it] units=403 todo=403 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/gemma-4-e4b-it/steer/val/steer.jsonl
+{'model': 'google/gemma-4-E4B-it', 'attn': 'eager', 'n_layers': 42, 'configs': ['base', 'push:3:1', 'push:3:2', 'push:6:1', 'push:6:2', 'push:9:1', 'push:9:2', 'push:12:1', 'push:12:2', 'push:15:1', 'push:15:2', 'push:18:1', 'push:18:2', 'push:21:1', 'push:21:2', 'push:24:1', 'push:24:2', 'push:27:1', 'push:27:2', 'push:30:1', 'push:30:2', 'push:33:1', 'push:33:2', 'push:36:1', 'push:36:2', 'push:39:1', 'push:39:2', 'conf:3:1', 'conf:3:2', 'conf:6:1', 'conf:6:2', 'conf:9:1', 'conf:9:2', 'conf:12:1', 'conf:12:2', 'conf:15:1', 'conf:15:2', 'conf:18:1', 'conf:18:2', 'conf:21:1', 'conf:21:2', 'conf:24:1', 'conf:24:2', 'conf:27:1', 'conf:27:2', 'conf:30:1', 'conf:30:2', 'conf:33:1', 'conf:33:2', 'conf:36:1', 'conf:36:2', 'conf:39:1', 'conf:39:2', 'rand:3:2', 'rand:6:2', 'rand:9:2', 'rand:12:2', 'rand:15:2', 'rand:18:2', 'rand:21:2', 'rand:24:2', 'rand:27:2', 'rand:30:2', 'rand:33:2', 'rand:36:2', 'rand:39:2'], 'split': 'val', 'side': False, 'torch': '2.11.0+cu128', 'transformers': '5.26.0'}
+  1/403 0.135 u/s eta 49.6 min
+  21/403 0.235 u/s eta 27.1 min
+  41/403 0.239 u/s eta 25.2 min
+  61/403 0.241 u/s eta 23.6 min
+  81/403 0.242 u/s eta 22.2 min
+  101/403 0.243 u/s eta 20.7 min
+  121/403 0.243 u/s eta 19.3 min
+  141/403 0.244 u/s eta 17.9 min
+  161/403 0.243 u/s eta 16.6 min
+  181/403 0.243 u/s eta 15.2 min
+  201/403 0.244 u/s eta 13.8 min
+  221/403 0.244 u/s eta 12.5 min
+  241/403 0.244 u/s eta 11.1 min
+  261/403 0.244 u/s eta 9.7 min
+  281/403 0.244 u/s eta 8.3 min
+  301/403 0.244 u/s eta 7.0 min
+  321/403 0.244 u/s eta 5.6 min
+  341/403 0.243 u/s eta 4.2 min
+  361/403 0.243 u/s eta 2.9 min
+  381/403 0.243 u/s eta 1.5 min
+  401/403 0.243 u/s eta 0.1 min
+done 1655.953239440918

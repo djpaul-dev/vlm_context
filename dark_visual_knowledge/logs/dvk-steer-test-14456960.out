@@ -1,0 +1,42 @@
+model=google/gemma-4-12B-it restart=0 args: scripts/steer.py --name test --split test --side --configs push:27:2,rand1:27:2,rand2:27:2,rand3:27:2,rand4:27:2,rand5:27:2,rand6:27:2,rand7:27:2,rand8:27:2,rand9:27:2,rand10:27:2,push:27:0.5,push:27:1,push:27:3,conf:21:16,randc1:21:16,randc2:21:16,randc3:21:16,randc4:21:16,randc5:21:16,randc6:21:16,randc7:21:16,randc8:21:16,randc9:21:16,randc10:21:16,conf:21:4,conf:21:8,conf:21:24
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[gemma-4-12b-it] units=715 todo=715 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/gemma-4-12b-it/steer/test/steer.jsonl
+{'model': 'google/gemma-4-12B-it', 'attn': 'eager', 'n_layers': 48, 'configs': ['base', 'push:27:2', 'rand1:27:2', 'rand2:27:2', 'rand3:27:2', 'rand4:27:2', 'rand5:27:2', 'rand6:27:2', 'rand7:27:2', 'rand8:27:2', 'rand9:27:2', 'rand10:27:2', 'push:27:0.5', 'push:27:1', 'push:27:3', 'conf:21:16', 'randc1:21:16', 'randc2:21:16', 'randc3:21:16', 'randc4:21:16', 'randc5:21:16', 'randc6:21:16', 'randc7:21:16', 'randc8:21:16', 'randc9:21:16', 'randc10:21:16', 'conf:21:4', 'conf:21:8', 'conf:21:24'], 'split': 'test', 'side': True, 'torch': '2.11.0+cu128', 'transformers': '5.26.0'}
+  1/715 0.340 u/s eta 35.0 min
+  21/715 0.759 u/s eta 15.2 min
+  41/715 0.787 u/s eta 14.3 min
+  61/715 0.796 u/s eta 13.7 min
+  81/715 0.805 u/s eta 13.1 min
+  101/715 0.807 u/s eta 12.7 min
+  121/715 0.809 u/s eta 12.2 min
+  141/715 0.811 u/s eta 11.8 min
+  161/715 0.814 u/s eta 11.3 min
+  181/715 0.815 u/s eta 10.9 min
+  201/715 0.816 u/s eta 10.5 min
+  221/715 0.815 u/s eta 10.1 min
+  241/715 0.813 u/s eta 9.7 min
+  261/715 0.812 u/s eta 9.3 min
+  281/715 0.806 u/s eta 9.0 min
+  301/715 0.807 u/s eta 8.6 min
+  321/715 0.807 u/s eta 8.1 min
+  341/715 0.808 u/s eta 7.7 min
+  361/715 0.808 u/s eta 7.3 min
+  381/715 0.807 u/s eta 6.9 min
+  401/715 0.808 u/s eta 6.5 min
+  421/715 0.806 u/s eta 6.1 min
+  441/715 0.806 u/s eta 5.7 min
+  461/715 0.806 u/s eta 5.3 min
+  481/715 0.805 u/s eta 4.8 min
+  501/715 0.806 u/s eta 4.4 min
+  521/715 0.806 u/s eta 4.0 min
+  541/715 0.806 u/s eta 3.6 min
+  561/715 0.806 u/s eta 3.2 min
+  581/715 0.806 u/s eta 2.8 min
+  601/715 0.805 u/s eta 2.4 min
+  621/715 0.806 u/s eta 1.9 min
+  641/715 0.806 u/s eta 1.5 min
+  661/715 0.806 u/s eta 1.1 min
+  681/715 0.806 u/s eta 0.7 min
+  701/715 0.807 u/s eta 0.3 min
+done 885.5720856189728

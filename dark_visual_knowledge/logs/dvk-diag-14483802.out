@@ -1,0 +1,8 @@
+model=OpenGVLab/InternVL3-8B-hf restart=0 args: scripts/dev/hang_diag.py 2017871391_A0_P|blur|asserted 2017871391_A0_P|orig|asserted 2017871391_A0_P|orig|none
+2017871391_A0_P|blur|asserted render 0.11 s (1024, 819)
+2017871391_A0_P|blur|asserted proc 0.25 s {'input_ids': (1, 3354), 'attention_mask': (1, 3354), 'pixel_values': (13, 3, 448, 448)}
+2017871391_A0_P|orig|asserted render 0.0 s (1024, 819)
+2017871391_A0_P|orig|asserted proc 0.04 s {'input_ids': (1, 3354), 'attention_mask': (1, 3354), 'pixel_values': (13, 3, 448, 448)}
+2017871391_A0_P|orig|none render 0.0 s (1024, 819)
+2017871391_A0_P|orig|none proc 0.04 s {'input_ids': (1, 3354), 'attention_mask': (1, 3354), 'pixel_values': (13, 3, 448, 448)}
+DIAG OK
