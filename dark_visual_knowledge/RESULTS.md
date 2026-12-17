@@ -1046,3 +1046,39 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
 - Flip rates for present objects under the six wordings fall by 3–9 points under eager (e.g. exist 0.41 → 0.36).
 - All yes-rates are within 3 points.
 - **Recommendation:** report Gemma-12B numbers from eager attention, the setting all of this brief's Gemma work uses. LOG.md (Gemma diagnosis, round 1) found sdpa in bf16 gives broken top tokens on some units; here 0.4–1.8% of decisions differ per file. Soften l.432 and l.275 as above.
+
+## 17. Round 2 in one page (supersedes the "what changes" list in section 13)
+
+**Models.** Five: Qwen3-VL-4B, Qwen3-VL-8B, Gemma-4-12B, Gemma-4-E4B and InternVL3-8B (two sizes in each of two families, plus a third family).
+
+1. **Absence stays readable after a false caption.**
+   - In all five models a linear probe on caption-free question-token states reads "X absent" (test AUC 0.91–0.95).
+   - The threshold-free "moved" measure (§9, §12, §14a) shows a false "There is a X." moves that reading only part of the way to "present": 0–0.30 for borrowed objects, 0.00–0.45 for blurred ones.
+   - "Answer: yes" moves it much further (0.24–0.73).
+   - E4B is the extreme: a big behavioural push with the probe reading essentially unchanged.
+   - *Drop the "dark share" as a headline:* it is threshold-sensitive (§9).
+2. **Where the caption wins differs by family** (§10, §12, §14e).
+   - Both Gemma sizes contain components that work against a false caption specifically. Ablating them turns about half of the correct rejections into yes. They are mid-late MLPs in 12B and attention at layers 24/29 in E4B.
+   - Qwen-8B has no such components. InternVL's lens shows no false-specific undoing either (ablation not run).
+3. **Steering without a clean run** (§11, §14b, d, e, f).
+   - Subtracting one fixed direction at the question tokens undoes 70–82% of the false push in Qwen-8B and E4B (fix 0.88). It is not selective: true captions lose about as much.
+   - The one selective setting found (Qwen-4B conf L27: rescue 0.77, broken 0.03) was chosen post hoc and does not transfer to Qwen-8B.
+   - Gemma-12B has too few flips (15 on test) for firm conclusions.
+   - Same-norm random directions do nothing useful in Qwen. In Gemma they are destructive, so the random null is uninformative there.
+4. **Out of domain (POPE adversarial, COCO)** (§14c, e, g).
+   - Captions matter less on POPE (+3 to +11 points of hallucinated yes).
+   - Directions learned on FSA photos transfer for E4B (conf: 0.257 → 0.177 yes on absent objects, −1.3 points caption-free accuracy) and InternVL (push: removes the whole shift).
+   - The pre-registered Qwen conf L15 settings hurt caption-free accuracy (−8 to −16 points).
+5. **Prompt optimisation (GEPA) is a strong baseline** (§15).
+   - It fixes 74–88% of flips, against 15–31% for a hand-written instruction.
+   - It trades true-caption yeses like the push direction (broken 0.14–0.23).
+   - Steering's only advantage is selectivity at lower fix rates.
+6. **Eager vs sdpa attention for Gemma-12B** (§16).
+   - Decisions agree on 98–99.6% of units.
+   - Two claims in the original RESULTS.md weaken: visual captions now shrink the drop a little; in the least-confident quartile a false claim nudges towards yes.
+
+**Not done:**
+- Hand-check labels (so dark/lost has no human validation yet; §9 uses probe-side checks only).
+- A ≥ 30B model (storage quota).
+- InternVL ablation; GEPA for E4B and InternVL.
+- The InternVL steering TEST is in progress (§14f).
