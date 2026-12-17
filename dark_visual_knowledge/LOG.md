@@ -234,3 +234,6 @@ Chronological log of runs, estimates, failures and decisions (newest at the bott
   - The output test.jsonl compares the seed prompt with itself and is unusable. It was renamed to runs/qwen3-vl-4b-instruct/gepa/main_noreflect_bug, not deleted.
   - Fix: class attribute `propose_new_texts = None` in scripts/gepa_run.py. Checked with the CPU self-test scripts/dev/gepa_selftest.py (fake reflector → a new candidate is accepted).
   - Qwen-4B resubmitted as 14481663. Qwen-8B and Gemma (still queued) will pick up the fixed script.
+- ~23:50 FAILURE, InternVL steer-test continuation 14477446 on ins047: no unit finished in 85 min after loading. GPU at 0% util with 24.9 GB held; main thread at 100% CPU with no I/O (looks like a CUDA spin-wait).
+  - CPU diagnostic scripts/dev/hang_diag.py (14483802): render + processor for the stuck unit take < 1 s, so the inputs are fine.
+  - Cancelled my own 14477446. Resubmitted as 14483826 with --exclude=ins047; it resumes from 519/715 done units.
