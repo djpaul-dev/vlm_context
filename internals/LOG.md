@@ -1465,3 +1465,24 @@ Then on Insomnia:
       srun -n 1 -A edu -p short --cpus-per-task=2 --mem=8G --time=00:30:00 bash internals/slurm/cpu_py.sh \
         internals/scripts/$s.py --audit ${A}_p1.tsv ${A}_p2.tsv --audit2 ${A}_p1_dj.tsv ${A}_p2_dj.tsv
     done
+
+## 18 Dec. The audit test run again after a lost connection, and kept in the repo (Rach)
+
+The session of 17 December lost its connection while the last test ran. On 18 December nothing was missing in the repo: job 14486001 had ended with exit 0 at 05:53:36, the two commits of the entry above (`97e547c`, `9dafb1b`) were made 19 s later, and the working tree was clean. The login node was restarted that evening (22:25). That emptied my scratch folder on it, and with it the test script and its output.
+
+| Job (CPU) | What | Result |
+|---|---|---|
+| 14509321 (srun) | `internals/scripts/v1_audit_recheck.py`, 14 min 49 s | `T13 TEST OK`, 104 of 104 checks |
+| 14509395 (srun) | every row of the 189 shard tables in `internals/results/v1/parts/` against the six committed tables, 7 min 24 s | five tables hold exactly the rows of their shard files. For `coco_diag_qwen3-vl-8b` the columns differ: next two jobs |
+| 14509566 (srun) | that table | its 20 shard files have 13 more columns, all empty: the 8B ran part a only. The job is marked failed: my script then stopped on an error of its own, it took text columns for numbers |
+| 14509588 (srun) | that table again | on the 18 columns of the committed table all 1,600 rows are equal |
+
+- GPU hours: none. Total for V1: 7.67 of 16.
+- `internals/scripts/v1_audit_recheck.py` (new) is the test of job 14486001, put together again from the record of the session: the first version (job 14485919) and the two changes of 17 December, to its own count of rows and for the eight file formats. Its header is new, and it takes the path of the repo from its own place.
+- Same result as on 17 December: nine cases, 576 audited rows equal to the separate code (largest gap 5e-6), and without `--audit` the report, T0 to T12, the figures and the three `fsa_r2` files byte-identical.
+- The output is in `logs/v1_audit_recheck.out`, in home and not in git, so that a restart of the login node cannot take it.
+- The test fits the repo as it is before the audit: sheets as built, a report without T13. After `--audit` has been run in the repo, its comparison with the report in `internals/report/v1/` no longer holds.
+- Also checked: the four sheets are blank and equal to the committed ones; the zip is the one of job 14485907 (written 05:12 on 17 December, before the pack check) and holds the two pages, 78 and 208 pictures and no key; `97e547c` added 26 lines to `predictions.md` and removed none.
+- Not in git, each on purpose: the zip (55.1 MB, rule of the V1 brief), `report/v1/coco_boxes_check.jpg` (photo licences), the job logs in `logs/` (121 files), and `results/v1/parts/`. The shard tables there hold no value that is not in a committed table (jobs above). The 169 timing files there give the GPU hours and passes by stage in the entries of Stages 3 to 6 (their sums: 2.17, 0.69, 1.20, 2.89 and 0.43 h).
+- Left out of the entry above: on 17 December both pages were looked at in Firefox again, cut down to three photos. That ran 3 times on the login node, because the compute nodes have no browser.
+- On the login node on 18 December: reading the record of the session to get the test back (48 MB, a few seconds each time), and listings of files and of git objects.
