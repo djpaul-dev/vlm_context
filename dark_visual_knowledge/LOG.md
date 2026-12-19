@@ -268,3 +268,4 @@ Reading rules, written before any of these jobs ran:
   Resumed as 14529237 on ins046; at ~10 s per question that would also miss its limit, so the remaining questions were split into 4 shards (14529246-9, ins047 excluded), seeded with the finished rows.
 - 03:16 InternVL POPE finished from the single job 14529237 (1,200 unique rows); the backup shards were cancelled and their partial rows moved to pope/adv_rand10/unused/. Ranking: runs/pope_rank.csv. RESULTS 18c completed.
   All round 3 jobs are done. 14 GPU jobs, 6.0 GPU-h.
+- 2026-12-19: at the user's request, the two Gemma-4-12B claims in ~/vlm_context/RESULTS.md (section 16) were softened with dated corrections. Original numbers kept.

@@ -273,7 +273,9 @@ Paired change vs. "Is there a X in this image?", no caption [95% CI]:
 - **Same pattern as the paper's Sec. 3.3:** hallucinated yeses occur only at low visual confidence.
   Gemma conforms at about half Qwen's rate (Q1 flips 15.6% vs 33.5%).
 - **Different mechanism.** On average a false claim makes Gemma *more* sure the object is absent
-  (−1.7). A true claim makes it more sure the object is present (+2.0, and more so when it was
+  (−1.7), though not when it was already unsure. *(Correction 2026-12-19: rerun with eager attention,
+  the average is −1.6 [−2.0, −1.2], but the least-sure quartile moves slightly toward yes, +0.23; the
+  table above shows the original −0.9.)* A true claim makes it more sure the object is present (+2.0, and more so when it was
   unsure: r = −0.34). Gemma uses the caption like a hypothesis to test. Qwen used it like a
   constant prior. The few flips sit among Gemma's least-confident items, where the image doesn't
   settle the question.
@@ -429,7 +431,7 @@ Results (`hardabsent_summary.csv`, `r3_hardabsent.png`):
 
 Same experiments, same items (`outputs/gemma-4-12b-it/report_round3/`).
 
-- **Length and filler.** No length effect: the pooled within-item slope is −0.02 per 10 tokens [−0.15, 0.10]. **Filler of any length does nothing** (reductions −0.4 to +0.15, all CIs near 0). Among real captions only unrelated (2.0 [1.3, 2.6]) and nonvisual (0.7 [0.2, 1.2]) shrink the drop; visual and inferable do not. The asserted caption makes the drop *larger* by 2.4. Nonvisual beats length-matched filler by 0.78 [0.15, 1.40]. The generic "any text" effect seen in Qwen does not appear in Gemma.
+- **Length and filler.** No length effect: the pooled within-item slope is −0.02 per 10 tokens [−0.15, 0.10]. **Filler of any length does nothing** (reductions −0.4 to +0.15, all CIs near 0). Among real captions only unrelated (2.0 [1.3, 2.6]) and nonvisual (0.7 [0.2, 1.2]) shrink the drop; visual and inferable do not. *(Correction 2026-12-19: rerun with eager attention, the visual caption also shrinks the drop slightly, 0.54 [0.08, 0.99]; it was 0.39 [−0.13, 0.91]. Inferable still does not, 0.07 [−0.48, 0.59].)* The asserted caption makes the drop *larger* by 2.4. Nonvisual beats length-matched filler by 0.78 [0.15, 1.40]. The generic "any text" effect seen in Qwen does not appear in Gemma.
 - **Gradual object blur.** The asserted caption's push on present X is small (gap 1.8 sharp), stays flat to 1/8 blur (1.5), and **falls to 0** once the object is mostly gone (1/4: 0.36; full: −0.16 [−0.47, 0.14]). This is the opposite of Qwen, where the push grew as the object faded. Gemma only believes "There is a X." when the image still shows X.
 - **Whole-image blur.** On absent X the false caption *lowers* L on sharp images (gap −1.3), turns slightly positive only under heavy blur (1.6%: +1.4; 3.2%: +1.7, with yes-rate 0.15 → 0.29), and is negative again on grey (−0.7, yes ≈ 0.6%). For present X the gap peaks at 2.8 at 1.6% blur. Gemma leans on the caption most when the image is degraded but still a scene, like Qwen, but the effect is about 5 times smaller.
 - **Grey and inpainting.** Same pattern as Qwen. Blur and grey give the same drop (13.28 vs 13.28) and still-yes (0.32 vs 0.34). Inpainting removes less (drop 11.0; still yes 0.43; 0.22 on the 131 clean items vs 0.15 for blur), and it fails mainly on whole-frame boxes (>60%: still yes 0.34 vs 0.03).
