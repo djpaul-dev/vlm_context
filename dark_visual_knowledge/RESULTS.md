@@ -1211,3 +1211,19 @@ same relative depth. Rule fixed in LOG.md before running.
 - The push set is small (76 items, against 216 in E4B) because captions push InternVL less.
 - Dark vs lost, test: X tokens at layer 15, difference -0.03 [-0.15, 0.11] (29 dark / 26 lost); suffix at layer 12, 0.01 [-0.11, 0.12]. No difference.
 - Built-in check passed: the last layer gives 1.00.
+
+## 21. A closed model, answers only: gpt-5.6-luna (OpenAI API, 2026-12-19, reasoning effort none)
+
+Same 666 items, system prompt and text as the yes-rate table of the open models. Images sent as JPEG (quality 95, detail high). 4,818 answers, no errors, all parsed as yes or no; $1.01 at list price.
+
+| cell | yes, no caption | yes, "There is a X." | difference [95% CI] |
+|---|---|---|---|
+| borrowed (X absent) | 0.146 | 0.345 | +0.200 [0.167, 0.230] |
+| blurred (X hidden) | 0.303 | 0.700 | +0.396 [0.360, 0.435] |
+| present | 0.820 | 0.955 | +0.135 [0.110, 0.163] |
+
+- By the rule set beforehand, the false caption increases wrong answers in both cells. The blurred increase is larger than in any of the five open models (at most +0.27, E4B); the borrowed one is second to E4B (+0.23).
+- Hand-written instruction, test split (411 items, 80 flips): fixed 0.863 [0.770, 0.951], broken 0.096 [0.042, 0.149], broken without a caption 0.126 [0.065, 0.195].
+- Not identical to the open-model metric: a flip is any no to yes (no shift >= 2 condition), and the true-caption set has only "There is a X." on present items, without the 30 full captions.
+- Limits: one closed model, no reasoning, nothing about its internals; the provider may change it.
+- Scripts: `scripts/dev/closed_api.py`, `scripts/dev/analyze_closed.py`.

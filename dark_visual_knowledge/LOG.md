@@ -290,3 +290,11 @@ Reading rules, written before the jobs ran:
 - InternVL patch shard 0 runs at 0.046 pairs/s on ins094 and will hit its limit; continuation 14529638.
 - FAILURE: InternVL patch shards 1, 3, 4, 5 (14529416, 14529418, 14529419, 14529420) TIMEOUT at 45 min with 727 of 905 pairs done in total (A6000 nodes run at 0.046 pairs/s; shard 1 stopped writing at 06:11 on ins046, cause not known). Rows kept; continuations 14529817,14529818,14529819,14529820.
 - 08:37 InternVL patching complete (905/905; continuations 14529817-20 all COMPLETED; analyses 14529909, 14529911, 14529912). RESULTS 20. Paper, figure and summary PDF updated.
+
+### Closed-model test (gpt-5.6-luna), plan written before any photo was sent
+- User asked for this model only. Behaviour only: the 666 items of the paper's yes-rate table, 3 cells x no caption / "There is a X.". Same system prompt and text as the open models; answers read from the text. Reasoning effort none, so the answer is immediate as in the open models.
+- Report: yes rate without -> with the caption, difference with the photo bootstrap used for the other models (1,000 draws, seed 0). The caption "increases wrong answers" if the interval of the difference is above zero for borrowed or blurred.
+- Second arm: hand-written instruction on the test split, share of flips fixed and correct true-caption yeses lost.
+- First a trial on 10 photos for credit, format and cost. Answers that are not yes/no are counted and reported, not dropped silently.
+- Trial (job 14533404): 108 questions, 0 errors, all yes/no, $0.023. User approved the full test, hard stop $3.
+- Full closed-model test done: base 3,996/3,996, instr 822/822, 0 errors, $1.01. RESULTS 21. Drafted into the paper. While editing, fixed the abstract's range of the false-caption increase: 3 to 27 points over both cells (it said 23, the borrowed-only maximum).
