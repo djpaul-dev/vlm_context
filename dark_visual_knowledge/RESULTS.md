@@ -1196,3 +1196,18 @@ same relative depth. Rule fixed in LOG.md before running.
 - Same route as in the other three models: the push is in the X tokens around layer 18, in the whole question by layer 21, and at the answer slot from about layer 24.
 - From layer 24 on, patching the whole suffix does no more than patching the answer slot, so by then the push has left the question tokens.
 - Built-in check passed: the last layer gives 1.00.
+
+## 20. Patching for InternVL3-8B (905 pairs; same settings as section 5; push-set ratio, TEST, n = 76, mean shift 3.4)
+
+| patched layer (of 28) | 3 | 6 | 9 | 12 | 15 | 18 | 21 | 24 |
+|---|---|---|---|---|---|---|---|---|
+| X tokens | -0.34 [-0.46, -0.26] | -0.24 | -0.13 | 0.20 [0.12, 0.27] | **0.51 [0.45, 0.56]** | 0.02 | 0.00 | 0.00 |
+| whole suffix | -0.20 [-0.29, -0.13] | 0.03 | 0.26 [0.17, 0.35] | 0.60 [0.54, 0.66] | **0.94 [0.92, 0.96]** | 1.00 | 1.00 | 1.00 |
+| answer slot | 0.01 | 0.01 | -0.03 | -0.01 | 0.02 | 0.21 [0.20, 0.23] | 0.80 [0.78, 0.81] | 0.86 |
+
+- Same order as in the other four models: X tokens around layer 15, whole question by layer 15, answer slot from about layer 21.
+- Difference from E4B: patching the suffix stays near 1.00 after layer 15, so there is no dip while the push moves to the answer slot.
+- Patching at layer 3 makes the push larger (negative share). Not explained.
+- The push set is small (76 items, against 216 in E4B) because captions push InternVL less.
+- Dark vs lost, test: X tokens at layer 15, difference -0.03 [-0.15, 0.11] (29 dark / 26 lost); suffix at layer 12, 0.01 [-0.11, 0.12]. No difference.
+- Built-in check passed: the last layer gives 1.00.

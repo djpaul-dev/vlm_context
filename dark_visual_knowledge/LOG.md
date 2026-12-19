@@ -288,3 +288,5 @@ Reading rules, written before the jobs ran:
 - 06:11 Groups done. Qwen-8B layers 18-21 pass the rule (RESULTS 18e): the claim "Qwen-8B has no such components" is corrected in the paper, RESULTS and the summary PDF. Qwen-4B and InternVL: none.
 - E4B patching complete (905/905; RESULTS 19). analyze_patch dark vs lost for E4B, test: X tokens @18 diff -0.04 [-0.18, 0.10] (164 dark / 17 lost), no difference.
 - InternVL patch shard 0 runs at 0.046 pairs/s on ins094 and will hit its limit; continuation 14529638.
+- FAILURE: InternVL patch shards 1, 3, 4, 5 (14529416, 14529418, 14529419, 14529420) TIMEOUT at 45 min with 727 of 905 pairs done in total (A6000 nodes run at 0.046 pairs/s; shard 1 stopped writing at 06:11 on ins046, cause not known). Rows kept; continuations 14529817,14529818,14529819,14529820.
+- 08:37 InternVL patching complete (905/905; continuations 14529817-20 all COMPLETED; analyses 14529909, 14529911, 14529912). RESULTS 20. Paper, figure and summary PDF updated.

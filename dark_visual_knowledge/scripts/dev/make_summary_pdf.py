@@ -180,7 +180,7 @@ story += [
     B("The one selective steering result (Qwen-4B layer 27) was found post hoc and does not carry over to Qwen-8B. "
       "It needs a pre-registered replication."),
     B("The Gemma-12B results were rerun with eager attention: 98–99.6% of answers are unchanged, but two earlier claims weaken."),
-    B("<b>Missing:</b> a model of 30B+ (storage quota) and patching on InternVL."),
+    B("<b>Missing:</b> a model of 30B+ (storage quota), and switching off groups of layers in Gemma-4-E4B."),
 ]
 
 
