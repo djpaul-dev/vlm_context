@@ -278,3 +278,5 @@ Reading rules, written before the jobs ran:
 - Switch-off, Qwen3-VL-4B: single blocks, layers 18-35, val, 80 units per kind, as for the other models. Same criterion as the InternVL rule above.
 - Jobs: E4B patch 14529411:14529412:14529413:14529414; InternVL patch 14529415:14529416:14529417:14529418:14529419:14529420 (ins047 excluded); Qwen-4B switch-off 14529421:14529422; analyses 14529423 14529424 14529425 14529426 14529427.
 - The first analysis chain missed analyze_layers.py (it writes patch_long.csv.gz); caught before any job ran. Replaced by 14529440 14529441 14529442 (E4B) and 14529443 14529444 14529445 (InternVL).
+- FAILURE: E4B patch shard 0 (14529411) TIMEOUT at 25 min after 162 of 227 pairs: I had set the limit too low for an A6000 (0.13 pairs/s). Rows kept; continuations 14529536 and 14529537. Limits of the pending shards raised to 45-50 min.
+  The patching analyses now start when all 905 pairs exist (runs/r4_patch_finish.sh) instead of afterok on every shard.
