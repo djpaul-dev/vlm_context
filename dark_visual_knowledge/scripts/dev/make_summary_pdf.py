@@ -103,7 +103,7 @@ FIG = steer_figure(OUT / "fig_steer_summary.png")
 story = [
     P("When the caption says it's there: do vision-language models still know it's not?", "title"),
     Spacer(1, 3),
-    P("Progress summary, 17 Dec 2026 &nbsp;|&nbsp; draft numbers; test photos unless noted; 95% CIs from a photo-clustered bootstrap", "sub"),
+    P("Progress summary, 19 Dec 2026 &nbsp;|&nbsp; draft numbers; test photos unless noted; 95% CIs from a photo-clustered bootstrap", "sub"),
     Spacer(1, 4),
 
     P("Question", "h"),
@@ -142,8 +142,7 @@ story = [
     P("Finding 2: Model families differ in whether they push back against the caption", "h"),
     B("<b>Gemma</b> has components that act <i>specifically</i> against false captions. Removing MLPs 29–35 (Gemma-12B) or attention "
       "at layers 24 / 29 (E4B) turns about <b>half</b> of the correct \"no\" answers into \"yes\"; true captions are barely affected."),
-    B("<b>Qwen-8B</b> has no such components. <b>InternVL</b>'s logit lens shows no false-specific undoing either "
-      "(its ablation has not been run)."),
+    B("<b>Qwen-8B</b> has them too, but only as a group (layers 18–21 together). In <b>Qwen-4B</b> and <b>InternVL</b> we found no comparable part."),
 ]
 
 story += [
@@ -156,8 +155,8 @@ story += [
         ["Qwen3-VL-4B", "0.62 / 0.12", "0.74 / 0.14", "0.15 / 0.01", "Post-hoc layer-27 direction: 0.42 / <b>0.03</b>"],
         ["Qwen3-VL-8B", "<b>0.88</b> / 0.12", "0.88 / 0.15", "0.24 / 0.02", "Beats 10 random directions"],
         ["Gemma-4-12B", "0.53 / 0.04", "0.88 / 0.23", "0.31 / 0.02", "Only 15 test flips; wide CIs"],
-        ["Gemma-4-E4B", "<b>0.88</b> / 0.15", "not run", "not run", "Gentler direction: 0.61 / 0.04"],
-        ["InternVL3-8B", "0.76 / 0.06", "not run", "not run", "<b>No better than random</b> directions"],
+        ["Gemma-4-E4B", "<b>0.88</b> / 0.15", "0.75 / 0.13", "0.57 / 0.05", "Gentler direction: 0.61 / 0.04"],
+        ["InternVL3-8B", "0.76 / 0.06", "0.81 / 0.06", "0.16 / 0.02", "<b>No better than random</b> directions"],
     ], [1.05 * inch, 1.45 * inch, 1.05 * inch, 1.45 * inch, 2.25 * inch], bold_first_col=True),
     Spacer(1, 4),
     Image(str(FIG), width=W * 0.92, height=W * 0.92 * 4.3 / 7.2),
@@ -167,20 +166,21 @@ story += [
     Spacer(1, 2),
     B("Steering works well in Qwen-8B and E4B (undoes 70–82% of the push), but true-caption answers drop about as much: "
       "it adds a general lean toward \"no\" rather than targeting the false claim."),
-    B("<b>Prompt optimisation is a strong baseline:</b> GEPA fixes 74–88% of flips (a hand-written instruction: 15–31%) "
+    B("<b>Prompt optimisation is a strong baseline:</b> GEPA fixes 74–88% of flips (a hand-written instruction: 15–57%) "
       "at a similar cost to steering. Steering's only edge so far is selectivity at lower fix rates."),
 
     P("Finding 4: Out of domain (POPE adversarial, COCO photos)", "h"),
     B("False captions matter less here (+3 to +11 points of hallucinated yes)."),
     B("E4B's direction <b>transfers</b>: on absent objects, false-caption yes falls from 0.257 to 0.177, at a cost of 1.3 points of "
-      "caption-free accuracy. Qwen's pre-registered directions <b>hurt</b> caption-free accuracy (-8 to -16 points)."),
+      "caption-free accuracy. (Random directions break this model, so there is no fair chance level.) Qwen's pre-registered directions <b>hurt</b> caption-free accuracy (-8 to -16 points)."),
+    B("Against 10 random directions per setting, <b>no Qwen or InternVL direction clearly beats chance</b> without losing accuracy."),
 
     P("Caveats and next steps", "h"),
     B("<b>No human validation yet</b> of dark vs lost: the hand-check labels are pending, so all checks are probe-side."),
     B("The one selective steering result (Qwen-4B layer 27) was found post hoc and does not carry over to Qwen-8B. "
       "It needs a pre-registered replication."),
     B("The Gemma-12B results were rerun with eager attention: 98–99.6% of answers are unchanged, but two earlier claims weaken."),
-    B("<b>Missing:</b> a model of 30B+ (storage quota), the InternVL ablation, and GEPA for E4B and InternVL."),
+    B("<b>Missing:</b> a model of 30B+ (storage quota) and patching on InternVL."),
 ]
 
 

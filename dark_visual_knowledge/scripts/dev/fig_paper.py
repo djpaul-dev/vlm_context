@@ -139,7 +139,7 @@ def fig_moved():
 
 
 def fig_late():
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(W2, 2.3), gridspec_kw=dict(width_ratios=[1, 1, 1]))
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(W2, 2.75), gridspec_kw=dict(width_ratios=[1, 1, 1]))
     fig.subplots_adjust(wspace=0.3)
     pc = c.get_position()
     c.set_position([pc.x0 + 0.075, pc.y0, pc.width - 0.06, pc.height])
@@ -161,7 +161,7 @@ def fig_late():
     h, l = a.get_legend_handles_labels()
     fig.legend(h, [x + (" caption" if "filler" not in x else "") for x in l], loc="lower center", bbox_to_anchor=(0.5, 0.97), ncol=4, handlelength=2)
     rows = [(G12, "groups", "mlp:29-35", "Gemma-12B\nMLPs 29–35"), (E4, "layers", "attn:24", "Gemma-E4B\nattention 24"), (E4, "layers", "attn:29", "Gemma-E4B\nattention 29"),
-            (Q8, "layers", "attn:18", "Qwen-8B\nattention 18"), (IV, "layers", "attn:17", "InternVL-8B\nattention 17")]
+            (Q8, "groups", "mlp:18-21", "Qwen-8B\nMLPs 18–21"), (Q4, "layers", "mlp:24", "Qwen-4B\nMLP 24"), (IV, "layers", "attn:17", "InternVL-8B\nattention 17")]
     for i, (m, d, cfg, lab) in enumerate(rows):
         r = pd.read_csv(RUNS / m / "latecheck" / d / "summary.csv").set_index("cfg").loc[cfg]
         c.plot([r.lo, r.hi], [i - 0.14] * 2, color=ORANGE, lw=1.3)
@@ -170,7 +170,7 @@ def fig_late():
         c.text(10.6, i, f"{100 * r.yes_made:.0f}%", va="center", ha="right", color=INK)
     c.text(10.6, -0.75, "no → yes", ha="right", va="center", color=INK2, fontsize=7.5)
     c.axvline(0, color=INK2, lw=0.8)
-    c.set_yticks(range(len(rows)), [r[3] for r in rows], fontsize=7.5)
+    c.set_yticks(range(len(rows)), [r[3] for r in rows], fontsize=7.2, linespacing=0.85)
     c.tick_params(axis="y", length=0, labelcolor=INK)
     c.grid(axis="y", visible=False)
     c.set_ylim(len(rows) - 0.5, -1.05)
@@ -240,7 +240,7 @@ def fig_appendix():
             ax.fill_between(g.layer, g.lo, g.hi, color=c, alpha=0.18, lw=0)
             ax.plot(g.layer, g.rescue, color=c, lw=1.5, label=lab)
         ax.axhline(0, color=INK2, lw=0.8)
-        ax.set_ylim(-1.0, 1.3)
+        ax.set_ylim(-0.6, 1.2)
         ax.set_title(f"{NAME[m]}\n(n = {int(P.n.max())})" if len(pm) > 3 else f"{NAME[m]} (n = {int(P.n.max())})", loc="left")
         print("patch", m, "n", int(P.n.max()), {s: P[P.set == s].sort_values("layer")[["layer", "rescue", "lo", "hi"]].round(2).values.tolist() for s in ("suffix", "x", "last")})
         ax.set_xlabel("layer patched")

@@ -280,3 +280,11 @@ Reading rules, written before the jobs ran:
 - The first analysis chain missed analyze_layers.py (it writes patch_long.csv.gz); caught before any job ran. Replaced by 14529440 14529441 14529442 (E4B) and 14529443 14529444 14529445 (InternVL).
 - FAILURE: E4B patch shard 0 (14529411) TIMEOUT at 25 min after 162 of 227 pairs: I had set the limit too low for an A6000 (0.13 pairs/s). Rows kept; continuations 14529536 and 14529537. Limits of the pending shards raised to 45-50 min.
   The patching analyses now start when all 905 pairs exist (runs/r4_patch_finish.sh) instead of afterok on every shard.
+- 05:49 Qwen-4B switch-off done (14529421/2, 9 min each). mlp:24 check +1.93 [1.70, 2.20], check_true +0.52, yes_made 0.00. By the rule: no Gemma-like component (no answers change), but there is one false-specific block.
+- Fairness gap found: Gemma-12B's 47% is a JOINT ablation (MLP 29-35); its single blocks also have yes_made <= 0.11. Qwen-4B, Qwen-8B and InternVL only had single blocks.
+  Added joint ablations for these three, fixed before running: the nine Gemma-12B groups mapped to the same relative depth (layer x n_layers/48).
+  Same units and rule. A model "has Gemma-like parts" if any group has check > 0 (CI above 0), clearly smaller check_true, and yes_made of about a third or more.
+  Groups, 36 layers: mlp:18-21,mlp:22-26,mlp:27-32,mlp:33-35,mlp:22-32,mlp:24-32,attn:18-21,attn:22-32,attn:33-35; 28 layers: mlp:14-16,mlp:17-20,mlp:21-25,mlp:26-27,mlp:17-25,mlp:19-25,attn:14-16,attn:17-25,attn:26-27. Jobs 14529588,14529589,14529590,14529591,14529592,14529593.
+- 06:11 Groups done. Qwen-8B layers 18-21 pass the rule (RESULTS 18e): the claim "Qwen-8B has no such components" is corrected in the paper, RESULTS and the summary PDF. Qwen-4B and InternVL: none.
+- E4B patching complete (905/905; RESULTS 19). analyze_patch dark vs lost for E4B, test: X tokens @18 diff -0.04 [-0.18, 0.10] (164 dark / 17 lost), no difference.
+- InternVL patch shard 0 runs at 0.046 pairs/s on ins094 and will hit its limit; continuation 14529638.

@@ -1154,3 +1154,45 @@ Rule (LOG.md): a direction beats chance only if it ranks first of 11 on false-ca
 - **InternVL: neither direction beats chance on POPE.** push is second of 11 on wrong yeses (26 vs 25 of 300 for the best random draw), although it ranks first on the mean shift
   (-0.44 vs -0.25). conf is ninth. This confirms section 14h out of domain and settles the open question in section 14g: the POPE "transfer" of push is not caption-specific.
 - InternVL job 14529237 (600 questions, 1,200 rows, all unique). GPU time for round 3: 6.0 GPU-h over 14 jobs, including the stalled job and the unused backup shards.
+
+### 18d. Qwen3-VL-4B: switching off single blocks (jobs 14529421-2; layers 18-35, val, 80 units per kind)
+- **One block works against false captions specifically, but removing it changes no answers.**
+  - mlp:24: check +1.93 [1.70, 2.20], check_true +0.52, yes_made 0.00 (58 correct no's).
+  - Its removal lowers L everywhere, and lowers caption-free L more (-3.7) than false-caption L (-1.8).
+  - attn:18 has check +1.51 [0.87, 2.02] but is not specific (check_true +3.93), as in Qwen-8B. All other blocks are at or below +0.63.
+- By the rule in LOG.md this is not a Gemma-like component.
+- **Comparison caveat.** Gemma-12B's 47% comes from removing seven MLPs together; its single blocks have checks of +1.4 to +3.1 and yes_made <= 0.11.
+  So mlp:24 is of the same size as one Gemma-12B block. Matching joint ablations are in section 18e.
+
+### 18e. Joint switch-off at matching depth (jobs 14529588/90/92): Qwen-8B does push back
+Why: Gemma-12B's result (section 10) is a joint ablation of seven MLPs, while Qwen and InternVL only had single blocks. The nine Gemma-12B groups were mapped to the
+same relative depth. Rule fixed in LOG.md before running.
+
+| model, group | check [95% CI] | check_true | correct no -> yes, false caption | same items, no caption |
+|---|---|---|---|---|
+| Gemma-12B MLP 29-35 (reference) | +4.2 [3.5, 5.0] | +0.4 | 0.48 | 0.17 |
+| **Qwen-8B MLP 18-21** | **+2.2 [1.5, 2.9]** | -2.2 | **0.79** | 0.19 |
+| **Qwen-8B attn 18-21** | **+1.6 [0.9, 2.3]** | -1.8 | **0.85** | 0.11 |
+| Qwen-4B attn 18-21 (largest) | +0.2 [-0.3, 0.7] | -1.4 | 0.83 | 0.16 |
+| Qwen-4B, all other groups | -0.3 to -4.2 | | | |
+| InternVL, all nine groups | -0.1 to -3.1 | | | |
+
+- **Correction: sections 10, 13, 14e and 17 say Qwen-8B has no component that works against false captions. That holds for single blocks only.**
+  As a group, layers 18-21 pass the rule. The effect is about half the size of Gemma-12B's.
+- Qwen-4B and InternVL3-8B have no such group at matching depth. So this does not split cleanly by model family (Qwen-8B yes, Qwen-4B no).
+- **Flip rates alone are not evidence.** Qwen-4B attn 18-21 flips 83% of correct no's but raises caption-free L just as much. A false caption already puts L closer to 0,
+  so the same general shift flips more captioned items. The check contrast is the measure to use.
+- Last two columns: only items answered "no" in both base runs (scripts/dev/late_twin.py, runs/late_twin.csv), so they can differ slightly from yes_made.
+- Gemma-4-E4B was not tested with groups; its single blocks already pass.
+
+## 19. Patching for Gemma-4-E4B (905 pairs; same settings as section 5; push-set ratio, TEST, n = 216, mean shift 12.5)
+
+| patched layer (of 42) | 15 | 18 | 21 | 24 | 27 | 30 | 33 |
+|---|---|---|---|---|---|---|---|
+| X tokens | 0.06 [0.01, 0.11] | **0.53 [0.49, 0.57]** | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 |
+| whole suffix | -0.16 [-0.24, -0.08] | 0.69 [0.64, 0.73] | **0.90 [0.88, 0.92]** | 0.65 | 0.79 | 0.96 | 0.98 |
+| answer slot | 0.03 | 0.09 | 0.16 [0.14, 0.18] | 0.65 [0.63, 0.68] | 0.79 | 0.96 | 0.98 |
+
+- Same route as in the other three models: the push is in the X tokens around layer 18, in the whole question by layer 21, and at the answer slot from about layer 24.
+- From layer 24 on, patching the whole suffix does no more than patching the answer slot, so by then the push has left the question tokens.
+- Built-in check passed: the last layer gives 1.00.
