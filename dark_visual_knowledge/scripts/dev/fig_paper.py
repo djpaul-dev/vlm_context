@@ -230,8 +230,9 @@ def fig_appendix():
     h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", bbox_to_anchor=(0.5, 0.95), ncol=5)
     save(fig, "fig_auc")
-    fig, axs = plt.subplots(1, 3, figsize=(W2, 2.0), sharey=True, gridspec_kw=dict(wspace=0.08))
-    for ax, m in zip(axs, (Q4, Q8, G12)):
+    pm = [m for m in ORDER if (MAIN[m] / "layers" / "patch_pushset.csv").exists()]
+    fig, axs = plt.subplots(1, len(pm), figsize=(W2, 2.0), sharey=True, gridspec_kw=dict(wspace=0.1))
+    for ax, m in zip(axs, pm):
         P = pd.read_csv(MAIN[m] / "layers" / "patch_pushset.csv")
         P = P[P.split == "test"]
         for s, c, lab in (("suffix", ORANGE, "everything after the caption"), ("x", BLUE, "tokens of X"), ("last", GREEN, "answer slot")):
@@ -240,11 +241,12 @@ def fig_appendix():
             ax.plot(g.layer, g.rescue, color=c, lw=1.5, label=lab)
         ax.axhline(0, color=INK2, lw=0.8)
         ax.set_ylim(-1.0, 1.3)
-        ax.set_title(f"{NAME[m]} (n = {int(P.n.max())})", loc="left")
+        ax.set_title(f"{NAME[m]}\n(n = {int(P.n.max())})" if len(pm) > 3 else f"{NAME[m]} (n = {int(P.n.max())})", loc="left")
+        print("patch", m, "n", int(P.n.max()), {s: P[P.set == s].sort_values("layer")[["layer", "rescue", "lo", "hi"]].round(2).values.tolist() for s in ("suffix", "x", "last")})
         ax.set_xlabel("layer patched")
     axs[0].set_ylabel("share of push undone")
     h, l = axs[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", bbox_to_anchor=(0.5, 0.97), ncol=3)
+    fig.legend(h, l, loc="lower center", bbox_to_anchor=(0.5, 1.06 if len(pm) > 3 else 0.97), ncol=3)
     save(fig, "fig_patch")
 
 

@@ -269,3 +269,12 @@ Reading rules, written before any of these jobs ran:
 - 03:16 InternVL POPE finished from the single job 14529237 (1,200 unique rows); the backup shards were cancelled and their partial rows moved to pope/adv_rand10/unused/. Ranking: runs/pope_rank.csv. RESULTS 18c completed.
   All round 3 jobs are done. 14 GPU jobs, 6.0 GPU-h.
 - 2026-12-19: at the user's request, the two Gemma-4-12B claims in ~/vlm_context/RESULTS.md (section 16) were softened with dated corrections. Original numbers kept.
+
+## 2026-12-19 (later): closing the two coverage gaps listed in the paper
+Reading rules, written before the jobs ran:
+- Patching, Gemma-4-E4B and InternVL3-8B: same pairs (val + test, 905), layer step 3 and position sets (last, x, suffix) as section 5.
+  The paper reports the push-set ratio (L_none < 0, shift >= 2) on TEST, as for the other three models. The analyze_patch.py layer choices (val) are reported too.
+  Built-in check: patching the whole suffix at the last layer must undo about 100% of the push.
+- Switch-off, Qwen3-VL-4B: single blocks, layers 18-35, val, 80 units per kind, as for the other models. Same criterion as the InternVL rule above.
+- Jobs: E4B patch 14529411:14529412:14529413:14529414; InternVL patch 14529415:14529416:14529417:14529418:14529419:14529420 (ins047 excluded); Qwen-4B switch-off 14529421:14529422; analyses 14529423 14529424 14529425 14529426 14529427.
+- The first analysis chain missed analyze_layers.py (it writes patch_long.csv.gz); caught before any job ran. Replaced by 14529440 14529441 14529442 (E4B) and 14529443 14529444 14529445 (InternVL).
