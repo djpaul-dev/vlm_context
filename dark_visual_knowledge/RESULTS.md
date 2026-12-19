@@ -1102,3 +1102,50 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
   - 8 of 10 random directions at |push| norm lower false-caption L; random seed 10 alone reaches rescue 1.10, fix 0.91.
 - So at this layer InternVL's yes/no margin shrinks under almost any perturbation of this size. That is not evidence for a caption-specific direction.
 - **Correction to §14g:** InternVL's POPE "transfer" of push L15 (shift +1.54 → −0.44) must be read the same way. Only one random draw was run on POPE (shift +1.52), so the POPE comparison is underpowered.
+
+## 18. Round 3 (2026-12-19): filling gaps for the paper
+
+Reading rules were written in LOG.md before any of these jobs ran.
+
+### 18a. InternVL3-8B: switching off single blocks (job 14529020; layers 14-27, val, 80 units per kind)
+- **No block acts against false captions the way the Gemma components do.**
+  - Largest check: attn:17 +0.45 [0.30, 0.60] (check_true -0.05, yes_made 0.11) and attn:18 +0.43 [0.12, 0.77] (check_true -0.87, yes_made 0.18).
+  - Gemma reference: check about +4.2 and yes_made about 0.5.
+  - The CIs of attn:17 and attn:18 are above 0, so a small false-specific effect is there; it is about a tenth of Gemma's.
+- Only single blocks were tested. A joint effect of several blocks is not ruled out.
+
+### 18b. GEPA for the two missing models (TEST; same settings and units as section 15)
+
+| model | prompt | rescue | fix | broken | dL true / false |
+|---|---|---|---|---|---|
+| Gemma-4-E4B (flip 67, true 167) | GEPA (val 0.80, seed 0.51) | 1.29 | 0.75 [0.61, 0.86] | 0.13 [0.07, 0.19] | -5.1 / -12.9 |
+| Gemma-4-E4B | B1 hand-written | 0.66 | 0.57 [0.44, 0.68] | 0.05 [0.02, 0.09] | -1.2 / -5.7 |
+| InternVL3-8B (flip 32, true 167) | GEPA (val 0.84, seed 0.50) | 1.12 | 0.81 [0.69, 0.93] | 0.06 [0.02, 0.12] | -2.4 / -2.5 |
+| InternVL3-8B | B1 hand-written | 0.20 | 0.16 [0.05, 0.31] | 0.02 [0.00, 0.05] | -0.8 / -0.4 |
+
+- GEPA now fixes 74-88% of flips in all five models (broken 0.06-0.23).
+- **In E4B the one-line hand-written instruction is already good** (fix 0.57, broken 0.05): about the same as the gentler steering direction
+  (conf L18 a16: 0.61 / 0.04), with no access to hidden states. In the other four models it fixes only 15-31%.
+- E4B: both prompts lower false-caption L far more than true-caption L, unlike in the other models.
+- InternVL: GEPA (0.81 / 0.06) and push steering (0.76 / 0.06) are about equal, and random directions match the steering (section 14h).
+
+### 18c. POPE: learned directions against 10 random draws each (runs/pope_rank.csv)
+
+Rule (LOG.md): a direction beats chance only if it ranks first of 11 on false-caption yes (absent X) and its caption-free accuracy is not below the random range.
+
+| model, direction | wrong yes: learned | random min / median / max | rank | accuracy: learned | random range | beats chance? |
+|---|---|---|---|---|---|---|
+| Qwen-4B push L21 a2 | 0.083 | 0.107 / 0.112 / 0.127 | 1 | 0.860 | 0.867-0.872 | no (accuracy) |
+| Qwen-4B conf L15 a16 | 0.050 | 0.100 / 0.113 / 0.140 | 1 | 0.708 | 0.865-0.875 | no (accuracy) |
+| Qwen-4B conf L27 a16 (post hoc) | 0.100 | 0.103 / 0.120 / 0.127 | 1 | 0.867 | 0.867-0.873 | by the rule yes, but by one question of 300 |
+| Qwen-8B push L18 a2 | 0.087 | 0.133 / 0.190 / 0.253 | 1 | 0.837 | 0.850-0.865 | no (accuracy) |
+| Qwen-8B conf L15 a16 | 0.063 | 0.123 / 0.157 / 0.273 | 1 | 0.783 | 0.852-0.862 | no (accuracy) |
+| E4B push L21 a2 | 0.103 | 0.000 / 0.238 / 0.790 | 6 | 0.797 | 0.495-0.605 | no (rank) |
+| E4B conf L18 a16 | 0.177 | 0.000 / 0.775 / 1.000 | 4 | 0.822 | 0.483-0.608 | no (rank) |
+
+- **Qwen: the learned directions do lower false-caption yeses more than any random one (first of 11 in all five settings), but four of five also cost accuracy that random directions do not.**
+  So the direction matters, but mostly as a lean toward "no". First of 11 is p = 0.09 for a single setting.
+- **conf L27 (Qwen-4B) passes the rule only just:** 30 vs 31 wrong yeses out of 300 for the best random draw. Not evidence of a useful effect on POPE.
+- **E4B: the rule says no, and the null is uninformative.** Every random direction wrecks the model (accuracy 0.48-0.61, near chance);
+  the ones with fewer wrong yeses answer "no" to almost everything. The learned directions are the only ones that keep accuracy (0.80-0.82).
+- The base arm differs by at most 0.008 between the two runs (batch composition).

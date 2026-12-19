@@ -161,7 +161,7 @@ def fig_late():
     h, l = a.get_legend_handles_labels()
     fig.legend(h, [x + (" caption" if "filler" not in x else "") for x in l], loc="lower center", bbox_to_anchor=(0.5, 0.97), ncol=4, handlelength=2)
     rows = [(G12, "groups", "mlp:29-35", "Gemma-12B\nMLPs 29–35"), (E4, "layers", "attn:24", "Gemma-E4B\nattention 24"), (E4, "layers", "attn:29", "Gemma-E4B\nattention 29"),
-            (Q8, "layers", "attn:18", "Qwen-8B\nattention 18"), (Q8, "layers", "mlp:34", "Qwen-8B\nMLP 34")]
+            (Q8, "layers", "attn:18", "Qwen-8B\nattention 18"), (IV, "layers", "attn:17", "InternVL-8B\nattention 17")]
     for i, (m, d, cfg, lab) in enumerate(rows):
         r = pd.read_csv(RUNS / m / "latecheck" / d / "summary.csv").set_index("cfg").loc[cfg]
         c.plot([r.lo, r.hi], [i - 0.14] * 2, color=ORANGE, lw=1.3)
@@ -173,7 +173,7 @@ def fig_late():
     c.set_yticks(range(len(rows)), [r[3] for r in rows], fontsize=7.5)
     c.tick_params(axis="y", length=0, labelcolor=INK)
     c.grid(axis="y", visible=False)
-    c.set_ylim(4.5, -1.05)
+    c.set_ylim(len(rows) - 0.5, -1.05)
     c.set_xlim(-2.6, 10.8)
     c.set_xlabel("extra push once removed")
     c.set_title("(c) Parts removed", loc="left")

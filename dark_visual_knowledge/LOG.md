@@ -262,3 +262,7 @@ Reading rules, written before any of these jobs ran:
   A learned direction "beats chance" only if it ranks first of 11 and its accuracy is not below the random range.
 - Not started: the fresh-photo replication of the Qwen-4B layer-27 direction. All 350 photos are already used, so it needs new photos and labels.
 - Jobs: late smoke 14529018 -> 14529020; GEPA InternVL smoke 14529019 -> 14529021; GEPA E4B 14529022; POPE Q4 14529023, Q8 14529024, E4B 14529025, InternVL 14529026; CPU analyses chained afterok. ins047 excluded (stalled a job on 12-16).
+- 01:09 I had excluded ins047 and set long limits, so jobs waited behind ~3500 pending. Exclusion lifted, limits and memory cut on my own jobs: all started within ~20 min.
+- Done: smokes 14529018/19; InternVL latecheck 14529020 (42 min); GEPA InternVL 14529021 (34 min) and E4B 14529022 (15 min); POPE Q4 14529023, Q8 14529024, E4B 14529025. RESULTS section 18a-c.
+- FAILURE: InternVL POPE 14529026 TIMEOUT at 45 min on ins047. It stopped writing at 01:35 after 76 of 600 questions (second InternVL stall on that node). My 45-min limit was also too short for InternVL with 21 settings.
+  Resumed as 14529237 on ins046; at ~10 s per question that would also miss its limit, so the remaining questions were split into 4 shards (14529246-9, ins047 excluded), seeded with the finished rows.
