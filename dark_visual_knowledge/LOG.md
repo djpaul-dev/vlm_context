@@ -245,3 +245,8 @@ Chronological log of runs, estimates, failures and decisions (newest at the bott
 - GEPA results: RESULTS §15 (analyze 14483125-7).
 - ~02:20 InternVL steer test finished (14483826 on ins046, 21 min for the remaining 196 units; the earlier stall was node-specific). Random directions match the learned ones → RESULTS §14h; §14g and §17 corrected.
 - ~02:30 All queued work finished; no jobs left. GPU use since 2026-12-16 00:00: 51 GPU jobs, 27.75 GPU-h (sacct -X, elapsed × 1 GPU; includes the stalled 85 min on ins047 and the timed-out runs).
+
+## 2026-12-18: paper draft
+- `scripts/dev/fig_paper.py` makes the paper figures and `figures/paper/yes_rates.csv` (CPU jobs only, no GPU time). The draft itself is in the Overleaf clone, not in this repo.
+- Correction: the `answer` caption was described as the text "Answer: yes" in RESULTS.md and the summary PDF. It is the photo's own sentence naming X (0 of 1,332 answer captions start with "Answer"). Wording fixed in both; numbers unchanged.
+- The draft was checked statically only (citations, references, environments, table columns). It has not been compiled: no TeX on the cluster.

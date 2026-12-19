@@ -35,6 +35,9 @@ photo-clustered bootstrap CIs. n is given for every cell.
 - **Prediction (from the brief):** dark items are rescued more than lost ones. If lost items are
   rescued as well, the probe definition is suspect.
 
+**Correction (2026-12-18).** The `answer` caption is the photo's own sentence that names X (e.g. "This is the forward deck."),
+not the text "Answer: yes" as earlier versions of this file said. Only the description changed; no number did.
+
 (Results sections follow.)
 
 ## 1. Data checks (Stage A inputs)
@@ -161,7 +164,7 @@ for them):
 - **Both, depending on the source.** When a caption pushes the model toward "yes", absence stays
   readable at the X tokens for about three quarters of borrowed (constructed) objects. For erased
   objects it stays readable for about half or fewer (Qwen-4B 0.46, 8B 0.33 with an asserted caption).
-  The answer-stating caption ("Answer: yes") loses more than the asserted one in both models
+  The answer-stating caption (the photo's own sentence that names X) loses more than the asserted one in both models
   (all photos: 4B 0.31 vs 0.46, 8B 0.14 vs 0.33).
 - **Qwen-8B loses more than Qwen-4B** in every pair, on all photos. CIs overlap on test for most pairs.
 - **Boundary confound.** The dark share falls as the caption-free answer approaches the boundary.
@@ -579,7 +582,7 @@ This is the predicted direction, but with 27 items it is a lead to follow up, no
    erased objects.**
    - Borrowed objects: about two thirds to three quarters dark.
    - Erased objects: a third to a half dark.
-   - "Answer: yes" captions erase more than asserted ones.
+   - Answer-stating captions (the photo's own sentence naming X) erase more than asserted ones.
    - Qwen-8B loses more than Qwen-4B.
    - Where the signal is lost, flips are 2–4× more likely at the same caption-free margin (Qwen).
 3. **The caption's push is causally carried through the question tokens at mid depth.**
@@ -661,7 +664,7 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
 
 **Verdict for the paper.**
 - Drop the dark *share* as a headline number; it depends on an arbitrary threshold.
-- Keep the threshold-free statement, for the question tokens in all three models: a pushing caption moves the absence reading only part of the way toward "present", and much less for borrowed objects (about 0.2–0.3) than for erased objects with an "answer: yes" caption (about 0.6–0.7).
+- Keep the threshold-free statement, for the question tokens in all three models: a pushing caption moves the absence reading only part of the way toward "present", and much less for borrowed objects (about 0.2–0.3) than for erased objects with an answer-stating caption (about 0.6–0.7).
 - This qualifies section 8 point 2. The claim "two thirds to three quarters dark" should become "the absence reading moves only 20–30% of the way toward present".
 - Hand labels would still be needed to say whether the probe's "absent" agrees with what a person sees.
 
@@ -829,7 +832,7 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
 **What changes for the paper (in addition to section 8).**
 1. **Replace the dark share with the threshold-free "moved" measure** (section 9).
    - The dark-share level depends on the probe threshold.
-   - The robust statement: at the question tokens a false caption moves the absence reading only 0–30% of the way to "present" for borrowed or blurred objects under "There is a X." (E4B ≈ 0, Gemma-12B 0.18, Qwen 0.30). It moves 0.24–0.73 under "Answer: yes".
+   - The robust statement: at the question tokens a false caption moves the absence reading only 0–30% of the way to "present" for borrowed or blurred objects under "There is a X." (E4B ≈ 0, Gemma-12B 0.18, Qwen 0.30). It moves 0.24–0.73 under the photo's own sentence naming X.
 2. **E4B is the cleanest dark case** (section 12): a large behavioural push with the absence reading intact.
 3. **Gemma-12B's "testing the claim" is localised** (section 10).
    - It sits in mid-late MLPs (29–35, then 36–43), which push L down specifically under false captions. Removing MLPs 29–35 turns half of the correctly rejected false captions into yes.
@@ -846,7 +849,7 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
 ### 14a. Step 4: InternVL3-8B (new family) through Stage A
 - Extract 14456956 (42 min), CPU chain 14463207. Outputs: `runs/internvl3-8b-hf/`.
 - **Behaviour.**
-  - "There is a X." raises the borrowed-object yes-rate from 0.13 to 0.19, and the blurred-object yes-rate from 0.27 to 0.48 ("Answer: yes": 0.50).
+  - "There is a X." raises the borrowed-object yes-rate from 0.13 to 0.19, and the blurred-object yes-rate from 0.27 to 0.48 (the photo's own sentence naming X: 0.50).
   - Push sets are smaller than for the other models (constructed 74, blur-asserted 184, blur-answer 228), with mean shift 2.8–3.9.
 - **Probes.**
   - X tokens: val 0.910 / test 0.931 (l* = 15 of 28).
@@ -1054,7 +1057,7 @@ Hand-check labels were paused by the user, so step 3 uses probe-side checks only
 1. **Absence stays readable after a false caption.**
    - In all five models a linear probe on caption-free question-token states reads "X absent" (best layer, test AUC 0.91–0.95 at X tokens, 0.93–0.97 at suffix and last token).
    - The threshold-free "moved" measure (§9, §12, §14a) shows a false "There is a X." moves that reading only part of the way to "present": −0.09 to 0.30 for borrowed objects, 0.00 to 0.51 for blurred ones.
-   - "Answer: yes" moves it much further (0.24–0.73).
+   - The photo's own sentence naming X moves it much further (0.24–0.73).
    - E4B is the extreme: a big behavioural push with the probe reading essentially unchanged.
    - *Drop the "dark share" as a headline:* it is threshold-sensitive (§9).
 2. **Where the caption wins differs by family** (§10, §12, §14e).

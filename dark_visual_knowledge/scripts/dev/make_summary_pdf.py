@@ -124,10 +124,10 @@ story = [
     P("Finding 1: Knowledge that X is absent mostly survives the caption (dark, not lost)", "h"),
     P("A probe trained <b>without captions</b> reads \"X absent\" from the question tokens (test AUC 0.91–0.95 in all five models). "
       "<b>Moved</b> is how far a caption shifts that reading toward a visible object (0 = unchanged, 1 = looks present). "
-      "Asserting the object moves the reading only partway. Stating the answer (\"Answer: yes\") moves it much further."),
+      "Asserting the object moves the reading only partway. The photo's own sentence naming X moves it much further."),
     Spacer(1, 3),
     table([
-        ["Model", "Probe AUC (test)", "Borrowed X +<br/>\"There is a X.\"", "Blurred X +<br/>\"There is a X.\"", "Blurred X +<br/>\"Answer: yes\""],
+        ["Model", "Probe AUC (test)", "Borrowed X +<br/>\"There is a X.\"", "Blurred X +<br/>\"There is a X.\"", "Blurred X + the photo's<br/>own sentence naming X"],
         ["Qwen3-VL-4B", "0.94", "0.30", "0.44", "0.64"],
         ["Qwen3-VL-8B", "0.95", "0.30", "0.51", "0.73"],
         ["Gemma-4-12B", "0.92", "0.18", "0.32", "0.61"],
