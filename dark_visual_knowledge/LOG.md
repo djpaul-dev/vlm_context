@@ -266,3 +266,5 @@ Reading rules, written before any of these jobs ran:
 - Done: smokes 14529018/19; InternVL latecheck 14529020 (42 min); GEPA InternVL 14529021 (34 min) and E4B 14529022 (15 min); POPE Q4 14529023, Q8 14529024, E4B 14529025. RESULTS section 18a-c.
 - FAILURE: InternVL POPE 14529026 TIMEOUT at 45 min on ins047. It stopped writing at 01:35 after 76 of 600 questions (second InternVL stall on that node). My 45-min limit was also too short for InternVL with 21 settings.
   Resumed as 14529237 on ins046; at ~10 s per question that would also miss its limit, so the remaining questions were split into 4 shards (14529246-9, ins047 excluded), seeded with the finished rows.
+- 03:16 InternVL POPE finished from the single job 14529237 (1,200 unique rows); the backup shards were cancelled and their partial rows moved to pope/adv_rand10/unused/. Ranking: runs/pope_rank.csv. RESULTS 18c completed.
+  All round 3 jobs are done. 14 GPU jobs, 6.0 GPU-h.

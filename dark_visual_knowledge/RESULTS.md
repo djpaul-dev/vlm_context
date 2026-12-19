@@ -1142,6 +1142,8 @@ Rule (LOG.md): a direction beats chance only if it ranks first of 11 on false-ca
 | Qwen-8B conf L15 a16 | 0.063 | 0.123 / 0.157 / 0.273 | 1 | 0.783 | 0.852-0.862 | no (accuracy) |
 | E4B push L21 a2 | 0.103 | 0.000 / 0.238 / 0.790 | 6 | 0.797 | 0.495-0.605 | no (rank) |
 | E4B conf L18 a16 | 0.177 | 0.000 / 0.775 / 1.000 | 4 | 0.822 | 0.483-0.608 | no (rank) |
+| InternVL push L15 a2 | 0.087 | 0.083 / 0.112 / 0.213 | 2 | 0.863 | 0.850-0.882 | no (rank, by one question) |
+| InternVL conf L15 a16 | 0.190 | 0.077 / 0.102 / 0.257 | 9 | 0.870 | 0.848-0.880 | no (rank) |
 
 - **Qwen: the learned directions do lower false-caption yeses more than any random one (first of 11 in all five settings), but four of five also cost accuracy that random directions do not.**
   So the direction matters, but mostly as a lean toward "no". First of 11 is p = 0.09 for a single setting.
@@ -1149,3 +1151,6 @@ Rule (LOG.md): a direction beats chance only if it ranks first of 11 on false-ca
 - **E4B: the rule says no, and the null is uninformative.** Every random direction wrecks the model (accuracy 0.48-0.61, near chance);
   the ones with fewer wrong yeses answer "no" to almost everything. The learned directions are the only ones that keep accuracy (0.80-0.82).
 - The base arm differs by at most 0.008 between the two runs (batch composition).
+- **InternVL: neither direction beats chance on POPE.** push is second of 11 on wrong yeses (26 vs 25 of 300 for the best random draw), although it ranks first on the mean shift
+  (-0.44 vs -0.25). conf is ninth. This confirms section 14h out of domain and settles the open question in section 14g: the POPE "transfer" of push is not caption-specific.
+- InternVL job 14529237 (600 questions, 1,200 rows, all unique). GPU time for round 3: 6.0 GPU-h over 14 jobs, including the stalled job and the unused backup shards.
