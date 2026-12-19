@@ -250,3 +250,15 @@ Chronological log of runs, estimates, failures and decisions (newest at the bott
 - `scripts/dev/fig_paper.py` makes the paper figures and `figures/paper/yes_rates.csv` (CPU jobs only, no GPU time). The draft itself is in the Overleaf clone, not in this repo.
 - Correction: the `answer` caption was described as the text "Answer: yes" in RESULTS.md and the summary PDF. It is the photo's own sentence naming X (0 of 1,332 answer captions start with "Answer"). Wording fixed in both; numbers unchanged.
 - The draft was checked statically only (citations, references, environments, table columns). It has not been compiled: no TeX on the cluster.
+
+## 2026-12-19: round 3 of this brief (filling gaps for the paper)
+Reading rules, written before any of these jobs ran:
+- InternVL3-8B latecheck (single blocks, layers 14-27, val, 80 units per kind, as in section 10). A block "acts against false captions" only if
+  check > 0 with a CI above 0, check_true is clearly smaller, and removing it turns a sizeable share of correct no's into yes
+  (reference: about half for the Gemma components). Otherwise we report that none was found.
+- GEPA for Gemma-4-E4B and InternVL3-8B: same settings, seed and test units as section 15. No re-runs with other settings.
+- POPE random directions: seeds 1-10 at the norm, layer and alpha of every learned direction already reported on POPE.
+  Report the rank of the learned direction among its 10 draws (false-caption yes on absent X; mean shift) together with caption-free accuracy.
+  A learned direction "beats chance" only if it ranks first of 11 and its accuracy is not below the random range.
+- Not started: the fresh-photo replication of the Qwen-4B layer-27 direction. All 350 photos are already used, so it needs new photos and labels.
+- Jobs: late smoke 14529018 -> 14529020; GEPA InternVL smoke 14529019 -> 14529021; GEPA E4B 14529022; POPE Q4 14529023, Q8 14529024, E4B 14529025, InternVL 14529026; CPU analyses chained afterok. ins047 excluded (stalled a job on 12-16).
