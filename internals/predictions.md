@@ -185,3 +185,4 @@ Notes on the addendum. Added by Claude in the same commit, for points the rules 
 - The rules of 17 December that name no set hold for this one too: every row is reported whatever its size, a row on matched pairs keeps a pair only if both items are in the set, the frozen verdicts are not scored again, and no row is replaced. `main` is formed as in the note of 17 December.
 - The set is made by `internals/v1_audit.py` from the commit after this one.
 - Added with that commit, on 20 December, all four sheets still blank: an empty answer is an empty `x_visible` or, for a present item, an empty `box_on_x`. An empty `all_instances_boxed` or `controls_clean` keeps no item out of this set, as it keeps none out of `verified`.
+- Rach confirmed this reading of an empty answer on 20 December, with the four sheets in `internals/audit/` still blank.
