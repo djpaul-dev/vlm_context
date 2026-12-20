@@ -1486,3 +1486,22 @@ The session of 17 December lost its connection while the last test ran. On 18 De
 - Not in git, each on purpose: the zip (55.1 MB, rule of the V1 brief), `report/v1/coco_boxes_check.jpg` (photo licences), the job logs in `logs/` (121 files), and `results/v1/parts/`. The shard tables there hold no value that is not in a committed table (jobs above). The 169 timing files there give the GPU hours and passes by stage in the entries of Stages 3 to 6 (their sums: 2.17, 0.69, 1.20, 2.89 and 0.43 h).
 - Left out of the entry above: on 17 December both pages were looked at in Firefox again, cut down to three photos. That ran 3 times on the login node, because the compute nodes have no browser.
 - On the login node on 18 December: reading the record of the session to get the test back (48 MB, a few seconds each time), and listings of files and of git objects.
+
+## 20 Dec. Audit: what yes, unclear and no mean on page 1, one more line on page 2, and the set `not_contradicted` (Rach)
+
+No sheet was filled in before this: all four were blank, and they came out of the rebuild byte-identical.
+
+| Job (CPU) | What | Result |
+|---|---|---|
+| 14538637 | `v1_audit_pack.py`, 14 s | `AUDIT PACK OK`. The zip in `internals/audit/` is from this job |
+| 14538641 (srun) | `internals/scripts/v1_audit_pack_check.py`, 31 s | `PACK CHECK OK`, 38 of 38 checks |
+
+- GPU hours: none. Total for V1: 7.67 of 16.
+- Why: many X are roles or functions that a photo alone cannot confirm ("applicant", "father", "community center"), and page 1 did not say whether that is yes, no or unclear.
+- Page 1: under the line on `x_visible` there are now three lines that say what yes, unclear and no mean. Page 2: one more line, on what to judge the boxes against after an unclear, placed before the three questions. Both are Rach's words and are quoted in the second addendum at the end of `internals/predictions.md`.
+- Only the two pages changed. The 286 pictures are those of 17 December (same checksums). The four sheets and the key are byte-identical, so git shows no change in `internals/audit/`. Without the new lines the builder gives the two pages of 17 December byte for byte.
+- The zip of 17 December is replaced: fetch it again, with the command of the entry of 17 December. Sheets fetched before can be used as they are.
+- Second addendum in `predictions.md`, 38 lines added and none changed: the wording, and a third set, `not_contradicted`. The code for the set comes in the next commit.
+- `internals/scripts/v1_audit_pack_check.py` (new) is the check of the pack that ran from my scratch folder on 17 December, with the wording of 20 December in its last part. Its output is in `logs/v1_audit_pack_check.out`.
+- Both pages were looked at in Firefox, cut down to three photos. That ran 3 times on the login node, because the compute nodes have no browser.
+- Correction to the entry of 18 December: the restart of the login node did not empty my scratch folder. The folder is local to each login node. The session of 18 December ran on `2402-login-002`, and the files were on `2402-login-001`, where they still are. The test script there is byte-identical to the one put together again on 18 December.

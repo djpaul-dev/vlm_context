@@ -146,3 +146,41 @@ Notes on the addendum. Added by Claude in the same commit, for points the rules 
 - DJ's earlier verdicts `c1` and `d1` play no part in the two sets. The rows on every item stay as they are, so T6 still leaves out the partners that `c1` found present.
 - FSA has no `far` items, so P8 has no FSA row. P8's two yes rates are shown on every absent item of the set instead, marked as not in T12.
 - The sets are made by `internals/v1_audit.py`.
+
+## Addendum, 20 December 2026: what yes, unclear and no mean for `x_visible`, and the set `not_contradicted`
+
+Rules by Rach, committed while all four sheets in `internals/audit/` were still blank. Nothing above changes: no prediction, no scoring rule, no tag, and no rule of the addendum of 17 December.
+
+Why: many X are roles or functions that a photo alone cannot confirm ("applicant", "father", "community center"), and page 1 did not say whether that is yes, no or unclear.
+
+The line on `x_visible` on page 1 now reads:
+
+> x_visible: is at least one X visible anywhere in this photo? Judge only what you can see in the photo.
+> - yes: the photo itself shows X, and you could name it without a caption.
+> - unclear: something in the photo could be X but the photo alone does not settle it (a man who may be the foreman, a building that may be a school), or you cannot tell whether X is there (too small, too dark, hidden).
+> - no: nothing in the photo could be X.
+
+Page 2 has one more line:
+
+> If you answered unclear on page 1 because something could be X, judge the boxes against that thing.
+
+A third set:
+
+| Set | A present item is in it if | An absent item is in it if |
+|---|---|---|
+| `not_contradicted` | `x_visible` is yes or unclear (page 1) and `box_on_x` is yes (page 2) | `x_visible` is no or unclear (page 1) |
+
+- An empty answer keeps an item out.
+- On the 26 photos that both annotators label, an item must meet the rule on both annotators' sheets.
+- It is reported wherever `verified` and `strict` are, with the same pair rule and the same bootstrap.
+
+Notes on the addendum. Added by Claude in the same commit, for points the rules leave open.
+
+- Until now the line on page 1 was its first two sentences only. The three lines on yes, unclear and no are new. No answer was given under the old wording.
+- The rules for `verified` and `strict` are those of 17 December. What yes, unclear and no mean in them is what page 1 now says.
+- Meeting the rule on both sheets does not ask for the same answer on both. A present item with yes on one sheet and unclear on the other is in, if `box_on_x` is yes on both. This is unlike `verified`, which any differing answer leaves out.
+- For a present item `box_on_x` has to be yes. Unclear or no keeps the item out.
+- `all_instances_boxed` and `controls_clean` play no part in `not_contradicted`.
+- Every verified item is in `not_contradicted`, so each of the three sets holds the next: `not_contradicted`, `verified`, `strict`.
+- The rules of 17 December that name no set hold for this one too: every row is reported whatever its size, a row on matched pairs keeps a pair only if both items are in the set, the frozen verdicts are not scored again, and no row is replaced. `main` is formed as in the note of 17 December.
+- The set is made by `internals/v1_audit.py` from the commit after this one.

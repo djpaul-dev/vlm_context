@@ -11,6 +11,10 @@ blue. It shows which items are present, so it opens on a note to finish and save
 own row numbers and its own picture folder. Its first check, box_on_x, decides together with x_visible which present
 items count as verified (internals/predictions.md, addendum of 17 December).
 
+Wording of 20 December (Rach, second addendum in internals/predictions.md): page 1 says what yes, unclear and no mean
+for x_visible, and page 2 says what to judge the boxes against after an unclear. Only the two pages changed: the
+pictures, the sheets and the key came out as they were.
+
 Writes to internals/audit/:
   fsa_audit.zip                             page1.html, page2.html and the JPEGs (long side 1,000 px). Not in git.
   fsa_audit_p1.tsv, fsa_audit_p2.tsv        one row per question, in the order of the page: 416 and 208
@@ -47,9 +51,18 @@ KEY = ["item", "kind", "photo", "lccn", "x", "row_p1", "row_p2", "blue_boxes", "
 # A quoted pattern, not {a,b}: scp has used SFTP since OpenSSH 9, which knows * and [] but no braces. It leaves out the key.
 SCP = "scp 'ryc2126@insomnia.rcs.columbia.edu:/insomnia001/home/ryc2126/vlm_context/internals/audit/fsa_audit[._][zp]*' ."
 ALONE = "Answer each question from the photo alone. Do not count the yes and no answers on a photo."      # Rach, 17 December: on both pages
+# Rach, 20 December: what yes, unclear and no mean on page 1, because many X are roles or functions that a photo alone cannot confirm
+# ("applicant", "father", "community center"), and the line that goes with it on page 2. A line with a list under it is (line, list).
+X_VISIBLE = ("x_visible: is at least one X visible anywhere in this photo? Judge only what you can see in the photo.", [
+    "yes: the photo itself shows X, and you could name it without a caption.",
+    "unclear: something in the photo could be X but the photo alone does not settle it (a man who may be the foreman, a building that may be a school), "
+    "or you cannot tell whether X is there (too small, too dark, hidden).",
+    "no: nothing in the photo could be X.",
+])
+THAT_THING = "If you answered unclear on page 1 because something could be X, judge the boxes against that thing."
 STEPS1 = [
     "Fill in your page 1 sheet (fsa_audit_p1.tsv, or fsa_audit_p1_dj.tsv for DJ), one line per question, by the row number shown here. Do the rows that are in your sheet. Allowed values: yes, no, unclear.",
-    "x_visible: is at least one X visible anywhere in this photo? Judge only what you can see in the photo.",
+    X_VISIBLE,
     ALONE,
     "The questions of a photo are in random order. If the same X is asked twice for one photo, give the same answer twice. Use notes for anything odd.",
     "Click a photo to see it at full size.",
@@ -60,6 +73,7 @@ STOP = ("<b>Finish and save page 1 before you go on.</b> This page draws boxes f
 STEPS2 = [
     "Fill in your page 2 sheet (fsa_audit_p2.tsv, or fsa_audit_p2_dj.tsv for DJ), by the row number shown here. Page 2 has its own row numbers. Do the rows that are in your sheet. Allowed values: yes, no, unclear.",
     ALONE,
+    THAT_THING,
     "box_on_x: is the red box on X? If there are several red boxes, answer yes only if every one of them is on X. A box that is loose or cuts off part of X still counts, and so does a box on a single one when X is plural. If you see no X at all, answer no.",
     "all_instances_boxed: does every visible X lie inside the red boxes? Answer no if any X, or a clear part of one, is outside them. If you see no X at all, answer unclear.",
     "controls_clean: are the dashed blue boxes free of X? Answer no if any of them shows an X or part of one. Leave it empty if there are no blue boxes.",
@@ -122,7 +136,11 @@ def doc(title, body):
 
 
 def steps(lines):
-    return "<ol>" + "".join(f"<li>{html.escape(s)}</li>" for s in lines) + "</ol>\n"
+    out = ""
+    for s in lines:
+        s, under = s if isinstance(s, tuple) else (s, [])
+        out += f"<li>{html.escape(s)}" + ("<ul>" + "".join(f"<li>{html.escape(u)}</li>" for u in under) + "</ul>" if under else "") + "</li>"
+    return "<ol>" + out + "</ol>\n"
 
 
 def by_photo(rows):
