@@ -176,7 +176,7 @@ story += [
     B("Against 10 random directions per setting, <b>no Qwen or InternVL direction clearly beats chance</b> without losing accuracy."),
 
     P("Caveats and next steps", "h"),
-    B("<b>No human validation yet</b> of dark vs lost: the hand-check labels are pending, so all checks are probe-side."),
+    B("<b>No human validation</b> of dark vs lost: that rests on the probe. One person checked 180 photo labels (kappa with the AI 0.33–0.53, unsure on 50)."),
     B("The one selective steering result (Qwen-4B layer 27) was found post hoc and does not carry over to Qwen-8B. "
       "It needs a pre-registered replication."),
     B("The Gemma-12B results were rerun with eager attention: 98–99.6% of answers are unchanged, but two earlier claims weaken."),

@@ -298,3 +298,5 @@ Reading rules, written before the jobs ran:
 - First a trial on 10 photos for credit, format and cost. Answers that are not yes/no are counted and reported, not dropped silently.
 - Trial (job 14533404): 108 questions, 0 errors, all yes/no, $0.023. User approved the full test, hard stop $3.
 - Full closed-model test done: base 3,996/3,996, instr 822/822, 0 errors, $1.01. RESULTS 21. Drafted into the paper. While editing, fixed the abstract's range of the false-caption increase: 3 to 27 points over both cells (it said 23, the borrowed-only maximum).
+- Hand-check labeller: the old page (slug dcbf5388) returns "not found"; republished from handcheck/ui/site as slug 41198253-36a3-4ab1-84ad-35bc885dcf91 (private, db collection "labels", starts empty).
+- Hand labels received (180/280, labeller 1), all refs and label values valid. RESULTS 22; paper Limitations and a new appendix section; summary PDF rebuilt. The labeller found some items confusing; unsure answers are kept as given.

@@ -31,4 +31,4 @@ This reports Cohen's κ with photo-clustered bootstrap 95% CIs for current vs hu
 human_2 and human_1 vs human_2, per task. It gives the full label set and the collapsed binary
 decision the study actually uses (e.g. absent vs not absent). Blank cells are skipped pairwise.
 
-No human labels exist yet, so no κ has been computed.
+Labels from one person (180 of 280 items): `human/handcheck_filled_2026-12-19.tsv`. Results: RESULTS.md section 22.

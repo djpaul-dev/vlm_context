@@ -1227,3 +1227,30 @@ Same 666 items, system prompt and text as the yes-rate table of the open models.
 - Not identical to the open-model metric: a flip is any no to yes (no shift >= 2 condition), and the true-caption set has only "There is a X." on present items, without the 30 full captions.
 - Limits: one closed model, no reasoning, nothing about its internals; the provider may change it.
 - Scripts: `scripts/dev/closed_api.py`, `scripts/dev/analyze_closed.py`.
+
+## 22. Hand check by one person (180 of 280 items, blind to the AI labels, 2026-12-19)
+
+Labels: `handcheck/human/handcheck_filled_2026-12-19.tsv`. The labeller reported that some questions and images were hard to interpret. Inpainting (1 of 40) and caption phrase (0 of 60) were not done and are not used.
+
+| task | n | human unsure | agreement | kappa [95% CI] | both sure: agree |
+|---|---|---|---|---|---|
+| borrowed (c1) | 50 | 16 | 0.60 | 0.40 [0.21, 0.60] | 23/24 |
+| outside the boxes (d1) | 40 | 11 | 0.55 | 0.33 [0.13, 0.54] | 18/24 |
+| hard absent | 90 | 23 | 0.69 | 0.53 [0.39, 0.67] | 48/51 |
+
+- The sample is stratified by AI label, so these are not rates for the full item set.
+- "Both sure" drops every unsure answer after the fact, so it flatters the agreement; kappa is the headline.
+- AI "absent" and human "present": 0 of 17 (c1), 1 of 30 (hard absent).
+- d1: of 17 AI "yes" (another X outside the boxes), human yes 5, no 6, unclear 6. The AI probably over-counts, so "55 of 78" may be too high.
+- This checks the photos, not the dark vs lost claim.
+
+False caption on human-confirmed items (`scripts/dev/human_subset.py`; yes rate difference, photo bootstrap; 22 items each):
+
+| model | borrowed, human "absent" | blurred, human "no other X" |
+|---|---|---|
+| Qwen3-VL-4B | +0.27 [0.09, 0.45] | +0.27 [0.10, 0.47] |
+| Qwen3-VL-8B | +0.18 [0.05, 0.36] | +0.18 [0.04, 0.37] |
+| Gemma-4-12B | +0.05 [-0.09, 0.18] | -0.05 [-0.19, 0.10] |
+| Gemma-4-E4B | +0.32 [0.14, 0.50] | +0.27 [0.11, 0.45] |
+| InternVL3-8B | +0.14 [0.00, 0.27] | +0.05 [-0.11, 0.20] |
+| GPT-5.6 Luna | +0.41 [0.23, 0.64] | +0.32 [0.12, 0.55] |
