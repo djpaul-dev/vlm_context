@@ -10,11 +10,12 @@ within 0.01, interval ends within 0.15, shares within 0.1 points.
                          [--audit2 internals/audit/fsa_audit_p1_dj.tsv internals/audit/fsa_audit_p2_dj.tsv]
 
 --audit takes the first annotator's two sheets, page 1 (x_visible) and then page 2 (the box checks), as
-v1_audit_pack.py made them; --audit2 the second annotator's. Every table is then made twice, on the verified
-and on the strict set of internals/v1_audit.py, and Cohen's kappa is printed for each question.
+v1_audit_pack.py made them; --audit2 the second annotator's. Every table is then made three times, on the sets
+not_contradicted, verified and strict of internals/v1_audit.py, and Cohen's kappa is printed for each question.
 
 Output: internals/report/v1/tables/fsa_r2.csv (long: one row per number, with set, items and images) and
-internals/report/v1/fsa_r2_tables.md. With --audit the names end in _verified and _strict, and these files stay as they are.
+internals/report/v1/fsa_r2_tables.md. With --audit the names end in _not_contradicted, _verified and _strict, and these
+files stay as they are.
 """
 import argparse
 import sys
@@ -44,7 +45,7 @@ def load_table():
 
 
 def flow(df, present, audited):
-    """T0: the count after every rule and filter. audited: None, "verified" or "strict"."""
+    """T0: the count after every rule and filter. audited: None or the name of a set of the audit."""
     items = B.load_items()
     boxed = [i for i in items if i["kind"] == "present" and i["boxes"]]
     P, N = df[(df.kind == "present") & (df.cond == "none")], df[(df.kind == "absent") & (df.cond == "none")]
@@ -57,7 +58,7 @@ def flow(df, present, audited):
     rows += [("set `all`", *n(P[P.item.isin(present["all"])])),
              ("set `yes`: says yes with no caption", *n(P[P.item.isin(present["yes"])])),
              ("set `main`: and at least two valid control sets", *n(P[P.item.isin(present["main"])])),
-             ("absent partners" + (", verified by the audit" if audited else ""), *n(N)),
+             ("absent partners" + (f", {'not contradicted' if audited == 'not_contradicted' else 'verified'} by the audit" if audited else ""), *n(N)),
              ("absent partners used in T6" + ("" if audited else ": `c1` is not present"), *n(N if audited else N[N.c1 != "present"]))]
     return pd.DataFrame(rows, columns=["step", "n_items", "n_images"])
 
@@ -121,7 +122,7 @@ def check_values(df, res):
 
 
 def make(df, audited=None):
-    """The tables of one set of items: every item, or the `verified` or the `strict` set of the audit."""
+    """The tables of one set of items: every item, or one of the three sets of the audit."""
     tail, label = (f"_{audited}", f"FSA, {audited} set of the audit") if audited else ("", "FSA, model-made labels, exploratory")
     groups = C1_GROUPS if audited else C1_GROUPS[:3]
     o = T.Out(dataset="fsa", source="R2 table", model="qwen3-vl-4b")
@@ -142,7 +143,7 @@ def make(df, audited=None):
              "- Intervals: bootstrap over photos, 10,000 resamples, 95% percentile. Differences and ratios are paired within item.",
              "- T3 with grown sets, the relay block of T7, the region-fill edit and the captions `negated` and `mention` need Stage 5 and are not here."]
     if audited:
-        parts += ["- Only items that the audit verified. The rules are in the addendum of 17 December 2026 in `internals/predictions.md`. In T6, present minus absent uses the pairs of which both items are in the set."]
+        parts += [f"- Only items of the audit's set `{audited}`. The rules are in the addenda of 17 and 20 December 2026 in `internals/predictions.md`. In T6, present minus absent uses the pairs of which both items are in the set."]
     parts += ["", T.md("T0. Item flow", ["Step", "Items", "Photos"], t0.values.tolist())]
     for s in ("all", "main"):
         parts += [f"## Set `{s}`", "", T.core_markdown(res[res.table != "T7"], s, f"{label}, set `{s}`", groups)]

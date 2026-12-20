@@ -1,13 +1,20 @@
-"""The FSA audit: reads the annotators' filled-in sheets and makes the verified and the strict set of items.
-v1_fsa_tables.py and v1_analyze.py both use this, so that their sets are the same. No torch.
+"""The FSA audit: reads the annotators' filled-in sheets and makes the three sets of items: not_contradicted, verified
+and strict. v1_fsa_tables.py and v1_analyze.py both use this, so that their sets are the same. No torch.
 
-The rules were fixed in internals/predictions.md (addendum of 17 December 2026) before any sheet was filled in:
+The rules were fixed in internals/predictions.md before any sheet was filled in. Addendum of 17 December 2026:
 
   present item   verified: x_visible = yes (page 1) and box_on_x = yes (page 2); strict: all_instances_boxed = yes too
   absent item    verified: x_visible = no (page 1); the strict set has the same absent items
   unclear or empty means not verified
   the first annotator's answers are the labels; an item that the second annotator has too is in neither set
   when any answer of the two differs, on either page
+
+Addendum of 20 December 2026, which also says on page 1 what yes, unclear and no mean:
+
+  present item   not_contradicted: x_visible = yes or unclear and box_on_x = yes
+  absent item    not_contradicted: x_visible = no or unclear
+  an empty answer keeps an item out
+  an item that the second annotator has too must meet the rule on both annotators' sheets; the answers need not be the same
 
 The sheets are the ones of v1_audit_pack.py. They are joined to the items by row number, through
 internals/audit/fsa_audit_key.tsv.
@@ -85,8 +92,15 @@ def kappa(a, b):
     return (po, (po - pe) / (1 - pe)) if pe < 1 else (po, None)
 
 
+def meets(sheets):
+    """The items that meet the rule of not_contradicted on one annotator's sheets. An empty answer is neither yes nor unclear."""
+    return {i for i, r in sheets.items()
+            if (r["x_visible"] in ("no", "unclear") if r["kind"] == "absent" else r["x_visible"] in ("yes", "unclear") and r["box_on_x"] == "yes")}
+
+
 class Audit:
-    """steps: [(what, items left)], from every item down to the strict set. sets: {"verified": items, "strict": items}.
+    """steps: [(what, items left)], from every item down to the strict set; each step keeps a part of the one before.
+    sets: {"not_contradicted": items, "verified": items, "strict": items}, each inside the one before.
     Present and absent items are together in each."""
 
     def __init__(self, first, second=None):
@@ -99,9 +113,16 @@ class Audit:
         boxed = seen & (says("box_on_x", "yes") | absent)
         verified = boxed - apart
         strict = verified & (says("all_instances_boxed", "yes") | absent)
-        self.steps = [("in the audit", set(first)), ("`x_visible` is yes (present) or no (absent)", seen), ("and `box_on_x` is yes (present)", boxed),
+        # 20 December: unclear on page 1 does not speak against the label. The two sets above are made as before.
+        open_x = seen | says("x_visible", "unclear")
+        open_box = open_x & (says("box_on_x", "yes") | absent)
+        assert open_box == meets(first)
+        loose = open_box - (set(second) - meets(second)) if second else open_box
+        self.steps = [("in the audit", set(first)), ("`x_visible` is yes or unclear (present), no or unclear (absent)", open_x), ("and `box_on_x` is yes (present)", open_box),
+                      ("and both are so on the second annotator's sheets: `not_contradicted`", loose), ("and `x_visible` is yes (present) or no (absent)", loose & seen),
                       ("and no answer differs between the annotators: `verified`", verified), ("and `all_instances_boxed` is yes (present): `strict`", strict)]
-        self.sets = dict(verified=verified, strict=strict)
+        assert all(b <= a for (_, a), (_, b) in zip(self.steps, self.steps[1:])) and (loose & seen) - apart == verified, "a step is larger than the one before it"
+        self.sets = dict(not_contradicted=loose, verified=verified, strict=strict)
 
     def flow(self):
         """One dict per step and kind: the items left and their photos."""

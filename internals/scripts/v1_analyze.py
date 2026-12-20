@@ -11,8 +11,8 @@ T1 to T7 come from internals/v1_tables.py, the module that also makes the FSA ta
 Sets: `all` = every present item, `main` = says yes with no caption and has at least two valid control sets.
 For T8 to T11 both are cut to S400, the 400 items fixed before any scoring.
 
---audit adds one section, T13: the FSA rows behind C1 to C5 on the verified and the strict set of
-internals/v1_audit.py, beside the same rows on every item. It changes no other number, scores nothing and
+--audit adds one section, T13: the FSA rows behind C1 to C5 on the three sets of internals/v1_audit.py
+(not_contradicted, verified, strict), beside the same rows on every item. It changes no other number, scores nothing and
 leaves T0 to T12, the tags and the figures as they are. Run it again without --audit to take the section out.
 """
 import argparse
@@ -240,7 +240,7 @@ def e7(pred):
 
 # ---------------------------------------------------------------- T13: the FSA rows behind C1 to C5 on audited items (--audit)
 
-AUDIT_SETS = {"every item": "Every item", "verified": "Verified", "strict": "Strict"}
+AUDIT_SETS = {"every item": "Every item", "not_contradicted": "Not contradicted", "verified": "Verified", "strict": "Strict"}
 NO_FAR = [("C5", "(P8)", f"absent items, `asserted`: yes with {what}", ("T6", "asserted", T.POOL, f"yes rate, {cell}"))
           for what, cell in (("the image", "all visible"), ("attention blocked", "nothing visible"))]
 
@@ -269,17 +269,19 @@ def t13(df, res, rows, aud):
 
 
 def t13_markdown(t, df, aud):
-    L = ["## FSA audit: the rows behind C1 to C5 on verified items", "",
+    assert list(AUDIT_SETS)[1:] == list(aud.sets)
+    L = ["## FSA audit: the rows behind C1 to C5 on the audited sets", "",
          "- Labels: Rach's two audit sheets, all 78 photos" + (f", and DJ's, {len({r['photo'] for r in aud.second.values()})} photos." if aud.second else "."),
-         "- Rules: the addendum of 17 December 2026 in `internals/predictions.md`, written before any sheet was filled in. Code: `internals/v1_audit.py`.",
+         "- Rules: the addenda of 17 and 20 December 2026 in `internals/predictions.md`, both written before any sheet was filled in. Code: `internals/v1_audit.py`.",
+         "- Three sets, each inside the one before: `not_contradicted`, `verified`, `strict`. The steps of the first table below are their rules.",
          "- “Every item” is the FSA row as it stands in T12 and T6. No row is replaced and none is scored again: the tags and T12 are as they were.",
          "- Every row is shown whatever its size. A row on one photo has an interval without width. A row without items reads n/a.",
-         "- P7: items are present and absent ones together. On the audited sets they are pairs with both items verified, so the number of pairs is half the count.",
+         "- P7: items are present and absent ones together. On the audited sets they are pairs with both items in the set, so the number of pairs is half the count.",
          "- (P8): FSA has no `far` items, so P8 has no FSA row in T12. These two rows give its yes rates on every absent item of the set, as T6 does."]
-    n = df[(df.cond == "none") & df.item.isin(aud.sets["verified"]) & (df.c1 == "present")].item.nunique()
-    L.append(f"- Absent items that the audit verified although DJ's earlier check (`c1`) had found X present: {n}. The rows on every item leave such items out of T6.")
+    n, m = (df[(df.cond == "none") & df.item.isin(aud.sets[k]) & (df.c1 == "present")].item.nunique() for k in ("verified", "not_contradicted"))
+    L.append(f"- Absent items that the audit verified although DJ's earlier check (`c1`) had found X present: {n}. In `not_contradicted`: {m}. The rows on every item leave such items out of T6.")
     if not aud.second:
-        L.append("- DJ's sheets were not given, so no item is left out for a disagreement. **These are not yet the sets that the addendum defines.**")
+        L.append("- DJ's sheets were not given, so no item is left out for an answer of DJ's. **These are not yet the sets that the addenda define.**")
     L += ["", T.md("T13. The audited sets", AU.FLOW_HEAD, aud.flow_rows())]
     if aud.second:
         L.append(T.md("T13. Agreement of the two annotators", AU.AGREEMENT_HEAD, aud.agreement_rows()))
@@ -497,7 +499,7 @@ def t12_markdown(pred):
 
 
 FSA_LIMIT = "The FSA labels and boxes were made by a model. The audit pack is built, and the FSA numbers stay exploratory until it is filled in."
-FSA_LIMIT_AUDITED = "The FSA labels and boxes were made by a model. T13 has the rows behind C1 to C5 on the items that the audit verified. Every other FSA number here is on every item. All FSA numbers are exploratory."
+FSA_LIMIT_AUDITED = "The FSA labels and boxes were made by a model. T13 has the rows behind C1 to C5 on the three sets of the audit. Every other FSA number here is on every item. All FSA numbers are exploratory."
 LIMITS = [
     "COCO val2017 is probably in the training data of both models: its images, captions and labels have been public since 2017.",
     "Two models of one family (Qwen3-VL). Nothing here says how another family behaves.",

@@ -1505,3 +1505,21 @@ No sheet was filled in before this: all four were blank, and they came out of th
 - `internals/scripts/v1_audit_pack_check.py` (new) is the check of the pack that ran from my scratch folder on 17 December, with the wording of 20 December in its last part. Its output is in `logs/v1_audit_pack_check.out`.
 - Both pages were looked at in Firefox, cut down to three photos. That ran 3 times on the login node, because the compute nodes have no browser.
 - Correction to the entry of 18 December: the restart of the login node did not empty my scratch folder. The folder is local to each login node. The session of 18 December ran on `2402-login-002`, and the files were on `2402-login-001`, where they still are. The test script there is byte-identical to the one put together again on 18 December.
+
+## 20 Dec. `not_contradicted` in the code, the tables, T13 and the test (Rach)
+
+| Job (CPU) | What | Result |
+|---|---|---|
+| 14538668 (srun) | `v1_audit_recheck.py` with the third set, 15 min 12 s | 163 of 174 checks. The other 11 are one check, once per case: a step label of mine had the word "holds", which the test keeps out of the T13 section because T12 uses it for its verdicts |
+| 14538677 (srun) | the test again with that label reworded, 15 min 6 s | `T13 TEST OK`, 174 of 174 checks |
+
+- GPU hours: none. Total for V1: 7.67 of 16.
+- `internals/v1_audit.py` makes the third set by the rule of the second addendum. `verified` and `strict` are made by the same lines as before.
+- The table of the audited sets has seven steps now, from every item down to `strict`. Each step keeps a part of the one before, and the code stops if one does not.
+- T13 has one more pair of columns: every item, not contradicted, verified, strict. `T13.csv` and `T13_sets.csv` hold the third set too. `v1_fsa_tables.py --audit` writes a third set of files, with names ending in `_not_contradicted`.
+- Without `--audit` nothing changes: the report, T0 to T12, the figures and the three `fsa_r2` files are byte-identical (the first four checks of the test).
+- The test has eleven cases, two of them new: unclear on page 1 for every item, and one annotator who says yes or no where the other says unclear. In every case the three sets equal a rule written again in the test, item by item. In eight cases their sizes are also those counted by hand, for example 416, 274 and 274 in the second new case, where 142 items are on the shared photos.
+- All 1,056 audited rows equal the separate code in value, interval, items and photos (largest gap 5e-6, the rounding of the CSV files).
+- One line added at the end of the second addendum, with the sheets still blank: an empty answer is an empty `x_visible` or, for a present item, an empty `box_on_x`.
+- The outputs of the test are named by job now: `logs/v1_audit_recheck-14509321.out` (18 December), `-14538668.out` and `-14538677.out`.
+- The commands after the audit are those of the entry of 17 December, unchanged.

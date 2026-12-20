@@ -2,12 +2,13 @@
 
     srun -n 1 -A edu -p short --cpus-per-task=2 --mem=12G --time=01:00:00 bash internals/slurm/cpu_py.sh internals/scripts/v1_audit_recheck.py
 
-It fills copies of the four sheets with made-up answers, nine cases, and runs both scripts on them in a temporary folder.
-The reader, the rule of the addendum in predictions.md, the formulas of the rows and the bootstrap are written again here.
+It fills copies of the four sheets with made-up answers, eleven cases, and runs both scripts on them in a temporary folder.
+The reader, the rules of the two addenda in predictions.md (the sets not_contradicted, verified and strict), the formulas of
+the rows and the bootstrap are written again here.
 It also checks that without --audit every file comes out as it is in internals/report/v1/, that mistakes in the sheets stop
 the scripts before anything is written, and that a sheet reads the same in eight formats a spreadsheet program may save.
 Made for the repo as it is before the audit: the sheets in internals/audit/ as built (plain tab-separated text) and a report
-without T13. It writes nothing into the repo. About 15 minutes. Ends with T13 TEST OK, or with the list of failed checks.
+without T13. It writes nothing into the repo. About 25 minutes. Ends with T13 TEST OK, or with the list of failed checks.
 """
 import contextlib, csv, io, random, re, shutil, sys, tempfile, time
 from pathlib import Path
@@ -51,15 +52,17 @@ def sheets(a, tag, who=""):
 
 # ---------------- the rule and the rows, written again from the addendum
 def rule(a, b=None):
-    ver, strict = set(), set()
+    ver, strict, nc = set(), set(), set()
     for i in kind:
+        fits = lambda s: (s[i].get("x_visible", "") in ("no", "unclear")) if kind[i] == "absent" else (s[i].get("x_visible", "") in ("yes", "unclear") and s[i].get("box_on_x", "") == "yes")
+        if fits(a) and not (b and i in b and not fits(b)): nc.add(i)      # 20 December: the rule must hold on both sheets, the answers need not be the same
         if b and i in b and any(a[i].get(q, "") != b[i].get(q, "") for q in Q if q != "controls_clean" or blue[i]): continue
         if kind[i] == "absent":
             if a[i]["x_visible"] == "no": ver.add(i); strict.add(i)
         elif a[i]["x_visible"] == "yes" and a[i]["box_on_x"] == "yes":
             ver.add(i)
             if a[i]["all_instances_boxed"] == "yes": strict.add(i)
-    return dict(verified=ver, strict=strict)
+    return dict(not_contradicted=nc, verified=ver, strict=strict)
 d = pd.read_parquet(I / "results/v1/fsa_core_qwen3-vl-4b.parquet"); S = {c: g.set_index("item") for c, g in d.groupby("cond")}; n0, a0 = S["none"], S["asserted"]
 CT = ["ld_ko_ctrl1", "ld_ko_ctrl2", "ld_ko_ctrl3"]; DRAWS = {}
 def est(num, den, items):
@@ -109,16 +112,29 @@ with contextlib.redirect_stdout(io.StringIO()): F.main()
 ck("no flag: the three fsa_r2 files are byte-identical", all((tmp / "fp" / x).read_bytes() == (COM / x).read_bytes() for x in ("fsa_r2_tables.md", "tables/fsa_r2.csv", "tables/fsa_r2_T0.csv")))
 
 r1 = rand(1); no_yes = {i for i in kind if kind[i] == "present" and n0.ld_clean[i] <= 0}; one_main = next(i for i in sorted(kind) if kind[i] == "present" and n0.ld_clean[i] > 0 and n0.loc[i, CT].notna().sum() >= 2 and i in dj)
-weak = rand(7, vis=.35, fp=.6, on=.5, every=.3)
+weak = rand(7, vis=.35, fp=.6, on=.5, every=.3); maybe = {i: dict(good[i], x_visible="unclear") for i in kind}
 SC = [("both annotators, ordinary answers", r1, second(r1, 2)), ("first annotator only", r1, None), ("every answer as labelled, both agree", good, {i: good[i] for i in dj}), ("all sheets blank", blank, {i: blank[i] for i in dj}),
       ("one pair verified", only({one_main, part(one_main)}), None), ("one present item, its partner not verified", only({one_main}), None), ("few verified, much disagreement", weak, second(weak, 8, .5)),
-      ("only items that say no without a caption", only(no_yes), None), ("absent items only", only({i for i in kind if kind[i] == "absent"}), None)]
+      ("only items that say no without a caption", only(no_yes), None), ("absent items only", only({i for i in kind if kind[i] == "absent"}), None),
+      ("unclear on page 1 for every item, every box on X", maybe, {i: maybe[i] for i in dj}), ("one annotator says yes or no, the other unclear", good, {i: maybe[i] for i in dj})]
+n_dj = len(dj); assert len(kind) == 416 and n_dj == 142
+SIZES = {"every answer as labelled, both agree": (416, 416, 416), "all sheets blank": (0, 0, 0), "one pair verified": (2, 2, 2), "one present item, its partner not verified": (1, 1, 1),
+         "only items that say no without a caption": (len(no_yes),) * 3, "absent items only": (208, 208, 208), "unclear on page 1 for every item, every box on X": (416, 0, 0),
+         "one annotator says yes or no, the other unclear": (416, 416 - n_dj, 416 - n_dj)}
 for k, (name, a, b) in enumerate(SC):
     print(f"\n== {name}"); p = sheets(a, f"s{k}"); argv = ["--audit", *p] + (["--audit2", *sheets(b, f"s{k}", "_dj")] if b else [])
     out, text = run(f"s{k}", argv, figs=k == 0); t13 = pd.read_csv(out / "tables/T13.csv", keep_default_na=True); want = rule(a, b)
     lo = {q: {i: v.lower() for i, v in ((i, a[i].get(q, "")) for i in kind)} for q in Q}
-    got = AU.Audit(*(AU.read_audit(*argv[1:3]),) + ((AU.read_audit(*argv[4:6]),) if b else ())) if k < 2 else None
-    if got: ck("sets equal the rule, item by item", got.sets == want, {x: len(y) for x, y in want.items()})
+    with contextlib.redirect_stdout(io.StringIO()): got = AU.Audit(*(AU.read_audit(*argv[1:3]),) + ((AU.read_audit(*argv[4:6]),) if b else ()))
+    ck("the three sets equal the rule, item by item", got.sets == want, {x: len(y) for x, y in want.items()})
+    ck("each set is inside the one before", want["strict"] <= want["verified"] <= want["not_contradicted"] and list(got.sets) == ["not_contradicted", "verified", "strict"])
+    if name in SIZES: ck("the sizes of the sets are those counted by hand", tuple(len(want[c]) for c in ("not_contradicted", "verified", "strict")) == SIZES[name], SIZES[name])
+    fl = pd.read_csv(out / "tables/T13_sets.csv"); okf = len(fl) == 14 and all((fl[fl.kind == kd].n_items.diff().dropna() <= 0).all() for kd in ("present", "absent"))
+    for c, items in want.items():
+        for kd in ("present", "absent"):
+            g = fl[fl.step.str.endswith(f"`{c}`") & (fl.kind == kd)]; it = [i for i in items if kind[i] == kd]
+            okf &= len(g) == 1 and (g.n_items.iloc[0], g.n_images.iloc[0]) == (len(it), len({photo[i] for i in it}))
+    ck("T13_sets.csv: seven steps, none larger than the one before, and the three sets with the independent counts", bool(okf))
     gap = n = 0; wrong = []
     for s in ("main", "all"):
         for col, ok in want.items():
@@ -134,8 +150,10 @@ for k, (name, a, b) in enumerate(SC):
     ck("report: without the new section and the one limit line it is the committed report", (rep[:i] + rep[j:]).replace(Z.FSA_LIMIT_AUDITED, Z.FSA_LIMIT) == committed)
     diff, m = unchanged(out, k == 0); ck(f"T0 to T12{' and the figures' if k == 0 else ''}: byte-identical", not diff, (m, diff))
     body = [l for l in sec.splitlines() if re.match(r"\| C\d \|", l)]
-    ck("report: 32 rows shown, none scored", len(body) == 32 and not re.search(r"\bmet\b|\bholds\b|CONFIRMED", sec, re.I), f"{sum('n/a' in l for l in body)} with an n/a")
-    n_c1 = sum(kind[i] == "absent" and c1[i] == "present" for i in want["verified"]); ck("report: count of verified absent items that c1 found present", f"had found X present: {n_c1}." in sec, n_c1)
+    ck("report: 32 rows shown, each with every item and the three sets, none scored", len(body) == 32 and all(l.count("|") == 12 for l in body) and not re.search(r"\bmet\b|\bholds\b|CONFIRMED", sec, re.I), f"{sum('n/a' in l for l in body)} with an n/a")
+    head = [l for l in sec.splitlines() if l.startswith("| Claim |")]; ck("report: the columns are every item, not contradicted, verified, strict", len(head) == 2 and all([c.strip() for c in l.split("|")[4:-1:2]] == ["Every item", "Not contradicted", "Verified", "Strict"] for l in head))
+    n_c1, m_c1 = (sum(kind[i] == "absent" and c1[i] == "present" for i in want[c]) for c in ("verified", "not_contradicted"))
+    ck("report: counts of absent items in the sets that c1 found present", f"had found X present: {n_c1}. In `not_contradicted`: {m_c1}." in sec, (n_c1, m_c1))
     ck("report: says so when DJ's sheets are missing", ("not yet the sets" in sec) == (b is None))
     if b:
         ag = pd.read_csv(out / "tables/T13_agreement.csv").set_index("question"); okk = True; line = []
