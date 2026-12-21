@@ -78,7 +78,7 @@ def yes_table():
 def fig_behaviour():
     fig, (a, b) = plt.subplots(1, 2, figsize=(W2, 2.35), gridspec_kw=dict(width_ratios=[1.45, 1], wspace=0.28))
     conds = ["visual", "inferable", "nonvisual", "unrelated", "asserted"]
-    labs = ["visible\nobjects", "inferred\nfacts", "names,\ndates", "another\nphoto", "“There is\na X.”"]
+    labs = ["visible\nobjects", "inferred\nfacts", "names,\ndates", "another\nphoto", "“There is\na {X}.”"]
     ms = [Q4, Q8, E4, G12]
     for j, m in enumerate(ms):
         T = pd.read_csv((EAGER if m == G12 else VO / m) / "report" / "erase_paired_vs_none.csv")
@@ -92,7 +92,7 @@ def fig_behaviour():
     a.set_xticks(range(len(conds)), labs)
     a.tick_params(axis="x", length=0, labelcolor=INK)
     a.grid(axis="x", visible=False)
-    a.set_ylabel("change in erasure drop")
+    a.set_ylabel(r"change in erasure drop, $E_c - E_{\mathrm{none}}$")
     a.set_title("(a) Captions and reliance on the object", loc="left")
     a.legend(ncol=2, loc="upper left", handletextpad=0.2, columnspacing=1.0, borderaxespad=0.1)
     a.set_ylim(-4.7, 5.0)
@@ -105,23 +105,25 @@ def fig_behaviour():
     b.axhline(0, color=INK2, lw=0.8)
     b.set_xticks(range(6), ["none", "1/32", "1/16", "1/8", "1/4", "full"])
     b.set_xlabel("blur on the object")
-    b.set_ylabel("push from “There is a X.”")
+    b.set_ylabel(r"push, $L_{\mathrm{asserted}} - L_{\mathrm{none}}$")
     b.set_ylim(-1.2, 8)
     b.set_title("(b) Push as X fades", loc="left")
     save(fig, "fig_behaviour")
 
 
-def fig_moved():
-    fig, ax = plt.subplots(figsize=(W1, 2.5))
-    pairs = [("constructed/orig/asserted", "object from another photo, “There is a X.”", BLUE, "o"),
-             ("erased/blur/asserted", "object blurred out, “There is a X.”", ORANGE, "s"),
-             ("erased/blur/answer", "object blurred out, the photo’s own sentence about X", GREEN, "D")]
+MOVED_PAIRS = [("constructed/orig/asserted", "object from another photo, “There is a {X}.”", BLUE, "o"),
+               ("erased/blur/asserted", "object blurred out, “There is a {X}.”", ORANGE, "s"),
+               ("erased/blur/answer", "object blurred out, the photo’s own sentence about X", GREEN, "D")]
+SEP_COMP = {"constructed/orig/asserted": "asserted/borrowed", "erased/blur/asserted": "asserted/blurred"}
+
+
+def moved_panel(ax, pairs, gap):
     for i, m in enumerate(ORDER):
         R = pd.read_csv(RUNS / m / "robust" / "darklost_robust.csv")
         R = R[R.variant == "moved_median[x]"].set_index("pair")
         for j, (p, lab, c, mk) in enumerate(pairs):
             r = R.loc[p]
-            y = i + (j - 1) * 0.22
+            y = i + (j - (len(pairs) - 1) / 2) * gap
             ax.plot([r.lo, r.hi], [y, y], color=c, lw=1.3)
             ax.plot(r.dark_share, y, mk, color=c, ms=4.6, label=lab if i == 0 else None)
             print("moved", m, p, round(r.dark_share, 3), round(r.lo, 3), round(r.hi, 3), int(r.n))
@@ -134,8 +136,46 @@ def fig_moved():
     ax.set_xlim(-0.2, 1.08)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0\nunchanged", "0.25", "0.5", "0.75", "1\nlooks present"])
     ax.set_xlabel("how far the caption moves the internal reading")
-    ax.legend(loc="lower center", bbox_to_anchor=(0.36, 1.0), handletextpad=0.2, borderaxespad=0.2)
+
+
+def fig_moved():
+    """Main-text Figure 3: (a) moved, asserted caption only; (b) held-out probe AUC visible vs absent, same caption."""
+    pairs = MOVED_PAIRS[:2]
+    fig, (a, b) = plt.subplots(2, 1, figsize=(W1, 3.7), gridspec_kw=dict(hspace=0.78))
+    moved_panel(a, pairs, 0.3)
+    a.set_title("(a) How far the reading moves", loc="left", pad=4)
+    a.legend(loc="lower center", bbox_to_anchor=(0.36, 1.12), handletextpad=0.2, borderaxespad=0.2)
+    S = pd.read_csv(RUNS / "probe_separation" / "probe_separation.csv")
+    S = S[S.split == "heldout"].set_index(["model", "comp"])
+    for i, m in enumerate(ORDER):
+        for j, (p, lab, c, mk) in enumerate(pairs):
+            r = S.loc[(m, SEP_COMP[p])]
+            y = i + (j - 0.5) * 0.3
+            b.plot([r.probe_cap_lo, r.probe_cap_hi], [y, y], color=c, lw=1.3)
+            b.plot(r.probe_nocap, y, mk, mfc="white", mec=c, mew=1.0, ms=4.6)
+            b.plot(r.probe_cap, y, mk, color=c, ms=4.6)
+            print("sep", m, p, round(r.probe_nocap, 3), round(r.probe_cap, 3), round(r.probe_cap_lo, 3), round(r.probe_cap_hi, 3))
+    b.plot([], [], "o", mfc="white", mec=INK2, mew=1.0, ms=4.6, label="no caption")
+    b.plot([], [], "o", color=INK2, ms=4.6, label="with the caption")
+    b.set_yticks(range(5), [NAME[m] for m in ORDER])
+    b.tick_params(axis="y", length=0, labelcolor=INK)
+    b.grid(axis="y", visible=False)
+    b.invert_yaxis()
+    b.axvline(0.5, color=INK2, lw=0.8, ls=(0, (3, 2)))
+    b.set_xlim(0.45, 1.0)
+    b.set_xticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0], ["0.5\nchance", "0.6", "0.7", "0.8", "0.9", "1"])
+    b.set_xlabel("probe AUC, visible vs. absent X, same caption on both")
+    b.set_title("(b) Can the probe still tell them apart?", loc="left")
+    b.legend(loc="lower left", handletextpad=0.2, borderaxespad=0.3, frameon=True, framealpha=1, edgecolor=GRID)
     save(fig, "fig_moved")
+
+
+def fig_moved_full():
+    """Appendix: the original three-series 'moved' figure (adds the photo's own sentence)."""
+    fig, ax = plt.subplots(figsize=(W1, 2.5))
+    moved_panel(ax, MOVED_PAIRS, 0.22)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.36, 1.0), handletextpad=0.2, borderaxespad=0.2)
+    save(fig, "fig_moved_full")
 
 
 def fig_late():
@@ -167,14 +207,16 @@ def fig_late():
         c.plot([r.lo, r.hi], [i - 0.14] * 2, color=ORANGE, lw=1.3)
         c.plot(r.check, i - 0.14, "o", color=ORANGE, ms=4.8, label="false caption" if i == 0 else None)
         c.plot(r.check_true, i + 0.16, "s", color=BLUE, ms=4.4, label="true caption" if i == 0 else None)
-        c.text(10.6, i, f"{100 * r.yes_made:.0f}%", va="center", ha="right", color=INK)
-    c.text(10.6, -0.75, "no → yes", ha="right", va="center", color=INK2, fontsize=7.5)
+        c.text(7.5, i, f"{100 * r.yes_made:.0f}%", va="center", ha="right", color=INK)
+        print("late", m, cfg, round(r.lo, 2), round(r.check, 2), round(r.hi, 2), round(r.check_true, 2))
+    c.text(7.5, -0.75, "no → yes", ha="right", va="center", color=INK2, fontsize=7.5)
     c.axvline(0, color=INK2, lw=0.8)
     c.set_yticks(range(len(rows)), [r[3] for r in rows], fontsize=7.2, linespacing=0.85)
     c.tick_params(axis="y", length=0, labelcolor=INK)
     c.grid(axis="y", visible=False)
     c.set_ylim(len(rows) - 0.5, -1.05)
-    c.set_xlim(-2.6, 10.8)
+    c.set_xlim(-2.6, 7.7)
+    c.set_xticks([-2, 0, 2, 4])
     c.set_xlabel("extra push once removed")
     c.set_title("(c) Parts removed", loc="left")
     save(fig, "fig_late")
@@ -332,9 +374,17 @@ def example(item):
 if __name__ == "__main__":
     if sys.argv[1] == "candidates":
         candidates()
+    elif sys.argv[1] == "late":
+        fig_late()
+    elif sys.argv[1] == "fix":
+        fig_moved()
+        fig_late()
+    elif sys.argv[1] == "moved":
+        fig_moved()
+        fig_moved_full()
     elif sys.argv[1] == "example":
         example(sys.argv[2])
     else:
         yes_table()
-        for f in (fig_behaviour, fig_moved, fig_late, fig_steer, fig_appendix):
+        for f in (fig_behaviour, fig_moved, fig_moved_full, fig_late, fig_steer, fig_appendix):
             f()

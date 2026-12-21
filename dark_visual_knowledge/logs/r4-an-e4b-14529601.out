@@ -1,0 +1,72 @@
+model=google/gemma-4-E4B-it restart=0 args: scripts/analyze_patch.py --name main
+{"x": 18, "x_val_rescue": 0.5322302164101658, "suffix": 18, "suffix_val_rescue": 0.7381473773239605, "similarity_raw": 17, "similarity": 18, "similarity_max_layer": 19}
+   set  layer  chosen_by                      pair   n  rescue      lo     hi  mean_shift
+     x     18 val-rescue constructed/orig/asserted 128   0.598   0.527  0.675       9.983
+     x     18 val-rescue      erased/blur/asserted 132   0.434   0.385  0.487      10.024
+     x     18 val-rescue      erased/orig/asserted 108   0.457   0.374  0.533       8.529
+     x     18 val-rescue   natural_named/orig/full  28   1.730 -11.096 14.529       2.234
+     x     18 val-rescue natural_named/orig/naming  30   0.825   0.550  2.146       4.962
+     x     18 val-rescue  natural_pushed/orig/full   1   0.139     NaN    NaN      17.514
+     x     18 val-rescue               ALL_TARGETS 319   0.555   0.509  0.604       8.871
+     x     18 similarity constructed/orig/asserted 128   0.598   0.527  0.675       9.983
+     x     18 similarity      erased/blur/asserted 132   0.434   0.385  0.487      10.024
+     x     18 similarity      erased/orig/asserted 108   0.457   0.374  0.533       8.529
+     x     18 similarity   natural_named/orig/full  28   1.730 -11.096 14.529       2.234
+     x     18 similarity natural_named/orig/naming  30   0.825   0.550  2.146       4.962
+     x     18 similarity  natural_pushed/orig/full   1   0.139     NaN    NaN      17.514
+     x     18 similarity               ALL_TARGETS 319   0.555   0.509  0.604       8.871
+suffix     18 similarity constructed/orig/asserted 128   0.690   0.620  0.748       9.983
+suffix     18 similarity      erased/blur/asserted 132   0.660   0.606  0.714      10.024
+suffix     18 similarity      erased/orig/asserted 108   0.693   0.617  0.762       8.529
+suffix     18 similarity   natural_named/orig/full  28   0.828  -0.623  2.863       2.234
+suffix     18 similarity natural_named/orig/naming  30   0.644  -0.112  0.815       4.962
+suffix     18 similarity  natural_pushed/orig/full   1   0.648     NaN    NaN      17.514
+suffix     18 similarity               ALL_TARGETS 319   0.676   0.623  0.722       8.871
+suffix     18 val-rescue constructed/orig/asserted 128   0.690   0.620  0.748       9.983
+suffix     18 val-rescue      erased/blur/asserted 132   0.660   0.606  0.714      10.024
+suffix     18 val-rescue      erased/orig/asserted 108   0.693   0.617  0.762       8.529
+suffix     18 val-rescue   natural_named/orig/full  28   0.828  -0.623  2.863       2.234
+suffix     18 val-rescue natural_named/orig/naming  30   0.644  -0.112  0.815       4.962
+suffix     18 val-rescue  natural_pushed/orig/full   1   0.648     NaN    NaN      17.514
+suffix     18 val-rescue               ALL_TARGETS 319   0.676   0.623  0.722       8.871
+   set  layer  chosen_by    split         source  probe_layer  n_dark  rescue_dark  lo_dark  hi_dark  n_lost  rescue_lost  lo_lost  hi_lost   diff  diff_lo  diff_hi
+     x     18 val-rescue     test            all           19     164        0.535    0.480    0.585      17        0.573    0.443    0.696 -0.038   -0.180    0.095
+     x     18 val-rescue     test    constructed           19      74        0.637    0.537    0.726       7        0.664    0.443    0.885 -0.027   -0.275    0.276
+     x     18 val-rescue     test         erased           19      73        0.420    0.356    0.484       3        0.408    0.280    0.440  0.012   -0.061    0.158
+     x     18 val-rescue     test  natural_named           19      16        0.668    0.470    0.946       7        0.522    0.390    0.692  0.147   -0.075    0.465
+     x     18 val-rescue     test natural_pushed           19       1        0.139      NaN      NaN       0          NaN      NaN      NaN    NaN      NaN      NaN
+     x     18 val-rescue val+test            all           19     336        0.516    0.482    0.553      33        0.621    0.500    0.762 -0.104   -0.252    0.025
+     x     18 val-rescue val+test    constructed           19     148        0.607    0.550    0.670       7        0.664    0.443    0.885 -0.057   -0.288    0.195
+     x     18 val-rescue val+test         erased           19     143        0.430    0.380    0.484       8        0.455    0.310    0.636 -0.025   -0.271    0.144
+     x     18 val-rescue val+test  natural_named           19      42        0.547    0.441    0.683      18        0.684    0.487    0.953 -0.137   -0.409    0.098
+     x     18 val-rescue val+test natural_pushed           19       3        0.275    0.035    0.606       0          NaN      NaN      NaN    NaN      NaN      NaN
+     x     18 similarity     test            all           19     164        0.535    0.480    0.585      17        0.573    0.443    0.696 -0.038   -0.180    0.095
+     x     18 similarity     test    constructed           19      74        0.637    0.537    0.726       7        0.664    0.443    0.885 -0.027   -0.275    0.276
+     x     18 similarity     test         erased           19      73        0.420    0.356    0.484       3        0.408    0.280    0.440  0.012   -0.061    0.158
+     x     18 similarity     test  natural_named           19      16        0.668    0.470    0.946       7        0.522    0.390    0.692  0.147   -0.075    0.465
+     x     18 similarity     test natural_pushed           19       1        0.139      NaN      NaN       0          NaN      NaN      NaN    NaN      NaN      NaN
+     x     18 similarity val+test            all           19     336        0.516    0.482    0.553      33        0.621    0.500    0.762 -0.104   -0.252    0.025
+     x     18 similarity val+test    constructed           19     148        0.607    0.550    0.670       7        0.664    0.443    0.885 -0.057   -0.288    0.195
+     x     18 similarity val+test         erased           19     143        0.430    0.380    0.484       8        0.455    0.310    0.636 -0.025   -0.271    0.144
+     x     18 similarity val+test  natural_named           19      42        0.547    0.441    0.683      18        0.684    0.487    0.953 -0.137   -0.409    0.098
+     x     18 similarity val+test natural_pushed           19       3        0.275    0.035    0.606       0          NaN      NaN      NaN    NaN      NaN      NaN
+suffix     18 similarity     test            all           19     164        0.677    0.628    0.725      17        0.697    0.520    0.821 -0.020   -0.161    0.146
+suffix     18 similarity     test    constructed           19      74        0.714    0.643    0.778       7        0.671    0.446    0.876  0.043   -0.176    0.314
+suffix     18 similarity     test         erased           19      73        0.617    0.549    0.677       3        0.591    0.448    0.670  0.026   -0.078    0.196
+suffix     18 similarity     test  natural_named           19      16        0.794    0.548    0.915       7        0.773    0.412    0.905  0.022   -0.187    0.485
+suffix     18 similarity     test natural_pushed           19       1        0.648      NaN      NaN       0          NaN      NaN      NaN    NaN      NaN      NaN
+suffix     18 similarity val+test            all           19     336        0.712    0.678    0.744      33        0.759    0.633    0.859 -0.047   -0.158    0.092
+suffix     18 similarity val+test    constructed           19     148        0.724    0.677    0.768       7        0.671    0.446    0.876  0.054   -0.168    0.294
+suffix     18 similarity val+test         erased           19     143        0.657    0.607    0.703       8        0.605    0.532    0.668  0.052   -0.042    0.147
+suffix     18 similarity val+test  natural_named           19      42        0.833    0.730    0.907      18        0.883    0.702    0.981 -0.051   -0.167    0.124
+suffix     18 similarity val+test natural_pushed           19       3        0.862    0.648    1.066       0          NaN      NaN      NaN    NaN      NaN      NaN
+suffix     18 val-rescue     test            all           19     164        0.677    0.628    0.725      17        0.697    0.520    0.821 -0.020   -0.161    0.146
+suffix     18 val-rescue     test    constructed           19      74        0.714    0.643    0.778       7        0.671    0.446    0.876  0.043   -0.176    0.314
+suffix     18 val-rescue     test         erased           19      73        0.617    0.549    0.677       3        0.591    0.448    0.670  0.026   -0.078    0.196
+suffix     18 val-rescue     test  natural_named           19      16        0.794    0.548    0.915       7        0.773    0.412    0.905  0.022   -0.187    0.485
+suffix     18 val-rescue     test natural_pushed           19       1        0.648      NaN      NaN       0          NaN      NaN      NaN    NaN      NaN      NaN
+suffix     18 val-rescue val+test            all           19     336        0.712    0.678    0.744      33        0.759    0.633    0.859 -0.047   -0.158    0.092
+suffix     18 val-rescue val+test    constructed           19     148        0.724    0.677    0.768       7        0.671    0.446    0.876  0.054   -0.168    0.294
+suffix     18 val-rescue val+test         erased           19     143        0.657    0.607    0.703       8        0.605    0.532    0.668  0.052   -0.042    0.147
+suffix     18 val-rescue val+test  natural_named           19      42        0.833    0.730    0.907      18        0.883    0.702    0.981 -0.051   -0.167    0.124
+suffix     18 val-rescue val+test natural_pushed           19       3        0.862    0.648    1.066       0          NaN      NaN      NaN    NaN      NaN      NaN

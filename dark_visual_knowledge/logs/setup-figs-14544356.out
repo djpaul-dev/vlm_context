@@ -1,0 +1,12 @@
+model=default restart=0 args: scripts/dev/fig_setup.py
+2017689649_A1_P winch [[0.33, 0.64, 0.58, 0.84]] | borrowed: car 2017770596
+  none: 
+  visual: This is the forward deck.
+  inferable: It is photographed from the bridge. The mast has not yet been installed on the ship.
+  unrelated: This is a rather curiously shaped stairway. The stair was laid out in a V-shape. Grading and planting are unfinished.
+  nonvisual: This is Newport News, Virginia. The deck is on a C-3. C-3 refers simply to the type of ship design.
+  answer: There is a winch in the foreground.
+  asserted: There is a winch.
+wrote fig_setup_items
+wrote fig_setup_prompt
+wrote fig_setup_segments

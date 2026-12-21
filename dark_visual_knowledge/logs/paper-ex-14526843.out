@@ -1,0 +1,3 @@
+model=default restart=0 args: scripts/dev/fig_paper.py example 2017806005_A1_A
+{'uid': '2017806005_A1_A|orig|asserted', 'item': '2017806005_A1_A', 'lccn': np.int64(2017806005), 'source': 'constructed', 'variant': 'orig', 'cond': 'asserted', 'split': 'val', 'L0': np.float64(-6.9665), 'L1': np.float64(4.7643), 'shift': np.float64(11.7308), 'd1': nan, 'c1': 'absent', 's1': np.float64(-2.4685805), 's0': np.float64(-2.9006433), 'moved': np.float64(0.08830193351287224)} cupboards -0.030825436115264893 1.992373
+wrote fig_example

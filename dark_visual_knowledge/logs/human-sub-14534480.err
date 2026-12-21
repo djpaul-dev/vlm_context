@@ -1,0 +1,9 @@
+/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/dev/fig_paper.py:48: DtypeWarning: Columns (13: c1) have mixed types. Specify dtype option on import or set low_memory=False.
+  return pd.read_csv(MAIN[m] / "readout" / "item_calls.csv", usecols=cols + [f"s0_x_{li}", f"s1_x_{li}"]).rename(
+Traceback (most recent call last):
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/dev/human_subset.py", line 27, in <module>
+    line(NAME[m], f"{t} human={want}", g, (g.L0 > 0).values.astype(float), (g.L1 > 0).values.astype(float), (g.L1 - g.L0).values)
+  File "/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/dev/human_subset.py", line 18, in line
+    t = f"{name:13s} {lab:34s} n={len(g):3d} yes {a.sum():3d}->{b.sum():3d}  diff {b.mean()-a.mean():+.2f} [{lo[0]:+.2f},{hi[0]:+.2f}]"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unknown format code 'd' for object of type 'float'

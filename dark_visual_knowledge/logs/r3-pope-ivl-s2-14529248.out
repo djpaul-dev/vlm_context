@@ -1,0 +1,8 @@
+model=OpenGVLab/InternVL3-8B-hf restart=0 args: scripts/pope_steer.py --name adv_rand10 --nshards 4 --shard 2 --configs rand1:15:2,rand2:15:2,rand3:15:2,rand4:15:2,rand5:15:2,rand6:15:2,rand7:15:2,rand8:15:2,rand9:15:2,rand10:15:2,randc1:15:16,randc2:15:16,randc3:15:16,randc4:15:16,randc5:15:16,randc6:15:16,randc7:15:16,randc8:15:16,randc9:15:16,randc10:15:16
+name, memory.total [MiB]
+NVIDIA RTX A6000, 49140 MiB
+[internvl3-8b-hf] items=150 done=40 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/internvl3-8b-hf/pope/adv_rand10/pope.s2.jsonl
+  1/150 8.384 it/s
+  26/150 0.243 it/s
+  51/150 0.075 it/s
+  76/150 0.064 it/s

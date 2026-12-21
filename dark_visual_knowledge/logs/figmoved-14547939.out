@@ -1,0 +1,38 @@
+model=default restart=0 args: scripts/dev/fig_paper.py moved
+moved qwen3-vl-4b-instruct constructed/orig/asserted 0.296 0.266 0.328 495
+moved qwen3-vl-4b-instruct erased/blur/asserted 0.444 0.413 0.47 482
+moved qwen3-vl-8b-instruct constructed/orig/asserted 0.302 0.259 0.342 350
+moved qwen3-vl-8b-instruct erased/blur/asserted 0.513 0.476 0.532 440
+moved gemma-4-12b-it constructed/orig/asserted 0.184 -0.04 0.267 42
+moved gemma-4-12b-it erased/blur/asserted 0.324 0.217 0.427 70
+moved gemma-4-e4b-it constructed/orig/asserted -0.085 -0.124 -0.048 432
+moved gemma-4-e4b-it erased/blur/asserted -0.001 -0.026 0.05 460
+moved internvl3-8b-hf constructed/orig/asserted 0.271 0.186 0.405 74
+moved internvl3-8b-hf erased/blur/asserted 0.449 0.363 0.539 183
+sep qwen3-vl-4b-instruct constructed/orig/asserted 0.967 0.958 0.942 0.972
+sep qwen3-vl-4b-instruct erased/blur/asserted 0.895 0.854 0.822 0.884
+sep qwen3-vl-8b-instruct constructed/orig/asserted 0.972 0.964 0.95 0.976
+sep qwen3-vl-8b-instruct erased/blur/asserted 0.913 0.854 0.827 0.884
+sep gemma-4-12b-it constructed/orig/asserted 0.953 0.958 0.942 0.973
+sep gemma-4-12b-it erased/blur/asserted 0.914 0.875 0.847 0.905
+sep gemma-4-e4b-it constructed/orig/asserted 0.944 0.944 0.924 0.962
+sep gemma-4-e4b-it erased/blur/asserted 0.885 0.876 0.847 0.906
+sep internvl3-8b-hf constructed/orig/asserted 0.97 0.959 0.94 0.974
+sep internvl3-8b-hf erased/blur/asserted 0.9 0.863 0.834 0.893
+wrote fig_moved
+moved qwen3-vl-4b-instruct constructed/orig/asserted 0.296 0.266 0.328 495
+moved qwen3-vl-4b-instruct erased/blur/asserted 0.444 0.413 0.47 482
+moved qwen3-vl-4b-instruct erased/blur/answer 0.644 0.616 0.678 461
+moved qwen3-vl-8b-instruct constructed/orig/asserted 0.302 0.259 0.342 350
+moved qwen3-vl-8b-instruct erased/blur/asserted 0.513 0.476 0.532 440
+moved qwen3-vl-8b-instruct erased/blur/answer 0.734 0.691 0.765 417
+moved gemma-4-12b-it constructed/orig/asserted 0.184 -0.04 0.267 42
+moved gemma-4-12b-it erased/blur/asserted 0.324 0.217 0.427 70
+moved gemma-4-12b-it erased/blur/answer 0.607 0.55 0.686 107
+moved gemma-4-e4b-it constructed/orig/asserted -0.085 -0.124 -0.048 432
+moved gemma-4-e4b-it erased/blur/asserted -0.001 -0.026 0.05 460
+moved gemma-4-e4b-it erased/blur/answer 0.241 0.188 0.304 456
+moved internvl3-8b-hf constructed/orig/asserted 0.271 0.186 0.405 74
+moved internvl3-8b-hf erased/blur/asserted 0.449 0.363 0.539 183
+moved internvl3-8b-hf erased/blur/answer 0.722 0.679 0.765 227
+wrote fig_moved_full

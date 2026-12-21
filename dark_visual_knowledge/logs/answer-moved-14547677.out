@@ -1,0 +1,40 @@
+model=default restart=0 args: scripts/dev/answer_moved.py
+               model source                      pair   n  layer    m_L  probe_moved  probe_lo  probe_hi  answer_moved  answer_lo  answer_hi  flipped  answer_gt_probe
+qwen3-vl-4b-instruct   main constructed/orig/asserted 495     19  9.627        0.296     0.264     0.328         0.184      0.170      0.205    0.071            0.392
+qwen3-vl-4b-instruct   main        erased/blur/answer 461     19  9.627        0.644     0.613     0.679         0.402      0.377      0.431    0.345            0.245
+qwen3-vl-4b-instruct   main      erased/blur/asserted 482     19  9.627        0.444     0.413     0.468         0.352      0.320      0.373    0.268            0.359
+qwen3-vl-8b-instruct   main constructed/orig/asserted 350     20 11.215        0.302     0.260     0.341         0.162      0.151      0.183    0.120            0.391
+qwen3-vl-8b-instruct   main        erased/blur/answer 417     20 11.215        0.734     0.691     0.767         0.314      0.291      0.335    0.314            0.127
+qwen3-vl-8b-instruct   main      erased/blur/asserted 440     20 11.215        0.513     0.476     0.533         0.261      0.245      0.290    0.307            0.239
+      gemma-4-12b-it   main constructed/orig/asserted  42     25 13.158        0.184    -0.028     0.267         0.226      0.165      0.321    0.310            0.619
+      gemma-4-12b-it   main        erased/blur/answer 107     25 13.158        0.607     0.549     0.686         0.283      0.225      0.380    0.430            0.308
+      gemma-4-12b-it   main      erased/blur/asserted  70     25 13.158        0.324     0.220     0.440         0.247      0.191      0.312    0.414            0.443
+      gemma-4-e4b-it   main constructed/orig/asserted 432     19 12.187       -0.085    -0.124    -0.048         0.236      0.196      0.299    0.278            0.900
+      gemma-4-e4b-it   main        erased/blur/answer 456     19 12.187        0.241     0.188     0.304         0.532      0.453      0.605    0.450            0.721
+      gemma-4-e4b-it   main      erased/blur/asserted 460     19 12.187       -0.001    -0.026     0.050         0.422      0.376      0.483    0.367            0.880
+     internvl3-8b-hf   main constructed/orig/asserted  74     15  4.011        0.271     0.186     0.405         0.328      0.277      0.382    0.270            0.608
+     internvl3-8b-hf   main        erased/blur/answer 227     15  4.011        0.722     0.679     0.765         0.515      0.469      0.567    0.599            0.304
+     internvl3-8b-hf   main      erased/blur/asserted 183     15  4.011        0.449     0.363     0.539         0.487      0.445      0.556    0.628            0.585
+
+Figure 3 source values (for the match check):
+               model                      pair   n  dark_share     lo     hi
+qwen3-vl-4b-instruct constructed/orig/asserted 495       0.296  0.266  0.328
+qwen3-vl-4b-instruct        erased/blur/answer 461       0.644  0.616  0.678
+qwen3-vl-4b-instruct      erased/blur/asserted 482       0.444  0.413  0.470
+qwen3-vl-4b-instruct   natural_named/orig/full 114       0.499  0.447  0.543
+qwen3-vl-8b-instruct constructed/orig/asserted 350       0.302  0.259  0.342
+qwen3-vl-8b-instruct        erased/blur/answer 417       0.734  0.691  0.765
+qwen3-vl-8b-instruct      erased/blur/asserted 440       0.513  0.476  0.532
+qwen3-vl-8b-instruct   natural_named/orig/full  55       0.668  0.613  0.713
+      gemma-4-12b-it constructed/orig/asserted  42       0.184 -0.040  0.267
+      gemma-4-12b-it        erased/blur/answer 107       0.607  0.550  0.686
+      gemma-4-12b-it      erased/blur/asserted  70       0.324  0.217  0.427
+      gemma-4-12b-it   natural_named/orig/full  39       0.301  0.198  0.399
+      gemma-4-e4b-it constructed/orig/asserted 432      -0.085 -0.124 -0.048
+      gemma-4-e4b-it        erased/blur/answer 456       0.241  0.188  0.304
+      gemma-4-e4b-it      erased/blur/asserted 460      -0.001 -0.026  0.050
+      gemma-4-e4b-it   natural_named/orig/full  64       0.339  0.277  0.435
+     internvl3-8b-hf constructed/orig/asserted  74       0.271  0.186  0.405
+     internvl3-8b-hf        erased/blur/answer 227       0.722  0.679  0.765
+     internvl3-8b-hf      erased/blur/asserted 183       0.449  0.363  0.539
+     internvl3-8b-hf   natural_named/orig/full  57       0.546  0.500  0.636

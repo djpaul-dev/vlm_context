@@ -1254,3 +1254,79 @@ False caption on human-confirmed items (`scripts/dev/human_subset.py`; yes rate 
 | Gemma-4-E4B | +0.32 [0.14, 0.50] | +0.27 [0.11, 0.45] |
 | InternVL3-8B | +0.14 [0.00, 0.27] | +0.05 [-0.11, 0.20] |
 | GPT-5.6 Luna | +0.41 [0.23, 0.64] | +0.32 [0.12, 0.55] |
+
+## 23. Answer-side "moved" and the flipped-only cut (2026-12-20, `scripts/dev/answer_moved.py`, job 14547692)
+
+Same items as Figure 3 (`darklost_robust.push_set`, den > 0.5); the probe medians and n reproduce
+`robust/darklost_robust.csv` exactly. answer moved = (L1 − L0)/(m_L − L0), m_L = median caption-free L of
+visible objects. Medians; photo-clustered bootstrap (1000, seed 0). Output `runs/answer_moved/answer_moved.csv`.
+
+| model | pair | n | probe moved | answer moved | flipped n | probe moved, flipped only [95% CI] |
+|---|---|---|---|---|---|---|
+| Qwen3-VL-4B | borrowed, asserted | 495 | 0.30 | 0.18 | 35 | 0.36 [0.29, 0.49] |
+| Qwen3-VL-4B | blurred, asserted | 482 | 0.44 | 0.35 | 129 | 0.53 [0.46, 0.63] |
+| Qwen3-VL-4B | blurred, own sentence | 461 | 0.64 | 0.40 | 159 | 0.75 [0.68, 0.84] |
+| Qwen3-VL-8B | borrowed, asserted | 350 | 0.30 | 0.16 | 42 | 0.45 [0.28, 0.52] |
+| Qwen3-VL-8B | blurred, asserted | 440 | 0.51 | 0.26 | 135 | 0.60 [0.50, 0.64] |
+| Qwen3-VL-8B | blurred, own sentence | 417 | 0.73 | 0.31 | 131 | 0.82 [0.76, 0.88] |
+| Gemma-4-12B | borrowed, asserted | 42 | 0.18 | 0.23 | 13 | −0.07 [−0.37, 0.34] |
+| Gemma-4-12B | blurred, asserted | 70 | 0.32 | 0.25 | 29 | 0.36 [0.20, 0.50] |
+| Gemma-4-12B | blurred, own sentence | 107 | 0.61 | 0.28 | 46 | 0.72 [0.60, 0.79] |
+| Gemma-4-E4B | borrowed, asserted | 432 | −0.09 | 0.24 | 120 | 0.08 [−0.01, 0.16] |
+| Gemma-4-E4B | blurred, asserted | 460 | 0.00 | 0.42 | 169 | 0.08 [0.01, 0.12] |
+| Gemma-4-E4B | blurred, own sentence | 456 | 0.24 | 0.53 | 205 | 0.34 [0.27, 0.40] |
+| InternVL3-8B | borrowed, asserted | 74 | 0.27 | 0.33 | 20 | 0.36 [0.17, 0.44] |
+| InternVL3-8B | blurred, asserted | 183 | 0.45 | 0.49 | 115 | 0.48 [0.39, 0.56] |
+| InternVL3-8B | blurred, own sentence | 227 | 0.72 | 0.52 | 136 | 0.80 [0.72, 0.87] |
+
+- **No "answer moves more than the reading" contrast in general.** On these relative scales the answer moves *less*
+  than the probe reading in both Qwen models and Gemma-4-12B (blurred), about the same in InternVL3-8B, and clearly
+  more only in Gemma-4-E4B (answer > probe on 72–90% of its items). The two scales use different reference points
+  (m_L vs m_s), so this comparison is loose either way.
+- **On items whose answer actually flipped,** the reading moves further: about a third to a half of the way with
+  "There is a X." on borrowed objects (0.36–0.45; Gemma-4-12B n = 13), about half on blurred objects (0.36–0.60),
+  and most of the way with the photo's own sentence (0.72–0.82). Gemma-4-E4B is the exception: 0.08 for both
+  "There is a X." pairs even among flipped answers.
+- **Bearing on the paper:** "the information that X is absent often survives" is strongly supported in Gemma-4-E4B,
+  partly for the asserted caption in the other models (well short of 1 even when flipped), and weakly for the
+  photo's own sentence (0.72–0.82 when flipped). No change to `~/vlm_context/RESULTS.md`; nothing there is contradicted.
+
+## 24. Does the probe still separate visible from absent X under the same caption? (2026-12-20, job 14547900)
+
+Script `scripts/dev/probe_separation.py`; output `runs/probe_separation/probe_separation.csv`. Same probe and layer as
+Figure 3 (x tokens, val-best layer). AUC of present X + caption c vs absent X + the same caption c (absent-side exclusions as
+in push_set). Held-out = val + test splits (138 photos; 262 present, 212 borrowed, 239 blurred). Photo-clustered bootstrap
+(1000, seed 0). Paired = share of the same questions where the visible version scores above the blurred version.
+
+| Held-out AUC | caption | probe, no caption | probe, caption [95% CI] | answer L, caption | paired probe | paired answer |
+|---|---|---|---|---|---|---|
+| Qwen3-VL-4B | asserted, borrowed | 0.967 | 0.958 [0.942, 0.972] | 0.979 | - | - |
+| | asserted, blurred | 0.895 | 0.854 [0.822, 0.884] | 0.873 | 0.925 | 0.937 |
+| | own sentence, blurred | 0.895 | 0.843 [0.811, 0.872] | 0.900 | 0.941 | 0.946 |
+| Qwen3-VL-8B | asserted, borrowed | 0.972 | 0.964 [0.950, 0.976] | 0.977 | - | - |
+| | asserted, blurred | 0.913 | 0.854 [0.827, 0.884] | 0.889 | 0.958 | 0.975 |
+| | own sentence, blurred | 0.913 | 0.839 [0.812, 0.869] | 0.922 | 0.958 | 0.979 |
+| Gemma-4-12B | asserted, borrowed | 0.953 | 0.958 [0.942, 0.973] | 0.969 | - | - |
+| | asserted, blurred | 0.914 | 0.875 [0.847, 0.905] | 0.867 | 0.954 | 0.912 |
+| | own sentence, blurred | 0.914 | 0.854 [0.824, 0.885] | 0.900 | 0.958 | 0.950 |
+| Gemma-4-E4B | asserted, borrowed | 0.944 | 0.944 [0.924, 0.962] | 0.954 | - | - |
+| | asserted, blurred | 0.885 | 0.876 [0.847, 0.906] | 0.865 | 0.962 | 0.912 |
+| | own sentence, blurred | 0.885 | 0.861 [0.836, 0.887] | 0.878 | 0.967 | 0.946 |
+| InternVL3-8B | asserted, borrowed | 0.970 | 0.959 [0.940, 0.974] | 0.979 | - | - |
+| | asserted, blurred | 0.900 | 0.863 [0.834, 0.893] | 0.858 | 0.967 | 0.925 |
+| | own sentence, blurred | 0.900 | 0.844 [0.818, 0.872] | 0.896 | 0.975 | 0.975 |
+
+Median probe shift (logit units) with the caption, present vs absent items: Qwen-4B asserted 0.94 vs 1.74 (borrowed) / 1.94
+(blurred); own sentence 1.24 vs 2.60. Visible objects also move toward "present", so Figure 3's reference point (the
+caption-free visible median) is itself passed by visible items under the caption.
+
+Conclusions:
+- With the same false caption on both sides, the probe still separates visible from absent X almost as well as with no
+  caption: borrowed 0.94-0.96 (no caption 0.94-0.97); blurred 0.85-0.88 (0.89-0.91); own sentence 0.84-0.86. On the same
+  question, the visible version still outscores the blurred one 93-98% of the time under the caption.
+- So the caption mainly shifts readings rather than erasing the present/absent difference. A large "moved" (section 23,
+  Figure 3) is compatible with the information surviving.
+- The answer score L keeps the separation too (AUC 0.86-0.98 with the caption). This supports "the caption adds an offset
+  that pushes items over the yes/no line", not "the probe knows something the answer does not". The own sentence lowers
+  probe AUC by about 0.05-0.07 but does not lower answer AUC; not interpreted further.
+- Nothing in ~/vlm_context/RESULTS.md is contradicted.

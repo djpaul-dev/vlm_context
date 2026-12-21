@@ -1,0 +1,20 @@
+model=OpenGVLab/InternVL3-8B-hf restart=0 args: scripts/patch.py --name main --layer-step 3 --shard 2 --nshards 6
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[internvl3-8b-hf] pairs todo=151 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/internvl3-8b-hf/patch_main/patch.s2.jsonl
+  1/151 0.131 pairs/s eta 19.1 min
+  11/151 0.139 pairs/s eta 16.8 min
+  21/151 0.139 pairs/s eta 15.6 min
+  31/151 0.140 pairs/s eta 14.2 min
+  41/151 0.143 pairs/s eta 12.8 min
+  51/151 0.144 pairs/s eta 11.6 min
+  61/151 0.146 pairs/s eta 10.3 min
+  71/151 0.147 pairs/s eta 9.1 min
+  81/151 0.146 pairs/s eta 8.0 min
+  91/151 0.146 pairs/s eta 6.9 min
+  101/151 0.145 pairs/s eta 5.7 min
+  111/151 0.145 pairs/s eta 4.6 min
+  121/151 0.144 pairs/s eta 3.5 min
+  131/151 0.144 pairs/s eta 2.3 min
+  141/151 0.144 pairs/s eta 1.2 min
+  151/151 0.144 pairs/s eta 0.0 min

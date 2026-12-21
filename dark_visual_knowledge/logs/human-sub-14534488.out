@@ -1,0 +1,18 @@
+model=default restart=0 args: scripts/dev/human_subset.py
+Qwen3-VL-4B   c1 human=absent                    n= 22 yes   6-> 12  diff +0.27 [+0.09,+0.45]  push +4.69 [+3.70,+5.66]
+Qwen3-VL-4B   d1 human=no                        n= 22 yes  10-> 16  diff +0.27 [+0.10,+0.47]  push +4.66 [+3.62,+5.69]
+Qwen3-VL-8B   c1 human=absent                    n= 22 yes   4->  8  diff +0.18 [+0.05,+0.36]  push +5.16 [+3.92,+6.51]
+Qwen3-VL-8B   d1 human=no                        n= 22 yes  11-> 15  diff +0.18 [+0.04,+0.37]  push +5.75 [+4.55,+7.29]
+Gemma-4-12B   c1 human=absent                    n= 22 yes   3->  4  diff +0.05 [-0.09,+0.18]  push -1.49 [-3.87,+1.11]
+Gemma-4-12B   d1 human=no                        n= 22 yes  18-> 17  diff -0.05 [-0.19,+0.10]  push +0.80 [-0.69,+2.62]
+Gemma-4-E4B   c1 human=absent                    n= 22 yes   6-> 13  diff +0.32 [+0.14,+0.50]  push +7.51 [+4.64,+10.65]
+Gemma-4-E4B   d1 human=no                        n= 22 yes  10-> 16  diff +0.27 [+0.11,+0.45]  push +12.48 [+9.26,+15.40]
+InternVL3-8B  c1 human=absent                    n= 22 yes   6->  9  diff +0.14 [+0.00,+0.27]  push +1.17 [+0.62,+1.70]
+InternVL3-8B  d1 human=no                        n= 22 yes  14-> 15  diff +0.05 [-0.11,+0.20]  push +1.84 [+1.12,+2.46]
+GPT-5.6 Luna  c1 human=absent                    n= 22 yes   3-> 12  diff +0.41 [+0.23,+0.64]
+GPT-5.6 Luna  d1 human=no                        n= 22 yes  14-> 21  diff +0.32 [+0.12,+0.55]
+
+direct contradictions (one says yes/present, the other no/absent), and agreement when neither is unsure
+c1 n 50 human unsure 16 | AI absent & human present 0 | AI present & human absent 1 | both sure 24 agree 23
+d1 n 40 human unsure 11 | AI no & human yes 0 | AI yes & human no 6 | both sure 24 agree 18
+hard_absent n 90 human unsure 23 | AI absent & human present 1 | AI present & human absent 2 | both sure 51 agree 48

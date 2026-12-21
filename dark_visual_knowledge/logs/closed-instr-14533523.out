@@ -1,0 +1,7 @@
+model=default restart=0 args: scripts/dev/closed_api.py --arm instr --max-usd 3
+instr effort=none units=822 todo=822 spent so far $0.8374
+  200/822 $0.881 26s
+  400/822 $0.922 52s
+  600/822 $0.965 78s
+  800/822 $1.008 101s
+ok=822 errors=0 total spent $1.0125 in 104s

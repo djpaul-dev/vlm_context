@@ -1,0 +1,29 @@
+model=OpenGVLab/InternVL3-8B-hf restart=0 args: scripts/pope_steer.py --name adv_rand10 --configs rand1:15:2,rand2:15:2,rand3:15:2,rand4:15:2,rand5:15:2,rand6:15:2,rand7:15:2,rand8:15:2,rand9:15:2,rand10:15:2,randc1:15:16,randc2:15:16,randc3:15:16,randc4:15:16,randc5:15:16,randc6:15:16,randc7:15:16,randc8:15:16,randc9:15:16,randc10:15:16
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[internvl3-8b-hf] items=600 done=153 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/internvl3-8b-hf/pope/adv_rand10/pope.jsonl
+  1/600 7.029 it/s
+  26/600 44.507 it/s
+  51/600 51.917 it/s
+  76/600 54.539 it/s
+  101/600 0.537 it/s
+  126/600 0.352 it/s
+  151/600 0.289 it/s
+  176/600 0.249 it/s
+  201/600 0.226 it/s
+  226/600 0.216 it/s
+  251/600 0.205 it/s
+  276/600 0.199 it/s
+  301/600 0.193 it/s
+  326/600 0.185 it/s
+  351/600 0.182 it/s
+  376/600 0.180 it/s
+  401/600 0.177 it/s
+  426/600 0.174 it/s
+  451/600 0.170 it/s
+  476/600 0.167 it/s
+  501/600 0.167 it/s
+  526/600 0.165 it/s
+  551/600 0.165 it/s
+  576/600 0.164 it/s
+done 3683.3857889175415

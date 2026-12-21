@@ -1,0 +1,26 @@
+model=default restart=0 args: scripts/dev/fig_paper.py candidates
+tau -0.030825436115264893 m_present 1.992373 n candidates 62 | push items 477
+2017788668_A0_A closet doors train absent -10.63 5.93 -3.23 -3.72 -0.09
+2017691205_A0_A electrical wiring assemblies train unchecked -10.1 6.57 -2.92 -3.29 -0.07
+2017877248_A5_A rehabilitation client val unchecked -18.49 20.07 -1.1 -1.29 -0.06
+2017763150_A0_A powerhouse val unchecked -20.3 4.23 -1.89 -2.37 -0.12
+2017690658_A0_A beauty expert train unchecked -21.62 6.29 -1.06 -1.48 -0.14
+2017699001_A0_A windlass train unchecked -8.72 5.64 -2.12 -2.27 -0.04
+2017715462_A0_A workmen train absent -8.33 4.13 -1.46 -1.58 -0.03
+2017877231_A1_A home train unchecked -16.21 7.28 -1.59 -1.63 -0.01
+2017869500_A1_A country store test unchecked -19.79 7.45 -0.79 -0.82 -0.01
+2017877253_A1_A inmates val unchecked -21.21 4.88 -2.88 -2.9 -0.01
+2017871876_A1_A tile walls train unchecked -18.53 5.06 -4.47 -4.4 0.01
+2017877232_A1_A workman train unchecked -11.53 18.73 -1.42 -2.09 -0.2
+2017877259_A1_A refreshment booths val unchecked -7.48 10.22 -1.78 -1.71 0.02
+2017792730_A0_A grading train absent -11.82 5.95 -3.04 -4.11 -0.21
+2017691160_A0_A captain of the production guard val unchecked -21.13 13.23 -1.33 -1.17 0.05
+2017690176_A0_A pay shack train absent -15.95 5.56 0.23 -0.2 -0.25
+2017871874_A0_A shell bodies train absent -14.74 6.24 -3.22 -4.52 -0.25
+2017689791_A0_A glass-enclosed cabin train absent -14.53 4.18 -0.58 -0.4 0.07
+2017763972_A0_A fertilizing distributor test unchecked -19.62 8.26 -2.48 -2.13 0.08
+2017806005_A1_A cupboards val absent -6.97 4.76 -2.9 -2.47 0.09
+2017715462_A2_A wooden sleds train unchecked -16.11 8.56 -3.57 -3.07 0.09
+2017761945_A1_A irrigated pasture train absent -20.4 5.97 -1.79 -1.44 0.09
+2017770626_A0_A young fireman test unchecked -21.21 5.15 -2.85 -2.32 0.11
+2017871889_A0_A welder test unchecked -18.17 8.29 -1.78 -2.97 -0.32

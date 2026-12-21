@@ -1,0 +1,21 @@
+model=google/gemma-4-E4B-it restart=0 args: scripts/patch.py --name main --layer-step 3 --shard 0 --nshards 4
+name, memory.total [MiB]
+NVIDIA RTX A6000, 49140 MiB
+[gemma-4-e4b-it] pairs todo=227 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/gemma-4-e4b-it/patch_main/patch.s0.jsonl
+  1/227 0.114 pairs/s eta 33.1 min
+  11/227 0.133 pairs/s eta 27.1 min
+  21/227 0.134 pairs/s eta 25.7 min
+  31/227 0.134 pairs/s eta 24.4 min
+  41/227 0.134 pairs/s eta 23.1 min
+  51/227 0.134 pairs/s eta 21.8 min
+  61/227 0.135 pairs/s eta 20.6 min
+  71/227 0.134 pairs/s eta 19.3 min
+  81/227 0.134 pairs/s eta 18.1 min
+  91/227 0.134 pairs/s eta 17.0 min
+  101/227 0.134 pairs/s eta 15.7 min
+  111/227 0.133 pairs/s eta 14.5 min
+  121/227 0.133 pairs/s eta 13.3 min
+  131/227 0.133 pairs/s eta 12.0 min
+  141/227 0.133 pairs/s eta 10.7 min
+  151/227 0.134 pairs/s eta 9.5 min
+  161/227 0.133 pairs/s eta 8.2 min

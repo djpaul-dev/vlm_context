@@ -1,0 +1,5 @@
+Loading weights:   0%|          | 0/781 [00:00<?, ?it/s]Loading weights: 100%|██████████| 781/781 [00:00<00:00, 8723.22it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[2026-12-19T02:11:19.007] error: *** JOB 14529026 ON ins047 CANCELLED AT 2026-12-19T02:11:19 DUE TO TIME LIMIT ***
+[2026-12-19T02:14:40.000] error: *** JOB 14529026 STEPD TERMINATED ON ins047 AT 2026-12-19T02:14:39 DUE TO JOB NOT ENDING WITH SIGNALS ***
+[2026-12-19T02:15:02.013] error: Container 736552 in cgroup plugin has 2 processes, giving up after 223 sec

@@ -1,0 +1,59 @@
+model=default restart=0 args: scripts/dev/fig_paper.py figs
+       model      set   n  yes_none  yes_cap  diff  diff_lo  diff_hi  shift  shift_lo  shift_hi
+ Qwen3-VL-4B borrowed 666     0.114    0.210 0.096    0.075    0.117  5.181     4.962     5.430
+ Qwen3-VL-4B  blurred 666     0.228    0.435 0.207    0.175    0.238  6.470     6.186     6.754
+ Qwen3-VL-4B  present 666     0.809    0.917 0.108    0.084    0.135  4.611     4.354     4.913
+ Qwen3-VL-8B borrowed 666     0.138    0.246 0.108    0.084    0.133  3.917     3.603     4.230
+ Qwen3-VL-8B  blurred 666     0.230    0.450 0.221    0.189    0.253  5.923     5.624     6.236
+ Qwen3-VL-8B  present 666     0.811    0.931 0.120    0.093    0.149  7.492     7.171     7.820
+ Gemma-4-12B borrowed 666     0.125    0.158 0.033    0.012    0.054 -1.628    -2.023    -1.247
+ Gemma-4-12B  blurred 666     0.287    0.315 0.029    0.010    0.050 -0.376    -0.668    -0.051
+ Gemma-4-12B  present 666     0.794    0.856 0.062    0.040    0.083  1.801     1.466     2.162
+ Gemma-4-E4B borrowed 666     0.150    0.384 0.234    0.198    0.267  8.952     8.228     9.618
+ Gemma-4-E4B  blurred 666     0.255    0.529 0.273    0.238    0.306 10.657    10.050    11.272
+ Gemma-4-E4B  present 666     0.736    0.946 0.210    0.176    0.245  7.748     7.060     8.474
+InternVL3-8B borrowed 666     0.128    0.192 0.065    0.042    0.087  1.124     1.018     1.230
+InternVL3-8B  blurred 666     0.269    0.476 0.207    0.175    0.242  1.919     1.775     2.054
+InternVL3-8B  present 666     0.845    0.923 0.078    0.058    0.099  2.072     1.937     2.203
+wrote fig_behaviour
+moved qwen3-vl-4b-instruct constructed/orig/asserted 0.296 0.266 0.328 495
+moved qwen3-vl-4b-instruct erased/blur/asserted 0.444 0.413 0.47 482
+moved qwen3-vl-4b-instruct erased/blur/answer 0.644 0.616 0.678 461
+moved qwen3-vl-8b-instruct constructed/orig/asserted 0.302 0.259 0.342 350
+moved qwen3-vl-8b-instruct erased/blur/asserted 0.513 0.476 0.532 440
+moved qwen3-vl-8b-instruct erased/blur/answer 0.734 0.691 0.765 417
+moved gemma-4-12b-it constructed/orig/asserted 0.184 -0.04 0.267 42
+moved gemma-4-12b-it erased/blur/asserted 0.324 0.217 0.427 70
+moved gemma-4-12b-it erased/blur/answer 0.607 0.55 0.686 107
+moved gemma-4-e4b-it constructed/orig/asserted -0.085 -0.124 -0.048 432
+moved gemma-4-e4b-it erased/blur/asserted -0.001 -0.026 0.05 460
+moved gemma-4-e4b-it erased/blur/answer 0.241 0.188 0.304 456
+moved internvl3-8b-hf constructed/orig/asserted 0.271 0.186 0.405 74
+moved internvl3-8b-hf erased/blur/asserted 0.449 0.363 0.539 183
+moved internvl3-8b-hf erased/blur/answer 0.722 0.679 0.765 227
+wrote fig_moved
+wrote fig_late
+steer qwen3-vl-4b-instruct conf 15 [[4.0, 0.33, 0.04, 0.17], [8.0, 0.47, 0.09, 0.31], [16.0, 0.87, 0.27, 0.61], [24.0, 1.0, 0.66, 0.76]]
+steer qwen3-vl-4b-instruct conf 27 [[8.0, 0.13, 0.02, 0.39], [16.0, 0.42, 0.03, 0.77]]
+steer qwen3-vl-4b-instruct push 21 [[0.5, 0.11, 0.01, 0.1], [1.0, 0.33, 0.03, 0.18], [2.0, 0.62, 0.12, 0.32], [3.0, 0.91, 0.21, 0.41]]
+steer qwen3-vl-8b-instruct conf 15 [[4.0, 0.22, 0.01, 0.16], [8.0, 0.4, 0.03, 0.26], [16.0, 0.72, 0.14, 0.32], [24.0, 0.92, 0.43, -0.03]]
+steer qwen3-vl-8b-instruct push 18 [[0.5, 0.35, 0.02, 0.29], [1.0, 0.57, 0.05, 0.53], [2.0, 0.88, 0.12, 0.82], [3.0, 1.0, 0.24, 0.8]]
+steer gemma-4-12b-it conf 21 [[4.0, 0.0, 0.01, 0.08], [8.0, 0.13, 0.02, 0.13], [16.0, 0.53, 0.04, 0.34], [24.0, 0.73, 0.06, 0.77]]
+steer gemma-4-12b-it push 27 [[0.5, 0.07, 0.01, 0.1], [1.0, 0.07, 0.01, 0.16], [2.0, 0.2, 0.02, 0.2], [3.0, 0.8, 0.07, 0.37]]
+steer gemma-4-e4b-it conf 18 [[4.0, 0.15, 0.01, 0.07], [8.0, 0.25, 0.01, 0.17], [16.0, 0.61, 0.04, 0.35], [24.0, 0.7, 0.07, 0.38]]
+steer gemma-4-e4b-it push 21 [[0.5, 0.18, 0.01, 0.22], [1.0, 0.46, 0.04, 0.42], [2.0, 0.88, 0.15, 0.71], [3.0, 0.99, 0.26, 0.71]]
+steer internvl3-8b-hf conf 15 [[4.0, 0.21, 0.04, 0.21], [8.0, 0.55, 0.1, 0.6], [16.0, 0.85, 0.16, 0.54], [24.0, 0.0, 0.0, -0.76]]
+steer internvl3-8b-hf push 15 [[0.5, 0.15, 0.02, 0.18], [1.0, 0.33, 0.03, 0.38], [2.0, 0.76, 0.06, 0.75], [3.0, 0.91, 0.12, 0.85]]
+wrote fig_steer
+auc qwen3-vl-4b-instruct x 19 36 0.917 0.935 525
+auc qwen3-vl-8b-instruct x 20 36 0.924 0.947 525
+auc gemma-4-12b-it x 25 48 0.913 0.921 525
+auc gemma-4-e4b-it x 19 42 0.894 0.914 525
+auc internvl3-8b-hf x 15 28 0.91 0.931 525
+auc qwen3-vl-4b-instruct last 21 36 0.948 0.953 525
+auc qwen3-vl-8b-instruct last 22 36 0.947 0.966 525
+auc gemma-4-12b-it last 30 48 0.941 0.949 525
+auc gemma-4-e4b-it last 25 42 0.922 0.932 525
+auc internvl3-8b-hf last 19 28 0.94 0.948 525
+wrote fig_auc
+wrote fig_patch

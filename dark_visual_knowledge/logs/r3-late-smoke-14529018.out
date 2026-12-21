@@ -1,0 +1,7 @@
+model=OpenGVLab/InternVL3-8B-hf restart=0 args: scripts/latecheck.py --name smoke --limit-per-kind 1
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[internvl3-8b-hf] units=5 todo=5 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/internvl3-8b-hf/latecheck/smoke/late.jsonl
+{'model': 'OpenGVLab/InternVL3-8B-hf', 'attn': 'sdpa', 'n_layers': 28, 'split': 'val', 'configs': ['base', 'attn:14', 'attn:15', 'attn:16', 'attn:17', 'attn:18', 'attn:19', 'attn:20', 'attn:21', 'attn:22', 'attn:23', 'attn:24', 'attn:25', 'attn:26', 'attn:27', 'mlp:14', 'mlp:15', 'mlp:16', 'mlp:17', 'mlp:18', 'mlp:19', 'mlp:20', 'mlp:21', 'mlp:22', 'mlp:23', 'mlp:24', 'mlp:25', 'mlp:26', 'mlp:27'], 'attn_module': 'Qwen2Attention', 'mlp_module': 'Qwen2MLP', 'torch': '2.11.0+cu128', 'transformers': '5.26.0'}
+  1/5 0.111 u/s eta 0.6 min
+done 34.04295325279236

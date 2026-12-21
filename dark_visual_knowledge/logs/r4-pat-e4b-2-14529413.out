@@ -1,0 +1,27 @@
+model=google/gemma-4-E4B-it restart=0 args: scripts/patch.py --name main --layer-step 3 --shard 2 --nshards 4
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[gemma-4-e4b-it] pairs todo=226 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/gemma-4-e4b-it/patch_main/patch.s2.jsonl
+  1/226 0.260 pairs/s eta 14.4 min
+  11/226 0.322 pairs/s eta 11.1 min
+  21/226 0.327 pairs/s eta 10.4 min
+  31/226 0.328 pairs/s eta 9.9 min
+  41/226 0.328 pairs/s eta 9.4 min
+  51/226 0.328 pairs/s eta 8.9 min
+  61/226 0.329 pairs/s eta 8.4 min
+  71/226 0.329 pairs/s eta 7.9 min
+  81/226 0.329 pairs/s eta 7.3 min
+  91/226 0.329 pairs/s eta 6.8 min
+  101/226 0.330 pairs/s eta 6.3 min
+  111/226 0.329 pairs/s eta 5.8 min
+  121/226 0.329 pairs/s eta 5.3 min
+  131/226 0.329 pairs/s eta 4.8 min
+  141/226 0.329 pairs/s eta 4.3 min
+  151/226 0.329 pairs/s eta 3.8 min
+  161/226 0.329 pairs/s eta 3.3 min
+  171/226 0.329 pairs/s eta 2.8 min
+  181/226 0.329 pairs/s eta 2.3 min
+  191/226 0.329 pairs/s eta 1.8 min
+  201/226 0.328 pairs/s eta 1.3 min
+  211/226 0.329 pairs/s eta 0.8 min
+  221/226 0.329 pairs/s eta 0.3 min

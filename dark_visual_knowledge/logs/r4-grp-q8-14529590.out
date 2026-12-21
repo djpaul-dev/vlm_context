@@ -1,0 +1,26 @@
+model=Qwen/Qwen3-VL-8B-Instruct restart=0 args: scripts/latecheck.py --name groups --limit-per-kind 80 --groups mlp:18-21,mlp:22-26,mlp:27-32,mlp:33-35,mlp:22-32,mlp:24-32,attn:18-21,attn:22-32,attn:33-35
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[qwen3-vl-8b-instruct] units=400 todo=400 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/qwen3-vl-8b-instruct/latecheck/groups/late.jsonl
+{'model': 'Qwen/Qwen3-VL-8B-Instruct', 'attn': 'sdpa', 'n_layers': 36, 'split': 'val', 'configs': ['base', 'mlp:18-21', 'mlp:22-26', 'mlp:27-32', 'mlp:33-35', 'mlp:22-32', 'mlp:24-32', 'attn:18-21', 'attn:22-32', 'attn:33-35'], 'attn_module': 'Qwen3VLTextAttention', 'mlp_module': 'Qwen3VLTextMLP', 'torch': '2.11.0+cu128', 'transformers': '5.26.0'}
+  1/400 0.515 u/s eta 12.9 min
+  21/400 1.059 u/s eta 6.0 min
+  41/400 1.092 u/s eta 5.5 min
+  61/400 1.104 u/s eta 5.1 min
+  81/400 1.111 u/s eta 4.8 min
+  101/400 1.120 u/s eta 4.4 min
+  121/400 1.128 u/s eta 4.1 min
+  141/400 1.130 u/s eta 3.8 min
+  161/400 1.131 u/s eta 3.5 min
+  181/400 1.147 u/s eta 3.2 min
+  201/400 1.162 u/s eta 2.9 min
+  221/400 1.165 u/s eta 2.6 min
+  241/400 1.167 u/s eta 2.3 min
+  261/400 1.170 u/s eta 2.0 min
+  281/400 1.176 u/s eta 1.7 min
+  301/400 1.167 u/s eta 1.4 min
+  321/400 1.167 u/s eta 1.1 min
+  341/400 1.164 u/s eta 0.8 min
+  361/400 1.166 u/s eta 0.6 min
+  381/400 1.164 u/s eta 0.3 min
+done 344.4999625682831

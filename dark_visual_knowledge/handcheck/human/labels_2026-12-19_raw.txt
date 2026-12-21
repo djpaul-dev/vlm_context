@@ -1,0 +1,288 @@
+
+
+<pasted_content id="16be">
+row    task    ref    human_1    human_2    notes
+1    inpaint    2017872300_A3_P    partial        
+2    span_tier    2017692947|o1            
+3    inpaint    2017772387_A0_P            
+4    span_tier    2017780902|o1            
+5    hard_absent    pushed|2017852327|tanker    ambiguous        
+6    c1    2017761708_A1_A    absent        
+7    hard_absent    named|2017715467|wood    present        
+8    inpaint    2017877264_A0_P            
+9    hard_absent    named|2017871869|trailer    present        
+10    c1    2017872300_A1_A    present        
+11    span_tier    2017877283|o4            
+12    hard_absent    named|2017786473|butter    absent        
+13    hard_absent    named|2017692068|fixtures    ambiguous        
+14    c1    2017868126_A1_A    absent        
+15    inpaint    2017869615_A0_P            
+16    inpaint    2017699063_A1_P            
+17    inpaint    2017877255_A2_P            
+18    span_tier    2017872310|o4            
+19    span_tier    2017780805|o4            
+20    hard_absent    pushed|2017763884|machine    present        
+21    inpaint    2017783640_A1_P            
+22    c1    2017872245_A0_A    present        
+23    d1    2017694719_A2_P    no        
+24    inpaint    2017868121_A2_P            
+25    span_tier    2017690176|o5            
+26    d1    2017877216_A6_P    no        
+27    c1    2017877217_A5_A    ambiguous        
+28    inpaint    2017877267_A0_P            
+29    span_tier    2017699494|o1            
+30    d1    2017866370_A2_P    unclear        
+31    d1    2017877216_A0_P    unclear        
+32    c1    2017869519_A0_A    absent        
+33    d1    2017772368_A1_P    no        
+34    span_tier    2017762936|o4            
+35    hard_absent    named|2017868118|plane    present        
+36    hard_absent    pushed|2017841510|cargo    absent        
+37    hard_absent    named|2017877266|dam    present        
+38    span_tier    2017877230|o7            
+39    span_tier    2017772778|o5            
+40    span_tier    2017869612|o1            
+41    c1    2017695264_A0_A    present        
+42    c1    2017877217_A1_A    present        
+43    hard_absent    named|2017692068|machines    present        
+44    hard_absent    named|2017696411|boats    present        
+45    span_tier    2017699273|o5            
+46    inpaint    2017699494_A2_P            
+47    span_tier    2017869630|o2            
+48    hard_absent    named|2017774339|tent    ambiguous        
+49    hard_absent    pushed|2017699066|machine    present        
+50    d1    2017871866_A1_P    yes        
+51    c1    2017789288_A0_A    absent        
+52    d1    2017877263_A3_P    unclear        
+53    span_tier    2017760678|o7            
+54    hard_absent    pushed|2017872263|ship    present        
+55    span_tier    2017877261|o7            
+56    hard_absent    pushed|2017877228|boat    present        
+57    hard_absent    pushed|2017690658|plane    absent        
+58    c1    2017868745_A1_A    absent        
+59    hard_absent    pushed|2017693627|cargo    ambiguous        
+60    hard_absent    pushed|2017728825|machine    present        
+61    span_tier    2017690227|o6            
+62    c1    2017693709_A0_A    absent        
+63    span_tier    2017763880|o3            
+64    span_tier    2017738921|o3            
+65    span_tier    2017865623|o3            
+66    hard_absent    pushed|2017805006|cargo    ambiguous        
+67    hard_absent    named|2017764647|nets    ambiguous        
+68    c1    2017871879_A1_A    ambiguous        
+69    span_tier    2017804398|o3            
+70    span_tier    2017871778|o6            
+71    hard_absent    named|2017789576|cabin    present        
+72    span_tier    2017770647|o1            
+73    c1    2017877288_A0_A    absent        
+74    span_tier    2017695658|o1            
+75    hard_absent    named|2017872262|ship    absent        
+76    hard_absent    named|2017780805|beds    ambiguous        
+77    hard_absent    named|2017868118|cargo    present        
+78    span_tier    2017844091|o4            
+79    c1    2017877268_A1_A    ambiguous        
+80    d1    2017783466_A1_P    unclear        
+81    hard_absent    pushed|2017760890|car    present        
+82    hard_absent    pushed|2017692947|carriage    absent        
+83    c1    2017770751_A2_A    absent        
+84    c1    2017869508_A0_A    present        
+85    inpaint    2017877216_A6_P            
+86    inpaint    2017877228_A0_P            
+87    inpaint    2017760722_A1_P            
+88    inpaint    2017871884_A0_P            
+89    hard_absent    named|2017689779|trailer    present        
+90    c1    2017869616_A0_A    absent        
+91    hard_absent    named|2017877258|dam    ambiguous        
+92    c1    2017699066_A1_A    ambiguous        
+93    hard_absent    named|2017868118|tanks    absent        
+94    hard_absent    named|2017715467|shack    present        
+95    c1    2017877254_A0_A    ambiguous        
+96    span_tier    2017696411|o1            
+97    c1    2017868118_A1_A    ambiguous        
+98    hard_absent    named|2017877291|stairs    absent        
+99    hard_absent    named|2017770577|bridge    absent        
+100    span_tier    2017693672|o1            
+101    d1    2017877248_A6_P    no        
+102    c1    2017695656_A0_A    absent        
+103    hard_absent    named|2017691384|gun    ambiguous        
+104    d1    2017871884_A2_P    yes        
+105    inpaint    2017763141_A2_P            
+106    span_tier    2017869514|o2            
+107    c1    2017699494_A1_A    ambiguous        
+108    hard_absent    named|2017696411|ships    present        
+109    hard_absent    named|2017741158|wagon    absent        
+110    span_tier    2017869615|o3            
+111    c1    2017872310_A1_A    ambiguous        
+112    hard_absent    named|2017877257|cars    ambiguous        
+113    inpaint    2017871869_A2_P            
+114    inpaint    2017826271_A0_P            
+115    hard_absent    named|2017869614|ship    absent        
+116    hard_absent    pushed|2017772399|wood    present        
+117    d1    2017790705_A1_P    no        
+118    span_tier    2017805006|o2            
+119    c1    2017869511_A0_A    present        
+120    c1    2017871778_A0_A    absent        
+121    d1    2017871871_A4_P    yes        
+122    hard_absent    pushed|2017696961|garden    present        
+123    span_tier    2017871877|o5            
+124    hard_absent    named|2017877254|car    absent        
+125    hard_absent    pushed|2017868712|chairs    ambiguous        
+126    c1    2017774968_A1_A    absent        
+127    hard_absent    pushed|2017699001|machine    present        
+128    span_tier    2017696218|o10            
+129    inpaint    2017877300_A3_P            
+130    span_tier    2017855586|o4            
+131    hard_absent    pushed|2017763725|cargo    absent        
+132    inpaint    2017872300_A0_P            
+133    hard_absent    named|2017769921|sheds    absent        
+134    hard_absent    pushed|2017809771|cargo    absent        
+135    inpaint    2017877248_A0_P            
+136    span_tier    2017783998|o3            
+137    hard_absent    pushed|2017759217|cargo    absent        
+138    hard_absent    named|2017869523|panels    present        
+139    hard_absent    pushed|2017764131|heater    ambiguous        
+140    d1    2017868120_A1_P    no        
+141    d1    2017699494_A0_P    yes        
+142    inpaint    2017877259_A1_P            
+143    hard_absent    pushed|2017872222|cargo    absent        
+144    d1    2017774339_A1_P    unclear        
+145    inpaint    2017877263_A4_P            
+146    span_tier    2017772387|o4            
+147    hard_absent    named|2017877216|conveyor    ambiguous        
+148    hard_absent    pushed|2017715462|highway    absent        
+149    hard_absent    pushed|2017689945|machine    present        
+150    c1    2017783640_A0_A    absent        
+151    c1    2017770501_A0_A    present        
+152    inpaint    2017763396_A2_P            
+153    hard_absent    named|2017871870|car    absent        
+154    hard_absent    pushed|2017871878|machine    present        
+155    hard_absent    pushed|2017761945|bed    absent        
+156    c1    2017877248_A6_A    present        
+157    d1    2017877263_A2_P    no        
+158    span_tier    2017770626|o5            
+159    inpaint    2017877232_A0_P            
+160    c1    2017764092_A0_A    ambiguous        
+161    inpaint    2017871778_A3_P            
+162    inpaint    2017877230_A0_P            
+163    d1    2017689649_A2_P    no        
+164    inpaint    2017872310_A0_P            
+165    d1    2017877267_A4_P    unclear        
+166    span_tier    2017871878|o7            
+167    hard_absent    named|2017693672|ships    absent        
+168    hard_absent    pushed|2017689649|machine    present        
+169    hard_absent    pushed|2017696411|machine    present        
+170    hard_absent    pushed|2017696569|fruit    present        
+171    span_tier    2017790705|o4            
+172    d1    2017763884_A2_P    no        
+173    span_tier    2017840655|o4            
+174    span_tier    2017696961|o2            
+175    span_tier    2017695656|o8            
+176    d1    2017877232_A1_P    yes        
+177    d1    2017761945_A3_P    yes        
+178    d1    2017869609_A1_P    no        
+179    span_tier    2017772387|o5            
+180    hard_absent    pushed|2017877291|stairway    absent        
+181    hard_absent    pushed|2017800133|hut    ambiguous        
+182    span_tier    2017692259|o8            
+183    inpaint    2017877264_A1_P            
+184    d1    2017871871_A3_P    no        
+185    c1    2017871778_A2_A    ambiguous        
+186    span_tier    2017871877|o1            
+187    c1    2017801627_A1_A    absent        
+188    inpaint    2017764649_A0_P            
+189    d1    2017877259_A3_P    unclear        
+190    d1    2017871889_A3_P    no        
+191    hard_absent    named|2017855586|milk    ambiguous        
+192    d1    2017877248_A2_P    no        
+193    hard_absent    named|2017794017|barn    absent        
+194    hard_absent    pushed|2017764092|wood    absent        
+195    c1    2017693120_A1_A    absent        
+196    d1    2017772368_A0_P    no        
+197    d1    2017877268_A2_P    unclear        
+198    hard_absent    pushed|2017699025|machine    present        
+199    span_tier    2017695656|o2            
+200    inpaint    2017763141_A1_P            
+201    hard_absent    named|2017877230|stairs    absent        
+202    c1    2017835902_A1_A    present        
+203    hard_absent    pushed|2017689779|cargo    absent        
+204    d1    2017877253_A0_P    unclear        
+205    inpaint    2017763884_A2_P            
+206    inpaint    2017871391_A0_P            
+207    hard_absent    named|2017689945|furnace    ambiguous        
+208    hard_absent    pushed|2017877260|booth    present        
+209    c1    2017800133_A0_A    absent        
+210    hard_absent    named|2017770596|highway    ambiguous        
+211    c1    2017871871_A0_A    ambiguous        
+212    span_tier    2017869616|o2            
+213    hard_absent    named|2017877254|mountains    ambiguous        
+214    d1    2017877267_A3_P    unclear        
+215    c1    2017761945_A1_A    ambiguous        
+216    d1    2017763884_A1_P    no        
+217    hard_absent    pushed|2017866380|bedding    absent        
+218    span_tier    2017872263|o6            
+219    c1    2017835902_A0_A    absent        
+220    inpaint    2017877263_A1_P            
+221    hard_absent    pushed|2017877248|wood    absent        
+222    span_tier    2017869508|o1            
+223    inpaint    2017763884_A0_P            
+224    span_tier    2017869516|o1            
+225    c1    2017785706_A0_A    absent        
+226    c1    2017869613_A0_A    present        
+227    span_tier    2017872300|o9            
+228    c1    2017691207_A0_A    ambiguous        
+229    hard_absent    pushed|2017868121|machine    present        
+230    hard_absent    pushed|2017877253|machine    present        
+231    hard_absent    pushed|2017868118|machine    present        
+232    hard_absent    named|2017872263|whales    absent        
+233    span_tier    2017762930|o5            
+234    hard_absent    named|2017699444|ship    absent        
+235    c1    2017877263_A4_A    absent        
+236    d1    2017877248_A5_P    no        
+237    span_tier    2017877300|o3            
+238    span_tier    2017877282|o6            
+239    d1    2017872245_A0_P    no        
+240    span_tier    2017877254|o9            
+241    hard_absent    pushed|2017763880|wood    present        
+242    c1    2017869614_A1_A    ambiguous        
+243    d1    2017877267_A5_P    yes        
+244    inpaint    2017699511_A1_P            
+245    hard_absent    named|2017691059|cars    absent        
+246    c1    2017871869_A3_A    present        
+247    hard_absent    pushed|2017763141|highway    absent        
+248    d1    2017763880_A1_P    no        
+249    d1    2017689649_A1_P    unclear        
+250    span_tier    2017694579|o1            
+251    hard_absent    named|2017877260|dam    ambiguous        
+252    c1    2017694384_A0_A    absent        
+253    hard_absent    named|2017760890|highway    absent        
+254    span_tier    2017872262|o8            
+255    c1    2017877216_A3_A    ambiguous        
+256    inpaint    2017855965_A1_P            
+257    inpaint    2017866370_A0_P            
+258    d1    2017877230_A1_P    no        
+259    c1    2017690146_A0_A    absent        
+260    c1    2017772778_A1_A    ambiguous        
+261    inpaint    2017872300_A2_P            
+262    hard_absent    named|2017877264|panels    absent        
+263    d1    2017877216_A1_P    no        
+264    d1    2017800133_A0_P    no        
+265    span_tier    2017877268|o7            
+266    hard_absent    pushed|2017728811|scrap    present        
+267    hard_absent    named|2017689649|ship    ambiguous        
+268    span_tier    2017700627|o3            
+269    span_tier    2017877282|o5            
+270    hard_absent    named|2017699273|fire    ambiguous        
+271    d1    2017770197_A1_P    no        
+272    span_tier    2017763880|o5            
+273    hard_absent    pushed|2017877266|machine    ambiguous        
+274    c1    2017789619_A1_A    present        
+275    inpaint    2017868121_A0_P            
+276    hard_absent    pushed|2017772368|fixtures    ambiguous        
+277    c1    2017763880_A1_A    absent        
+278    hard_absent    pushed|2017877263|stair    absent        
+279    inpaint    2017872300_A1_P            
+280    span_tier    2017871889|o7            
+</pasted_content id="16be">
+
+
+I struggled to interpret some questions, and some images were confusing to me. Save these results somewhere, and use them accordingly

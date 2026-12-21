@@ -1,0 +1,3 @@
+model=default restart=0 args: scripts/dev/make_summary_pdf.py
+pages 2
+wrote /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/summary/dvk_summary.pdf

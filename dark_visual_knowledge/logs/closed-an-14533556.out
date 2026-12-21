@@ -1,0 +1,18 @@
+model=default restart=0 args: scripts/dev/analyze_closed.py
+base rows 3996 unique 3996 photos 343 unparsed 0 finish {'stop': 3996} model <StringArray>
+['gpt-5.6-luna']
+Length: 1, dtype: str usd 0.837
+instr rows 822 unique 822 photos 70 unparsed 0 finish {'stop': 822} model <StringArray>
+['gpt-5.6-luna']
+Length: 1, dtype: str usd 0.175
+     set   n  yes_none  yes_cap  diff    lo    hi  no_to_yes  yes_to_no
+borrowed 666     0.146    0.345 0.200 0.167 0.230        137          4
+ blurred 666     0.303    0.700 0.396 0.360 0.435        264          0
+ present 666     0.820    0.955 0.135 0.110 0.163         91          1
+test items 411 flips 80 true-caption yeses 136
+fixed: 0.863 [0.770, 0.951]
+broken: 0.096 [0.042, 0.149]
+broken no caption: 0.126 [0.065, 0.195]
+borrowed 137 base 0.117 -> 0.35 | instr 0.08 -> 0.124
+blurred 137 base 0.358 -> 0.708 | instr 0.263 -> 0.343
+present 137 base 0.869 -> 0.993 | instr 0.774 -> 0.898

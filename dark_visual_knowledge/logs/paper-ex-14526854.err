@@ -1,0 +1,2 @@
+/insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/scripts/dev/fig_paper.py:48: DtypeWarning: Columns (13: c1) have mixed types. Specify dtype option on import or set low_memory=False.
+  return pd.read_csv(MAIN[m] / "readout" / "item_calls.csv", usecols=cols + [f"s0_x_{li}", f"s1_x_{li}"]).rename(

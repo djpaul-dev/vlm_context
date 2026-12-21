@@ -1,0 +1,26 @@
+model=OpenGVLab/InternVL3-8B-hf restart=0 args: scripts/latecheck.py --name groups --limit-per-kind 80 --groups mlp:14-16,mlp:17-20,mlp:21-25,mlp:26-27,mlp:17-25,mlp:19-25,attn:14-16,attn:17-25,attn:26-27
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[internvl3-8b-hf] units=400 todo=400 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/internvl3-8b-hf/latecheck/groups/late.jsonl
+{'model': 'OpenGVLab/InternVL3-8B-hf', 'attn': 'sdpa', 'n_layers': 28, 'split': 'val', 'configs': ['base', 'mlp:14-16', 'mlp:17-20', 'mlp:21-25', 'mlp:26-27', 'mlp:17-25', 'mlp:19-25', 'attn:14-16', 'attn:17-25', 'attn:26-27'], 'attn_module': 'Qwen2Attention', 'mlp_module': 'Qwen2MLP', 'torch': '2.11.0+cu128', 'transformers': '5.26.0'}
+  1/400 0.356 u/s eta 18.7 min
+  21/400 0.450 u/s eta 14.0 min
+  41/400 0.450 u/s eta 13.3 min
+  61/400 0.450 u/s eta 12.5 min
+  81/400 0.450 u/s eta 11.8 min
+  101/400 0.451 u/s eta 11.1 min
+  121/400 0.451 u/s eta 10.3 min
+  141/400 0.451 u/s eta 9.6 min
+  161/400 0.451 u/s eta 8.8 min
+  181/400 0.465 u/s eta 7.9 min
+  201/400 0.470 u/s eta 7.1 min
+  221/400 0.468 u/s eta 6.4 min
+  241/400 0.467 u/s eta 5.7 min
+  261/400 0.466 u/s eta 5.0 min
+  281/400 0.465 u/s eta 4.3 min
+  301/400 0.468 u/s eta 3.5 min
+  321/400 0.467 u/s eta 2.8 min
+  341/400 0.467 u/s eta 2.1 min
+  361/400 0.466 u/s eta 1.4 min
+  381/400 0.466 u/s eta 0.7 min
+done 857.505224943161

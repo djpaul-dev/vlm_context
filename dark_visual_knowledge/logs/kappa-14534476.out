@@ -1,0 +1,10 @@
+model=default restart=0 args: scripts/kappa.py handcheck/handcheck_sheet.tsv --blind-file handcheck/human/handcheck_filled_2026-12-19.tsv
+task	comparison	labels	n	agreement	kappa	95% CI
+c1	current_label vs human_1	full	50	0.60	0.40	[0.21, 0.60]
+c1	current_label vs human_1	collapsed	50	0.76	0.41	[0.12, 0.67]
+d1	current_label vs human_1	full	40	0.55	0.33	[0.13, 0.54]
+d1	current_label vs human_1	collapsed	40	0.65	0.22	[-0.04, 0.48]
+hard_absent	current_label vs human_1	full	90	0.69	0.53	[0.39, 0.67]
+hard_absent	current_label vs human_1	collapsed	90	0.82	0.61	[0.44, 0.77]
+inpaint	current_label vs human_1	full	1	0.00	0.00	[0.00, 0.00]
+inpaint	current_label vs human_1	collapsed	1	0.00	0.00	[0.00, 0.00]

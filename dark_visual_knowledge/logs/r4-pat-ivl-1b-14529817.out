@@ -1,0 +1,14 @@
+model=OpenGVLab/InternVL3-8B-hf restart=0 args: scripts/patch.py --name main --layer-step 3 --shard 1 --nshards 6
+name, memory.total [MiB]
+NVIDIA RTX A6000, 49140 MiB
+[internvl3-8b-hf] pairs todo=95 -> /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/internvl3-8b-hf/patch_main/patch.s1.jsonl
+  1/95 0.048 pairs/s eta 32.5 min
+  11/95 0.056 pairs/s eta 25.1 min
+  21/95 0.053 pairs/s eta 23.4 min
+  31/95 0.053 pairs/s eta 20.3 min
+  41/95 0.052 pairs/s eta 17.3 min
+  51/95 0.052 pairs/s eta 14.2 min
+  61/95 0.051 pairs/s eta 11.1 min
+  71/95 0.051 pairs/s eta 7.8 min
+  81/95 0.051 pairs/s eta 4.6 min
+  91/95 0.051 pairs/s eta 1.3 min
