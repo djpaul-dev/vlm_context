@@ -141,7 +141,7 @@ def moved_panel(ax, pairs, gap):
 def fig_moved():
     """Main-text Figure 3: (a) moved, asserted caption only; (b) held-out probe AUC visible vs absent, same caption."""
     pairs = MOVED_PAIRS[:2]
-    fig, (a, b) = plt.subplots(2, 1, figsize=(W1, 3.7), gridspec_kw=dict(hspace=0.78))
+    fig, (a, b) = plt.subplots(2, 1, figsize=(W1, 3.85), gridspec_kw=dict(hspace=1.0))
     moved_panel(a, pairs, 0.3)
     a.set_title("(a) How far the reading moves", loc="left", pad=4)
     a.legend(loc="lower center", bbox_to_anchor=(0.36, 1.12), handletextpad=0.2, borderaxespad=0.2)
@@ -182,7 +182,7 @@ def fig_late():
     fig, (a, b, c) = plt.subplots(1, 3, figsize=(W2, 2.75), gridspec_kw=dict(width_ratios=[1, 1, 1]))
     fig.subplots_adjust(wspace=0.3)
     pc = c.get_position()
-    c.set_position([pc.x0 + 0.075, pc.y0, pc.width - 0.06, pc.height])
+    c.set_position([pc.x0 + 0.075, pc.y0, pc.width - 0.11, pc.height])
     L = [("constructed", "orig", "asserted", ORANGE, "-", "false (another photo)"), ("erased", "blur", "asserted", ORANGE, (0, (3, 1.5)), "false (blurred out)"),
          ("erased", "orig", "asserted", BLUE, "-", "true"), ("natural_named", "orig", "fillerfull", GREY, "-", "filler text")]
     for ax, m, t in ((a, Q4, "(a)"), (b, G12, "(b)")):
@@ -207,15 +207,15 @@ def fig_late():
         c.plot([r.lo, r.hi], [i - 0.14] * 2, color=ORANGE, lw=1.3)
         c.plot(r.check, i - 0.14, "o", color=ORANGE, ms=4.8, label="false caption" if i == 0 else None)
         c.plot(r.check_true, i + 0.16, "s", color=BLUE, ms=4.4, label="true caption" if i == 0 else None)
-        c.text(7.5, i, f"{100 * r.yes_made:.0f}%", va="center", ha="right", color=INK)
+        c.text(1.03, i, f"{100 * r.yes_made:.0f}%", va="center", ha="left", color=INK, transform=c.get_yaxis_transform(), clip_on=False)
         print("late", m, cfg, round(r.lo, 2), round(r.check, 2), round(r.hi, 2), round(r.check_true, 2))
-    c.text(7.5, -0.75, "no → yes", ha="right", va="center", color=INK2, fontsize=7.5)
+    c.text(1.03, -0.75, "no → yes", ha="left", va="center", color=INK2, fontsize=7.5, transform=c.get_yaxis_transform(), clip_on=False)
     c.axvline(0, color=INK2, lw=0.8)
     c.set_yticks(range(len(rows)), [r[3] for r in rows], fontsize=7.2, linespacing=0.85)
     c.tick_params(axis="y", length=0, labelcolor=INK)
     c.grid(axis="y", visible=False)
     c.set_ylim(len(rows) - 0.5, -1.05)
-    c.set_xlim(-2.6, 7.7)
+    c.set_xlim(-2.6, 6.0)
     c.set_xticks([-2, 0, 2, 4])
     c.set_xlabel("extra push once removed")
     c.set_title("(c) Parts removed", loc="left")
