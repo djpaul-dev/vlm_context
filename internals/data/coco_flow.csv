@@ -1,0 +1,13 @@
+step,pairs_or_items,images
+images in val2017,5000,
+with an annotated object,4952,
+"image and category pairs, category not person",11938,4934
+1. no crowd annotation of the category,11719,4896
+2. one to three instances,10305,4640
+"3. boxes cover 2% to 30% of the image, each at least 0.5%",4444,2856
+"4. at least 4 tokens, at most 40% of the image's tokens",4400,2839
+images with a present item,,2839
+images with a present and an absent item,,2839
+"drawn at random, at most 40 present items per category",,1000
+present items,1000,1000
+absent items,1000,1000

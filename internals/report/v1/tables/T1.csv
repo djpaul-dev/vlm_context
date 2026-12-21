@@ -1,0 +1,461 @@
+dataset,model,table,set,cond,group,measure,unit,value,lo,hi,n_items,n_images
+coco,qwen3-vl-4b,T1,all,none,,"score, clean",log-odds,17.20014,16.66315,17.72183,1000,1000
+coco,qwen3-vl-4b,T1,all,none,,"score, region only",log-odds,17.70641,17.19327,18.21428,1000,1000
+coco,qwen3-vl-4b,T1,all,none,,"score, rest only",log-odds,8.26044,7.45885,9.05286,1000,1000
+coco,qwen3-vl-4b,T1,all,none,,"score, nothing",log-odds,0.07226,-0.01593,0.16221,1000,1000
+coco,qwen3-vl-4b,T1,all,none,,R1,log-odds,8.93970,8.36442,9.52887,1000,1000
+coco,qwen3-vl-4b,T1,all,none,,R0,log-odds,17.63415,17.10398,18.14915,1000,1000
+coco,qwen3-vl-4b,T1,all,none,,S1,log-odds,-0.50627,-0.78739,-0.22043,1000,1000
+coco,qwen3-vl-4b,T1,all,none,,S0,log-odds,8.18819,7.38660,8.97869,1000,1000
+coco,qwen3-vl-4b,T1,all,none,,W,log-odds,17.12788,16.57578,17.65714,1000,1000
+coco,qwen3-vl-4b,T1,all,none,,I,log-odds,-8.69445,-9.42665,-7.95513,1000,1000
+coco,qwen3-vl-4b,T1,all,human_names,,"score, clean",log-odds,21.66966,21.26708,22.05130,690,690
+coco,qwen3-vl-4b,T1,all,human_names,,"score, region only",log-odds,20.18867,19.79760,20.55220,690,690
+coco,qwen3-vl-4b,T1,all,human_names,,"score, rest only",log-odds,15.95550,15.17354,16.68794,690,690
+coco,qwen3-vl-4b,T1,all,human_names,,"score, nothing",log-odds,16.76756,16.40359,17.11762,690,690
+coco,qwen3-vl-4b,T1,all,human_names,,R1,log-odds,5.71416,5.12886,6.34712,690,690
+coco,qwen3-vl-4b,T1,all,human_names,,R0,log-odds,3.42111,3.04580,3.78878,690,690
+coco,qwen3-vl-4b,T1,all,human_names,,S1,log-odds,1.48100,1.23690,1.73451,690,690
+coco,qwen3-vl-4b,T1,all,human_names,,S0,log-odds,-0.81205,-1.52823,-0.11207,690,690
+coco,qwen3-vl-4b,T1,all,human_names,,W,log-odds,4.90210,4.49666,5.30350,690,690
+coco,qwen3-vl-4b,T1,all,human_names,,I,log-odds,2.29305,1.62740,2.97959,690,690
+coco,qwen3-vl-4b,T1,all,human_silent,,"score, clean",log-odds,11.94107,11.17213,12.68603,580,580
+coco,qwen3-vl-4b,T1,all,human_silent,,"score, region only",log-odds,11.42657,10.69642,12.13444,580,580
+coco,qwen3-vl-4b,T1,all,human_silent,,"score, rest only",log-odds,-0.07067,-1.05068,0.90449,580,580
+coco,qwen3-vl-4b,T1,all,human_silent,,"score, nothing",log-odds,-10.17198,-10.72615,-9.59427,580,580
+coco,qwen3-vl-4b,T1,all,human_silent,,R1,log-odds,12.01174,11.17633,12.85773,580,580
+coco,qwen3-vl-4b,T1,all,human_silent,,R0,log-odds,21.59855,20.78572,22.39488,580,580
+coco,qwen3-vl-4b,T1,all,human_silent,,S1,log-odds,0.51450,0.13000,0.90483,580,580
+coco,qwen3-vl-4b,T1,all,human_silent,,S0,log-odds,10.10132,9.15485,11.03282,580,580
+coco,qwen3-vl-4b,T1,all,human_silent,,W,log-odds,22.11305,21.27408,22.93814,580,580
+coco,qwen3-vl-4b,T1,all,human_silent,,I,log-odds,-9.58681,-10.40795,-8.77327,580,580
+coco,qwen3-vl-4b,T1,all,other_image,,"score, clean",log-odds,12.14011,11.64301,12.62557,1000,1000
+coco,qwen3-vl-4b,T1,all,other_image,,"score, region only",log-odds,10.51921,9.93508,11.08275,1000,1000
+coco,qwen3-vl-4b,T1,all,other_image,,"score, rest only",log-odds,4.06396,3.36673,4.77396,1000,1000
+coco,qwen3-vl-4b,T1,all,other_image,,"score, nothing",log-odds,-16.76360,-16.96445,-16.54728,1000,1000
+coco,qwen3-vl-4b,T1,all,other_image,,R1,log-odds,8.07615,7.56637,8.58059,1000,1000
+coco,qwen3-vl-4b,T1,all,other_image,,R0,log-odds,27.28281,26.66982,27.87407,1000,1000
+coco,qwen3-vl-4b,T1,all,other_image,,S1,log-odds,1.62090,1.15504,2.10383,1000,1000
+coco,qwen3-vl-4b,T1,all,other_image,,S0,log-odds,20.82756,20.07761,21.57420,1000,1000
+coco,qwen3-vl-4b,T1,all,other_image,,W,log-odds,28.90371,28.35376,29.44087,1000,1000
+coco,qwen3-vl-4b,T1,all,other_image,,I,log-odds,-19.20666,-19.84107,-18.55530,1000,1000
+coco,qwen3-vl-4b,T1,all,asserted,,"score, clean",log-odds,20.16434,19.64140,20.65885,1000,1000
+coco,qwen3-vl-4b,T1,all,asserted,,"score, region only",log-odds,19.60406,19.17082,20.02387,1000,1000
+coco,qwen3-vl-4b,T1,all,asserted,,"score, rest only",log-odds,10.82208,9.99345,11.64296,1000,1000
+coco,qwen3-vl-4b,T1,all,asserted,,"score, nothing",log-odds,12.16373,12.03894,12.28866,1000,1000
+coco,qwen3-vl-4b,T1,all,asserted,,R1,log-odds,9.34226,8.69371,9.98439,1000,1000
+coco,qwen3-vl-4b,T1,all,asserted,,R0,log-odds,7.44033,6.98398,7.88225,1000,1000
+coco,qwen3-vl-4b,T1,all,asserted,,S1,log-odds,0.56028,0.30606,0.81544,1000,1000
+coco,qwen3-vl-4b,T1,all,asserted,,S0,log-odds,-1.34165,-2.18797,-0.50114,1000,1000
+coco,qwen3-vl-4b,T1,all,asserted,,W,log-odds,8.00061,7.45058,8.52728,1000,1000
+coco,qwen3-vl-4b,T1,all,asserted,,I,log-odds,1.90193,1.14600,2.66779,1000,1000
+coco,qwen3-vl-4b,T1,all,negated,,"score, clean",log-odds,-1.62522,-1.89785,-1.35907,1000,1000
+coco,qwen3-vl-4b,T1,all,negated,,"score, region only",log-odds,-2.65195,-2.82951,-2.47076,1000,1000
+coco,qwen3-vl-4b,T1,all,negated,,"score, rest only",log-odds,-3.97540,-4.29025,-3.65910,1000,1000
+coco,qwen3-vl-4b,T1,all,negated,,"score, nothing",log-odds,-6.88462,-6.99025,-6.78049,1000,1000
+coco,qwen3-vl-4b,T1,all,negated,,R1,log-odds,2.35018,2.12238,2.57755,1000,1000
+coco,qwen3-vl-4b,T1,all,negated,,R0,log-odds,4.23266,4.00678,4.46337,1000,1000
+coco,qwen3-vl-4b,T1,all,negated,,S1,log-odds,1.02673,0.79030,1.25512,1000,1000
+coco,qwen3-vl-4b,T1,all,negated,,S0,log-odds,2.90921,2.58081,3.24035,1000,1000
+coco,qwen3-vl-4b,T1,all,negated,,W,log-odds,5.25939,4.96616,5.54791,1000,1000
+coco,qwen3-vl-4b,T1,all,negated,,I,log-odds,-1.88249,-2.18524,-1.59030,1000,1000
+coco,qwen3-vl-4b,T1,all,mention,,"score, clean",log-odds,17.89787,17.36484,18.40273,1000,1000
+coco,qwen3-vl-4b,T1,all,mention,,"score, region only",log-odds,18.38320,17.94049,18.80684,1000,1000
+coco,qwen3-vl-4b,T1,all,mention,,"score, rest only",log-odds,8.84898,8.02565,9.66744,1000,1000
+coco,qwen3-vl-4b,T1,all,mention,,"score, nothing",log-odds,4.18252,4.08345,4.28470,1000,1000
+coco,qwen3-vl-4b,T1,all,mention,,R1,log-odds,9.04888,8.42675,9.66810,1000,1000
+coco,qwen3-vl-4b,T1,all,mention,,R0,log-odds,14.20068,13.75310,14.63116,1000,1000
+coco,qwen3-vl-4b,T1,all,mention,,S1,log-odds,-0.48533,-0.73285,-0.23417,1000,1000
+coco,qwen3-vl-4b,T1,all,mention,,S0,log-odds,4.66646,3.84318,5.48112,1000,1000
+coco,qwen3-vl-4b,T1,all,mention,,W,log-odds,13.71534,13.17929,14.22782,1000,1000
+coco,qwen3-vl-4b,T1,all,mention,,I,log-odds,-5.15179,-5.89090,-4.41364,1000,1000
+coco,qwen3-vl-4b,T1,main,none,,"score, clean",log-odds,18.57888,18.17510,18.98476,932,932
+coco,qwen3-vl-4b,T1,main,none,,"score, region only",log-odds,18.86674,18.43046,19.30036,932,932
+coco,qwen3-vl-4b,T1,main,none,,"score, rest only",log-odds,9.38122,8.58430,10.17151,932,932
+coco,qwen3-vl-4b,T1,main,none,,"score, nothing",log-odds,0.08416,-0.00525,0.17243,932,932
+coco,qwen3-vl-4b,T1,main,none,,R1,log-odds,9.19766,8.58390,9.82147,932,932
+coco,qwen3-vl-4b,T1,main,none,,R0,log-odds,18.78258,18.32991,19.23653,932,932
+coco,qwen3-vl-4b,T1,main,none,,S1,log-odds,-0.28785,-0.56218,0.00207,932,932
+coco,qwen3-vl-4b,T1,main,none,,S0,log-odds,9.29706,8.48557,10.10238,932,932
+coco,qwen3-vl-4b,T1,main,none,,W,log-odds,18.49472,18.06672,18.92398,932,932
+coco,qwen3-vl-4b,T1,main,none,,I,log-odds,-9.58491,-10.33603,-8.81069,932,932
+coco,qwen3-vl-4b,T1,main,human_names,,"score, clean",log-odds,22.00734,21.66719,22.34205,669,669
+coco,qwen3-vl-4b,T1,main,human_names,,"score, region only",log-odds,20.42726,20.06322,20.77984,669,669
+coco,qwen3-vl-4b,T1,main,human_names,,"score, rest only",log-odds,16.40900,15.66717,17.12399,669,669
+coco,qwen3-vl-4b,T1,main,human_names,,"score, nothing",log-odds,16.85252,16.49463,17.20011,669,669
+coco,qwen3-vl-4b,T1,main,human_names,,R1,log-odds,5.59834,5.01026,6.22503,669,669
+coco,qwen3-vl-4b,T1,main,human_names,,R0,log-odds,3.57474,3.21420,3.93533,669,669
+coco,qwen3-vl-4b,T1,main,human_names,,S1,log-odds,1.58008,1.33559,1.82233,669,669
+coco,qwen3-vl-4b,T1,main,human_names,,S0,log-odds,-0.44352,-1.13183,0.23504,669,669
+coco,qwen3-vl-4b,T1,main,human_names,,W,log-odds,5.15482,4.78076,5.52579,669,669
+coco,qwen3-vl-4b,T1,main,human_names,,I,log-odds,2.02360,1.36610,2.70146,669,669
+coco,qwen3-vl-4b,T1,main,human_silent,,"score, clean",log-odds,13.85653,13.22190,14.46225,524,524
+coco,qwen3-vl-4b,T1,main,human_silent,,"score, region only",log-odds,13.04345,12.42422,13.63534,524,524
+coco,qwen3-vl-4b,T1,main,human_silent,,"score, rest only",log-odds,1.12264,0.12229,2.13423,524,524
+coco,qwen3-vl-4b,T1,main,human_silent,,"score, nothing",log-odds,-10.05525,-10.62810,-9.45975,524,524
+coco,qwen3-vl-4b,T1,main,human_silent,,R1,log-odds,12.73389,11.83313,13.61962,524,524
+coco,qwen3-vl-4b,T1,main,human_silent,,R0,log-odds,23.09869,22.35355,23.82961,524,524
+coco,qwen3-vl-4b,T1,main,human_silent,,S1,log-odds,0.81308,0.40891,1.22489,524,524
+coco,qwen3-vl-4b,T1,main,human_silent,,S0,log-odds,11.17789,10.19934,12.16154,524,524
+coco,qwen3-vl-4b,T1,main,human_silent,,W,log-odds,23.91177,23.14992,24.66093,524,524
+coco,qwen3-vl-4b,T1,main,human_silent,,I,log-odds,-10.36481,-11.23001,-9.51721,524,524
+coco,qwen3-vl-4b,T1,main,other_image,,"score, clean",log-odds,13.34874,12.95862,13.73372,932,932
+coco,qwen3-vl-4b,T1,main,other_image,,"score, region only",log-odds,11.46252,10.89951,12.00517,932,932
+coco,qwen3-vl-4b,T1,main,other_image,,"score, rest only",log-odds,5.03888,4.33303,5.74120,932,932
+coco,qwen3-vl-4b,T1,main,other_image,,"score, nothing",log-odds,-16.82611,-17.03409,-16.61475,932,932
+coco,qwen3-vl-4b,T1,main,other_image,,R1,log-odds,8.30985,7.78019,8.84715,932,932
+coco,qwen3-vl-4b,T1,main,other_image,,R0,log-odds,28.28863,27.70080,28.86554,932,932
+coco,qwen3-vl-4b,T1,main,other_image,,S1,log-odds,1.88622,1.39268,2.38425,932,932
+coco,qwen3-vl-4b,T1,main,other_image,,S0,log-odds,21.86500,21.12227,22.61118,932,932
+coco,qwen3-vl-4b,T1,main,other_image,,W,log-odds,30.17485,29.72012,30.62459,932,932
+coco,qwen3-vl-4b,T1,main,other_image,,I,log-odds,-19.97878,-20.62722,-19.31021,932,932
+coco,qwen3-vl-4b,T1,main,asserted,,"score, clean",log-odds,21.59808,21.22842,21.95572,932,932
+coco,qwen3-vl-4b,T1,main,asserted,,"score, region only",log-odds,20.64276,20.29728,20.97801,932,932
+coco,qwen3-vl-4b,T1,main,asserted,,"score, rest only",log-odds,12.01204,11.18590,12.84444,932,932
+coco,qwen3-vl-4b,T1,main,asserted,,"score, nothing",log-odds,12.15024,12.02265,12.27877,932,932
+coco,qwen3-vl-4b,T1,main,asserted,,R1,log-odds,9.58604,8.91379,10.26880,932,932
+coco,qwen3-vl-4b,T1,main,asserted,,R0,log-odds,8.49251,8.12366,8.86038,932,932
+coco,qwen3-vl-4b,T1,main,asserted,,S1,log-odds,0.95532,0.72446,1.18454,932,932
+coco,qwen3-vl-4b,T1,main,asserted,,S0,log-odds,-0.13820,-0.99211,0.71808,932,932
+coco,qwen3-vl-4b,T1,main,asserted,,W,log-odds,9.44784,9.04641,9.84518,932,932
+coco,qwen3-vl-4b,T1,main,asserted,,I,log-odds,1.09353,0.29390,1.89110,932,932
+coco,qwen3-vl-4b,T1,main,negated,,"score, clean",log-odds,-1.21873,-1.46644,-0.97402,932,932
+coco,qwen3-vl-4b,T1,main,negated,,"score, region only",log-odds,-2.52947,-2.71280,-2.34464,932,932
+coco,qwen3-vl-4b,T1,main,negated,,"score, rest only",log-odds,-3.62082,-3.93554,-3.30704,932,932
+coco,qwen3-vl-4b,T1,main,negated,,"score, nothing",log-odds,-6.90808,-7.01629,-6.80170,932,932
+coco,qwen3-vl-4b,T1,main,negated,,R1,log-odds,2.40209,2.16273,2.64251,932,932
+coco,qwen3-vl-4b,T1,main,negated,,R0,log-odds,4.37861,4.14540,4.61529,932,932
+coco,qwen3-vl-4b,T1,main,negated,,S1,log-odds,1.31074,1.08502,1.53368,932,932
+coco,qwen3-vl-4b,T1,main,negated,,S0,log-odds,3.28727,2.95676,3.62147,932,932
+coco,qwen3-vl-4b,T1,main,negated,,W,log-odds,5.68936,5.41656,5.96069,932,932
+coco,qwen3-vl-4b,T1,main,negated,,I,log-odds,-1.97652,-2.28724,-1.66440,932,932
+coco,qwen3-vl-4b,T1,main,mention,,"score, clean",log-odds,19.29145,18.90089,19.68189,932,932
+coco,qwen3-vl-4b,T1,main,mention,,"score, region only",log-odds,19.37848,19.02008,19.73330,932,932
+coco,qwen3-vl-4b,T1,main,mention,,"score, rest only",log-odds,9.99560,9.17590,10.82406,932,932
+coco,qwen3-vl-4b,T1,main,mention,,"score, nothing",log-odds,4.20479,4.10376,4.30754,932,932
+coco,qwen3-vl-4b,T1,main,mention,,R1,log-odds,9.29585,8.64365,9.96087,932,932
+coco,qwen3-vl-4b,T1,main,mention,,R0,log-odds,15.17369,14.80842,15.53624,932,932
+coco,qwen3-vl-4b,T1,main,mention,,S1,log-odds,-0.08703,-0.31141,0.13316,932,932
+coco,qwen3-vl-4b,T1,main,mention,,S0,log-odds,5.79081,4.95752,6.61914,932,932
+coco,qwen3-vl-4b,T1,main,mention,,W,log-odds,15.08666,14.68400,15.48153,932,932
+coco,qwen3-vl-4b,T1,main,mention,,I,log-odds,-5.87785,-6.65380,-5.09851,932,932
+coco,qwen3-vl-8b,T1,all,none,,"score, clean",log-odds,16.39084,15.87304,16.89194,1000,1000
+coco,qwen3-vl-8b,T1,all,none,,"score, region only",log-odds,18.45907,17.90521,19.01162,1000,1000
+coco,qwen3-vl-8b,T1,all,none,,"score, rest only",log-odds,9.52562,8.83739,10.20507,1000,1000
+coco,qwen3-vl-8b,T1,all,none,,"score, nothing",log-odds,-0.38173,-0.52084,-0.24498,1000,1000
+coco,qwen3-vl-8b,T1,all,none,,R1,log-odds,6.86522,6.42064,7.32490,1000,1000
+coco,qwen3-vl-8b,T1,all,none,,R0,log-odds,18.84079,18.27266,19.41371,1000,1000
+coco,qwen3-vl-8b,T1,all,none,,S1,log-odds,-2.06822,-2.47820,-1.64708,1000,1000
+coco,qwen3-vl-8b,T1,all,none,,S0,log-odds,9.90734,9.17971,10.64940,1000,1000
+coco,qwen3-vl-8b,T1,all,none,,W,log-odds,16.77257,16.21910,17.33061,1000,1000
+coco,qwen3-vl-8b,T1,all,none,,I,log-odds,-11.97557,-12.61189,-11.32263,1000,1000
+coco,qwen3-vl-8b,T1,all,human_names,,"score, clean",log-odds,21.94704,21.50327,22.36337,690,690
+coco,qwen3-vl-8b,T1,all,human_names,,"score, region only",log-odds,19.93368,19.52365,20.32843,690,690
+coco,qwen3-vl-8b,T1,all,human_names,,"score, rest only",log-odds,16.95955,16.26131,17.63439,690,690
+coco,qwen3-vl-8b,T1,all,human_names,,"score, nothing",log-odds,19.56199,19.22739,19.87257,690,690
+coco,qwen3-vl-8b,T1,all,human_names,,R1,log-odds,4.98749,4.46204,5.54399,690,690
+coco,qwen3-vl-8b,T1,all,human_names,,R0,log-odds,0.37169,-0.02770,0.76654,690,690
+coco,qwen3-vl-8b,T1,all,human_names,,S1,log-odds,2.01336,1.65577,2.37751,690,690
+coco,qwen3-vl-8b,T1,all,human_names,,S0,log-odds,-2.60244,-3.29980,-1.92522,690,690
+coco,qwen3-vl-8b,T1,all,human_names,,W,log-odds,2.38505,1.95603,2.81020,690,690
+coco,qwen3-vl-8b,T1,all,human_names,,I,log-odds,4.61580,3.99814,5.27085,690,690
+coco,qwen3-vl-8b,T1,all,human_silent,,"score, clean",log-odds,11.66402,10.93815,12.37481,580,580
+coco,qwen3-vl-8b,T1,all,human_silent,,"score, region only",log-odds,10.11158,9.40601,10.82231,580,580
+coco,qwen3-vl-8b,T1,all,human_silent,,"score, rest only",log-odds,2.66526,1.79895,3.51564,580,580
+coco,qwen3-vl-8b,T1,all,human_silent,,"score, nothing",log-odds,-8.16582,-8.68521,-7.62664,580,580
+coco,qwen3-vl-8b,T1,all,human_silent,,R1,log-odds,8.99876,8.32780,9.70469,580,580
+coco,qwen3-vl-8b,T1,all,human_silent,,R0,log-odds,18.27740,17.52734,19.01627,580,580
+coco,qwen3-vl-8b,T1,all,human_silent,,S1,log-odds,1.55244,1.08506,2.01806,580,580
+coco,qwen3-vl-8b,T1,all,human_silent,,S0,log-odds,10.83108,9.96324,11.65862,580,580
+coco,qwen3-vl-8b,T1,all,human_silent,,W,log-odds,19.82984,19.02686,20.60801,580,580
+coco,qwen3-vl-8b,T1,all,human_silent,,I,log-odds,-9.27864,-10.00946,-8.53851,580,580
+coco,qwen3-vl-8b,T1,all,other_image,,"score, clean",log-odds,9.14865,8.73880,9.54861,1000,1000
+coco,qwen3-vl-8b,T1,all,other_image,,"score, region only",log-odds,7.02839,6.48050,7.58189,1000,1000
+coco,qwen3-vl-8b,T1,all,other_image,,"score, rest only",log-odds,3.92714,3.38646,4.45972,1000,1000
+coco,qwen3-vl-8b,T1,all,other_image,,"score, nothing",log-odds,-13.30971,-13.47092,-13.13741,1000,1000
+coco,qwen3-vl-8b,T1,all,other_image,,R1,log-odds,5.22151,4.84972,5.59870,1000,1000
+coco,qwen3-vl-8b,T1,all,other_image,,R0,log-odds,20.33811,19.79009,20.88566,1000,1000
+coco,qwen3-vl-8b,T1,all,other_image,,S1,log-odds,2.12025,1.63046,2.62419,1000,1000
+coco,qwen3-vl-8b,T1,all,other_image,,S0,log-odds,17.23686,16.64513,17.81190,1000,1000
+coco,qwen3-vl-8b,T1,all,other_image,,W,log-odds,22.45836,22.00353,22.90282,1000,1000
+coco,qwen3-vl-8b,T1,all,other_image,,I,log-odds,-15.11660,-15.66164,-14.55542,1000,1000
+coco,qwen3-vl-8b,T1,all,asserted,,"score, clean",log-odds,20.82092,20.31783,21.30969,1000,1000
+coco,qwen3-vl-8b,T1,all,asserted,,"score, region only",log-odds,23.37378,23.00229,23.72685,1000,1000
+coco,qwen3-vl-8b,T1,all,asserted,,"score, rest only",log-odds,13.87343,13.12421,14.60956,1000,1000
+coco,qwen3-vl-8b,T1,all,asserted,,"score, nothing",log-odds,23.10371,23.04330,23.16384,1000,1000
+coco,qwen3-vl-8b,T1,all,asserted,,R1,log-odds,6.94749,6.41870,7.48934,1000,1000
+coco,qwen3-vl-8b,T1,all,asserted,,R0,log-odds,0.27007,-0.10394,0.62980,1000,1000
+coco,qwen3-vl-8b,T1,all,asserted,,S1,log-odds,-2.55286,-2.88193,-2.22312,1000,1000
+coco,qwen3-vl-8b,T1,all,asserted,,S0,log-odds,-9.23028,-9.98354,-8.47694,1000,1000
+coco,qwen3-vl-8b,T1,all,asserted,,W,log-odds,-2.28279,-2.79575,-1.78133,1000,1000
+coco,qwen3-vl-8b,T1,all,asserted,,I,log-odds,6.67742,6.06604,7.30070,1000,1000
+coco,qwen3-vl-8b,T1,all,negated,,"score, clean",log-odds,2.92305,2.59801,3.25103,1000,1000
+coco,qwen3-vl-8b,T1,all,negated,,"score, region only",log-odds,-0.51600,-0.80226,-0.22437,1000,1000
+coco,qwen3-vl-8b,T1,all,negated,,"score, rest only",log-odds,-1.27795,-1.67224,-0.88482,1000,1000
+coco,qwen3-vl-8b,T1,all,negated,,"score, nothing",log-odds,-8.30373,-8.38374,-8.22298,1000,1000
+coco,qwen3-vl-8b,T1,all,negated,,R1,log-odds,4.20100,3.94195,4.47125,1000,1000
+coco,qwen3-vl-8b,T1,all,negated,,R0,log-odds,7.78773,7.48551,8.09376,1000,1000
+coco,qwen3-vl-8b,T1,all,negated,,S1,log-odds,3.43905,3.16924,3.71208,1000,1000
+coco,qwen3-vl-8b,T1,all,negated,,S0,log-odds,7.02578,6.62304,7.42543,1000,1000
+coco,qwen3-vl-8b,T1,all,negated,,W,log-odds,11.22678,10.89609,11.55716,1000,1000
+coco,qwen3-vl-8b,T1,all,negated,,I,log-odds,-3.58673,-3.92252,-3.25572,1000,1000
+coco,qwen3-vl-8b,T1,all,mention,,"score, clean",log-odds,17.69964,17.17423,18.21844,1000,1000
+coco,qwen3-vl-8b,T1,all,mention,,"score, region only",log-odds,18.39407,17.92776,18.85252,1000,1000
+coco,qwen3-vl-8b,T1,all,mention,,"score, rest only",log-odds,10.77571,10.04826,11.50473,1000,1000
+coco,qwen3-vl-8b,T1,all,mention,,"score, nothing",log-odds,5.54269,5.38282,5.69842,1000,1000
+coco,qwen3-vl-8b,T1,all,mention,,R1,log-odds,6.92393,6.44722,7.41337,1000,1000
+coco,qwen3-vl-8b,T1,all,mention,,R0,log-odds,12.85138,12.36112,13.35112,1000,1000
+coco,qwen3-vl-8b,T1,all,mention,,S1,log-odds,-0.69443,-1.03069,-0.35090,1000,1000
+coco,qwen3-vl-8b,T1,all,mention,,S0,log-odds,5.23301,4.45507,6.02131,1000,1000
+coco,qwen3-vl-8b,T1,all,mention,,W,log-odds,12.15695,11.58841,12.73417,1000,1000
+coco,qwen3-vl-8b,T1,all,mention,,I,log-odds,-5.92745,-6.57032,-5.27331,1000,1000
+coco,qwen3-vl-8b,T1,main,none,,"score, clean",log-odds,17.59348,17.15506,18.01910,935,935
+coco,qwen3-vl-8b,T1,main,none,,"score, region only",log-odds,19.53200,19.04297,20.02328,935,935
+coco,qwen3-vl-8b,T1,main,none,,"score, rest only",log-odds,10.57761,9.88805,11.24408,935,935
+coco,qwen3-vl-8b,T1,main,none,,"score, nothing",log-odds,-0.38569,-0.53112,-0.23706,935,935
+coco,qwen3-vl-8b,T1,main,none,,R1,log-odds,7.01587,6.54289,7.50095,935,935
+coco,qwen3-vl-8b,T1,main,none,,R0,log-odds,19.91770,19.40800,20.43399,935,935
+coco,qwen3-vl-8b,T1,main,none,,S1,log-odds,-1.93853,-2.36458,-1.50282,935,935
+coco,qwen3-vl-8b,T1,main,none,,S0,log-odds,10.96330,10.21398,11.68412,935,935
+coco,qwen3-vl-8b,T1,main,none,,W,log-odds,17.97917,17.47559,18.46214,935,935
+coco,qwen3-vl-8b,T1,main,none,,I,log-odds,-12.90183,-13.53826,-12.27872,935,935
+coco,qwen3-vl-8b,T1,main,human_names,,"score, clean",log-odds,22.24450,21.84865,22.63405,670,670
+coco,qwen3-vl-8b,T1,main,human_names,,"score, region only",log-odds,20.18605,19.80190,20.56226,670,670
+coco,qwen3-vl-8b,T1,main,human_names,,"score, rest only",log-odds,17.33246,16.66520,17.98917,670,670
+coco,qwen3-vl-8b,T1,main,human_names,,"score, nothing",log-odds,19.65479,19.32568,19.96784,670,670
+coco,qwen3-vl-8b,T1,main,human_names,,R1,log-odds,4.91204,4.39972,5.45135,670,670
+coco,qwen3-vl-8b,T1,main,human_names,,R0,log-odds,0.53126,0.13345,0.92205,670,670
+coco,qwen3-vl-8b,T1,main,human_names,,S1,log-odds,2.05845,1.70762,2.42708,670,670
+coco,qwen3-vl-8b,T1,main,human_names,,S0,log-odds,-2.32233,-2.99511,-1.67160,670,670
+coco,qwen3-vl-8b,T1,main,human_names,,W,log-odds,2.58972,2.17478,3.00357,670,670
+coco,qwen3-vl-8b,T1,main,human_names,,I,log-odds,4.38078,3.76275,5.01568,670,670
+coco,qwen3-vl-8b,T1,main,human_silent,,"score, clean",log-odds,13.32185,12.71539,13.91016,526,526
+coco,qwen3-vl-8b,T1,main,human_silent,,"score, region only",log-odds,11.45225,10.81878,12.09324,526,526
+coco,qwen3-vl-8b,T1,main,human_silent,,"score, rest only",log-odds,3.86711,3.01567,4.72055,526,526
+coco,qwen3-vl-8b,T1,main,human_silent,,"score, nothing",log-odds,-8.05739,-8.60186,-7.48619,526,526
+coco,qwen3-vl-8b,T1,main,human_silent,,R1,log-odds,9.45474,8.72936,10.20099,526,526
+coco,qwen3-vl-8b,T1,main,human_silent,,R0,log-odds,19.50964,18.76607,20.22820,526,526
+coco,qwen3-vl-8b,T1,main,human_silent,,S1,log-odds,1.86960,1.38600,2.37481,526,526
+coco,qwen3-vl-8b,T1,main,human_silent,,S0,log-odds,11.92450,11.04457,12.78426,526,526
+coco,qwen3-vl-8b,T1,main,human_silent,,W,log-odds,21.37924,20.63924,22.10458,526,526
+coco,qwen3-vl-8b,T1,main,human_silent,,I,log-odds,-10.05490,-10.81819,-9.29095,526,526
+coco,qwen3-vl-8b,T1,main,other_image,,"score, clean",log-odds,10.11793,9.78442,10.43824,935,935
+coco,qwen3-vl-8b,T1,main,other_image,,"score, region only",log-odds,7.72075,7.16478,8.26974,935,935
+coco,qwen3-vl-8b,T1,main,other_image,,"score, rest only",log-odds,4.78644,4.24844,5.30835,935,935
+coco,qwen3-vl-8b,T1,main,other_image,,"score, nothing",log-odds,-13.33546,-13.49930,-13.16096,935,935
+coco,qwen3-vl-8b,T1,main,other_image,,R1,log-odds,5.33149,4.93221,5.73067,935,935
+coco,qwen3-vl-8b,T1,main,other_image,,R0,log-odds,21.05621,20.50303,21.60545,935,935
+coco,qwen3-vl-8b,T1,main,other_image,,S1,log-odds,2.39718,1.87752,2.92363,935,935
+coco,qwen3-vl-8b,T1,main,other_image,,S0,log-odds,18.12190,17.53665,18.68013,935,935
+coco,qwen3-vl-8b,T1,main,other_image,,W,log-odds,23.45338,23.05238,23.83413,935,935
+coco,qwen3-vl-8b,T1,main,other_image,,I,log-odds,-15.72472,-16.28702,-15.16695,935,935
+coco,qwen3-vl-8b,T1,main,asserted,,"score, clean",log-odds,22.11087,21.71944,22.48837,935,935
+coco,qwen3-vl-8b,T1,main,asserted,,"score, region only",log-odds,24.14360,23.85496,24.43028,935,935
+coco,qwen3-vl-8b,T1,main,asserted,,"score, rest only",log-odds,15.03890,14.30494,15.74922,935,935
+coco,qwen3-vl-8b,T1,main,asserted,,"score, nothing",log-odds,23.08788,23.02567,23.15176,935,935
+coco,qwen3-vl-8b,T1,main,asserted,,R1,log-odds,7.07197,6.51005,7.64833,935,935
+coco,qwen3-vl-8b,T1,main,asserted,,R0,log-odds,1.05572,0.76713,1.34695,935,935
+coco,qwen3-vl-8b,T1,main,asserted,,S1,log-odds,-2.03273,-2.33204,-1.74415,935,935
+coco,qwen3-vl-8b,T1,main,asserted,,S0,log-odds,-8.04898,-8.80505,-7.31900,935,935
+coco,qwen3-vl-8b,T1,main,asserted,,W,log-odds,-0.97701,-1.38757,-0.58845,935,935
+coco,qwen3-vl-8b,T1,main,asserted,,I,log-odds,6.01625,5.39257,6.63147,935,935
+coco,qwen3-vl-8b,T1,main,negated,,"score, clean",log-odds,3.61297,3.32662,3.89321,935,935
+coco,qwen3-vl-8b,T1,main,negated,,"score, region only",log-odds,-0.10630,-0.39055,0.18004,935,935
+coco,qwen3-vl-8b,T1,main,negated,,"score, rest only",log-odds,-0.76527,-1.16550,-0.36904,935,935
+coco,qwen3-vl-8b,T1,main,negated,,"score, nothing",log-odds,-8.30108,-8.38695,-8.21737,935,935
+coco,qwen3-vl-8b,T1,main,negated,,R1,log-odds,4.37825,4.10292,4.66099,935,935
+coco,qwen3-vl-8b,T1,main,negated,,R0,log-odds,8.19478,7.89524,8.49908,935,935
+coco,qwen3-vl-8b,T1,main,negated,,S1,log-odds,3.71927,3.44085,3.98886,935,935
+coco,qwen3-vl-8b,T1,main,negated,,S0,log-odds,7.53580,7.13900,7.93428,935,935
+coco,qwen3-vl-8b,T1,main,negated,,W,log-odds,11.91405,11.62811,12.20249,935,935
+coco,qwen3-vl-8b,T1,main,negated,,I,log-odds,-3.81653,-4.17395,-3.46818,935,935
+coco,qwen3-vl-8b,T1,main,mention,,"score, clean",log-odds,18.95230,18.51142,19.38499,935,935
+coco,qwen3-vl-8b,T1,main,mention,,"score, region only",log-odds,19.30675,18.90166,19.71416,935,935
+coco,qwen3-vl-8b,T1,main,mention,,"score, rest only",log-odds,11.86755,11.13369,12.57314,935,935
+coco,qwen3-vl-8b,T1,main,mention,,"score, nothing",log-odds,5.55439,5.38519,5.72376,935,935
+coco,qwen3-vl-8b,T1,main,mention,,R1,log-odds,7.08474,6.57724,7.59779,935,935
+coco,qwen3-vl-8b,T1,main,mention,,R0,log-odds,13.75236,13.30358,14.20484,935,935
+coco,qwen3-vl-8b,T1,main,mention,,S1,log-odds,-0.35445,-0.69602,-0.01879,935,935
+coco,qwen3-vl-8b,T1,main,mention,,S0,log-odds,6.31317,5.51567,7.09235,935,935
+coco,qwen3-vl-8b,T1,main,mention,,W,log-odds,13.39791,12.88619,13.89124,935,935
+coco,qwen3-vl-8b,T1,main,mention,,I,log-odds,-6.66762,-7.32666,-6.00442,935,935
+fsa,qwen3-vl-4b,T1,all,none,,"score, clean",log-odds,8.79222,7.40911,10.20722,208,78
+fsa,qwen3-vl-4b,T1,all,none,,"score, region only",log-odds,9.37336,7.89230,10.93316,208,78
+fsa,qwen3-vl-4b,T1,all,none,,"score, rest only",log-odds,3.32216,2.08809,4.58768,208,78
+fsa,qwen3-vl-4b,T1,all,none,,"score, nothing",log-odds,-0.51152,-0.75987,-0.27709,208,78
+fsa,qwen3-vl-4b,T1,all,none,,R1,log-odds,5.47006,4.63730,6.33520,208,78
+fsa,qwen3-vl-4b,T1,all,none,,R0,log-odds,9.88487,8.43362,11.42323,208,78
+fsa,qwen3-vl-4b,T1,all,none,,S1,log-odds,-0.58114,-1.30655,0.15667,208,78
+fsa,qwen3-vl-4b,T1,all,none,,S0,log-odds,3.83368,2.61814,5.09403,208,78
+fsa,qwen3-vl-4b,T1,all,none,,W,log-odds,9.30374,7.95674,10.70601,208,78
+fsa,qwen3-vl-4b,T1,all,none,,I,log-odds,-4.41482,-5.69116,-3.20963,208,78
+fsa,qwen3-vl-4b,T1,all,visual,,"score, clean",log-odds,6.54003,5.12898,8.00699,208,78
+fsa,qwen3-vl-4b,T1,all,visual,,"score, region only",log-odds,6.24221,4.74832,7.83021,208,78
+fsa,qwen3-vl-4b,T1,all,visual,,"score, rest only",log-odds,1.53144,0.25859,2.84050,208,78
+fsa,qwen3-vl-4b,T1,all,visual,,"score, nothing",log-odds,-5.24946,-6.26881,-4.23641,208,78
+fsa,qwen3-vl-4b,T1,all,visual,,R1,log-odds,5.00859,4.17226,5.87864,208,78
+fsa,qwen3-vl-4b,T1,all,visual,,R0,log-odds,11.49167,9.81894,13.34610,208,78
+fsa,qwen3-vl-4b,T1,all,visual,,S1,log-odds,0.29782,-0.27314,0.90116,208,78
+fsa,qwen3-vl-4b,T1,all,visual,,S0,log-odds,6.78090,5.31127,8.40966,208,78
+fsa,qwen3-vl-4b,T1,all,visual,,W,log-odds,11.78949,10.18490,13.57753,208,78
+fsa,qwen3-vl-4b,T1,all,visual,,I,log-odds,-6.48308,-8.08454,-5.05926,208,78
+fsa,qwen3-vl-4b,T1,all,inferable,,"score, clean",log-odds,6.58740,5.31209,7.94481,208,78
+fsa,qwen3-vl-4b,T1,all,inferable,,"score, region only",log-odds,6.02203,4.57524,7.59435,208,78
+fsa,qwen3-vl-4b,T1,all,inferable,,"score, rest only",log-odds,1.91869,0.69515,3.23098,208,78
+fsa,qwen3-vl-4b,T1,all,inferable,,"score, nothing",log-odds,-4.54672,-5.64566,-3.35364,208,78
+fsa,qwen3-vl-4b,T1,all,inferable,,R1,log-odds,4.66872,3.88510,5.47096,208,78
+fsa,qwen3-vl-4b,T1,all,inferable,,R0,log-odds,10.56875,9.06967,12.08441,208,78
+fsa,qwen3-vl-4b,T1,all,inferable,,S1,log-odds,0.56537,0.01080,1.12576,208,78
+fsa,qwen3-vl-4b,T1,all,inferable,,S0,log-odds,6.46541,5.34861,7.64016,208,78
+fsa,qwen3-vl-4b,T1,all,inferable,,W,log-odds,11.13412,9.78125,12.51816,208,78
+fsa,qwen3-vl-4b,T1,all,inferable,,I,log-odds,-5.90003,-7.11831,-4.76023,208,78
+fsa,qwen3-vl-4b,T1,all,unrelated,,"score, clean",log-odds,3.77672,2.43867,5.09340,208,78
+fsa,qwen3-vl-4b,T1,all,unrelated,,"score, region only",log-odds,3.58147,2.07106,5.12190,208,78
+fsa,qwen3-vl-4b,T1,all,unrelated,,"score, rest only",log-odds,-1.48594,-2.64250,-0.32109,208,78
+fsa,qwen3-vl-4b,T1,all,unrelated,,"score, nothing",log-odds,-10.51701,-11.36709,-9.65175,208,78
+fsa,qwen3-vl-4b,T1,all,unrelated,,R1,log-odds,5.26266,4.43294,6.13107,208,78
+fsa,qwen3-vl-4b,T1,all,unrelated,,R0,log-odds,14.09848,12.44756,15.84364,208,78
+fsa,qwen3-vl-4b,T1,all,unrelated,,S1,log-odds,0.19525,-0.49406,0.89430,208,78
+fsa,qwen3-vl-4b,T1,all,unrelated,,S0,log-odds,9.03107,7.79654,10.39063,208,78
+fsa,qwen3-vl-4b,T1,all,unrelated,,W,log-odds,14.29373,12.86338,15.82115,208,78
+fsa,qwen3-vl-4b,T1,all,unrelated,,I,log-odds,-8.83582,-10.25778,-7.50947,208,78
+fsa,qwen3-vl-4b,T1,all,nonvisual,,"score, clean",log-odds,7.71362,6.39607,9.08478,208,78
+fsa,qwen3-vl-4b,T1,all,nonvisual,,"score, region only",log-odds,7.88037,6.49572,9.36342,208,78
+fsa,qwen3-vl-4b,T1,all,nonvisual,,"score, rest only",log-odds,2.70549,1.33327,4.10732,208,78
+fsa,qwen3-vl-4b,T1,all,nonvisual,,"score, nothing",log-odds,-3.23517,-4.14620,-2.27773,208,78
+fsa,qwen3-vl-4b,T1,all,nonvisual,,R1,log-odds,5.00813,4.16137,5.86770,208,78
+fsa,qwen3-vl-4b,T1,all,nonvisual,,R0,log-odds,11.11554,9.68650,12.64583,208,78
+fsa,qwen3-vl-4b,T1,all,nonvisual,,S1,log-odds,-0.16674,-0.77100,0.45678,208,78
+fsa,qwen3-vl-4b,T1,all,nonvisual,,S0,log-odds,5.94066,4.76456,7.17406,208,78
+fsa,qwen3-vl-4b,T1,all,nonvisual,,W,log-odds,10.94880,9.57863,12.38526,208,78
+fsa,qwen3-vl-4b,T1,all,nonvisual,,I,log-odds,-6.10741,-7.31569,-4.98428,208,78
+fsa,qwen3-vl-4b,T1,all,answer,,"score, clean",log-odds,13.85569,12.80182,14.94778,208,78
+fsa,qwen3-vl-4b,T1,all,answer,,"score, region only",log-odds,14.99892,14.01465,16.02905,208,78
+fsa,qwen3-vl-4b,T1,all,answer,,"score, rest only",log-odds,9.80636,8.68814,10.94394,208,78
+fsa,qwen3-vl-4b,T1,all,answer,,"score, nothing",log-odds,11.96504,11.26074,12.66415,208,78
+fsa,qwen3-vl-4b,T1,all,answer,,R1,log-odds,4.04934,3.23843,4.86806,208,78
+fsa,qwen3-vl-4b,T1,all,answer,,R0,log-odds,3.03388,2.01572,4.11018,208,78
+fsa,qwen3-vl-4b,T1,all,answer,,S1,log-odds,-1.14323,-1.69538,-0.57607,208,78
+fsa,qwen3-vl-4b,T1,all,answer,,S0,log-odds,-2.15868,-3.42982,-0.84333,208,78
+fsa,qwen3-vl-4b,T1,all,answer,,W,log-odds,1.89065,0.74290,3.10930,208,78
+fsa,qwen3-vl-4b,T1,all,answer,,I,log-odds,1.01546,-0.15121,2.14354,208,78
+fsa,qwen3-vl-4b,T1,all,asserted,,"score, clean",log-odds,13.52289,12.42174,14.67030,208,78
+fsa,qwen3-vl-4b,T1,all,asserted,,"score, region only",log-odds,14.04128,12.95061,15.17074,208,78
+fsa,qwen3-vl-4b,T1,all,asserted,,"score, rest only",log-odds,8.98399,7.86354,10.13224,208,78
+fsa,qwen3-vl-4b,T1,all,asserted,,"score, nothing",log-odds,10.83384,10.36201,11.29423,208,78
+fsa,qwen3-vl-4b,T1,all,asserted,,R1,log-odds,4.53890,3.77475,5.32602,208,78
+fsa,qwen3-vl-4b,T1,all,asserted,,R0,log-odds,3.20744,2.13378,4.33260,208,78
+fsa,qwen3-vl-4b,T1,all,asserted,,S1,log-odds,-0.51839,-1.09619,0.07634,208,78
+fsa,qwen3-vl-4b,T1,all,asserted,,S0,log-odds,-1.84985,-3.05433,-0.63019,208,78
+fsa,qwen3-vl-4b,T1,all,asserted,,W,log-odds,2.68905,1.54273,3.87678,208,78
+fsa,qwen3-vl-4b,T1,all,asserted,,I,log-odds,1.33146,0.23724,2.42043,208,78
+fsa,qwen3-vl-4b,T1,all,negated,,"score, clean",log-odds,-6.00931,-6.75894,-5.21907,208,78
+fsa,qwen3-vl-4b,T1,all,negated,,"score, region only",log-odds,-6.00697,-6.64221,-5.32509,208,78
+fsa,qwen3-vl-4b,T1,all,negated,,"score, rest only",log-odds,-7.82144,-8.43410,-7.21206,208,78
+fsa,qwen3-vl-4b,T1,all,negated,,"score, nothing",log-odds,-9.10876,-9.40736,-8.81352,208,78
+fsa,qwen3-vl-4b,T1,all,negated,,R1,log-odds,1.81214,1.38762,2.27896,208,78
+fsa,qwen3-vl-4b,T1,all,negated,,R0,log-odds,3.10179,2.47084,3.79280,208,78
+fsa,qwen3-vl-4b,T1,all,negated,,S1,log-odds,-0.00234,-0.39187,0.38115,208,78
+fsa,qwen3-vl-4b,T1,all,negated,,S0,log-odds,1.28731,0.65604,1.92565,208,78
+fsa,qwen3-vl-4b,T1,all,negated,,W,log-odds,3.09945,2.32032,3.90685,208,78
+fsa,qwen3-vl-4b,T1,all,negated,,I,log-odds,-1.28966,-1.80262,-0.77848,208,78
+fsa,qwen3-vl-4b,T1,all,mention,,"score, clean",log-odds,10.00302,8.71611,11.33042,208,78
+fsa,qwen3-vl-4b,T1,all,mention,,"score, region only",log-odds,11.65803,10.37242,13.00764,208,78
+fsa,qwen3-vl-4b,T1,all,mention,,"score, rest only",log-odds,5.01163,3.77114,6.28257,208,78
+fsa,qwen3-vl-4b,T1,all,mention,,"score, nothing",log-odds,3.05010,2.73238,3.35812,208,78
+fsa,qwen3-vl-4b,T1,all,mention,,R1,log-odds,4.99139,4.20307,5.82854,208,78
+fsa,qwen3-vl-4b,T1,all,mention,,R0,log-odds,8.60793,7.32513,9.97356,208,78
+fsa,qwen3-vl-4b,T1,all,mention,,S1,log-odds,-1.65501,-2.27603,-1.02464,208,78
+fsa,qwen3-vl-4b,T1,all,mention,,S0,log-odds,1.96153,0.66285,3.27658,208,78
+fsa,qwen3-vl-4b,T1,all,mention,,W,log-odds,6.95292,5.65722,8.29995,208,78
+fsa,qwen3-vl-4b,T1,all,mention,,I,log-odds,-3.61654,-4.86110,-2.43965,208,78
+fsa,qwen3-vl-4b,T1,main,none,,"score, clean",log-odds,11.41448,10.19302,12.71399,131,68
+fsa,qwen3-vl-4b,T1,main,none,,"score, region only",log-odds,11.50567,9.75123,13.26754,131,68
+fsa,qwen3-vl-4b,T1,main,none,,"score, rest only",log-odds,5.51759,4.22417,6.88155,131,68
+fsa,qwen3-vl-4b,T1,main,none,,"score, nothing",log-odds,-0.16482,-0.49469,0.16649,131,68
+fsa,qwen3-vl-4b,T1,main,none,,R1,log-odds,5.89689,4.76489,7.13525,131,68
+fsa,qwen3-vl-4b,T1,main,none,,R0,log-odds,11.67049,9.94389,13.41185,131,68
+fsa,qwen3-vl-4b,T1,main,none,,S1,log-odds,-0.09120,-1.02568,0.86820,131,68
+fsa,qwen3-vl-4b,T1,main,none,,S0,log-odds,5.68240,4.36432,7.08862,131,68
+fsa,qwen3-vl-4b,T1,main,none,,W,log-odds,11.57929,10.36598,12.88350,131,68
+fsa,qwen3-vl-4b,T1,main,none,,I,log-odds,-5.77360,-7.31185,-4.37278,131,68
+fsa,qwen3-vl-4b,T1,main,visual,,"score, clean",log-odds,8.77363,7.41831,10.23238,131,68
+fsa,qwen3-vl-4b,T1,main,visual,,"score, region only",log-odds,8.16821,6.42818,9.95589,131,68
+fsa,qwen3-vl-4b,T1,main,visual,,"score, rest only",log-odds,3.30350,1.79498,4.87622,131,68
+fsa,qwen3-vl-4b,T1,main,visual,,"score, nothing",log-odds,-5.22995,-6.60975,-3.84482,131,68
+fsa,qwen3-vl-4b,T1,main,visual,,R1,log-odds,5.47014,4.39407,6.63637,131,68
+fsa,qwen3-vl-4b,T1,main,visual,,R0,log-odds,13.39816,11.29471,15.69937,131,68
+fsa,qwen3-vl-4b,T1,main,visual,,S1,log-odds,0.60542,-0.23577,1.46220,131,68
+fsa,qwen3-vl-4b,T1,main,visual,,S0,log-odds,8.53344,6.68313,10.53669,131,68
+fsa,qwen3-vl-4b,T1,main,visual,,W,log-odds,14.00358,12.18624,16.01995,131,68
+fsa,qwen3-vl-4b,T1,main,visual,,I,log-odds,-7.92802,-10.05634,-6.06961,131,68
+fsa,qwen3-vl-4b,T1,main,inferable,,"score, clean",log-odds,8.58052,7.27479,9.98529,131,68
+fsa,qwen3-vl-4b,T1,main,inferable,,"score, region only",log-odds,7.68905,6.00937,9.47014,131,68
+fsa,qwen3-vl-4b,T1,main,inferable,,"score, rest only",log-odds,3.44913,1.96145,5.03537,131,68
+fsa,qwen3-vl-4b,T1,main,inferable,,"score, nothing",log-odds,-4.51757,-5.95438,-2.97282,131,68
+fsa,qwen3-vl-4b,T1,main,inferable,,R1,log-odds,5.13140,4.12241,6.22377,131,68
+fsa,qwen3-vl-4b,T1,main,inferable,,R0,log-odds,12.20662,10.38677,14.11752,131,68
+fsa,qwen3-vl-4b,T1,main,inferable,,S1,log-odds,0.89147,0.07226,1.69655,131,68
+fsa,qwen3-vl-4b,T1,main,inferable,,S0,log-odds,7.96670,6.60412,9.34487,131,68
+fsa,qwen3-vl-4b,T1,main,inferable,,W,log-odds,13.09809,11.56338,14.74098,131,68
+fsa,qwen3-vl-4b,T1,main,inferable,,I,log-odds,-7.07523,-8.54180,-5.68637,131,68
+fsa,qwen3-vl-4b,T1,main,unrelated,,"score, clean",log-odds,5.81885,4.51519,7.16799,131,68
+fsa,qwen3-vl-4b,T1,main,unrelated,,"score, region only",log-odds,5.54467,3.78462,7.37461,131,68
+fsa,qwen3-vl-4b,T1,main,unrelated,,"score, rest only",log-odds,0.44744,-0.80568,1.76840,131,68
+fsa,qwen3-vl-4b,T1,main,unrelated,,"score, nothing",log-odds,-9.95361,-11.08095,-8.86580,131,68
+fsa,qwen3-vl-4b,T1,main,unrelated,,R1,log-odds,5.37141,4.39082,6.43464,131,68
+fsa,qwen3-vl-4b,T1,main,unrelated,,R0,log-odds,15.49828,13.45682,17.62262,131,68
+fsa,qwen3-vl-4b,T1,main,unrelated,,S1,log-odds,0.27418,-0.63167,1.20618,131,68
+fsa,qwen3-vl-4b,T1,main,unrelated,,S0,log-odds,10.40105,8.83065,12.07314,131,68
+fsa,qwen3-vl-4b,T1,main,unrelated,,W,log-odds,15.77246,14.11930,17.55113,131,68
+fsa,qwen3-vl-4b,T1,main,unrelated,,I,log-odds,-10.12686,-11.95623,-8.45645,131,68
+fsa,qwen3-vl-4b,T1,main,nonvisual,,"score, clean",log-odds,9.90047,8.63591,11.25352,131,68
+fsa,qwen3-vl-4b,T1,main,nonvisual,,"score, region only",log-odds,9.91233,8.31613,11.57939,131,68
+fsa,qwen3-vl-4b,T1,main,nonvisual,,"score, rest only",log-odds,4.62244,3.06394,6.19170,131,68
+fsa,qwen3-vl-4b,T1,main,nonvisual,,"score, nothing",log-odds,-3.04671,-4.16894,-1.91243,131,68
+fsa,qwen3-vl-4b,T1,main,nonvisual,,R1,log-odds,5.27803,4.24782,6.39562,131,68
+fsa,qwen3-vl-4b,T1,main,nonvisual,,R0,log-odds,12.95904,11.23812,14.72882,131,68
+fsa,qwen3-vl-4b,T1,main,nonvisual,,S1,log-odds,-0.01185,-0.83404,0.81814,131,68
+fsa,qwen3-vl-4b,T1,main,nonvisual,,S0,log-odds,7.66915,6.21576,9.17889,131,68
+fsa,qwen3-vl-4b,T1,main,nonvisual,,W,log-odds,12.94718,11.47698,14.47686,131,68
+fsa,qwen3-vl-4b,T1,main,nonvisual,,I,log-odds,-7.68100,-9.16301,-6.29234,131,68
+fsa,qwen3-vl-4b,T1,main,answer,,"score, clean",log-odds,15.34437,14.22764,16.47114,131,68
+fsa,qwen3-vl-4b,T1,main,answer,,"score, region only",log-odds,16.44767,15.31803,17.59102,131,68
+fsa,qwen3-vl-4b,T1,main,answer,,"score, rest only",log-odds,10.20940,8.90156,11.49755,131,68
+fsa,qwen3-vl-4b,T1,main,answer,,"score, nothing",log-odds,12.05086,11.01694,13.08781,131,68
+fsa,qwen3-vl-4b,T1,main,answer,,R1,log-odds,5.13497,3.98087,6.35851,131,68
+fsa,qwen3-vl-4b,T1,main,answer,,R0,log-odds,4.39681,3.19500,5.68434,131,68
+fsa,qwen3-vl-4b,T1,main,answer,,S1,log-odds,-1.10330,-1.81559,-0.41422,131,68
+fsa,qwen3-vl-4b,T1,main,answer,,S0,log-odds,-1.84147,-3.55199,-0.09583,131,68
+fsa,qwen3-vl-4b,T1,main,answer,,W,log-odds,3.29351,1.89746,4.76571,131,68
+fsa,qwen3-vl-4b,T1,main,answer,,I,log-odds,0.73817,-0.82891,2.17615,131,68
+fsa,qwen3-vl-4b,T1,main,asserted,,"score, clean",log-odds,15.61426,14.54006,16.71878,131,68
+fsa,qwen3-vl-4b,T1,main,asserted,,"score, region only",log-odds,15.96389,14.66395,17.26798,131,68
+fsa,qwen3-vl-4b,T1,main,asserted,,"score, rest only",log-odds,10.32670,8.98985,11.66222,131,68
+fsa,qwen3-vl-4b,T1,main,asserted,,"score, nothing",log-odds,11.36801,10.70259,12.03963,131,68
+fsa,qwen3-vl-4b,T1,main,asserted,,R1,log-odds,5.28756,4.17637,6.49917,131,68
+fsa,qwen3-vl-4b,T1,main,asserted,,R0,log-odds,4.59588,3.42982,5.77970,131,68
+fsa,qwen3-vl-4b,T1,main,asserted,,S1,log-odds,-0.34964,-1.14005,0.45230,131,68
+fsa,qwen3-vl-4b,T1,main,asserted,,S0,log-odds,-1.04131,-2.54551,0.45554,131,68
+fsa,qwen3-vl-4b,T1,main,asserted,,W,log-odds,4.24625,3.11368,5.42514,131,68
+fsa,qwen3-vl-4b,T1,main,asserted,,I,log-odds,0.69167,-0.63122,1.93520,131,68
+fsa,qwen3-vl-4b,T1,main,negated,,"score, clean",log-odds,-5.52574,-6.31918,-4.66937,131,68
+fsa,qwen3-vl-4b,T1,main,negated,,"score, region only",log-odds,-6.02966,-6.66642,-5.34083,131,68
+fsa,qwen3-vl-4b,T1,main,negated,,"score, rest only",log-odds,-7.22723,-8.03414,-6.40407,131,68
+fsa,qwen3-vl-4b,T1,main,negated,,"score, nothing",log-odds,-9.16498,-9.56411,-8.76562,131,68
+fsa,qwen3-vl-4b,T1,main,negated,,R1,log-odds,1.70149,1.17555,2.31530,131,68
+fsa,qwen3-vl-4b,T1,main,negated,,R0,log-odds,3.13533,2.47283,3.85883,131,68
+fsa,qwen3-vl-4b,T1,main,negated,,S1,log-odds,0.50392,0.02324,1.01330,131,68
+fsa,qwen3-vl-4b,T1,main,negated,,S0,log-odds,1.93775,1.08840,2.80178,131,68
+fsa,qwen3-vl-4b,T1,main,negated,,W,log-odds,3.63924,2.81016,4.51674,131,68
+fsa,qwen3-vl-4b,T1,main,negated,,I,log-odds,-1.43384,-2.16421,-0.67092,131,68
+fsa,qwen3-vl-4b,T1,main,mention,,"score, clean",log-odds,12.09627,10.95635,13.30041,131,68
+fsa,qwen3-vl-4b,T1,main,mention,,"score, region only",log-odds,13.51162,12.03726,14.98550,131,68
+fsa,qwen3-vl-4b,T1,main,mention,,"score, rest only",log-odds,6.61479,5.21342,8.02817,131,68
+fsa,qwen3-vl-4b,T1,main,mention,,"score, nothing",log-odds,3.38585,2.97724,3.80808,131,68
+fsa,qwen3-vl-4b,T1,main,mention,,R1,log-odds,5.48149,4.36949,6.69280,131,68
+fsa,qwen3-vl-4b,T1,main,mention,,R0,log-odds,10.12577,8.70468,11.58432,131,68
+fsa,qwen3-vl-4b,T1,main,mention,,S1,log-odds,-1.41534,-2.31794,-0.50144,131,68
+fsa,qwen3-vl-4b,T1,main,mention,,S0,log-odds,3.22894,1.69387,4.75719,131,68
+fsa,qwen3-vl-4b,T1,main,mention,,W,log-odds,8.71042,7.55906,9.96410,131,68
+fsa,qwen3-vl-4b,T1,main,mention,,I,log-odds,-4.64428,-6.09820,-3.30025,131,68

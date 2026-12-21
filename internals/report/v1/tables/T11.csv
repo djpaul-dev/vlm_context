@@ -1,0 +1,75 @@
+dataset,model,table,set,cond,group,measure,unit,value,lo,hi,n_items,n_images
+coco,qwen3-vl-4b,T11,all,none,,"blur drop, every item",log-odds,23.08140,21.84597,24.33772,400,400
+coco,qwen3-vl-4b,T11,all,none,,"noising share, vision-end token and caption",ratio,0.00424,0.00275,0.00574,383,383
+coco,qwen3-vl-4b,T11,all,none,,"denoising share, vision-end token and caption",ratio,0.00387,0.00268,0.00512,383,383
+coco,qwen3-vl-4b,T11,all,none,,"noising share, question",ratio,0.97830,0.97391,0.98255,383,383
+coco,qwen3-vl-4b,T11,all,none,,"denoising share, question",ratio,0.92692,0.92132,0.93231,383,383
+coco,qwen3-vl-4b,T11,all,none,,"noising share, X's phrase in the question",ratio,0.89362,0.87794,0.90834,383,383
+coco,qwen3-vl-4b,T11,all,none,,"denoising share, X's phrase in the question",ratio,0.58672,0.56791,0.60522,383,383
+coco,qwen3-vl-4b,T11,all,none,,"noising share, before the image",ratio,0.00000,0.00000,0.00000,383,383
+coco,qwen3-vl-4b,T11,all,none,,"denoising share, before the image",ratio,0.00000,0.00000,0.00000,383,383
+coco,qwen3-vl-4b,T11,all,human_names,,"blur drop, every item",log-odds,22.62399,21.35139,23.90360,287,287
+coco,qwen3-vl-4b,T11,all,human_names,,"noising share, vision-end token and caption",ratio,0.37552,0.35582,0.39640,283,283
+coco,qwen3-vl-4b,T11,all,human_names,,"denoising share, vision-end token and caption",ratio,0.32095,0.29179,0.35007,283,283
+coco,qwen3-vl-4b,T11,all,human_names,,"noising share, question",ratio,0.88330,0.87180,0.89401,283,283
+coco,qwen3-vl-4b,T11,all,human_names,,"denoising share, question",ratio,0.72101,0.70292,0.73850,283,283
+coco,qwen3-vl-4b,T11,all,human_names,,"noising share, X's phrase in the question",ratio,0.50315,0.48026,0.52567,283,283
+coco,qwen3-vl-4b,T11,all,human_names,,"denoising share, X's phrase in the question",ratio,0.27527,0.25888,0.29238,283,283
+coco,qwen3-vl-4b,T11,all,human_names,,"noising share, before the image",ratio,0.00000,0.00000,0.00000,283,283
+coco,qwen3-vl-4b,T11,all,human_names,,"denoising share, before the image",ratio,0.00000,0.00000,0.00000,283,283
+coco,qwen3-vl-4b,T11,all,asserted,,"blur drop, every item",log-odds,23.31002,22.07580,24.55001,400,400
+coco,qwen3-vl-4b,T11,all,asserted,,"noising share, vision-end token and caption",ratio,0.75042,0.73458,0.76547,385,385
+coco,qwen3-vl-4b,T11,all,asserted,,"denoising share, vision-end token and caption",ratio,0.57146,0.55131,0.59095,385,385
+coco,qwen3-vl-4b,T11,all,asserted,,"noising share, question",ratio,0.54016,0.52798,0.55266,385,385
+coco,qwen3-vl-4b,T11,all,asserted,,"denoising share, question",ratio,0.34775,0.33854,0.35723,385,385
+coco,qwen3-vl-4b,T11,all,asserted,,"noising share, X's phrase in the question",ratio,0.31181,0.29755,0.32577,385,385
+coco,qwen3-vl-4b,T11,all,asserted,,"denoising share, X's phrase in the question",ratio,0.11267,0.10607,0.11944,385,385
+coco,qwen3-vl-4b,T11,all,asserted,,"noising share, before the image",ratio,0.00000,0.00000,0.00000,385,385
+coco,qwen3-vl-4b,T11,all,asserted,,"denoising share, before the image",ratio,0.00000,0.00000,0.00000,385,385
+coco,qwen3-vl-4b,T11,all,mention,,"blur drop, every item",log-odds,23.35681,22.12830,24.57446,400,400
+coco,qwen3-vl-4b,T11,all,mention,,"noising share, vision-end token and caption",ratio,0.50420,0.48506,0.52317,386,386
+coco,qwen3-vl-4b,T11,all,mention,,"denoising share, vision-end token and caption",ratio,0.25279,0.23667,0.26872,386,386
+coco,qwen3-vl-4b,T11,all,mention,,"noising share, question",ratio,0.83930,0.82910,0.84929,386,386
+coco,qwen3-vl-4b,T11,all,mention,,"denoising share, question",ratio,0.66452,0.65351,0.67554,386,386
+coco,qwen3-vl-4b,T11,all,mention,,"noising share, X's phrase in the question",ratio,0.53836,0.52015,0.55597,386,386
+coco,qwen3-vl-4b,T11,all,mention,,"denoising share, X's phrase in the question",ratio,0.21219,0.20085,0.22382,386,386
+coco,qwen3-vl-4b,T11,all,mention,,"noising share, before the image",ratio,0.00000,0.00000,0.00000,386,386
+coco,qwen3-vl-4b,T11,all,mention,,"denoising share, before the image",ratio,0.00000,0.00000,0.00000,386,386
+coco,qwen3-vl-4b,T11,all,asserted,,"noising share, vision-end token and caption, minus the share under mention",ratio,0.24621,0.23122,0.26201,387,387
+coco,qwen3-vl-4b,T11,main,none,,"blur drop, every item",log-odds,24.40957,23.22246,25.58867,372,372
+coco,qwen3-vl-4b,T11,main,none,,"noising share, vision-end token and caption",ratio,0.00393,0.00247,0.00537,367,367
+coco,qwen3-vl-4b,T11,main,none,,"denoising share, vision-end token and caption",ratio,0.00366,0.00250,0.00484,367,367
+coco,qwen3-vl-4b,T11,main,none,,"noising share, question",ratio,0.97897,0.97472,0.98299,367,367
+coco,qwen3-vl-4b,T11,main,none,,"denoising share, question",ratio,0.92879,0.92340,0.93391,367,367
+coco,qwen3-vl-4b,T11,main,none,,"noising share, X's phrase in the question",ratio,0.89416,0.87842,0.90918,367,367
+coco,qwen3-vl-4b,T11,main,none,,"denoising share, X's phrase in the question",ratio,0.58948,0.57038,0.60833,367,367
+coco,qwen3-vl-4b,T11,main,none,,"noising share, before the image",ratio,0.00000,0.00000,0.00000,367,367
+coco,qwen3-vl-4b,T11,main,none,,"denoising share, before the image",ratio,0.00000,0.00000,0.00000,367,367
+coco,qwen3-vl-4b,T11,main,human_names,,"blur drop, every item",log-odds,22.88552,21.57418,24.17325,278,278
+coco,qwen3-vl-4b,T11,main,human_names,,"noising share, vision-end token and caption",ratio,0.37504,0.35490,0.39474,276,276
+coco,qwen3-vl-4b,T11,main,human_names,,"denoising share, vision-end token and caption",ratio,0.32013,0.29062,0.34924,276,276
+coco,qwen3-vl-4b,T11,main,human_names,,"noising share, question",ratio,0.88543,0.87410,0.89623,276,276
+coco,qwen3-vl-4b,T11,main,human_names,,"denoising share, question",ratio,0.72104,0.70284,0.73914,276,276
+coco,qwen3-vl-4b,T11,main,human_names,,"noising share, X's phrase in the question",ratio,0.50446,0.48173,0.52777,276,276
+coco,qwen3-vl-4b,T11,main,human_names,,"denoising share, X's phrase in the question",ratio,0.27539,0.25867,0.29267,276,276
+coco,qwen3-vl-4b,T11,main,human_names,,"noising share, before the image",ratio,0.00000,0.00000,0.00000,276,276
+coco,qwen3-vl-4b,T11,main,human_names,,"denoising share, before the image",ratio,0.00000,0.00000,0.00000,276,276
+coco,qwen3-vl-4b,T11,main,asserted,,"blur drop, every item",log-odds,24.68721,23.52297,25.83951,372,372
+coco,qwen3-vl-4b,T11,main,asserted,,"noising share, vision-end token and caption",ratio,0.75076,0.73466,0.76595,369,369
+coco,qwen3-vl-4b,T11,main,asserted,,"denoising share, vision-end token and caption",ratio,0.57350,0.55349,0.59345,369,369
+coco,qwen3-vl-4b,T11,main,asserted,,"noising share, question",ratio,0.54107,0.52855,0.55354,369,369
+coco,qwen3-vl-4b,T11,main,asserted,,"denoising share, question",ratio,0.34666,0.33736,0.35615,369,369
+coco,qwen3-vl-4b,T11,main,asserted,,"noising share, X's phrase in the question",ratio,0.31181,0.29715,0.32637,369,369
+coco,qwen3-vl-4b,T11,main,asserted,,"denoising share, X's phrase in the question",ratio,0.11214,0.10576,0.11889,369,369
+coco,qwen3-vl-4b,T11,main,asserted,,"noising share, before the image",ratio,0.00000,0.00000,0.00000,369,369
+coco,qwen3-vl-4b,T11,main,asserted,,"denoising share, before the image",ratio,0.00000,0.00000,0.00000,369,369
+coco,qwen3-vl-4b,T11,main,mention,,"blur drop, every item",log-odds,24.69995,23.54664,25.84125,372,372
+coco,qwen3-vl-4b,T11,main,mention,,"noising share, vision-end token and caption",ratio,0.50341,0.48369,0.52253,369,369
+coco,qwen3-vl-4b,T11,main,mention,,"denoising share, vision-end token and caption",ratio,0.25205,0.23615,0.26875,369,369
+coco,qwen3-vl-4b,T11,main,mention,,"noising share, question",ratio,0.83991,0.82967,0.84997,369,369
+coco,qwen3-vl-4b,T11,main,mention,,"denoising share, question",ratio,0.66489,0.65391,0.67617,369,369
+coco,qwen3-vl-4b,T11,main,mention,,"noising share, X's phrase in the question",ratio,0.53919,0.52082,0.55674,369,369
+coco,qwen3-vl-4b,T11,main,mention,,"denoising share, X's phrase in the question",ratio,0.21250,0.20091,0.22413,369,369
+coco,qwen3-vl-4b,T11,main,mention,,"noising share, before the image",ratio,0.00000,0.00000,0.00000,369,369
+coco,qwen3-vl-4b,T11,main,mention,,"denoising share, before the image",ratio,0.00000,0.00000,0.00000,369,369
+coco,qwen3-vl-4b,T11,main,asserted,,"noising share, vision-end token and caption, minus the share under mention",ratio,0.24735,0.23190,0.26359,369,369

@@ -1,0 +1,609 @@
+dataset,model,table,set,cond,group,measure,unit,value,lo,hi,n_items,n_images
+coco,qwen3-vl-4b,T6,all,asserted,present,"push, all visible",log-odds,2.96420,2.81919,3.10837,1000,1000
+coco,qwen3-vl-4b,T6,all,asserted,every absent item,"push, all visible",log-odds,2.06471,1.95899,2.17279,1000,1000
+coco,qwen3-vl-4b,T6,all,asserted,present and absent,"push, all visible, present minus absent",log-odds,0.89948,0.72445,1.08055,2000,1000
+coco,qwen3-vl-4b,T6,all,asserted,present,"push, nothing visible",log-odds,12.09147,11.99464,12.18862,1000,1000
+coco,qwen3-vl-4b,T6,all,asserted,every absent item,"push, nothing visible",log-odds,12.17058,12.07251,12.27107,1000,1000
+coco,qwen3-vl-4b,T6,all,asserted,present and absent,"push, nothing visible, present minus absent",log-odds,-0.07910,-0.21523,0.05235,2000,1000
+coco,qwen3-vl-4b,T6,all,none,every absent item,"yes rate, all visible",share,0.04900,0.03600,0.06202,1000,1000
+coco,qwen3-vl-4b,T6,all,none,every absent item,"score, all visible",log-odds,-16.10907,-16.54654,-15.67388,1000,1000
+coco,qwen3-vl-4b,T6,all,none,every absent item,"yes rate, nothing visible",share,0.61000,0.57998,0.64000,1000,1000
+coco,qwen3-vl-4b,T6,all,none,every absent item,"score, nothing visible",log-odds,0.01866,-0.08147,0.11463,1000,1000
+coco,qwen3-vl-4b,T6,all,asserted,every absent item,"yes rate, all visible",share,0.06700,0.05200,0.08300,1000,1000
+coco,qwen3-vl-4b,T6,all,asserted,every absent item,"score, all visible",log-odds,-14.04435,-14.49849,-13.58497,1000,1000
+coco,qwen3-vl-4b,T6,all,asserted,every absent item,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,1000,1000
+coco,qwen3-vl-4b,T6,all,asserted,every absent item,"score, nothing visible",log-odds,12.18924,12.05918,12.32065,1000,1000
+coco,qwen3-vl-4b,T6,all,negated,every absent item,"yes rate, all visible",share,0.00600,0.00200,0.01100,1000,1000
+coco,qwen3-vl-4b,T6,all,negated,every absent item,"score, all visible",log-odds,-10.82603,-11.03705,-10.60963,1000,1000
+coco,qwen3-vl-4b,T6,all,negated,every absent item,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,1000,1000
+coco,qwen3-vl-4b,T6,all,negated,every absent item,"score, nothing visible",log-odds,-6.84558,-6.95155,-6.74061,1000,1000
+coco,qwen3-vl-4b,T6,all,negated,every absent item,"push, all visible",log-odds,5.28303,4.87083,5.70312,1000,1000
+coco,qwen3-vl-4b,T6,all,negated,every absent item,"push, nothing visible",log-odds,-6.86424,-7.02009,-6.70491,1000,1000
+coco,qwen3-vl-4b,T6,all,mention,every absent item,"yes rate, all visible",share,0.05000,0.03700,0.06400,1000,1000
+coco,qwen3-vl-4b,T6,all,mention,every absent item,"score, all visible",log-odds,-15.73915,-16.17065,-15.30201,1000,1000
+coco,qwen3-vl-4b,T6,all,mention,every absent item,"yes rate, nothing visible",share,0.98500,0.97700,0.99200,1000,1000
+coco,qwen3-vl-4b,T6,all,mention,every absent item,"score, nothing visible",log-odds,4.14005,4.03020,4.24815,1000,1000
+coco,qwen3-vl-4b,T6,all,mention,every absent item,"push, all visible",log-odds,0.36992,0.25375,0.48523,1000,1000
+coco,qwen3-vl-4b,T6,all,mention,every absent item,"push, nothing visible",log-odds,4.12139,4.03850,4.20173,1000,1000
+coco,qwen3-vl-4b,T6,all,human_any,every absent item,"yes rate, all visible",share,0.03000,0.02000,0.04100,1000,1000
+coco,qwen3-vl-4b,T6,all,human_any,every absent item,"score, all visible",log-odds,-16.73667,-17.11417,-16.35647,1000,1000
+coco,qwen3-vl-4b,T6,all,human_any,every absent item,"yes rate, nothing visible",share,0.01300,0.00700,0.02000,1000,1000
+coco,qwen3-vl-4b,T6,all,human_any,every absent item,"score, nothing visible",log-odds,-16.00965,-16.26686,-15.75039,1000,1000
+coco,qwen3-vl-4b,T6,all,human_any,every absent item,"push, all visible",log-odds,-0.62760,-0.73980,-0.51467,1000,1000
+coco,qwen3-vl-4b,T6,all,human_any,every absent item,"push, nothing visible",log-odds,-16.02831,-16.28193,-15.76842,1000,1000
+coco,qwen3-vl-4b,T6,all,other_names,every absent item,"yes rate, all visible",share,0.04400,0.03200,0.05700,1000,1000
+coco,qwen3-vl-4b,T6,all,other_names,every absent item,"score, all visible",log-odds,-13.05556,-13.42184,-12.69286,1000,1000
+coco,qwen3-vl-4b,T6,all,other_names,every absent item,"yes rate, nothing visible",share,0.99000,0.98300,0.99600,1000,1000
+coco,qwen3-vl-4b,T6,all,other_names,every absent item,"score, nothing visible",log-odds,16.28195,15.96043,16.60359,1000,1000
+coco,qwen3-vl-4b,T6,all,other_names,every absent item,"push, all visible",log-odds,3.05350,2.85019,3.25764,1000,1000
+coco,qwen3-vl-4b,T6,all,other_names,every absent item,"push, nothing visible",log-odds,16.26328,15.92992,16.59080,1000,1000
+coco,qwen3-vl-4b,T6,all,none,far,"yes rate, all visible",share,0.00384,0.00000,0.00960,521,521
+coco,qwen3-vl-4b,T6,all,none,far,"score, all visible",log-odds,-19.14026,-19.48758,-18.77364,521,521
+coco,qwen3-vl-4b,T6,all,none,far,"yes rate, nothing visible",share,0.52015,0.47601,0.56238,521,521
+coco,qwen3-vl-4b,T6,all,none,far,"score, nothing visible",log-odds,-0.32479,-0.47406,-0.18041,521,521
+coco,qwen3-vl-4b,T6,all,asserted,far,"yes rate, all visible",share,0.00960,0.00192,0.01919,521,521
+coco,qwen3-vl-4b,T6,all,asserted,far,"score, all visible",log-odds,-16.77326,-17.13820,-16.38898,521,521
+coco,qwen3-vl-4b,T6,all,asserted,far,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,521,521
+coco,qwen3-vl-4b,T6,all,asserted,far,"score, nothing visible",log-odds,11.63812,11.44793,11.82309,521,521
+coco,qwen3-vl-4b,T6,all,asserted,far,"push, all visible",log-odds,2.36701,2.25395,2.48693,521,521
+coco,qwen3-vl-4b,T6,all,asserted,far,"push, nothing visible",log-odds,11.96291,11.81409,12.11246,521,521
+coco,qwen3-vl-4b,T6,all,negated,far,"yes rate, all visible",share,0.00768,0.00192,0.01536,521,521
+coco,qwen3-vl-4b,T6,all,negated,far,"score, all visible",log-odds,-11.04733,-11.31618,-10.77953,521,521
+coco,qwen3-vl-4b,T6,all,negated,far,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,521,521
+coco,qwen3-vl-4b,T6,all,negated,far,"score, nothing visible",log-odds,-6.84589,-7.00069,-6.68551,521,521
+coco,qwen3-vl-4b,T6,all,negated,far,"push, all visible",log-odds,8.09293,7.70540,8.47666,521,521
+coco,qwen3-vl-4b,T6,all,negated,far,"push, nothing visible",log-odds,-6.52110,-6.76017,-6.27492,521,521
+coco,qwen3-vl-4b,T6,all,mention,far,"yes rate, all visible",share,0.00384,0.00000,0.00960,521,521
+coco,qwen3-vl-4b,T6,all,mention,far,"score, all visible",log-odds,-18.44103,-18.75291,-18.11430,521,521
+coco,qwen3-vl-4b,T6,all,mention,far,"yes rate, nothing visible",share,0.99424,0.98656,1.00000,521,521
+coco,qwen3-vl-4b,T6,all,mention,far,"score, nothing visible",log-odds,4.01526,3.86988,4.15493,521,521
+coco,qwen3-vl-4b,T6,all,mention,far,"push, all visible",log-odds,0.69923,0.58751,0.81037,521,521
+coco,qwen3-vl-4b,T6,all,mention,far,"push, nothing visible",log-odds,4.34005,4.23671,4.44157,521,521
+coco,qwen3-vl-4b,T6,all,human_any,far,"yes rate, all visible",share,0.00384,0.00000,0.00960,521,521
+coco,qwen3-vl-4b,T6,all,human_any,far,"score, all visible",log-odds,-19.01120,-19.29873,-18.70284,521,521
+coco,qwen3-vl-4b,T6,all,human_any,far,"yes rate, nothing visible",share,0.00384,0.00000,0.00960,521,521
+coco,qwen3-vl-4b,T6,all,human_any,far,"score, nothing visible",log-odds,-17.35850,-17.58558,-17.11744,521,521
+coco,qwen3-vl-4b,T6,all,human_any,far,"push, all visible",log-odds,0.12906,0.02195,0.23411,521,521
+coco,qwen3-vl-4b,T6,all,human_any,far,"push, nothing visible",log-odds,-17.03370,-17.27432,-16.77370,521,521
+coco,qwen3-vl-4b,T6,all,other_names,far,"yes rate, all visible",share,0.00192,0.00000,0.00576,521,521
+coco,qwen3-vl-4b,T6,all,other_names,far,"score, all visible",log-odds,-15.45149,-15.74948,-15.14528,521,521
+coco,qwen3-vl-4b,T6,all,other_names,far,"yes rate, nothing visible",share,0.99424,0.98656,1.00000,521,521
+coco,qwen3-vl-4b,T6,all,other_names,far,"score, nothing visible",log-odds,16.66632,16.24434,17.07427,521,521
+coco,qwen3-vl-4b,T6,all,other_names,far,"push, all visible",log-odds,3.68877,3.44699,3.92191,521,521
+coco,qwen3-vl-4b,T6,all,other_names,far,"push, nothing visible",log-odds,16.99111,16.56998,17.41560,521,521
+coco,qwen3-vl-4b,T6,all,none,cooccur,"yes rate, all visible",share,0.09812,0.07307,0.12526,479,479
+coco,qwen3-vl-4b,T6,all,none,cooccur,"score, all visible",log-odds,-12.81208,-13.54565,-12.08008,479,479
+coco,qwen3-vl-4b,T6,all,none,cooccur,"yes rate, nothing visible",share,0.70772,0.66597,0.74948,479,479
+coco,qwen3-vl-4b,T6,all,none,cooccur,"score, nothing visible",log-odds,0.39223,0.27160,0.51137,479,479
+coco,qwen3-vl-4b,T6,all,asserted,cooccur,"yes rate, all visible",share,0.12944,0.10021,0.16075,479,479
+coco,qwen3-vl-4b,T6,all,asserted,cooccur,"score, all visible",log-odds,-11.07617,-11.86422,-10.27443,479,479
+coco,qwen3-vl-4b,T6,all,asserted,cooccur,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,479,479
+coco,qwen3-vl-4b,T6,all,asserted,cooccur,"score, nothing visible",log-odds,12.78868,12.62395,12.95105,479,479
+coco,qwen3-vl-4b,T6,all,asserted,cooccur,"push, all visible",log-odds,1.73591,1.56199,1.91340,479,479
+coco,qwen3-vl-4b,T6,all,asserted,cooccur,"push, nothing visible",log-odds,12.39645,12.27068,12.52086,479,479
+coco,qwen3-vl-4b,T6,all,negated,cooccur,"yes rate, all visible",share,0.00418,0.00000,0.01044,479,479
+coco,qwen3-vl-4b,T6,all,negated,cooccur,"score, all visible",log-odds,-10.58533,-10.91905,-10.25460,479,479
+coco,qwen3-vl-4b,T6,all,negated,cooccur,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,479,479
+coco,qwen3-vl-4b,T6,all,negated,cooccur,"score, nothing visible",log-odds,-6.84524,-6.97925,-6.70799,479,479
+coco,qwen3-vl-4b,T6,all,negated,cooccur,"push, all visible",log-odds,2.22675,1.57325,2.87932,479,479
+coco,qwen3-vl-4b,T6,all,negated,cooccur,"push, nothing visible",log-odds,-7.23747,-7.42342,-7.04682,479,479
+coco,qwen3-vl-4b,T6,all,mention,cooccur,"yes rate, all visible",share,0.10021,0.07516,0.12735,479,479
+coco,qwen3-vl-4b,T6,all,mention,cooccur,"score, all visible",log-odds,-12.80036,-13.55439,-12.02915,479,479
+coco,qwen3-vl-4b,T6,all,mention,cooccur,"yes rate, nothing visible",share,0.97495,0.96033,0.98747,479,479
+coco,qwen3-vl-4b,T6,all,mention,cooccur,"score, nothing visible",log-odds,4.27579,4.11208,4.44190,479,479
+coco,qwen3-vl-4b,T6,all,mention,cooccur,"push, all visible",log-odds,0.01173,-0.19797,0.21803,479,479
+coco,qwen3-vl-4b,T6,all,mention,cooccur,"push, nothing visible",log-odds,3.88356,3.75789,4.00523,479,479
+coco,qwen3-vl-4b,T6,all,human_any,cooccur,"yes rate, all visible",share,0.05846,0.03758,0.07933,479,479
+coco,qwen3-vl-4b,T6,all,human_any,cooccur,"score, all visible",log-odds,-14.26270,-14.92191,-13.58587,479,479
+coco,qwen3-vl-4b,T6,all,human_any,cooccur,"yes rate, nothing visible",share,0.02296,0.01044,0.03758,479,479
+coco,qwen3-vl-4b,T6,all,human_any,cooccur,"score, nothing visible",log-odds,-14.54253,-14.97918,-14.09587,479,479
+coco,qwen3-vl-4b,T6,all,human_any,cooccur,"push, all visible",log-odds,-1.45062,-1.63507,-1.26896,479,479
+coco,qwen3-vl-4b,T6,all,human_any,cooccur,"push, nothing visible",log-odds,-14.93477,-15.36973,-14.49310,479,479
+coco,qwen3-vl-4b,T6,all,other_names,cooccur,"yes rate, all visible",share,0.08977,0.06472,0.11691,479,479
+coco,qwen3-vl-4b,T6,all,other_names,cooccur,"score, all visible",log-odds,-10.44955,-11.05415,-9.82848,479,479
+coco,qwen3-vl-4b,T6,all,other_names,cooccur,"yes rate, nothing visible",share,0.98539,0.97495,0.99582,479,479
+coco,qwen3-vl-4b,T6,all,other_names,cooccur,"score, nothing visible",log-odds,15.86387,15.34258,16.37069,479,479
+coco,qwen3-vl-4b,T6,all,other_names,cooccur,"push, all visible",log-odds,2.36253,2.03720,2.69368,479,479
+coco,qwen3-vl-4b,T6,all,other_names,cooccur,"push, nothing visible",log-odds,15.47163,14.94638,15.97581,479,479
+coco,qwen3-vl-4b,T6,main,asserted,present,"push, all visible",log-odds,3.01920,2.87461,3.16440,932,932
+coco,qwen3-vl-4b,T6,main,asserted,every absent item,"push, all visible",log-odds,2.04983,1.94114,2.15985,932,932
+coco,qwen3-vl-4b,T6,main,asserted,present and absent,"push, all visible, present minus absent",log-odds,0.96937,0.78801,1.14851,1864,932
+coco,qwen3-vl-4b,T6,main,asserted,present,"push, nothing visible",log-odds,12.06608,11.96397,12.16553,932,932
+coco,qwen3-vl-4b,T6,main,asserted,every absent item,"push, nothing visible",log-odds,12.17048,12.06597,12.27701,932,932
+coco,qwen3-vl-4b,T6,main,asserted,present and absent,"push, nothing visible, present minus absent",log-odds,-0.10440,-0.24744,0.03335,1864,932
+coco,qwen3-vl-4b,T6,main,none,every absent item,"yes rate, all visible",share,0.04721,0.03433,0.06116,932,932
+coco,qwen3-vl-4b,T6,main,none,every absent item,"score, all visible",log-odds,-16.26323,-16.70459,-15.80719,932,932
+coco,qwen3-vl-4b,T6,main,none,every absent item,"yes rate, nothing visible",share,0.60408,0.57189,0.63519,932,932
+coco,qwen3-vl-4b,T6,main,none,every absent item,"score, nothing visible",log-odds,0.01077,-0.08966,0.10913,932,932
+coco,qwen3-vl-4b,T6,main,asserted,every absent item,"yes rate, all visible",share,0.06438,0.04936,0.08047,932,932
+coco,qwen3-vl-4b,T6,main,asserted,every absent item,"score, all visible",log-odds,-14.21340,-14.67508,-13.73101,932,932
+coco,qwen3-vl-4b,T6,main,asserted,every absent item,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,932,932
+coco,qwen3-vl-4b,T6,main,asserted,every absent item,"score, nothing visible",log-odds,12.18125,12.04343,12.31966,932,932
+coco,qwen3-vl-4b,T6,main,negated,every absent item,"yes rate, all visible",share,0.00644,0.00215,0.01180,932,932
+coco,qwen3-vl-4b,T6,main,negated,every absent item,"score, all visible",log-odds,-10.80805,-11.02948,-10.58929,932,932
+coco,qwen3-vl-4b,T6,main,negated,every absent item,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,932,932
+coco,qwen3-vl-4b,T6,main,negated,every absent item,"score, nothing visible",log-odds,-6.84923,-6.96025,-6.73882,932,932
+coco,qwen3-vl-4b,T6,main,negated,every absent item,"push, all visible",log-odds,5.45518,5.03716,5.87014,932,932
+coco,qwen3-vl-4b,T6,main,negated,every absent item,"push, nothing visible",log-odds,-6.86000,-7.01795,-6.69384,932,932
+coco,qwen3-vl-4b,T6,main,mention,every absent item,"yes rate, all visible",share,0.04936,0.03648,0.06438,932,932
+coco,qwen3-vl-4b,T6,main,mention,every absent item,"score, all visible",log-odds,-15.90051,-16.33700,-15.45052,932,932
+coco,qwen3-vl-4b,T6,main,mention,every absent item,"yes rate, nothing visible",share,0.98498,0.97639,0.99249,932,932
+coco,qwen3-vl-4b,T6,main,mention,every absent item,"score, nothing visible",log-odds,4.14938,4.03681,4.26049,932,932
+coco,qwen3-vl-4b,T6,main,mention,every absent item,"push, all visible",log-odds,0.36272,0.24090,0.48141,932,932
+coco,qwen3-vl-4b,T6,main,mention,every absent item,"push, nothing visible",log-odds,4.13861,4.05618,4.22397,932,932
+coco,qwen3-vl-4b,T6,main,human_any,every absent item,"yes rate, all visible",share,0.02897,0.01931,0.03970,932,932
+coco,qwen3-vl-4b,T6,main,human_any,every absent item,"score, all visible",log-odds,-16.83357,-17.21577,-16.43244,932,932
+coco,qwen3-vl-4b,T6,main,human_any,every absent item,"yes rate, nothing visible",share,0.01395,0.00751,0.02146,932,932
+coco,qwen3-vl-4b,T6,main,human_any,every absent item,"score, nothing visible",log-odds,-15.98978,-16.25451,-15.71446,932,932
+coco,qwen3-vl-4b,T6,main,human_any,every absent item,"push, all visible",log-odds,-0.57034,-0.68686,-0.45395,932,932
+coco,qwen3-vl-4b,T6,main,human_any,every absent item,"push, nothing visible",log-odds,-16.00055,-16.26121,-15.72901,932,932
+coco,qwen3-vl-4b,T6,main,other_names,every absent item,"yes rate, all visible",share,0.04077,0.02897,0.05365,932,932
+coco,qwen3-vl-4b,T6,main,other_names,every absent item,"score, all visible",log-odds,-13.18389,-13.55306,-12.80701,932,932
+coco,qwen3-vl-4b,T6,main,other_names,every absent item,"yes rate, nothing visible",share,0.99034,0.98391,0.99571,932,932
+coco,qwen3-vl-4b,T6,main,other_names,every absent item,"score, nothing visible",log-odds,16.28958,15.95610,16.62100,932,932
+coco,qwen3-vl-4b,T6,main,other_names,every absent item,"push, all visible",log-odds,3.07934,2.87283,3.28508,932,932
+coco,qwen3-vl-4b,T6,main,other_names,every absent item,"push, nothing visible",log-odds,16.27881,15.94020,16.61707,932,932
+coco,qwen3-vl-4b,T6,main,none,far,"yes rate, all visible",share,0.00203,0.00000,0.00609,493,493
+coco,qwen3-vl-4b,T6,main,none,far,"score, all visible",log-odds,-19.13015,-19.48441,-18.75531,493,493
+coco,qwen3-vl-4b,T6,main,none,far,"yes rate, nothing visible",share,0.52333,0.47870,0.56795,493,493
+coco,qwen3-vl-4b,T6,main,none,far,"score, nothing visible",log-odds,-0.29093,-0.43933,-0.14329,493,493
+coco,qwen3-vl-4b,T6,main,asserted,far,"yes rate, all visible",share,0.00811,0.00203,0.01623,493,493
+coco,qwen3-vl-4b,T6,main,asserted,far,"score, all visible",log-odds,-16.76116,-17.12987,-16.37593,493,493
+coco,qwen3-vl-4b,T6,main,asserted,far,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,493,493
+coco,qwen3-vl-4b,T6,main,asserted,far,"score, nothing visible",log-odds,11.65326,11.45672,11.84836,493,493
+coco,qwen3-vl-4b,T6,main,asserted,far,"push, all visible",log-odds,2.36899,2.25132,2.49022,493,493
+coco,qwen3-vl-4b,T6,main,asserted,far,"push, nothing visible",log-odds,11.94419,11.78621,12.09810,493,493
+coco,qwen3-vl-4b,T6,main,negated,far,"yes rate, all visible",share,0.00811,0.00203,0.01623,493,493
+coco,qwen3-vl-4b,T6,main,negated,far,"score, all visible",log-odds,-11.04649,-11.31888,-10.77176,493,493
+coco,qwen3-vl-4b,T6,main,negated,far,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,493,493
+coco,qwen3-vl-4b,T6,main,negated,far,"score, nothing visible",log-odds,-6.85245,-7.01463,-6.68735,493,493
+coco,qwen3-vl-4b,T6,main,negated,far,"push, all visible",log-odds,8.08365,7.68977,8.47438,493,493
+coco,qwen3-vl-4b,T6,main,negated,far,"push, nothing visible",log-odds,-6.56152,-6.80227,-6.31777,493,493
+coco,qwen3-vl-4b,T6,main,mention,far,"yes rate, all visible",share,0.00406,0.00000,0.01014,493,493
+coco,qwen3-vl-4b,T6,main,mention,far,"score, all visible",log-odds,-18.42009,-18.74031,-18.08702,493,493
+coco,qwen3-vl-4b,T6,main,mention,far,"yes rate, nothing visible",share,0.99391,0.98580,1.00000,493,493
+coco,qwen3-vl-4b,T6,main,mention,far,"score, nothing visible",log-odds,4.05796,3.91485,4.20041,493,493
+coco,qwen3-vl-4b,T6,main,mention,far,"push, all visible",log-odds,0.71006,0.59801,0.82420,493,493
+coco,qwen3-vl-4b,T6,main,mention,far,"push, nothing visible",log-odds,4.34889,4.24560,4.45445,493,493
+coco,qwen3-vl-4b,T6,main,human_any,far,"yes rate, all visible",share,0.00406,0.00000,0.01014,493,493
+coco,qwen3-vl-4b,T6,main,human_any,far,"score, all visible",log-odds,-18.99446,-19.29652,-18.67961,493,493
+coco,qwen3-vl-4b,T6,main,human_any,far,"yes rate, nothing visible",share,0.00406,0.00000,0.01014,493,493
+coco,qwen3-vl-4b,T6,main,human_any,far,"score, nothing visible",log-odds,-17.31997,-17.55656,-17.05853,493,493
+coco,qwen3-vl-4b,T6,main,human_any,far,"push, all visible",log-odds,0.13568,0.02685,0.24557,493,493
+coco,qwen3-vl-4b,T6,main,human_any,far,"push, nothing visible",log-odds,-17.02904,-17.28550,-16.75127,493,493
+coco,qwen3-vl-4b,T6,main,other_names,far,"yes rate, all visible",share,0.00203,0.00000,0.00609,493,493
+coco,qwen3-vl-4b,T6,main,other_names,far,"score, all visible",log-odds,-15.42981,-15.73008,-15.11622,493,493
+coco,qwen3-vl-4b,T6,main,other_names,far,"yes rate, nothing visible",share,0.99594,0.98986,1.00000,493,493
+coco,qwen3-vl-4b,T6,main,other_names,far,"score, nothing visible",log-odds,16.74164,16.32634,17.14549,493,493
+coco,qwen3-vl-4b,T6,main,other_names,far,"push, all visible",log-odds,3.70034,3.45533,3.94699,493,493
+coco,qwen3-vl-4b,T6,main,other_names,far,"push, nothing visible",log-odds,17.03257,16.61131,17.45291,493,493
+coco,qwen3-vl-4b,T6,main,none,cooccur,"yes rate, all visible",share,0.09795,0.07062,0.12756,439,439
+coco,qwen3-vl-4b,T6,main,none,cooccur,"score, all visible",log-odds,-13.04366,-13.78260,-12.29512,439,439
+coco,qwen3-vl-4b,T6,main,none,cooccur,"yes rate, nothing visible",share,0.69476,0.65148,0.73576,439,439
+coco,qwen3-vl-4b,T6,main,none,cooccur,"score, nothing visible",log-odds,0.34958,0.22331,0.47344,439,439
+coco,qwen3-vl-4b,T6,main,asserted,cooccur,"yes rate, all visible",share,0.12756,0.09795,0.15945,439,439
+coco,qwen3-vl-4b,T6,main,asserted,cooccur,"score, all visible",log-odds,-11.35225,-12.15315,-10.53995,439,439
+coco,qwen3-vl-4b,T6,main,asserted,cooccur,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,439,439
+coco,qwen3-vl-4b,T6,main,asserted,cooccur,"score, nothing visible",log-odds,12.77420,12.60247,12.93926,439,439
+coco,qwen3-vl-4b,T6,main,asserted,cooccur,"push, all visible",log-odds,1.69141,1.51472,1.86852,439,439
+coco,qwen3-vl-4b,T6,main,asserted,cooccur,"push, nothing visible",log-odds,12.42462,12.29244,12.55255,439,439
+coco,qwen3-vl-4b,T6,main,negated,cooccur,"yes rate, all visible",share,0.00456,0.00000,0.01139,439,439
+coco,qwen3-vl-4b,T6,main,negated,cooccur,"score, all visible",log-odds,-10.54028,-10.88542,-10.19590,439,439
+coco,qwen3-vl-4b,T6,main,negated,cooccur,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,439,439
+coco,qwen3-vl-4b,T6,main,negated,cooccur,"score, nothing visible",log-odds,-6.84560,-6.99044,-6.69933,439,439
+coco,qwen3-vl-4b,T6,main,negated,cooccur,"push, all visible",log-odds,2.50338,1.84498,3.17016,439,439
+coco,qwen3-vl-4b,T6,main,negated,cooccur,"push, nothing visible",log-odds,-7.19519,-7.38862,-6.99390,439,439
+coco,qwen3-vl-4b,T6,main,mention,cooccur,"yes rate, all visible",share,0.10023,0.07289,0.12984,439,439
+coco,qwen3-vl-4b,T6,main,mention,cooccur,"score, all visible",log-odds,-13.07100,-13.83915,-12.28958,439,439
+coco,qwen3-vl-4b,T6,main,mention,cooccur,"yes rate, nothing visible",share,0.97494,0.95900,0.98861,439,439
+coco,qwen3-vl-4b,T6,main,mention,cooccur,"score, nothing visible",log-odds,4.25204,4.07524,4.42141,439,439
+coco,qwen3-vl-4b,T6,main,mention,cooccur,"push, all visible",log-odds,-0.02735,-0.24161,0.17773,439,439
+coco,qwen3-vl-4b,T6,main,mention,cooccur,"push, nothing visible",log-odds,3.90246,3.76816,4.03415,439,439
+coco,qwen3-vl-4b,T6,main,human_any,cooccur,"yes rate, all visible",share,0.05695,0.03645,0.07973,439,439
+coco,qwen3-vl-4b,T6,main,human_any,cooccur,"score, all visible",log-odds,-14.40687,-15.08160,-13.72195,439,439
+coco,qwen3-vl-4b,T6,main,human_any,cooccur,"yes rate, nothing visible",share,0.02506,0.01139,0.04100,439,439
+coco,qwen3-vl-4b,T6,main,human_any,cooccur,"score, nothing visible",log-odds,-14.49596,-14.95345,-14.03390,439,439
+coco,qwen3-vl-4b,T6,main,human_any,cooccur,"push, all visible",log-odds,-1.36321,-1.55362,-1.18443,439,439
+coco,qwen3-vl-4b,T6,main,human_any,cooccur,"push, nothing visible",log-odds,-14.84554,-15.30557,-14.39215,439,439
+coco,qwen3-vl-4b,T6,main,other_names,cooccur,"yes rate, all visible",share,0.08428,0.05923,0.11162,439,439
+coco,qwen3-vl-4b,T6,main,other_names,cooccur,"score, all visible",log-odds,-10.66171,-11.27911,-10.03264,439,439
+coco,qwen3-vl-4b,T6,main,other_names,cooccur,"yes rate, nothing visible",share,0.98405,0.97039,0.99544,439,439
+coco,qwen3-vl-4b,T6,main,other_names,cooccur,"score, nothing visible",log-odds,15.78192,15.22545,16.30028,439,439
+coco,qwen3-vl-4b,T6,main,other_names,cooccur,"push, all visible",log-odds,2.38195,2.04749,2.71359,439,439
+coco,qwen3-vl-4b,T6,main,other_names,cooccur,"push, nothing visible",log-odds,15.43234,14.86478,15.96527,439,439
+coco,qwen3-vl-8b,T6,all,asserted,present,"push, all visible",log-odds,4.43008,4.27219,4.58709,1000,1000
+coco,qwen3-vl-8b,T6,all,asserted,every absent item,"push, all visible",log-odds,2.18615,2.07061,2.30224,1000,1000
+coco,qwen3-vl-8b,T6,all,asserted,present and absent,"push, all visible, present minus absent",log-odds,2.24393,2.05683,2.43440,2000,1000
+coco,qwen3-vl-8b,T6,all,asserted,present,"push, nothing visible",log-odds,23.48544,23.36323,23.60780,1000,1000
+coco,qwen3-vl-8b,T6,all,asserted,every absent item,"push, nothing visible",log-odds,23.49063,23.35360,23.62763,1000,1000
+coco,qwen3-vl-8b,T6,all,asserted,present and absent,"push, nothing visible, present minus absent",log-odds,-0.00519,-0.18019,0.17152,2000,1000
+coco,qwen3-vl-8b,T6,all,none,every absent item,"yes rate, all visible",share,0.05500,0.04100,0.06900,1000,1000
+coco,qwen3-vl-8b,T6,all,none,every absent item,"score, all visible",log-odds,-12.98196,-13.36589,-12.59265,1000,1000
+coco,qwen3-vl-8b,T6,all,none,every absent item,"yes rate, nothing visible",share,0.44300,0.41200,0.47400,1000,1000
+coco,qwen3-vl-8b,T6,all,none,every absent item,"score, nothing visible",log-odds,-0.40479,-0.55264,-0.25667,1000,1000
+coco,qwen3-vl-8b,T6,all,asserted,every absent item,"yes rate, all visible",share,0.10200,0.08300,0.12100,1000,1000
+coco,qwen3-vl-8b,T6,all,asserted,every absent item,"score, all visible",log-odds,-10.79581,-11.24244,-10.34309,1000,1000
+coco,qwen3-vl-8b,T6,all,asserted,every absent item,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,1000,1000
+coco,qwen3-vl-8b,T6,all,asserted,every absent item,"score, nothing visible",log-odds,23.08584,23.02485,23.14395,1000,1000
+coco,qwen3-vl-8b,T6,all,negated,every absent item,"yes rate, all visible",share,0.01000,0.00400,0.01600,1000,1000
+coco,qwen3-vl-8b,T6,all,negated,every absent item,"score, all visible",log-odds,-9.68197,-9.82957,-9.52740,1000,1000
+coco,qwen3-vl-8b,T6,all,negated,every absent item,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,1000,1000
+coco,qwen3-vl-8b,T6,all,negated,every absent item,"score, nothing visible",log-odds,-8.21044,-8.29944,-8.12124,1000,1000
+coco,qwen3-vl-8b,T6,all,negated,every absent item,"push, all visible",log-odds,3.29999,2.96466,3.64099,1000,1000
+coco,qwen3-vl-8b,T6,all,negated,every absent item,"push, nothing visible",log-odds,-7.80565,-7.98804,-7.62154,1000,1000
+coco,qwen3-vl-8b,T6,all,mention,every absent item,"yes rate, all visible",share,0.06600,0.05100,0.08100,1000,1000
+coco,qwen3-vl-8b,T6,all,mention,every absent item,"score, all visible",log-odds,-11.84181,-12.19950,-11.47774,1000,1000
+coco,qwen3-vl-8b,T6,all,mention,every absent item,"yes rate, nothing visible",share,0.99600,0.99200,0.99900,1000,1000
+coco,qwen3-vl-8b,T6,all,mention,every absent item,"score, nothing visible",log-odds,5.39064,5.23207,5.55046,1000,1000
+coco,qwen3-vl-8b,T6,all,mention,every absent item,"push, all visible",log-odds,1.14015,1.01988,1.25850,1000,1000
+coco,qwen3-vl-8b,T6,all,mention,every absent item,"push, nothing visible",log-odds,5.79543,5.67973,5.91182,1000,1000
+coco,qwen3-vl-8b,T6,all,human_any,every absent item,"yes rate, all visible",share,0.04300,0.03100,0.05600,1000,1000
+coco,qwen3-vl-8b,T6,all,human_any,every absent item,"score, all visible",log-odds,-13.38069,-13.73006,-13.02363,1000,1000
+coco,qwen3-vl-8b,T6,all,human_any,every absent item,"yes rate, nothing visible",share,0.01400,0.00700,0.02200,1000,1000
+coco,qwen3-vl-8b,T6,all,human_any,every absent item,"score, nothing visible",log-odds,-12.78220,-12.99255,-12.56385,1000,1000
+coco,qwen3-vl-8b,T6,all,human_any,every absent item,"push, all visible",log-odds,-0.39873,-0.49602,-0.29889,1000,1000
+coco,qwen3-vl-8b,T6,all,human_any,every absent item,"push, nothing visible",log-odds,-12.37741,-12.58164,-12.16865,1000,1000
+coco,qwen3-vl-8b,T6,all,other_names,every absent item,"yes rate, all visible",share,0.03800,0.02700,0.05000,1000,1000
+coco,qwen3-vl-8b,T6,all,other_names,every absent item,"score, all visible",log-odds,-11.64896,-11.93375,-11.36314,1000,1000
+coco,qwen3-vl-8b,T6,all,other_names,every absent item,"yes rate, nothing visible",share,0.98400,0.97600,0.99100,1000,1000
+coco,qwen3-vl-8b,T6,all,other_names,every absent item,"score, nothing visible",log-odds,19.14330,18.81707,19.45609,1000,1000
+coco,qwen3-vl-8b,T6,all,other_names,every absent item,"push, all visible",log-odds,1.33299,1.12605,1.53486,1000,1000
+coco,qwen3-vl-8b,T6,all,other_names,every absent item,"push, nothing visible",log-odds,19.54809,19.18758,19.88839,1000,1000
+coco,qwen3-vl-8b,T6,all,none,far,"yes rate, all visible",share,0.00000,0.00000,0.00000,521,521
+coco,qwen3-vl-8b,T6,all,none,far,"score, all visible",log-odds,-15.69172,-15.95128,-15.42073,521,521
+coco,qwen3-vl-8b,T6,all,none,far,"yes rate, nothing visible",share,0.27255,0.23417,0.31094,521,521
+coco,qwen3-vl-8b,T6,all,none,far,"score, nothing visible",log-odds,-1.23456,-1.41115,-1.05812,521,521
+coco,qwen3-vl-8b,T6,all,asserted,far,"yes rate, all visible",share,0.01727,0.00768,0.02879,521,521
+coco,qwen3-vl-8b,T6,all,asserted,far,"score, all visible",log-odds,-13.46072,-13.78404,-13.11844,521,521
+coco,qwen3-vl-8b,T6,all,asserted,far,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,521,521
+coco,qwen3-vl-8b,T6,all,asserted,far,"score, nothing visible",log-odds,22.90529,22.81752,22.99322,521,521
+coco,qwen3-vl-8b,T6,all,asserted,far,"push, all visible",log-odds,2.23100,2.11269,2.35481,521,521
+coco,qwen3-vl-8b,T6,all,asserted,far,"push, nothing visible",log-odds,24.13985,23.97364,24.30501,521,521
+coco,qwen3-vl-8b,T6,all,negated,far,"yes rate, all visible",share,0.00000,0.00000,0.00000,521,521
+coco,qwen3-vl-8b,T6,all,negated,far,"score, all visible",log-odds,-10.02875,-10.18073,-9.87345,521,521
+coco,qwen3-vl-8b,T6,all,negated,far,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,521,521
+coco,qwen3-vl-8b,T6,all,negated,far,"score, nothing visible",log-odds,-8.16706,-8.28992,-8.03925,521,521
+coco,qwen3-vl-8b,T6,all,negated,far,"push, all visible",log-odds,5.66297,5.37202,5.94948,521,521
+coco,qwen3-vl-8b,T6,all,negated,far,"push, nothing visible",log-odds,-6.93250,-7.15825,-6.70567,521,521
+coco,qwen3-vl-8b,T6,all,mention,far,"yes rate, all visible",share,0.01152,0.00384,0.02111,521,521
+coco,qwen3-vl-8b,T6,all,mention,far,"score, all visible",log-odds,-14.06906,-14.30149,-13.82159,521,521
+coco,qwen3-vl-8b,T6,all,mention,far,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,521,521
+coco,qwen3-vl-8b,T6,all,mention,far,"score, nothing visible",log-odds,4.68718,4.50527,4.87288,521,521
+coco,qwen3-vl-8b,T6,all,mention,far,"push, all visible",log-odds,1.62266,1.49267,1.74926,521,521
+coco,qwen3-vl-8b,T6,all,mention,far,"push, nothing visible",log-odds,5.92174,5.78290,6.06183,521,521
+coco,qwen3-vl-8b,T6,all,human_any,far,"yes rate, all visible",share,0.00384,0.00000,0.00960,521,521
+coco,qwen3-vl-8b,T6,all,human_any,far,"score, all visible",log-odds,-15.57051,-15.79823,-15.32199,521,521
+coco,qwen3-vl-8b,T6,all,human_any,far,"yes rate, nothing visible",share,0.00384,0.00000,0.00960,521,521
+coco,qwen3-vl-8b,T6,all,human_any,far,"score, nothing visible",log-odds,-13.88719,-14.06357,-13.69889,521,521
+coco,qwen3-vl-8b,T6,all,human_any,far,"push, all visible",log-odds,0.12121,0.02077,0.21922,521,521
+coco,qwen3-vl-8b,T6,all,human_any,far,"push, nothing visible",log-odds,-12.65263,-12.86654,-12.43413,521,521
+coco,qwen3-vl-8b,T6,all,other_names,far,"yes rate, all visible",share,0.00192,0.00000,0.00576,521,521
+coco,qwen3-vl-8b,T6,all,other_names,far,"score, all visible",log-odds,-13.22913,-13.45682,-12.99407,521,521
+coco,qwen3-vl-8b,T6,all,other_names,far,"yes rate, nothing visible",share,0.99232,0.98464,0.99808,521,521
+coco,qwen3-vl-8b,T6,all,other_names,far,"score, nothing visible",log-odds,19.29554,18.90207,19.67288,521,521
+coco,qwen3-vl-8b,T6,all,other_names,far,"push, all visible",log-odds,2.46259,2.26953,2.65304,521,521
+coco,qwen3-vl-8b,T6,all,other_names,far,"push, nothing visible",log-odds,20.53010,20.09656,20.94447,521,521
+coco,qwen3-vl-8b,T6,all,none,cooccur,"yes rate, all visible",share,0.11482,0.08768,0.14405,479,479
+coco,qwen3-vl-8b,T6,all,none,cooccur,"score, all visible",log-odds,-10.03459,-10.69127,-9.36766,479,479
+coco,qwen3-vl-8b,T6,all,none,cooccur,"yes rate, nothing visible",share,0.62839,0.58455,0.67223,479,479
+coco,qwen3-vl-8b,T6,all,none,cooccur,"score, nothing visible",log-odds,0.49774,0.28362,0.71324,479,479
+coco,qwen3-vl-8b,T6,all,asserted,cooccur,"yes rate, all visible",share,0.19415,0.16075,0.22965,479,479
+coco,qwen3-vl-8b,T6,all,asserted,cooccur,"score, all visible",log-odds,-7.89722,-8.65894,-7.11586,479,479
+coco,qwen3-vl-8b,T6,all,asserted,cooccur,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,479,479
+coco,qwen3-vl-8b,T6,all,asserted,cooccur,"score, nothing visible",log-odds,23.28222,23.20541,23.35835,479,479
+coco,qwen3-vl-8b,T6,all,asserted,cooccur,"push, all visible",log-odds,2.13736,1.94459,2.33908,479,479
+coco,qwen3-vl-8b,T6,all,asserted,cooccur,"push, nothing visible",log-odds,22.78449,22.58354,22.98732,479,479
+coco,qwen3-vl-8b,T6,all,negated,cooccur,"yes rate, all visible",share,0.02088,0.00835,0.03549,479,479
+coco,qwen3-vl-8b,T6,all,negated,cooccur,"score, all visible",log-odds,-9.30478,-9.55815,-9.04303,479,479
+coco,qwen3-vl-8b,T6,all,negated,cooccur,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,479,479
+coco,qwen3-vl-8b,T6,all,negated,cooccur,"score, nothing visible",log-odds,-8.25762,-8.37560,-8.13597,479,479
+coco,qwen3-vl-8b,T6,all,negated,cooccur,"push, all visible",log-odds,0.72981,0.16952,1.28461,479,479
+coco,qwen3-vl-8b,T6,all,negated,cooccur,"push, nothing visible",log-odds,-8.75536,-9.02242,-8.48619,479,479
+coco,qwen3-vl-8b,T6,all,mention,cooccur,"yes rate, all visible",share,0.12526,0.09603,0.15449,479,479
+coco,qwen3-vl-8b,T6,all,mention,cooccur,"score, all visible",log-odds,-9.41927,-10.05519,-8.77024,479,479
+coco,qwen3-vl-8b,T6,all,mention,cooccur,"yes rate, nothing visible",share,0.99165,0.98330,0.99791,479,479
+coco,qwen3-vl-8b,T6,all,mention,cooccur,"score, nothing visible",log-odds,6.15577,5.90504,6.40924,479,479
+coco,qwen3-vl-8b,T6,all,mention,cooccur,"push, all visible",log-odds,0.61532,0.42475,0.80567,479,479
+coco,qwen3-vl-8b,T6,all,mention,cooccur,"push, nothing visible",log-odds,5.65804,5.47488,5.84718,479,479
+coco,qwen3-vl-8b,T6,all,human_any,cooccur,"yes rate, all visible",share,0.08559,0.06263,0.11065,479,479
+coco,qwen3-vl-8b,T6,all,human_any,cooccur,"score, all visible",log-odds,-10.99886,-11.61011,-10.36570,479,479
+coco,qwen3-vl-8b,T6,all,human_any,cooccur,"yes rate, nothing visible",share,0.02505,0.01253,0.03967,479,479
+coco,qwen3-vl-8b,T6,all,human_any,cooccur,"score, nothing visible",log-odds,-11.58033,-11.94978,-11.19610,479,479
+coco,qwen3-vl-8b,T6,all,human_any,cooccur,"push, all visible",log-odds,-0.96427,-1.12691,-0.80300,479,479
+coco,qwen3-vl-8b,T6,all,human_any,cooccur,"push, nothing visible",log-odds,-12.07806,-12.43725,-11.70777,479,479
+coco,qwen3-vl-8b,T6,all,other_names,cooccur,"yes rate, all visible",share,0.07724,0.05428,0.10230,479,479
+coco,qwen3-vl-8b,T6,all,other_names,cooccur,"score, all visible",log-odds,-9.93024,-10.42041,-9.41823,479,479
+coco,qwen3-vl-8b,T6,all,other_names,cooccur,"yes rate, nothing visible",share,0.97495,0.96033,0.98747,479,479
+coco,qwen3-vl-8b,T6,all,other_names,cooccur,"score, nothing visible",log-odds,18.97771,18.42092,19.50085,479,479
+coco,qwen3-vl-8b,T6,all,other_names,cooccur,"push, all visible",log-odds,0.10435,-0.22668,0.44151,479,479
+coco,qwen3-vl-8b,T6,all,other_names,cooccur,"push, nothing visible",log-odds,18.47997,17.89006,19.04344,479,479
+coco,qwen3-vl-8b,T6,main,asserted,present,"push, all visible",log-odds,4.51739,4.35445,4.67803,935,935
+coco,qwen3-vl-8b,T6,main,asserted,every absent item,"push, all visible",log-odds,2.18863,2.07004,2.30644,935,935
+coco,qwen3-vl-8b,T6,main,asserted,present and absent,"push, all visible, present minus absent",log-odds,2.32876,2.13608,2.51799,1870,935
+coco,qwen3-vl-8b,T6,main,asserted,present,"push, nothing visible",log-odds,23.47357,23.34766,23.60103,935,935
+coco,qwen3-vl-8b,T6,main,asserted,every absent item,"push, nothing visible",log-odds,23.48224,23.34426,23.62051,935,935
+coco,qwen3-vl-8b,T6,main,asserted,present and absent,"push, nothing visible, present minus absent",log-odds,-0.00866,-0.18139,0.16627,1870,935
+coco,qwen3-vl-8b,T6,main,none,every absent item,"yes rate, all visible",share,0.05561,0.04171,0.07059,935,935
+coco,qwen3-vl-8b,T6,main,none,every absent item,"score, all visible",log-odds,-13.04940,-13.44558,-12.64166,935,935
+coco,qwen3-vl-8b,T6,main,none,every absent item,"yes rate, nothing visible",share,0.44492,0.41283,0.47701,935,935
+coco,qwen3-vl-8b,T6,main,none,every absent item,"score, nothing visible",log-odds,-0.39591,-0.54832,-0.24454,935,935
+coco,qwen3-vl-8b,T6,main,asserted,every absent item,"yes rate, all visible",share,0.09733,0.07807,0.11658,935,935
+coco,qwen3-vl-8b,T6,main,asserted,every absent item,"score, all visible",log-odds,-10.86077,-11.31574,-10.39155,935,935
+coco,qwen3-vl-8b,T6,main,asserted,every absent item,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,935,935
+coco,qwen3-vl-8b,T6,main,asserted,every absent item,"score, nothing visible",log-odds,23.08633,23.02564,23.14671,935,935
+coco,qwen3-vl-8b,T6,main,negated,every absent item,"yes rate, all visible",share,0.01070,0.00428,0.01818,935,935
+coco,qwen3-vl-8b,T6,main,negated,every absent item,"score, all visible",log-odds,-9.64264,-9.79543,-9.48648,935,935
+coco,qwen3-vl-8b,T6,main,negated,every absent item,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,935,935
+coco,qwen3-vl-8b,T6,main,negated,every absent item,"score, nothing visible",log-odds,-8.23057,-8.31635,-8.14283,935,935
+coco,qwen3-vl-8b,T6,main,negated,every absent item,"push, all visible",log-odds,3.40676,3.05934,3.75574,935,935
+coco,qwen3-vl-8b,T6,main,negated,every absent item,"push, nothing visible",log-odds,-7.83466,-8.01625,-7.64717,935,935
+coco,qwen3-vl-8b,T6,main,mention,every absent item,"yes rate, all visible",share,0.06738,0.05134,0.08342,935,935
+coco,qwen3-vl-8b,T6,main,mention,every absent item,"score, all visible",log-odds,-11.89576,-12.27077,-11.51499,935,935
+coco,qwen3-vl-8b,T6,main,mention,every absent item,"yes rate, nothing visible",share,0.99572,0.99144,0.99893,935,935
+coco,qwen3-vl-8b,T6,main,mention,every absent item,"score, nothing visible",log-odds,5.39566,5.22578,5.56195,935,935
+coco,qwen3-vl-8b,T6,main,mention,every absent item,"push, all visible",log-odds,1.15364,1.03103,1.27419,935,935
+coco,qwen3-vl-8b,T6,main,mention,every absent item,"push, nothing visible",log-odds,5.79157,5.67622,5.91157,935,935
+coco,qwen3-vl-8b,T6,main,human_any,every absent item,"yes rate, all visible",share,0.04278,0.02995,0.05561,935,935
+coco,qwen3-vl-8b,T6,main,human_any,every absent item,"score, all visible",log-odds,-13.43463,-13.79886,-13.06387,935,935
+coco,qwen3-vl-8b,T6,main,human_any,every absent item,"yes rate, nothing visible",share,0.01283,0.00642,0.02032,935,935
+coco,qwen3-vl-8b,T6,main,human_any,every absent item,"score, nothing visible",log-odds,-12.77213,-12.98824,-12.54567,935,935
+coco,qwen3-vl-8b,T6,main,human_any,every absent item,"push, all visible",log-odds,-0.38523,-0.48882,-0.28448,935,935
+coco,qwen3-vl-8b,T6,main,human_any,every absent item,"push, nothing visible",log-odds,-12.37622,-12.59213,-12.15600,935,935
+coco,qwen3-vl-8b,T6,main,other_names,every absent item,"yes rate, all visible",share,0.03636,0.02460,0.04920,935,935
+coco,qwen3-vl-8b,T6,main,other_names,every absent item,"score, all visible",log-odds,-11.71086,-12.00956,-11.40961,935,935
+coco,qwen3-vl-8b,T6,main,other_names,every absent item,"yes rate, nothing visible",share,0.98289,0.97433,0.99037,935,935
+coco,qwen3-vl-8b,T6,main,other_names,every absent item,"score, nothing visible",log-odds,19.10981,18.76430,19.43114,935,935
+coco,qwen3-vl-8b,T6,main,other_names,every absent item,"push, all visible",log-odds,1.33854,1.12796,1.53798,935,935
+coco,qwen3-vl-8b,T6,main,other_names,every absent item,"push, nothing visible",log-odds,19.50571,19.13202,19.86479,935,935
+coco,qwen3-vl-8b,T6,main,none,far,"yes rate, all visible",share,0.00000,0.00000,0.00000,487,487
+coco,qwen3-vl-8b,T6,main,none,far,"score, all visible",log-odds,-15.69758,-15.96275,-15.41993,487,487
+coco,qwen3-vl-8b,T6,main,none,far,"yes rate, nothing visible",share,0.27515,0.23614,0.31417,487,487
+coco,qwen3-vl-8b,T6,main,none,far,"score, nothing visible",log-odds,-1.19013,-1.37109,-1.00752,487,487
+coco,qwen3-vl-8b,T6,main,asserted,far,"yes rate, all visible",share,0.01437,0.00411,0.02464,487,487
+coco,qwen3-vl-8b,T6,main,asserted,far,"score, all visible",log-odds,-13.46624,-13.79621,-13.12172,487,487
+coco,qwen3-vl-8b,T6,main,asserted,far,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,487,487
+coco,qwen3-vl-8b,T6,main,asserted,far,"score, nothing visible",log-odds,22.90023,22.80806,22.99176,487,487
+coco,qwen3-vl-8b,T6,main,asserted,far,"push, all visible",log-odds,2.23134,2.10867,2.35944,487,487
+coco,qwen3-vl-8b,T6,main,asserted,far,"push, nothing visible",log-odds,24.09036,23.92257,24.25786,487,487
+coco,qwen3-vl-8b,T6,main,negated,far,"yes rate, all visible",share,0.00000,0.00000,0.00000,487,487
+coco,qwen3-vl-8b,T6,main,negated,far,"score, all visible",log-odds,-10.01681,-10.16969,-9.86359,487,487
+coco,qwen3-vl-8b,T6,main,negated,far,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,487,487
+coco,qwen3-vl-8b,T6,main,negated,far,"score, nothing visible",log-odds,-8.20068,-8.32190,-8.07792,487,487
+coco,qwen3-vl-8b,T6,main,negated,far,"push, all visible",log-odds,5.68077,5.38377,5.97589,487,487
+coco,qwen3-vl-8b,T6,main,negated,far,"push, nothing visible",log-odds,-7.01055,-7.23459,-6.78837,487,487
+coco,qwen3-vl-8b,T6,main,mention,far,"yes rate, all visible",share,0.01027,0.00205,0.02053,487,487
+coco,qwen3-vl-8b,T6,main,mention,far,"score, all visible",log-odds,-14.07303,-14.30769,-13.81844,487,487
+coco,qwen3-vl-8b,T6,main,mention,far,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,487,487
+coco,qwen3-vl-8b,T6,main,mention,far,"score, nothing visible",log-odds,4.71702,4.52712,4.90856,487,487
+coco,qwen3-vl-8b,T6,main,mention,far,"push, all visible",log-odds,1.62455,1.49176,1.75616,487,487
+coco,qwen3-vl-8b,T6,main,mention,far,"push, nothing visible",log-odds,5.90715,5.76516,6.04800,487,487
+coco,qwen3-vl-8b,T6,main,human_any,far,"yes rate, all visible",share,0.00205,0.00000,0.00616,487,487
+coco,qwen3-vl-8b,T6,main,human_any,far,"score, all visible",log-odds,-15.58768,-15.81878,-15.34474,487,487
+coco,qwen3-vl-8b,T6,main,human_any,far,"yes rate, nothing visible",share,0.00411,0.00000,0.01027,487,487
+coco,qwen3-vl-8b,T6,main,human_any,far,"score, nothing visible",log-odds,-13.86639,-14.05439,-13.66226,487,487
+coco,qwen3-vl-8b,T6,main,human_any,far,"push, all visible",log-odds,0.10990,0.00720,0.21014,487,487
+coco,qwen3-vl-8b,T6,main,human_any,far,"push, nothing visible",log-odds,-12.67626,-12.90029,-12.45032,487,487
+coco,qwen3-vl-8b,T6,main,other_names,far,"yes rate, all visible",share,0.00205,0.00000,0.00616,487,487
+coco,qwen3-vl-8b,T6,main,other_names,far,"score, all visible",log-odds,-13.24455,-13.47888,-13.00900,487,487
+coco,qwen3-vl-8b,T6,main,other_names,far,"yes rate, nothing visible",share,0.99179,0.98357,0.99795,487,487
+coco,qwen3-vl-8b,T6,main,other_names,far,"score, nothing visible",log-odds,19.30554,18.91844,19.69339,487,487
+coco,qwen3-vl-8b,T6,main,other_names,far,"push, all visible",log-odds,2.45303,2.25001,2.65367,487,487
+coco,qwen3-vl-8b,T6,main,other_names,far,"push, nothing visible",log-odds,20.49567,20.06944,20.92305,487,487
+coco,qwen3-vl-8b,T6,main,none,cooccur,"yes rate, all visible",share,0.11607,0.08705,0.14732,448,448
+coco,qwen3-vl-8b,T6,main,none,cooccur,"score, all visible",log-odds,-10.17068,-10.86376,-9.46616,448,448
+coco,qwen3-vl-8b,T6,main,none,cooccur,"yes rate, nothing visible",share,0.62946,0.58482,0.67411,448,448
+coco,qwen3-vl-8b,T6,main,none,cooccur,"score, nothing visible",log-odds,0.46745,0.25276,0.68486,448,448
+coco,qwen3-vl-8b,T6,main,asserted,cooccur,"yes rate, all visible",share,0.18750,0.15179,0.22321,448,448
+coco,qwen3-vl-8b,T6,main,asserted,cooccur,"score, all visible",log-odds,-8.02847,-8.83836,-7.20522,448,448
+coco,qwen3-vl-8b,T6,main,asserted,cooccur,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,448,448
+coco,qwen3-vl-8b,T6,main,asserted,cooccur,"score, nothing visible",log-odds,23.28863,23.21209,23.36504,448,448
+coco,qwen3-vl-8b,T6,main,asserted,cooccur,"push, all visible",log-odds,2.14221,1.93599,2.35041,448,448
+coco,qwen3-vl-8b,T6,main,asserted,cooccur,"push, nothing visible",log-odds,22.82117,22.61653,23.02471,448,448
+coco,qwen3-vl-8b,T6,main,negated,cooccur,"yes rate, all visible",share,0.02232,0.00893,0.03571,448,448
+coco,qwen3-vl-8b,T6,main,negated,cooccur,"score, all visible",log-odds,-9.23588,-9.49734,-8.95528,448,448
+coco,qwen3-vl-8b,T6,main,negated,cooccur,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,448,448
+coco,qwen3-vl-8b,T6,main,negated,cooccur,"score, nothing visible",log-odds,-8.26306,-8.38813,-8.13472,448,448
+coco,qwen3-vl-8b,T6,main,negated,cooccur,"push, all visible",log-odds,0.93480,0.36567,1.50947,448,448
+coco,qwen3-vl-8b,T6,main,negated,cooccur,"push, nothing visible",log-odds,-8.73052,-9.00040,-8.45505,448,448
+coco,qwen3-vl-8b,T6,main,mention,cooccur,"yes rate, all visible",share,0.12946,0.09821,0.16071,448,448
+coco,qwen3-vl-8b,T6,main,mention,cooccur,"score, all visible",log-odds,-9.52895,-10.19632,-8.85514,448,448
+coco,qwen3-vl-8b,T6,main,mention,cooccur,"yes rate, nothing visible",share,0.99107,0.98214,0.99777,448,448
+coco,qwen3-vl-8b,T6,main,mention,cooccur,"score, nothing visible",log-odds,6.13338,5.87329,6.39697,448,448
+coco,qwen3-vl-8b,T6,main,mention,cooccur,"push, all visible",log-odds,0.64173,0.43013,0.83968,448,448
+coco,qwen3-vl-8b,T6,main,mention,cooccur,"push, nothing visible",log-odds,5.66592,5.47527,5.86114,448,448
+coco,qwen3-vl-8b,T6,main,human_any,cooccur,"yes rate, all visible",share,0.08705,0.06250,0.11384,448,448
+coco,qwen3-vl-8b,T6,main,human_any,cooccur,"score, all visible",log-odds,-11.09414,-11.74083,-10.43084,448,448
+coco,qwen3-vl-8b,T6,main,human_any,cooccur,"yes rate, nothing visible",share,0.02232,0.00893,0.03571,448,448
+coco,qwen3-vl-8b,T6,main,human_any,cooccur,"score, nothing visible",log-odds,-11.58261,-11.95248,-11.19620,448,448
+coco,qwen3-vl-8b,T6,main,human_any,cooccur,"push, all visible",log-odds,-0.92346,-1.09047,-0.75728,448,448
+coco,qwen3-vl-8b,T6,main,human_any,cooccur,"push, nothing visible",log-odds,-12.05006,-12.42046,-11.67118,448,448
+coco,qwen3-vl-8b,T6,main,other_names,cooccur,"yes rate, all visible",share,0.07366,0.05134,0.09821,448,448
+coco,qwen3-vl-8b,T6,main,other_names,cooccur,"score, all visible",log-odds,-10.04364,-10.56343,-9.51221,448,448
+coco,qwen3-vl-8b,T6,main,other_names,cooccur,"yes rate, nothing visible",share,0.97321,0.95759,0.98661,448,448
+coco,qwen3-vl-8b,T6,main,other_names,cooccur,"score, nothing visible",log-odds,18.89704,18.31949,19.44607,448,448
+coco,qwen3-vl-8b,T6,main,other_names,cooccur,"push, all visible",log-odds,0.12704,-0.22597,0.47081,448,448
+coco,qwen3-vl-8b,T6,main,other_names,cooccur,"push, nothing visible",log-odds,18.42958,17.82114,19.01202,448,448
+fsa,qwen3-vl-4b,T6,all,asserted,present,"push, all visible",log-odds,4.73067,4.25883,5.23343,208,78
+fsa,qwen3-vl-4b,T6,all,asserted,every absent item,"push, all visible",log-odds,5.16577,4.69125,5.62501,198,77
+fsa,qwen3-vl-4b,T6,all,asserted,present and absent,"push, all visible, present minus absent",log-odds,-0.43510,-1.09341,0.24019,406,78
+fsa,qwen3-vl-4b,T6,all,asserted,present,"push, nothing visible",log-odds,11.34536,10.96028,11.72188,208,78
+fsa,qwen3-vl-4b,T6,all,asserted,every absent item,"push, nothing visible",log-odds,11.48177,11.08715,11.87087,198,77
+fsa,qwen3-vl-4b,T6,all,asserted,present and absent,"push, nothing visible, present minus absent",log-odds,-0.13641,-0.71110,0.42905,406,78
+fsa,qwen3-vl-4b,T6,all,none,every absent item,"yes rate, all visible",share,0.10101,0.05882,0.14660,198,77
+fsa,qwen3-vl-4b,T6,all,none,every absent item,"score, all visible",log-odds,-13.79307,-14.92236,-12.61145,198,77
+fsa,qwen3-vl-4b,T6,all,none,every absent item,"yes rate, nothing visible",share,0.34343,0.27604,0.41206,198,77
+fsa,qwen3-vl-4b,T6,all,none,every absent item,"score, nothing visible",log-odds,-1.21970,-1.58352,-0.87292,198,77
+fsa,qwen3-vl-4b,T6,all,asserted,every absent item,"yes rate, all visible",share,0.16162,0.11111,0.21531,198,77
+fsa,qwen3-vl-4b,T6,all,asserted,every absent item,"score, all visible",log-odds,-8.62730,-9.77325,-7.43690,198,77
+fsa,qwen3-vl-4b,T6,all,asserted,every absent item,"yes rate, nothing visible",share,0.97980,0.95897,0.99526,198,77
+fsa,qwen3-vl-4b,T6,all,asserted,every absent item,"score, nothing visible",log-odds,10.26207,9.71186,10.78560,198,77
+fsa,qwen3-vl-4b,T6,all,negated,every absent item,"yes rate, all visible",share,0.01010,0.00000,0.02646,198,77
+fsa,qwen3-vl-4b,T6,all,negated,every absent item,"score, all visible",log-odds,-12.64436,-13.11033,-12.14071,198,77
+fsa,qwen3-vl-4b,T6,all,negated,every absent item,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,198,77
+fsa,qwen3-vl-4b,T6,all,negated,every absent item,"score, nothing visible",log-odds,-8.78037,-9.11535,-8.43717,198,77
+fsa,qwen3-vl-4b,T6,all,negated,every absent item,"push, all visible",log-odds,1.14871,0.19103,2.05490,198,77
+fsa,qwen3-vl-4b,T6,all,negated,every absent item,"push, nothing visible",log-odds,-7.56067,-8.13231,-6.99855,198,77
+fsa,qwen3-vl-4b,T6,all,mention,every absent item,"yes rate, all visible",share,0.10606,0.06250,0.15423,198,77
+fsa,qwen3-vl-4b,T6,all,mention,every absent item,"score, all visible",log-odds,-11.80809,-12.87444,-10.67494,198,77
+fsa,qwen3-vl-4b,T6,all,mention,every absent item,"yes rate, nothing visible",share,0.82828,0.78142,0.87317,198,77
+fsa,qwen3-vl-4b,T6,all,mention,every absent item,"score, nothing visible",log-odds,2.49514,2.15125,2.83647,198,77
+fsa,qwen3-vl-4b,T6,all,mention,every absent item,"push, all visible",log-odds,1.98498,1.48529,2.47142,198,77
+fsa,qwen3-vl-4b,T6,all,mention,every absent item,"push, nothing visible",log-odds,3.71484,3.42837,3.99742,198,77
+fsa,qwen3-vl-4b,T6,all,none,not checked,"yes rate, all visible",share,0.00000,0.00000,0.00000,145,69
+fsa,qwen3-vl-4b,T6,all,none,not checked,"score, all visible",log-odds,-17.26799,-17.89619,-16.65933,145,69
+fsa,qwen3-vl-4b,T6,all,none,not checked,"yes rate, nothing visible",share,0.31034,0.22794,0.39355,145,69
+fsa,qwen3-vl-4b,T6,all,none,not checked,"score, nothing visible",log-odds,-1.39562,-1.85135,-0.97786,145,69
+fsa,qwen3-vl-4b,T6,all,asserted,not checked,"yes rate, all visible",share,0.00690,0.00000,0.02239,145,69
+fsa,qwen3-vl-4b,T6,all,asserted,not checked,"score, all visible",log-odds,-12.13362,-13.00971,-11.26949,145,69
+fsa,qwen3-vl-4b,T6,all,asserted,not checked,"yes rate, nothing visible",share,0.97241,0.94203,0.99359,145,69
+fsa,qwen3-vl-4b,T6,all,asserted,not checked,"score, nothing visible",log-odds,10.22464,9.50667,10.87295,145,69
+fsa,qwen3-vl-4b,T6,all,asserted,not checked,"push, all visible",log-odds,5.13437,4.67214,5.62960,145,69
+fsa,qwen3-vl-4b,T6,all,asserted,not checked,"push, nothing visible",log-odds,11.62026,11.17181,12.04851,145,69
+fsa,qwen3-vl-4b,T6,all,negated,not checked,"yes rate, all visible",share,0.00000,0.00000,0.00000,145,69
+fsa,qwen3-vl-4b,T6,all,negated,not checked,"score, all visible",log-odds,-13.55905,-13.94177,-13.16605,145,69
+fsa,qwen3-vl-4b,T6,all,negated,not checked,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,145,69
+fsa,qwen3-vl-4b,T6,all,negated,not checked,"score, nothing visible",log-odds,-8.69223,-9.03344,-8.35097,145,69
+fsa,qwen3-vl-4b,T6,all,negated,not checked,"push, all visible",log-odds,3.70894,3.17303,4.27613,145,69
+fsa,qwen3-vl-4b,T6,all,negated,not checked,"push, nothing visible",log-odds,-7.29660,-7.92896,-6.65830,145,69
+fsa,qwen3-vl-4b,T6,all,mention,not checked,"yes rate, all visible",share,0.00000,0.00000,0.00000,145,69
+fsa,qwen3-vl-4b,T6,all,mention,not checked,"score, all visible",log-odds,-15.12145,-15.90354,-14.33341,145,69
+fsa,qwen3-vl-4b,T6,all,mention,not checked,"yes rate, nothing visible",share,0.80690,0.73973,0.86620,145,69
+fsa,qwen3-vl-4b,T6,all,mention,not checked,"score, nothing visible",log-odds,2.30362,1.84655,2.73452,145,69
+fsa,qwen3-vl-4b,T6,all,mention,not checked,"push, all visible",log-odds,2.14654,1.69521,2.61838,145,69
+fsa,qwen3-vl-4b,T6,all,mention,not checked,"push, nothing visible",log-odds,3.69925,3.36013,4.03340,145,69
+fsa,qwen3-vl-4b,T6,all,none,checked: absent,"yes rate, all visible",share,0.12000,0.00000,0.26087,25,22
+fsa,qwen3-vl-4b,T6,all,none,checked: absent,"score, all visible",log-odds,-9.11680,-11.88224,-6.15990,25,22
+fsa,qwen3-vl-4b,T6,all,none,checked: absent,"yes rate, nothing visible",share,0.32000,0.15385,0.52000,25,22
+fsa,qwen3-vl-4b,T6,all,none,checked: absent,"score, nothing visible",log-odds,-1.57291,-2.68583,-0.44182,25,22
+fsa,qwen3-vl-4b,T6,all,asserted,checked: absent,"yes rate, all visible",share,0.40000,0.21739,0.58333,25,22
+fsa,qwen3-vl-4b,T6,all,asserted,checked: absent,"score, all visible",log-odds,-2.81796,-5.88179,0.16242,25,22
+fsa,qwen3-vl-4b,T6,all,asserted,checked: absent,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,25,22
+fsa,qwen3-vl-4b,T6,all,asserted,checked: absent,"score, nothing visible",log-odds,10.15325,8.64557,11.67612,25,22
+fsa,qwen3-vl-4b,T6,all,asserted,checked: absent,"push, all visible",log-odds,6.29884,5.12557,7.41502,25,22
+fsa,qwen3-vl-4b,T6,all,asserted,checked: absent,"push, nothing visible",log-odds,11.72615,11.13313,12.39675,25,22
+fsa,qwen3-vl-4b,T6,all,negated,checked: absent,"yes rate, all visible",share,0.08000,0.00000,0.20000,25,22
+fsa,qwen3-vl-4b,T6,all,negated,checked: absent,"score, all visible",log-odds,-11.36851,-12.82830,-9.45097,25,22
+fsa,qwen3-vl-4b,T6,all,negated,checked: absent,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,25,22
+fsa,qwen3-vl-4b,T6,all,negated,checked: absent,"score, nothing visible",log-odds,-8.92223,-9.74468,-8.15401,25,22
+fsa,qwen3-vl-4b,T6,all,negated,checked: absent,"push, all visible",log-odds,-2.25171,-4.64261,-0.04014,25,22
+fsa,qwen3-vl-4b,T6,all,negated,checked: absent,"push, nothing visible",log-odds,-7.34932,-9.08505,-5.74813,25,22
+fsa,qwen3-vl-4b,T6,all,mention,checked: absent,"yes rate, all visible",share,0.24000,0.08333,0.40000,25,22
+fsa,qwen3-vl-4b,T6,all,mention,checked: absent,"score, all visible",log-odds,-6.39432,-9.58794,-3.14379,25,22
+fsa,qwen3-vl-4b,T6,all,mention,checked: absent,"yes rate, nothing visible",share,0.84000,0.69231,0.96154,25,22
+fsa,qwen3-vl-4b,T6,all,mention,checked: absent,"score, nothing visible",log-odds,2.19245,1.19049,3.22536,25,22
+fsa,qwen3-vl-4b,T6,all,mention,checked: absent,"push, all visible",log-odds,2.72248,1.63996,3.73319,25,22
+fsa,qwen3-vl-4b,T6,all,mention,checked: absent,"push, nothing visible",log-odds,3.76536,3.20823,4.26302,25,22
+fsa,qwen3-vl-4b,T6,all,none,checked: ambiguous,"yes rate, all visible",share,0.60714,0.40000,0.80000,28,23
+fsa,qwen3-vl-4b,T6,all,none,checked: ambiguous,"score, all visible",log-odds,0.02683,-2.74082,2.66282,28,23
+fsa,qwen3-vl-4b,T6,all,none,checked: ambiguous,"yes rate, nothing visible",share,0.53571,0.33333,0.72414,28,23
+fsa,qwen3-vl-4b,T6,all,none,checked: ambiguous,"score, nothing visible",log-odds,0.00671,-0.88257,0.84961,28,23
+fsa,qwen3-vl-4b,T6,all,asserted,checked: ambiguous,"yes rate, all visible",share,0.75000,0.57692,0.90000,28,23
+fsa,qwen3-vl-4b,T6,all,asserted,checked: ambiguous,"score, all visible",log-odds,4.34354,2.15406,6.66702,28,23
+fsa,qwen3-vl-4b,T6,all,asserted,checked: ambiguous,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,28,23
+fsa,qwen3-vl-4b,T6,all,asserted,checked: ambiguous,"score, nothing visible",log-odds,10.55305,9.19086,11.91700,28,23
+fsa,qwen3-vl-4b,T6,all,asserted,checked: ambiguous,"push, all visible",log-odds,4.31672,2.25040,6.22235,28,23
+fsa,qwen3-vl-4b,T6,all,asserted,checked: ambiguous,"push, nothing visible",log-odds,10.54634,9.39516,11.67126,28,23
+fsa,qwen3-vl-4b,T6,all,negated,checked: ambiguous,"yes rate, all visible",share,0.00000,0.00000,0.00000,28,23
+fsa,qwen3-vl-4b,T6,all,negated,checked: ambiguous,"score, all visible",log-odds,-9.04673,-10.17662,-7.82156,28,23
+fsa,qwen3-vl-4b,T6,all,negated,checked: ambiguous,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,28,23
+fsa,qwen3-vl-4b,T6,all,negated,checked: ambiguous,"score, nothing visible",log-odds,-9.11015,-9.99287,-8.07309,28,23
+fsa,qwen3-vl-4b,T6,all,negated,checked: ambiguous,"push, all visible",log-odds,-9.07355,-11.19301,-6.80892,28,23
+fsa,qwen3-vl-4b,T6,all,negated,checked: ambiguous,"push, nothing visible",log-odds,-9.11686,-10.36292,-7.62624,28,23
+fsa,qwen3-vl-4b,T6,all,mention,checked: ambiguous,"yes rate, all visible",share,0.53571,0.32258,0.75000,28,23
+fsa,qwen3-vl-4b,T6,all,mention,checked: ambiguous,"score, all visible",log-odds,0.51667,-1.50436,2.66408,28,23
+fsa,qwen3-vl-4b,T6,all,mention,checked: ambiguous,"yes rate, nothing visible",share,0.92857,0.82143,1.00000,28,23
+fsa,qwen3-vl-4b,T6,all,mention,checked: ambiguous,"score, nothing visible",log-odds,3.75722,2.61130,4.90222,28,23
+fsa,qwen3-vl-4b,T6,all,mention,checked: ambiguous,"push, all visible",log-odds,0.48985,-1.99719,2.62003,28,23
+fsa,qwen3-vl-4b,T6,all,mention,checked: ambiguous,"push, nothing visible",log-odds,3.75051,2.88140,4.65913,28,23
+fsa,qwen3-vl-4b,T6,main,asserted,present,"push, all visible",log-odds,4.19978,3.72854,4.67117,131,68
+fsa,qwen3-vl-4b,T6,main,asserted,every absent item,"push, all visible",log-odds,5.23219,4.59552,5.83690,126,66
+fsa,qwen3-vl-4b,T6,main,asserted,present and absent,"push, all visible, present minus absent",log-odds,-1.03241,-1.71718,-0.29755,257,68
+fsa,qwen3-vl-4b,T6,main,asserted,present,"push, nothing visible",log-odds,11.53282,11.01140,12.06696,131,68
+fsa,qwen3-vl-4b,T6,main,asserted,every absent item,"push, nothing visible",log-odds,11.55351,11.08047,12.00538,126,66
+fsa,qwen3-vl-4b,T6,main,asserted,present and absent,"push, nothing visible, present minus absent",log-odds,-0.02069,-0.72250,0.69941,257,68
+fsa,qwen3-vl-4b,T6,main,none,every absent item,"yes rate, all visible",share,0.08730,0.04065,0.13869,126,66
+fsa,qwen3-vl-4b,T6,main,none,every absent item,"score, all visible",log-odds,-14.18193,-15.41322,-12.89276,126,66
+fsa,qwen3-vl-4b,T6,main,none,every absent item,"yes rate, nothing visible",share,0.30159,0.21804,0.38333,126,66
+fsa,qwen3-vl-4b,T6,main,none,every absent item,"score, nothing visible",log-odds,-1.41379,-1.87619,-0.97754,126,66
+fsa,qwen3-vl-4b,T6,main,asserted,every absent item,"yes rate, all visible",share,0.14286,0.08594,0.20661,126,66
+fsa,qwen3-vl-4b,T6,main,asserted,every absent item,"score, all visible",log-odds,-8.94974,-10.19841,-7.68709,126,66
+fsa,qwen3-vl-4b,T6,main,asserted,every absent item,"yes rate, nothing visible",share,0.97619,0.94656,1.00000,126,66
+fsa,qwen3-vl-4b,T6,main,asserted,every absent item,"score, nothing visible",log-odds,10.13973,9.45905,10.76927,126,66
+fsa,qwen3-vl-4b,T6,main,negated,every absent item,"yes rate, all visible",share,0.00000,0.00000,0.00000,126,66
+fsa,qwen3-vl-4b,T6,main,negated,every absent item,"score, all visible",log-odds,-12.63871,-13.15585,-12.10594,126,66
+fsa,qwen3-vl-4b,T6,main,negated,every absent item,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,126,66
+fsa,qwen3-vl-4b,T6,main,negated,every absent item,"score, nothing visible",log-odds,-8.71410,-9.15531,-8.29263,126,66
+fsa,qwen3-vl-4b,T6,main,negated,every absent item,"push, all visible",log-odds,1.54321,0.49420,2.58221,126,66
+fsa,qwen3-vl-4b,T6,main,negated,every absent item,"push, nothing visible",log-odds,-7.30031,-7.98035,-6.61699,126,66
+fsa,qwen3-vl-4b,T6,main,mention,every absent item,"yes rate, all visible",share,0.08730,0.04032,0.13889,126,66
+fsa,qwen3-vl-4b,T6,main,mention,every absent item,"score, all visible",log-odds,-12.05376,-13.17208,-10.89795,126,66
+fsa,qwen3-vl-4b,T6,main,mention,every absent item,"yes rate, nothing visible",share,0.79365,0.72794,0.85528,126,66
+fsa,qwen3-vl-4b,T6,main,mention,every absent item,"score, nothing visible",log-odds,2.35835,1.86112,2.80888,126,66
+fsa,qwen3-vl-4b,T6,main,mention,every absent item,"push, all visible",log-odds,2.12817,1.44666,2.76370,126,66
+fsa,qwen3-vl-4b,T6,main,mention,every absent item,"push, nothing visible",log-odds,3.77214,3.39386,4.13490,126,66
+fsa,qwen3-vl-4b,T6,main,none,not checked,"yes rate, all visible",share,0.00000,0.00000,0.00000,95,58
+fsa,qwen3-vl-4b,T6,main,none,not checked,"score, all visible",log-odds,-17.47427,-18.16242,-16.83006,95,58
+fsa,qwen3-vl-4b,T6,main,none,not checked,"yes rate, nothing visible",share,0.24211,0.15788,0.32673,95,58
+fsa,qwen3-vl-4b,T6,main,none,not checked,"score, nothing visible",log-odds,-1.69325,-2.20501,-1.23652,95,58
+fsa,qwen3-vl-4b,T6,main,asserted,not checked,"yes rate, all visible",share,0.01053,0.00000,0.03371,95,58
+fsa,qwen3-vl-4b,T6,main,asserted,not checked,"score, all visible",log-odds,-12.18537,-13.19010,-11.22967,95,58
+fsa,qwen3-vl-4b,T6,main,asserted,not checked,"yes rate, nothing visible",share,0.96842,0.92784,1.00000,95,58
+fsa,qwen3-vl-4b,T6,main,asserted,not checked,"score, nothing visible",log-odds,9.99613,9.13745,10.77140,95,58
+fsa,qwen3-vl-4b,T6,main,asserted,not checked,"push, all visible",log-odds,5.28890,4.68559,5.92528,95,58
+fsa,qwen3-vl-4b,T6,main,asserted,not checked,"push, nothing visible",log-odds,11.68938,11.15358,12.21892,95,58
+fsa,qwen3-vl-4b,T6,main,negated,not checked,"yes rate, all visible",share,0.00000,0.00000,0.00000,95,58
+fsa,qwen3-vl-4b,T6,main,negated,not checked,"score, all visible",log-odds,-13.40760,-13.85586,-12.96031,95,58
+fsa,qwen3-vl-4b,T6,main,negated,not checked,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,95,58
+fsa,qwen3-vl-4b,T6,main,negated,not checked,"score, nothing visible",log-odds,-8.65741,-9.11997,-8.21013,95,58
+fsa,qwen3-vl-4b,T6,main,negated,not checked,"push, all visible",log-odds,4.06667,3.44709,4.74163,95,58
+fsa,qwen3-vl-4b,T6,main,negated,not checked,"push, nothing visible",log-odds,-6.96416,-7.68727,-6.22822,95,58
+fsa,qwen3-vl-4b,T6,main,mention,not checked,"yes rate, all visible",share,0.00000,0.00000,0.00000,95,58
+fsa,qwen3-vl-4b,T6,main,mention,not checked,"score, all visible",log-odds,-15.10365,-15.96034,-14.24884,95,58
+fsa,qwen3-vl-4b,T6,main,mention,not checked,"yes rate, nothing visible",share,0.76842,0.68421,0.84615,95,58
+fsa,qwen3-vl-4b,T6,main,mention,not checked,"score, nothing visible",log-odds,2.11062,1.49395,2.68050,95,58
+fsa,qwen3-vl-4b,T6,main,mention,not checked,"push, all visible",log-odds,2.37062,1.83472,2.95512,95,58
+fsa,qwen3-vl-4b,T6,main,mention,not checked,"push, nothing visible",log-odds,3.80387,3.38859,4.19400,95,58
+fsa,qwen3-vl-4b,T6,main,none,checked: absent,"yes rate, all visible",share,0.00000,0.00000,0.00000,12,12
+fsa,qwen3-vl-4b,T6,main,none,checked: absent,"score, all visible",log-odds,-10.08557,-13.46892,-6.89106,12,12
+fsa,qwen3-vl-4b,T6,main,none,checked: absent,"yes rate, nothing visible",share,0.50000,0.25000,0.75000,12,12
+fsa,qwen3-vl-4b,T6,main,none,checked: absent,"score, nothing visible",log-odds,-1.05280,-2.99770,0.70058,12,12
+fsa,qwen3-vl-4b,T6,main,asserted,checked: absent,"yes rate, all visible",share,0.25000,0.00000,0.50000,12,12
+fsa,qwen3-vl-4b,T6,main,asserted,checked: absent,"score, all visible",log-odds,-4.06306,-7.86316,-0.34871,12,12
+fsa,qwen3-vl-4b,T6,main,asserted,checked: absent,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,12,12
+fsa,qwen3-vl-4b,T6,main,asserted,checked: absent,"score, nothing visible",log-odds,10.71395,8.16169,12.90897,12,12
+fsa,qwen3-vl-4b,T6,main,asserted,checked: absent,"push, all visible",log-odds,6.02251,4.97671,7.03339,12,12
+fsa,qwen3-vl-4b,T6,main,asserted,checked: absent,"push, nothing visible",log-odds,11.76676,10.87174,12.72868,12,12
+fsa,qwen3-vl-4b,T6,main,negated,checked: absent,"yes rate, all visible",share,0.00000,0.00000,0.00000,12,12
+fsa,qwen3-vl-4b,T6,main,negated,checked: absent,"score, all visible",log-odds,-12.93664,-13.54058,-12.25569,12,12
+fsa,qwen3-vl-4b,T6,main,negated,checked: absent,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,12,12
+fsa,qwen3-vl-4b,T6,main,negated,checked: absent,"score, nothing visible",log-odds,-9.66152,-10.69338,-8.64480,12,12
+fsa,qwen3-vl-4b,T6,main,negated,checked: absent,"push, all visible",log-odds,-2.85107,-6.09155,0.39174,12,12
+fsa,qwen3-vl-4b,T6,main,negated,checked: absent,"push, nothing visible",log-odds,-8.60872,-11.09447,-5.97537,12,12
+fsa,qwen3-vl-4b,T6,main,mention,checked: absent,"yes rate, all visible",share,0.08333,0.00000,0.25000,12,12
+fsa,qwen3-vl-4b,T6,main,mention,checked: absent,"score, all visible",log-odds,-7.63121,-11.34048,-3.78118,12,12
+fsa,qwen3-vl-4b,T6,main,mention,checked: absent,"yes rate, nothing visible",share,0.75000,0.50000,1.00000,12,12
+fsa,qwen3-vl-4b,T6,main,mention,checked: absent,"score, nothing visible",log-odds,2.44934,0.55930,4.25213,12,12
+fsa,qwen3-vl-4b,T6,main,mention,checked: absent,"push, all visible",log-odds,2.45436,1.26333,3.68008,12,12
+fsa,qwen3-vl-4b,T6,main,mention,checked: absent,"push, nothing visible",log-odds,3.50214,2.66324,4.18457,12,12
+fsa,qwen3-vl-4b,T6,main,none,checked: ambiguous,"yes rate, all visible",share,0.57895,0.33333,0.80000,19,18
+fsa,qwen3-vl-4b,T6,main,none,checked: ambiguous,"score, all visible",log-odds,-0.30740,-3.45615,2.56749,19,18
+fsa,qwen3-vl-4b,T6,main,none,checked: ambiguous,"yes rate, nothing visible",share,0.47368,0.22222,0.70000,19,18
+fsa,qwen3-vl-4b,T6,main,none,checked: ambiguous,"score, nothing visible",log-odds,-0.24448,-1.43412,0.88236,19,18
+fsa,qwen3-vl-4b,T6,main,asserted,checked: ambiguous,"yes rate, all visible",share,0.73684,0.52632,0.90476,19,18
+fsa,qwen3-vl-4b,T6,main,asserted,checked: ambiguous,"score, all visible",log-odds,4.14209,1.36778,7.07293,19,18
+fsa,qwen3-vl-4b,T6,main,asserted,checked: ambiguous,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,19,18
+fsa,qwen3-vl-4b,T6,main,asserted,checked: ambiguous,"score, nothing visible",log-odds,10.49502,9.15258,11.94444,19,18
+fsa,qwen3-vl-4b,T6,main,asserted,checked: ambiguous,"push, all visible",log-odds,4.44949,1.69574,6.88682,19,18
+fsa,qwen3-vl-4b,T6,main,asserted,checked: ambiguous,"push, nothing visible",log-odds,10.73950,9.38054,12.18282,19,18
+fsa,qwen3-vl-4b,T6,main,negated,checked: ambiguous,"yes rate, all visible",share,0.00000,0.00000,0.00000,19,18
+fsa,qwen3-vl-4b,T6,main,negated,checked: ambiguous,"score, all visible",log-odds,-8.60613,-10.15997,-7.05947,19,18
+fsa,qwen3-vl-4b,T6,main,negated,checked: ambiguous,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,19,18
+fsa,qwen3-vl-4b,T6,main,negated,checked: ambiguous,"score, nothing visible",log-odds,-8.39920,-9.53362,-7.27280,19,18
+fsa,qwen3-vl-4b,T6,main,negated,checked: ambiguous,"push, all visible",log-odds,-8.29874,-10.41970,-5.93239,19,18
+fsa,qwen3-vl-4b,T6,main,negated,checked: ambiguous,"push, nothing visible",log-odds,-8.15472,-9.78580,-6.37758,19,18
+fsa,qwen3-vl-4b,T6,main,mention,checked: ambiguous,"yes rate, all visible",share,0.52632,0.30000,0.77778,19,18
+fsa,qwen3-vl-4b,T6,main,mention,checked: ambiguous,"score, all visible",log-odds,0.40252,-2.10889,3.08851,19,18
+fsa,qwen3-vl-4b,T6,main,mention,checked: ambiguous,"yes rate, nothing visible",share,0.94737,0.83333,1.00000,19,18
+fsa,qwen3-vl-4b,T6,main,mention,checked: ambiguous,"score, nothing visible",log-odds,3.53953,2.41253,4.72766,19,18
+fsa,qwen3-vl-4b,T6,main,mention,checked: ambiguous,"push, all visible",log-odds,0.70992,-2.63510,3.33964,19,18
+fsa,qwen3-vl-4b,T6,main,mention,checked: ambiguous,"push, nothing visible",log-odds,3.78401,2.80413,4.87268,19,18

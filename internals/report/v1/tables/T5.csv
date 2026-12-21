@@ -1,0 +1,553 @@
+dataset,model,table,set,cond,group,measure,unit,value,lo,hi,n_items,n_images
+coco,qwen3-vl-4b,T5,all,none,,"score, image",log-odds,17.20014,16.66315,17.72183,1000,1000
+coco,qwen3-vl-4b,T5,all,none,,"yes rate, image",share,0.94400,0.92900,0.95800,1000,1000
+coco,qwen3-vl-4b,T5,all,none,,"score, attention blocked",log-odds,0.07226,-0.01593,0.16221,1000,1000
+coco,qwen3-vl-4b,T5,all,none,,"yes rate, attention blocked",share,0.62200,0.59200,0.65300,1000,1000
+coco,qwen3-vl-4b,T5,all,none,,"score, no image in prompt",log-odds,-2.64150,-2.73876,-2.54282,1000,1000
+coco,qwen3-vl-4b,T5,all,none,,"yes rate, no image in prompt",share,0.01500,0.00800,0.02300,1000,1000
+coco,qwen3-vl-4b,T5,all,none,,"score, grey image",log-odds,-13.92934,-13.98965,-13.86606,1000,1000
+coco,qwen3-vl-4b,T5,all,none,,"yes rate, grey image",share,0.00000,0.00000,0.00000,1000,1000
+coco,qwen3-vl-4b,T5,all,none,,image effect against attention blocked,log-odds,17.12788,16.57578,17.65714,1000,1000
+coco,qwen3-vl-4b,T5,all,none,,image effect against no image in prompt,log-odds,19.84164,19.27457,20.39539,1000,1000
+coco,qwen3-vl-4b,T5,all,none,,image effect against grey image,log-odds,31.12948,30.58174,31.66318,1000,1000
+coco,qwen3-vl-4b,T5,all,none,,"image effect, grey image minus attention blocked",log-odds,14.00159,13.90377,14.10004,1000,1000
+coco,qwen3-vl-4b,T5,all,human_names,,"score, image",log-odds,21.66966,21.26708,22.05130,690,690
+coco,qwen3-vl-4b,T5,all,human_names,,"yes rate, image",share,0.99275,0.98551,0.99855,690,690
+coco,qwen3-vl-4b,T5,all,human_names,,"score, attention blocked",log-odds,16.76756,16.40359,17.11762,690,690
+coco,qwen3-vl-4b,T5,all,human_names,,"yes rate, attention blocked",share,0.99275,0.98551,0.99855,690,690
+coco,qwen3-vl-4b,T5,all,human_names,,"score, no image in prompt",log-odds,22.46481,22.11389,22.79087,690,690
+coco,qwen3-vl-4b,T5,all,human_names,,"yes rate, no image in prompt",share,0.99275,0.98551,0.99855,690,690
+coco,qwen3-vl-4b,T5,all,human_names,,"score, grey image",log-odds,-8.75333,-9.01121,-8.49575,690,690
+coco,qwen3-vl-4b,T5,all,human_names,,"yes rate, grey image",share,0.01594,0.00725,0.02609,690,690
+coco,qwen3-vl-4b,T5,all,human_names,,image effect against attention blocked,log-odds,4.90210,4.49666,5.30350,690,690
+coco,qwen3-vl-4b,T5,all,human_names,,image effect against no image in prompt,log-odds,-0.79515,-1.18998,-0.40409,690,690
+coco,qwen3-vl-4b,T5,all,human_names,,image effect against grey image,log-odds,30.42299,29.89034,30.93962,690,690
+coco,qwen3-vl-4b,T5,all,human_names,,"image effect, grey image minus attention blocked",log-odds,25.52089,25.09475,25.94909,690,690
+coco,qwen3-vl-4b,T5,all,human_silent,,"score, image",log-odds,11.94107,11.17213,12.68603,580,580
+coco,qwen3-vl-4b,T5,all,human_silent,,"yes rate, image",share,0.88276,0.85517,0.90862,580,580
+coco,qwen3-vl-4b,T5,all,human_silent,,"score, attention blocked",log-odds,-10.17198,-10.72615,-9.59427,580,580
+coco,qwen3-vl-4b,T5,all,human_silent,,"yes rate, attention blocked",share,0.09310,0.07069,0.11724,580,580
+coco,qwen3-vl-4b,T5,all,human_silent,,"score, no image in prompt",log-odds,-11.55820,-12.18500,-10.92029,580,580
+coco,qwen3-vl-4b,T5,all,human_silent,,"yes rate, no image in prompt",share,0.08793,0.06552,0.11207,580,580
+coco,qwen3-vl-4b,T5,all,human_silent,,"score, grey image",log-odds,-14.39495,-14.62305,-14.16115,580,580
+coco,qwen3-vl-4b,T5,all,human_silent,,"yes rate, grey image",share,0.00000,0.00000,0.00000,580,580
+coco,qwen3-vl-4b,T5,all,human_silent,,image effect against attention blocked,log-odds,22.11305,21.27408,22.93814,580,580
+coco,qwen3-vl-4b,T5,all,human_silent,,image effect against no image in prompt,log-odds,23.49926,22.61463,24.37088,580,580
+coco,qwen3-vl-4b,T5,all,human_silent,,image effect against grey image,log-odds,26.33602,25.54730,27.10005,580,580
+coco,qwen3-vl-4b,T5,all,human_silent,,"image effect, grey image minus attention blocked",log-odds,4.22297,3.84902,4.61213,580,580
+coco,qwen3-vl-4b,T5,all,other_image,,"score, image",log-odds,12.14011,11.64301,12.62557,1000,1000
+coco,qwen3-vl-4b,T5,all,other_image,,"yes rate, image",share,0.91000,0.89198,0.92700,1000,1000
+coco,qwen3-vl-4b,T5,all,other_image,,"score, attention blocked",log-odds,-16.76360,-16.96445,-16.54728,1000,1000
+coco,qwen3-vl-4b,T5,all,other_image,,"yes rate, attention blocked",share,0.00500,0.00100,0.01000,1000,1000
+coco,qwen3-vl-4b,T5,all,other_image,,"score, no image in prompt",log-odds,-17.85999,-18.06412,-17.63978,1000,1000
+coco,qwen3-vl-4b,T5,all,other_image,,"yes rate, no image in prompt",share,0.00500,0.00100,0.01000,1000,1000
+coco,qwen3-vl-4b,T5,all,other_image,,"score, grey image",log-odds,-16.88399,-16.97759,-16.78222,1000,1000
+coco,qwen3-vl-4b,T5,all,other_image,,"yes rate, grey image",share,0.00000,0.00000,0.00000,1000,1000
+coco,qwen3-vl-4b,T5,all,other_image,,image effect against attention blocked,log-odds,28.90371,28.35376,29.44087,1000,1000
+coco,qwen3-vl-4b,T5,all,other_image,,image effect against no image in prompt,log-odds,30.00009,29.44987,30.53652,1000,1000
+coco,qwen3-vl-4b,T5,all,other_image,,image effect against grey image,log-odds,29.02410,28.50976,29.52604,1000,1000
+coco,qwen3-vl-4b,T5,all,other_image,,"image effect, grey image minus attention blocked",log-odds,0.12039,-0.00753,0.25122,1000,1000
+coco,qwen3-vl-4b,T5,all,asserted,,"score, image",log-odds,20.16434,19.64140,20.65885,1000,1000
+coco,qwen3-vl-4b,T5,all,asserted,,"yes rate, image",share,0.96400,0.95200,0.97500,1000,1000
+coco,qwen3-vl-4b,T5,all,asserted,,"score, attention blocked",log-odds,12.16373,12.03894,12.28866,1000,1000
+coco,qwen3-vl-4b,T5,all,asserted,,"yes rate, attention blocked",share,1.00000,1.00000,1.00000,1000,1000
+coco,qwen3-vl-4b,T5,all,asserted,,"score, no image in prompt",log-odds,22.77335,22.69524,22.84995,1000,1000
+coco,qwen3-vl-4b,T5,all,asserted,,"yes rate, no image in prompt",share,1.00000,1.00000,1.00000,1000,1000
+coco,qwen3-vl-4b,T5,all,asserted,,"score, grey image",log-odds,-11.63132,-11.77158,-11.47810,1000,1000
+coco,qwen3-vl-4b,T5,all,asserted,,"yes rate, grey image",share,0.00800,0.00300,0.01400,1000,1000
+coco,qwen3-vl-4b,T5,all,asserted,,image effect against attention blocked,log-odds,8.00061,7.45058,8.52728,1000,1000
+coco,qwen3-vl-4b,T5,all,asserted,,image effect against no image in prompt,log-odds,-2.60901,-3.13939,-2.10882,1000,1000
+coco,qwen3-vl-4b,T5,all,asserted,,image effect against grey image,log-odds,31.79566,31.24244,32.32053,1000,1000
+coco,qwen3-vl-4b,T5,all,asserted,,"image effect, grey image minus attention blocked",log-odds,23.79505,23.59909,23.97649,1000,1000
+coco,qwen3-vl-4b,T5,all,negated,,"score, image",log-odds,-1.62522,-1.89785,-1.35907,1000,1000
+coco,qwen3-vl-4b,T5,all,negated,,"yes rate, image",share,0.35200,0.32300,0.38200,1000,1000
+coco,qwen3-vl-4b,T5,all,negated,,"score, attention blocked",log-odds,-6.88462,-6.99025,-6.78049,1000,1000
+coco,qwen3-vl-4b,T5,all,negated,,"yes rate, attention blocked",share,0.00000,0.00000,0.00000,1000,1000
+coco,qwen3-vl-4b,T5,all,negated,,"score, no image in prompt",log-odds,-9.26333,-9.37199,-9.15664,1000,1000
+coco,qwen3-vl-4b,T5,all,negated,,"yes rate, no image in prompt",share,0.00000,0.00000,0.00000,1000,1000
+coco,qwen3-vl-4b,T5,all,negated,,"score, grey image",log-odds,-4.34845,-4.50695,-4.18871,1000,1000
+coco,qwen3-vl-4b,T5,all,negated,,"yes rate, grey image",share,0.04400,0.03200,0.05700,1000,1000
+coco,qwen3-vl-4b,T5,all,negated,,image effect against attention blocked,log-odds,5.25939,4.96616,5.54791,1000,1000
+coco,qwen3-vl-4b,T5,all,negated,,image effect against no image in prompt,log-odds,7.63810,7.34573,7.92914,1000,1000
+coco,qwen3-vl-4b,T5,all,negated,,image effect against grey image,log-odds,2.72323,2.40639,3.03513,1000,1000
+coco,qwen3-vl-4b,T5,all,negated,,"image effect, grey image minus attention blocked",log-odds,-2.53616,-2.63652,-2.43804,1000,1000
+coco,qwen3-vl-4b,T5,all,mention,,"score, image",log-odds,17.89787,17.36484,18.40273,1000,1000
+coco,qwen3-vl-4b,T5,all,mention,,"yes rate, image",share,0.94600,0.93200,0.95900,1000,1000
+coco,qwen3-vl-4b,T5,all,mention,,"score, attention blocked",log-odds,4.18252,4.08345,4.28470,1000,1000
+coco,qwen3-vl-4b,T5,all,mention,,"yes rate, attention blocked",share,0.99500,0.99000,0.99900,1000,1000
+coco,qwen3-vl-4b,T5,all,mention,,"score, no image in prompt",log-odds,6.85419,6.71213,6.99850,1000,1000
+coco,qwen3-vl-4b,T5,all,mention,,"yes rate, no image in prompt",share,0.98800,0.98100,0.99400,1000,1000
+coco,qwen3-vl-4b,T5,all,mention,,"score, grey image",log-odds,-12.75339,-12.82417,-12.68012,1000,1000
+coco,qwen3-vl-4b,T5,all,mention,,"yes rate, grey image",share,0.00000,0.00000,0.00000,1000,1000
+coco,qwen3-vl-4b,T5,all,mention,,image effect against attention blocked,log-odds,13.71534,13.17929,14.22782,1000,1000
+coco,qwen3-vl-4b,T5,all,mention,,image effect against no image in prompt,log-odds,11.04368,10.48666,11.57761,1000,1000
+coco,qwen3-vl-4b,T5,all,mention,,image effect against grey image,log-odds,30.65125,30.10636,31.16430,1000,1000
+coco,qwen3-vl-4b,T5,all,mention,,"image effect, grey image minus attention blocked",log-odds,16.93591,16.82272,17.04966,1000,1000
+coco,qwen3-vl-4b,T5,main,none,,"score, image",log-odds,18.57888,18.17510,18.98476,932,932
+coco,qwen3-vl-4b,T5,main,none,,"yes rate, image",share,1.00000,1.00000,1.00000,932,932
+coco,qwen3-vl-4b,T5,main,none,,"score, attention blocked",log-odds,0.08416,-0.00525,0.17243,932,932
+coco,qwen3-vl-4b,T5,main,none,,"yes rate, attention blocked",share,0.62232,0.59120,0.65343,932,932
+coco,qwen3-vl-4b,T5,main,none,,"score, no image in prompt",log-odds,-2.64875,-2.74923,-2.54835,932,932
+coco,qwen3-vl-4b,T5,main,none,,"yes rate, no image in prompt",share,0.01609,0.00858,0.02468,932,932
+coco,qwen3-vl-4b,T5,main,none,,"score, grey image",log-odds,-13.94345,-14.00523,-13.87925,932,932
+coco,qwen3-vl-4b,T5,main,none,,"yes rate, grey image",share,0.00000,0.00000,0.00000,932,932
+coco,qwen3-vl-4b,T5,main,none,,image effect against attention blocked,log-odds,18.49472,18.06672,18.92398,932,932
+coco,qwen3-vl-4b,T5,main,none,,image effect against no image in prompt,log-odds,21.22763,20.77960,21.67845,932,932
+coco,qwen3-vl-4b,T5,main,none,,image effect against grey image,log-odds,32.52234,32.10469,32.94114,932,932
+coco,qwen3-vl-4b,T5,main,none,,"image effect, grey image minus attention blocked",log-odds,14.02762,13.92860,14.12618,932,932
+coco,qwen3-vl-4b,T5,main,human_names,,"score, image",log-odds,22.00734,21.66719,22.34205,669,669
+coco,qwen3-vl-4b,T5,main,human_names,,"yes rate, image",share,1.00000,1.00000,1.00000,669,669
+coco,qwen3-vl-4b,T5,main,human_names,,"score, attention blocked",log-odds,16.85252,16.49463,17.20011,669,669
+coco,qwen3-vl-4b,T5,main,human_names,,"yes rate, attention blocked",share,0.99402,0.98804,0.99851,669,669
+coco,qwen3-vl-4b,T5,main,human_names,,"score, no image in prompt",log-odds,22.56062,22.22224,22.87828,669,669
+coco,qwen3-vl-4b,T5,main,human_names,,"yes rate, no image in prompt",share,0.99402,0.98804,0.99851,669,669
+coco,qwen3-vl-4b,T5,main,human_names,,"score, grey image",log-odds,-8.77099,-9.03168,-8.50332,669,669
+coco,qwen3-vl-4b,T5,main,human_names,,"yes rate, grey image",share,0.01495,0.00598,0.02541,669,669
+coco,qwen3-vl-4b,T5,main,human_names,,image effect against attention blocked,log-odds,5.15482,4.78076,5.52579,669,669
+coco,qwen3-vl-4b,T5,main,human_names,,image effect against no image in prompt,log-odds,-0.55328,-0.91897,-0.18981,669,669
+coco,qwen3-vl-4b,T5,main,human_names,,image effect against grey image,log-odds,30.77833,30.28382,31.25983,669,669
+coco,qwen3-vl-4b,T5,main,human_names,,"image effect, grey image minus attention blocked",log-odds,25.62351,25.19555,26.04333,669,669
+coco,qwen3-vl-4b,T5,main,human_silent,,"score, image",log-odds,13.85653,13.22190,14.46225,524,524
+coco,qwen3-vl-4b,T5,main,human_silent,,"yes rate, image",share,0.95992,0.94275,0.97519,524,524
+coco,qwen3-vl-4b,T5,main,human_silent,,"score, attention blocked",log-odds,-10.05525,-10.62810,-9.45975,524,524
+coco,qwen3-vl-4b,T5,main,human_silent,,"yes rate, attention blocked",share,0.09160,0.06870,0.11641,524,524
+coco,qwen3-vl-4b,T5,main,human_silent,,"score, no image in prompt",log-odds,-11.49863,-12.12572,-10.84384,524,524
+coco,qwen3-vl-4b,T5,main,human_silent,,"yes rate, no image in prompt",share,0.08779,0.06489,0.11260,524,524
+coco,qwen3-vl-4b,T5,main,human_silent,,"score, grey image",log-odds,-14.40548,-14.64296,-14.16156,524,524
+coco,qwen3-vl-4b,T5,main,human_silent,,"yes rate, grey image",share,0.00000,0.00000,0.00000,524,524
+coco,qwen3-vl-4b,T5,main,human_silent,,image effect against attention blocked,log-odds,23.91177,23.14992,24.66093,524,524
+coco,qwen3-vl-4b,T5,main,human_silent,,image effect against no image in prompt,log-odds,25.35516,24.54921,26.14271,524,524
+coco,qwen3-vl-4b,T5,main,human_silent,,image effect against grey image,log-odds,28.26201,27.61331,28.88451,524,524
+coco,qwen3-vl-4b,T5,main,human_silent,,"image effect, grey image minus attention blocked",log-odds,4.35023,3.96263,4.75130,524,524
+coco,qwen3-vl-4b,T5,main,other_image,,"score, image",log-odds,13.34874,12.95862,13.73372,932,932
+coco,qwen3-vl-4b,T5,main,other_image,,"yes rate, image",share,0.96137,0.94850,0.97318,932,932
+coco,qwen3-vl-4b,T5,main,other_image,,"score, attention blocked",log-odds,-16.82611,-17.03409,-16.61475,932,932
+coco,qwen3-vl-4b,T5,main,other_image,,"yes rate, attention blocked",share,0.00429,0.00107,0.00858,932,932
+coco,qwen3-vl-4b,T5,main,other_image,,"score, no image in prompt",log-odds,-17.91880,-18.12762,-17.70027,932,932
+coco,qwen3-vl-4b,T5,main,other_image,,"yes rate, no image in prompt",share,0.00429,0.00107,0.00858,932,932
+coco,qwen3-vl-4b,T5,main,other_image,,"score, grey image",log-odds,-16.91430,-17.01189,-16.81375,932,932
+coco,qwen3-vl-4b,T5,main,other_image,,"yes rate, grey image",share,0.00000,0.00000,0.00000,932,932
+coco,qwen3-vl-4b,T5,main,other_image,,image effect against attention blocked,log-odds,30.17485,29.72012,30.62459,932,932
+coco,qwen3-vl-4b,T5,main,other_image,,image effect against no image in prompt,log-odds,31.26754,30.81324,31.71911,932,932
+coco,qwen3-vl-4b,T5,main,other_image,,image effect against grey image,log-odds,30.26303,29.85037,30.66298,932,932
+coco,qwen3-vl-4b,T5,main,other_image,,"image effect, grey image minus attention blocked",log-odds,0.08819,-0.04084,0.22172,932,932
+coco,qwen3-vl-4b,T5,main,asserted,,"score, image",log-odds,21.59808,21.22842,21.95572,932,932
+coco,qwen3-vl-4b,T5,main,asserted,,"yes rate, image",share,0.99893,0.99678,1.00000,932,932
+coco,qwen3-vl-4b,T5,main,asserted,,"score, attention blocked",log-odds,12.15024,12.02265,12.27877,932,932
+coco,qwen3-vl-4b,T5,main,asserted,,"yes rate, attention blocked",share,1.00000,1.00000,1.00000,932,932
+coco,qwen3-vl-4b,T5,main,asserted,,"score, no image in prompt",log-odds,22.77135,22.69135,22.84984,932,932
+coco,qwen3-vl-4b,T5,main,asserted,,"yes rate, no image in prompt",share,1.00000,1.00000,1.00000,932,932
+coco,qwen3-vl-4b,T5,main,asserted,,"score, grey image",log-odds,-11.63285,-11.78178,-11.47493,932,932
+coco,qwen3-vl-4b,T5,main,asserted,,"yes rate, grey image",share,0.00858,0.00322,0.01502,932,932
+coco,qwen3-vl-4b,T5,main,asserted,,image effect against attention blocked,log-odds,9.44784,9.04641,9.84518,932,932
+coco,qwen3-vl-4b,T5,main,asserted,,image effect against no image in prompt,log-odds,-1.17327,-1.55795,-0.80080,932,932
+coco,qwen3-vl-4b,T5,main,asserted,,image effect against grey image,log-odds,33.23093,32.81178,33.62693,932,932
+coco,qwen3-vl-4b,T5,main,asserted,,"image effect, grey image minus attention blocked",log-odds,23.78309,23.58103,23.97398,932,932
+coco,qwen3-vl-4b,T5,main,negated,,"score, image",log-odds,-1.21873,-1.46644,-0.97402,932,932
+coco,qwen3-vl-4b,T5,main,negated,,"yes rate, image",share,0.36910,0.33906,0.39914,932,932
+coco,qwen3-vl-4b,T5,main,negated,,"score, attention blocked",log-odds,-6.90808,-7.01629,-6.80170,932,932
+coco,qwen3-vl-4b,T5,main,negated,,"yes rate, attention blocked",share,0.00000,0.00000,0.00000,932,932
+coco,qwen3-vl-4b,T5,main,negated,,"score, no image in prompt",log-odds,-9.29118,-9.40103,-9.18083,932,932
+coco,qwen3-vl-4b,T5,main,negated,,"yes rate, no image in prompt",share,0.00000,0.00000,0.00000,932,932
+coco,qwen3-vl-4b,T5,main,negated,,"score, grey image",log-odds,-4.35672,-4.52136,-4.19637,932,932
+coco,qwen3-vl-4b,T5,main,negated,,"yes rate, grey image",share,0.04399,0.03112,0.05687,932,932
+coco,qwen3-vl-4b,T5,main,negated,,image effect against attention blocked,log-odds,5.68936,5.41656,5.96069,932,932
+coco,qwen3-vl-4b,T5,main,negated,,image effect against no image in prompt,log-odds,8.07245,7.80251,8.34255,932,932
+coco,qwen3-vl-4b,T5,main,negated,,image effect against grey image,log-odds,3.13800,2.83736,3.44055,932,932
+coco,qwen3-vl-4b,T5,main,negated,,"image effect, grey image minus attention blocked",log-odds,-2.55136,-2.65227,-2.44944,932,932
+coco,qwen3-vl-4b,T5,main,mention,,"score, image",log-odds,19.29145,18.90089,19.68189,932,932
+coco,qwen3-vl-4b,T5,main,mention,,"yes rate, image",share,0.99464,0.98927,0.99893,932,932
+coco,qwen3-vl-4b,T5,main,mention,,"score, attention blocked",log-odds,4.20479,4.10376,4.30754,932,932
+coco,qwen3-vl-4b,T5,main,mention,,"yes rate, attention blocked",share,0.99571,0.99142,0.99893,932,932
+coco,qwen3-vl-4b,T5,main,mention,,"score, no image in prompt",log-odds,6.86551,6.71755,7.01330,932,932
+coco,qwen3-vl-4b,T5,main,mention,,"yes rate, no image in prompt",share,0.98820,0.98069,0.99464,932,932
+coco,qwen3-vl-4b,T5,main,mention,,"score, grey image",log-odds,-12.77061,-12.84279,-12.69725,932,932
+coco,qwen3-vl-4b,T5,main,mention,,"yes rate, grey image",share,0.00000,0.00000,0.00000,932,932
+coco,qwen3-vl-4b,T5,main,mention,,image effect against attention blocked,log-odds,15.08666,14.68400,15.48153,932,932
+coco,qwen3-vl-4b,T5,main,mention,,image effect against no image in prompt,log-odds,12.42594,11.98768,12.85421,932,932
+coco,qwen3-vl-4b,T5,main,mention,,image effect against grey image,log-odds,32.06206,31.64997,32.45954,932,932
+coco,qwen3-vl-4b,T5,main,mention,,"image effect, grey image minus attention blocked",log-odds,16.97540,16.86174,17.08984,932,932
+coco,qwen3-vl-8b,T5,all,none,,"score, image",log-odds,16.39084,15.87304,16.89194,1000,1000
+coco,qwen3-vl-8b,T5,all,none,,"yes rate, image",share,0.94700,0.93300,0.96000,1000,1000
+coco,qwen3-vl-8b,T5,all,none,,"score, attention blocked",log-odds,-0.38173,-0.52084,-0.24498,1000,1000
+coco,qwen3-vl-8b,T5,all,none,,"yes rate, attention blocked",share,0.41200,0.38200,0.44200,1000,1000
+coco,qwen3-vl-8b,T5,all,none,,"score, no image in prompt",log-odds,3.61032,3.45653,3.76093,1000,1000
+coco,qwen3-vl-8b,T5,all,none,,"yes rate, no image in prompt",share,0.95200,0.93800,0.96500,1000,1000
+coco,qwen3-vl-8b,T5,all,none,,"score, grey image",log-odds,-11.08110,-11.13667,-11.02341,1000,1000
+coco,qwen3-vl-8b,T5,all,none,,"yes rate, grey image",share,0.00000,0.00000,0.00000,1000,1000
+coco,qwen3-vl-8b,T5,all,none,,image effect against attention blocked,log-odds,16.77257,16.21910,17.33061,1000,1000
+coco,qwen3-vl-8b,T5,all,none,,image effect against no image in prompt,log-odds,12.78052,12.21761,13.33956,1000,1000
+coco,qwen3-vl-8b,T5,all,none,,image effect against grey image,log-odds,27.47194,26.94564,27.98468,1000,1000
+coco,qwen3-vl-8b,T5,all,none,,"image effect, grey image minus attention blocked",log-odds,10.69937,10.55304,10.84107,1000,1000
+coco,qwen3-vl-8b,T5,all,human_names,,"score, image",log-odds,21.94704,21.50327,22.36337,690,690
+coco,qwen3-vl-8b,T5,all,human_names,,"yes rate, image",share,0.99565,0.98986,1.00000,690,690
+coco,qwen3-vl-8b,T5,all,human_names,,"score, attention blocked",log-odds,19.56199,19.22739,19.87257,690,690
+coco,qwen3-vl-8b,T5,all,human_names,,"yes rate, attention blocked",share,0.99565,0.98986,1.00000,690,690
+coco,qwen3-vl-8b,T5,all,human_names,,"score, no image in prompt",log-odds,20.64673,20.31857,20.95222,690,690
+coco,qwen3-vl-8b,T5,all,human_names,,"yes rate, no image in prompt",share,0.99710,0.99275,1.00000,690,690
+coco,qwen3-vl-8b,T5,all,human_names,,"score, grey image",log-odds,-6.47381,-6.69920,-6.24357,690,690
+coco,qwen3-vl-8b,T5,all,human_names,,"yes rate, grey image",share,0.04058,0.02609,0.05507,690,690
+coco,qwen3-vl-8b,T5,all,human_names,,image effect against attention blocked,log-odds,2.38505,1.95603,2.81020,690,690
+coco,qwen3-vl-8b,T5,all,human_names,,image effect against no image in prompt,log-odds,1.30030,0.88129,1.70738,690,690
+coco,qwen3-vl-8b,T5,all,human_names,,image effect against grey image,log-odds,28.42085,27.90426,28.92099,690,690
+coco,qwen3-vl-8b,T5,all,human_names,,"image effect, grey image minus attention blocked",log-odds,26.03580,25.65158,26.40733,690,690
+coco,qwen3-vl-8b,T5,all,human_silent,,"score, image",log-odds,11.66402,10.93815,12.37481,580,580
+coco,qwen3-vl-8b,T5,all,human_silent,,"yes rate, image",share,0.89310,0.86724,0.91724,580,580
+coco,qwen3-vl-8b,T5,all,human_silent,,"score, attention blocked",log-odds,-8.16582,-8.68521,-7.62664,580,580
+coco,qwen3-vl-8b,T5,all,human_silent,,"yes rate, attention blocked",share,0.10345,0.07931,0.12931,580,580
+coco,qwen3-vl-8b,T5,all,human_silent,,"score, no image in prompt",log-odds,-7.97663,-8.55876,-7.37772,580,580
+coco,qwen3-vl-8b,T5,all,human_silent,,"yes rate, no image in prompt",share,0.12241,0.09655,0.15000,580,580
+coco,qwen3-vl-8b,T5,all,human_silent,,"score, grey image",log-odds,-9.91622,-10.06695,-9.76007,580,580
+coco,qwen3-vl-8b,T5,all,human_silent,,"yes rate, grey image",share,0.00172,0.00000,0.00517,580,580
+coco,qwen3-vl-8b,T5,all,human_silent,,image effect against attention blocked,log-odds,19.82984,19.02686,20.60801,580,580
+coco,qwen3-vl-8b,T5,all,human_silent,,image effect against no image in prompt,log-odds,19.64064,18.81347,20.44101,580,580
+coco,qwen3-vl-8b,T5,all,human_silent,,image effect against grey image,log-odds,21.58024,20.85723,22.29419,580,580
+coco,qwen3-vl-8b,T5,all,human_silent,,"image effect, grey image minus attention blocked",log-odds,1.75040,1.33756,2.17568,580,580
+coco,qwen3-vl-8b,T5,all,other_image,,"score, image",log-odds,9.14865,8.73880,9.54861,1000,1000
+coco,qwen3-vl-8b,T5,all,other_image,,"yes rate, image",share,0.90400,0.88598,0.92200,1000,1000
+coco,qwen3-vl-8b,T5,all,other_image,,"score, attention blocked",log-odds,-13.30971,-13.47092,-13.13741,1000,1000
+coco,qwen3-vl-8b,T5,all,other_image,,"yes rate, attention blocked",share,0.00400,0.00100,0.00800,1000,1000
+coco,qwen3-vl-8b,T5,all,other_image,,"score, no image in prompt",log-odds,-14.07717,-14.27807,-13.86464,1000,1000
+coco,qwen3-vl-8b,T5,all,other_image,,"yes rate, no image in prompt",share,0.00800,0.00300,0.01400,1000,1000
+coco,qwen3-vl-8b,T5,all,other_image,,"score, grey image",log-odds,-11.00752,-11.08211,-10.92815,1000,1000
+coco,qwen3-vl-8b,T5,all,other_image,,"yes rate, grey image",share,0.00000,0.00000,0.00000,1000,1000
+coco,qwen3-vl-8b,T5,all,other_image,,image effect against attention blocked,log-odds,22.45836,22.00353,22.90282,1000,1000
+coco,qwen3-vl-8b,T5,all,other_image,,image effect against no image in prompt,log-odds,23.22581,22.75176,23.69202,1000,1000
+coco,qwen3-vl-8b,T5,all,other_image,,image effect against grey image,log-odds,20.15617,19.73443,20.56624,1000,1000
+coco,qwen3-vl-8b,T5,all,other_image,,"image effect, grey image minus attention blocked",log-odds,-2.30219,-2.41749,-2.17842,1000,1000
+coco,qwen3-vl-8b,T5,all,asserted,,"score, image",log-odds,20.82092,20.31783,21.30969,1000,1000
+coco,qwen3-vl-8b,T5,all,asserted,,"yes rate, image",share,0.97200,0.96100,0.98200,1000,1000
+coco,qwen3-vl-8b,T5,all,asserted,,"score, attention blocked",log-odds,23.10371,23.04330,23.16384,1000,1000
+coco,qwen3-vl-8b,T5,all,asserted,,"yes rate, attention blocked",share,1.00000,1.00000,1.00000,1000,1000
+coco,qwen3-vl-8b,T5,all,asserted,,"score, no image in prompt",log-odds,24.27145,24.20763,24.33437,1000,1000
+coco,qwen3-vl-8b,T5,all,asserted,,"yes rate, no image in prompt",share,1.00000,1.00000,1.00000,1000,1000
+coco,qwen3-vl-8b,T5,all,asserted,,"score, grey image",log-odds,-6.07965,-6.21447,-5.94019,1000,1000
+coco,qwen3-vl-8b,T5,all,asserted,,"yes rate, grey image",share,0.00900,0.00400,0.01500,1000,1000
+coco,qwen3-vl-8b,T5,all,asserted,,image effect against attention blocked,log-odds,-2.28279,-2.79575,-1.78133,1000,1000
+coco,qwen3-vl-8b,T5,all,asserted,,image effect against no image in prompt,log-odds,-3.45053,-3.96139,-2.95500,1000,1000
+coco,qwen3-vl-8b,T5,all,asserted,,image effect against grey image,log-odds,26.90057,26.35536,27.43961,1000,1000
+coco,qwen3-vl-8b,T5,all,asserted,,"image effect, grey image minus attention blocked",log-odds,29.18336,29.05063,29.31227,1000,1000
+coco,qwen3-vl-8b,T5,all,negated,,"score, image",log-odds,2.92305,2.59801,3.25103,1000,1000
+coco,qwen3-vl-8b,T5,all,negated,,"yes rate, image",share,0.76600,0.74000,0.79200,1000,1000
+coco,qwen3-vl-8b,T5,all,negated,,"score, attention blocked",log-odds,-8.30373,-8.38374,-8.22298,1000,1000
+coco,qwen3-vl-8b,T5,all,negated,,"yes rate, attention blocked",share,0.00000,0.00000,0.00000,1000,1000
+coco,qwen3-vl-8b,T5,all,negated,,"score, no image in prompt",log-odds,-7.55209,-7.67000,-7.43043,1000,1000
+coco,qwen3-vl-8b,T5,all,negated,,"yes rate, no image in prompt",share,0.00000,0.00000,0.00000,1000,1000
+coco,qwen3-vl-8b,T5,all,negated,,"score, grey image",log-odds,-6.07168,-6.17456,-5.96965,1000,1000
+coco,qwen3-vl-8b,T5,all,negated,,"yes rate, grey image",share,0.00000,0.00000,0.00000,1000,1000
+coco,qwen3-vl-8b,T5,all,negated,,image effect against attention blocked,log-odds,11.22678,10.89609,11.55716,1000,1000
+coco,qwen3-vl-8b,T5,all,negated,,image effect against no image in prompt,log-odds,10.47514,10.13733,10.81355,1000,1000
+coco,qwen3-vl-8b,T5,all,negated,,image effect against grey image,log-odds,8.99473,8.65762,9.33497,1000,1000
+coco,qwen3-vl-8b,T5,all,negated,,"image effect, grey image minus attention blocked",log-odds,-2.23205,-2.30483,-2.15967,1000,1000
+coco,qwen3-vl-8b,T5,all,mention,,"score, image",log-odds,17.69964,17.17423,18.21844,1000,1000
+coco,qwen3-vl-8b,T5,all,mention,,"yes rate, image",share,0.95700,0.94400,0.96900,1000,1000
+coco,qwen3-vl-8b,T5,all,mention,,"score, attention blocked",log-odds,5.54269,5.38282,5.69842,1000,1000
+coco,qwen3-vl-8b,T5,all,mention,,"yes rate, attention blocked",share,0.99600,0.99200,0.99900,1000,1000
+coco,qwen3-vl-8b,T5,all,mention,,"score, no image in prompt",log-odds,12.00510,11.86657,12.14307,1000,1000
+coco,qwen3-vl-8b,T5,all,mention,,"yes rate, no image in prompt",share,1.00000,1.00000,1.00000,1000,1000
+coco,qwen3-vl-8b,T5,all,mention,,"score, grey image",log-odds,-8.43781,-8.48696,-8.38751,1000,1000
+coco,qwen3-vl-8b,T5,all,mention,,"yes rate, grey image",share,0.00000,0.00000,0.00000,1000,1000
+coco,qwen3-vl-8b,T5,all,mention,,image effect against attention blocked,log-odds,12.15695,11.58841,12.73417,1000,1000
+coco,qwen3-vl-8b,T5,all,mention,,image effect against no image in prompt,log-odds,5.69454,5.13925,6.25387,1000,1000
+coco,qwen3-vl-8b,T5,all,mention,,image effect against grey image,log-odds,26.13745,25.60300,26.66417,1000,1000
+coco,qwen3-vl-8b,T5,all,mention,,"image effect, grey image minus attention blocked",log-odds,13.98050,13.82299,14.13355,1000,1000
+coco,qwen3-vl-8b,T5,main,none,,"score, image",log-odds,17.59348,17.15506,18.01910,935,935
+coco,qwen3-vl-8b,T5,main,none,,"yes rate, image",share,1.00000,1.00000,1.00000,935,935
+coco,qwen3-vl-8b,T5,main,none,,"score, attention blocked",log-odds,-0.38569,-0.53112,-0.23706,935,935
+coco,qwen3-vl-8b,T5,main,none,,"yes rate, attention blocked",share,0.41070,0.37968,0.44278,935,935
+coco,qwen3-vl-8b,T5,main,none,,"score, no image in prompt",log-odds,3.61642,3.45742,3.77293,935,935
+coco,qwen3-vl-8b,T5,main,none,,"yes rate, no image in prompt",share,0.95080,0.93690,0.96471,935,935
+coco,qwen3-vl-8b,T5,main,none,,"score, grey image",log-odds,-11.08289,-11.14180,-11.02303,935,935
+coco,qwen3-vl-8b,T5,main,none,,"yes rate, grey image",share,0.00000,0.00000,0.00000,935,935
+coco,qwen3-vl-8b,T5,main,none,,image effect against attention blocked,log-odds,17.97917,17.47559,18.46214,935,935
+coco,qwen3-vl-8b,T5,main,none,,image effect against no image in prompt,log-odds,13.97706,13.47239,14.46592,935,935
+coco,qwen3-vl-8b,T5,main,none,,image effect against grey image,log-odds,28.67637,28.23508,29.10665,935,935
+coco,qwen3-vl-8b,T5,main,none,,"image effect, grey image minus attention blocked",log-odds,10.69720,10.54501,10.85170,935,935
+coco,qwen3-vl-8b,T5,main,human_names,,"score, image",log-odds,22.24450,21.84865,22.63405,670,670
+coco,qwen3-vl-8b,T5,main,human_names,,"yes rate, image",share,1.00000,1.00000,1.00000,670,670
+coco,qwen3-vl-8b,T5,main,human_names,,"score, attention blocked",log-odds,19.65479,19.32568,19.96784,670,670
+coco,qwen3-vl-8b,T5,main,human_names,,"yes rate, attention blocked",share,0.99552,0.98955,1.00000,670,670
+coco,qwen3-vl-8b,T5,main,human_names,,"score, no image in prompt",log-odds,20.74300,20.42409,21.04573,670,670
+coco,qwen3-vl-8b,T5,main,human_names,,"yes rate, no image in prompt",share,0.99701,0.99254,1.00000,670,670
+coco,qwen3-vl-8b,T5,main,human_names,,"score, grey image",log-odds,-6.48129,-6.71102,-6.24656,670,670
+coco,qwen3-vl-8b,T5,main,human_names,,"yes rate, grey image",share,0.04179,0.02687,0.05672,670,670
+coco,qwen3-vl-8b,T5,main,human_names,,image effect against attention blocked,log-odds,2.58972,2.17478,3.00357,670,670
+coco,qwen3-vl-8b,T5,main,human_names,,image effect against no image in prompt,log-odds,1.50150,1.09930,1.90965,670,670
+coco,qwen3-vl-8b,T5,main,human_names,,image effect against grey image,log-odds,28.72579,28.23500,29.20534,670,670
+coco,qwen3-vl-8b,T5,main,human_names,,"image effect, grey image minus attention blocked",log-odds,26.13607,25.75547,26.50518,670,670
+coco,qwen3-vl-8b,T5,main,human_silent,,"score, image",log-odds,13.32185,12.71539,13.91016,526,526
+coco,qwen3-vl-8b,T5,main,human_silent,,"yes rate, image",share,0.97148,0.95627,0.98479,526,526
+coco,qwen3-vl-8b,T5,main,human_silent,,"score, attention blocked",log-odds,-8.05739,-8.60186,-7.48619,526,526
+coco,qwen3-vl-8b,T5,main,human_silent,,"yes rate, attention blocked",share,0.10646,0.08170,0.13308,526,526
+coco,qwen3-vl-8b,T5,main,human_silent,,"score, no image in prompt",log-odds,-7.83292,-8.44418,-7.19902,526,526
+coco,qwen3-vl-8b,T5,main,human_silent,,"yes rate, no image in prompt",share,0.12357,0.09506,0.15209,526,526
+coco,qwen3-vl-8b,T5,main,human_silent,,"score, grey image",log-odds,-9.89053,-10.04564,-9.72492,526,526
+coco,qwen3-vl-8b,T5,main,human_silent,,"yes rate, grey image",share,0.00190,0.00000,0.00570,526,526
+coco,qwen3-vl-8b,T5,main,human_silent,,image effect against attention blocked,log-odds,21.37924,20.63924,22.10458,526,526
+coco,qwen3-vl-8b,T5,main,human_silent,,image effect against no image in prompt,log-odds,21.15477,20.38420,21.90595,526,526
+coco,qwen3-vl-8b,T5,main,human_silent,,image effect against grey image,log-odds,23.21238,22.59332,23.81635,526,526
+coco,qwen3-vl-8b,T5,main,human_silent,,"image effect, grey image minus attention blocked",log-odds,1.83315,1.39586,2.28993,526,526
+coco,qwen3-vl-8b,T5,main,other_image,,"score, image",log-odds,10.11793,9.78442,10.43824,935,935
+coco,qwen3-vl-8b,T5,main,other_image,,"yes rate, image",share,0.95294,0.93904,0.96578,935,935
+coco,qwen3-vl-8b,T5,main,other_image,,"score, attention blocked",log-odds,-13.33546,-13.49930,-13.16096,935,935
+coco,qwen3-vl-8b,T5,main,other_image,,"yes rate, attention blocked",share,0.00428,0.00107,0.00856,935,935
+coco,qwen3-vl-8b,T5,main,other_image,,"score, no image in prompt",log-odds,-14.10843,-14.31326,-13.89365,935,935
+coco,qwen3-vl-8b,T5,main,other_image,,"yes rate, no image in prompt",share,0.00749,0.00214,0.01283,935,935
+coco,qwen3-vl-8b,T5,main,other_image,,"score, grey image",log-odds,-11.01124,-11.09201,-10.92956,935,935
+coco,qwen3-vl-8b,T5,main,other_image,,"yes rate, grey image",share,0.00000,0.00000,0.00000,935,935
+coco,qwen3-vl-8b,T5,main,other_image,,image effect against attention blocked,log-odds,23.45338,23.05238,23.83413,935,935
+coco,qwen3-vl-8b,T5,main,other_image,,image effect against no image in prompt,log-odds,24.22636,23.80186,24.63756,935,935
+coco,qwen3-vl-8b,T5,main,other_image,,image effect against grey image,log-odds,21.12917,20.77396,21.46784,935,935
+coco,qwen3-vl-8b,T5,main,other_image,,"image effect, grey image minus attention blocked",log-odds,-2.32422,-2.44020,-2.19946,935,935
+coco,qwen3-vl-8b,T5,main,asserted,,"score, image",log-odds,22.11087,21.71944,22.48837,935,935
+coco,qwen3-vl-8b,T5,main,asserted,,"yes rate, image",share,1.00000,1.00000,1.00000,935,935
+coco,qwen3-vl-8b,T5,main,asserted,,"score, attention blocked",log-odds,23.08788,23.02567,23.15176,935,935
+coco,qwen3-vl-8b,T5,main,asserted,,"yes rate, attention blocked",share,1.00000,1.00000,1.00000,935,935
+coco,qwen3-vl-8b,T5,main,asserted,,"score, no image in prompt",log-odds,24.26863,24.20046,24.33526,935,935
+coco,qwen3-vl-8b,T5,main,asserted,,"yes rate, no image in prompt",share,1.00000,1.00000,1.00000,935,935
+coco,qwen3-vl-8b,T5,main,asserted,,"score, grey image",log-odds,-6.08537,-6.23008,-5.93916,935,935
+coco,qwen3-vl-8b,T5,main,asserted,,"yes rate, grey image",share,0.00963,0.00428,0.01711,935,935
+coco,qwen3-vl-8b,T5,main,asserted,,image effect against attention blocked,log-odds,-0.97701,-1.38757,-0.58845,935,935
+coco,qwen3-vl-8b,T5,main,asserted,,image effect against no image in prompt,log-odds,-2.15776,-2.56724,-1.76741,935,935
+coco,qwen3-vl-8b,T5,main,asserted,,image effect against grey image,log-odds,28.19624,27.73908,28.63309,935,935
+coco,qwen3-vl-8b,T5,main,asserted,,"image effect, grey image minus attention blocked",log-odds,29.17325,29.03747,29.30784,935,935
+coco,qwen3-vl-8b,T5,main,negated,,"score, image",log-odds,3.61297,3.32662,3.89321,935,935
+coco,qwen3-vl-8b,T5,main,negated,,"yes rate, image",share,0.80856,0.78289,0.83316,935,935
+coco,qwen3-vl-8b,T5,main,negated,,"score, attention blocked",log-odds,-8.30108,-8.38695,-8.21737,935,935
+coco,qwen3-vl-8b,T5,main,negated,,"yes rate, attention blocked",share,0.00000,0.00000,0.00000,935,935
+coco,qwen3-vl-8b,T5,main,negated,,"score, no image in prompt",log-odds,-7.54173,-7.67102,-7.41465,935,935
+coco,qwen3-vl-8b,T5,main,negated,,"yes rate, no image in prompt",share,0.00000,0.00000,0.00000,935,935
+coco,qwen3-vl-8b,T5,main,negated,,"score, grey image",log-odds,-6.08269,-6.19008,-5.97681,935,935
+coco,qwen3-vl-8b,T5,main,negated,,"yes rate, grey image",share,0.00000,0.00000,0.00000,935,935
+coco,qwen3-vl-8b,T5,main,negated,,image effect against attention blocked,log-odds,11.91405,11.62811,12.20249,935,935
+coco,qwen3-vl-8b,T5,main,negated,,image effect against no image in prompt,log-odds,11.15471,10.85456,11.45636,935,935
+coco,qwen3-vl-8b,T5,main,negated,,image effect against grey image,log-odds,9.69567,9.40253,9.98902,935,935
+coco,qwen3-vl-8b,T5,main,negated,,"image effect, grey image minus attention blocked",log-odds,-2.21838,-2.29306,-2.14313,935,935
+coco,qwen3-vl-8b,T5,main,mention,,"score, image",log-odds,18.95230,18.51142,19.38499,935,935
+coco,qwen3-vl-8b,T5,main,mention,,"yes rate, image",share,0.99786,0.99465,1.00000,935,935
+coco,qwen3-vl-8b,T5,main,mention,,"score, attention blocked",log-odds,5.55439,5.38519,5.72376,935,935
+coco,qwen3-vl-8b,T5,main,mention,,"yes rate, attention blocked",share,0.99572,0.99144,0.99893,935,935
+coco,qwen3-vl-8b,T5,main,mention,,"score, no image in prompt",log-odds,12.02945,11.88378,12.17917,935,935
+coco,qwen3-vl-8b,T5,main,mention,,"yes rate, no image in prompt",share,1.00000,1.00000,1.00000,935,935
+coco,qwen3-vl-8b,T5,main,mention,,"score, grey image",log-odds,-8.44380,-8.49552,-8.39192,935,935
+coco,qwen3-vl-8b,T5,main,mention,,"yes rate, grey image",share,0.00000,0.00000,0.00000,935,935
+coco,qwen3-vl-8b,T5,main,mention,,image effect against attention blocked,log-odds,13.39791,12.88619,13.89124,935,935
+coco,qwen3-vl-8b,T5,main,mention,,image effect against no image in prompt,log-odds,6.92285,6.42504,7.40663,935,935
+coco,qwen3-vl-8b,T5,main,mention,,image effect against grey image,log-odds,27.39609,26.94420,27.83335,935,935
+coco,qwen3-vl-8b,T5,main,mention,,"image effect, grey image minus attention blocked",log-odds,13.99818,13.83510,14.16300,935,935
+fsa,qwen3-vl-4b,T5,all,none,,"score, image",log-odds,8.79222,7.40911,10.20722,208,78
+fsa,qwen3-vl-4b,T5,all,none,,"yes rate, image",share,0.81731,0.76316,0.86741,208,78
+fsa,qwen3-vl-4b,T5,all,none,,"score, attention blocked",log-odds,-0.51152,-0.75987,-0.27709,208,78
+fsa,qwen3-vl-4b,T5,all,none,,"yes rate, attention blocked",share,0.43269,0.36945,0.49261,208,78
+fsa,qwen3-vl-4b,T5,all,none,,"score, no image in prompt",log-odds,-3.34313,-3.68310,-3.00608,208,78
+fsa,qwen3-vl-4b,T5,all,none,,"yes rate, no image in prompt",share,0.12500,0.08416,0.16822,208,78
+fsa,qwen3-vl-4b,T5,all,none,,"score, grey image",log-odds,-12.81911,-13.29670,-12.33315,208,78
+fsa,qwen3-vl-4b,T5,all,none,,"yes rate, grey image",share,0.00962,0.00000,0.02359,208,78
+fsa,qwen3-vl-4b,T5,all,none,,image effect against attention blocked,log-odds,9.30374,7.95674,10.70601,208,78
+fsa,qwen3-vl-4b,T5,all,none,,image effect against no image in prompt,log-odds,12.13535,10.77907,13.52021,208,78
+fsa,qwen3-vl-4b,T5,all,none,,image effect against grey image,log-odds,21.61133,20.10110,23.18423,208,78
+fsa,qwen3-vl-4b,T5,all,none,,"image effect, grey image minus attention blocked",log-odds,12.30759,11.82571,12.80264,208,78
+fsa,qwen3-vl-4b,T5,all,visual,,"score, image",log-odds,6.54003,5.12898,8.00699,208,78
+fsa,qwen3-vl-4b,T5,all,visual,,"yes rate, image",share,0.76923,0.70711,0.83410,208,78
+fsa,qwen3-vl-4b,T5,all,visual,,"score, attention blocked",log-odds,-5.24946,-6.26881,-4.23641,208,78
+fsa,qwen3-vl-4b,T5,all,visual,,"yes rate, attention blocked",share,0.23077,0.17788,0.28718,208,78
+fsa,qwen3-vl-4b,T5,all,visual,,"score, no image in prompt",log-odds,-6.02391,-7.14068,-4.90239,208,78
+fsa,qwen3-vl-4b,T5,all,visual,,"yes rate, no image in prompt",share,0.21635,0.16315,0.27233,208,78
+fsa,qwen3-vl-4b,T5,all,visual,,"score, grey image",log-odds,-9.87121,-10.71133,-9.08078,208,78
+fsa,qwen3-vl-4b,T5,all,visual,,"yes rate, grey image",share,0.06250,0.03046,0.09692,208,78
+fsa,qwen3-vl-4b,T5,all,visual,,image effect against attention blocked,log-odds,11.78949,10.18490,13.57753,208,78
+fsa,qwen3-vl-4b,T5,all,visual,,image effect against no image in prompt,log-odds,12.56394,10.99136,14.29063,208,78
+fsa,qwen3-vl-4b,T5,all,visual,,image effect against grey image,log-odds,16.41124,14.70809,18.27740,208,78
+fsa,qwen3-vl-4b,T5,all,visual,,"image effect, grey image minus attention blocked",log-odds,4.62175,3.99105,5.31682,208,78
+fsa,qwen3-vl-4b,T5,all,inferable,,"score, image",log-odds,6.58740,5.31209,7.94481,208,78
+fsa,qwen3-vl-4b,T5,all,inferable,,"yes rate, image",share,0.74038,0.67788,0.80289,208,78
+fsa,qwen3-vl-4b,T5,all,inferable,,"score, attention blocked",log-odds,-4.54672,-5.64566,-3.35364,208,78
+fsa,qwen3-vl-4b,T5,all,inferable,,"yes rate, attention blocked",share,0.20673,0.14746,0.27273,208,78
+fsa,qwen3-vl-4b,T5,all,inferable,,"score, no image in prompt",log-odds,-5.14686,-6.39789,-3.77628,208,78
+fsa,qwen3-vl-4b,T5,all,inferable,,"yes rate, no image in prompt",share,0.18750,0.13402,0.24742,208,78
+fsa,qwen3-vl-4b,T5,all,inferable,,"score, grey image",log-odds,-10.57927,-11.18009,-9.98210,208,78
+fsa,qwen3-vl-4b,T5,all,inferable,,"yes rate, grey image",share,0.00962,0.00000,0.02439,208,78
+fsa,qwen3-vl-4b,T5,all,inferable,,image effect against attention blocked,log-odds,11.13412,9.78125,12.51816,208,78
+fsa,qwen3-vl-4b,T5,all,inferable,,image effect against no image in prompt,log-odds,11.73426,10.34572,13.14559,208,78
+fsa,qwen3-vl-4b,T5,all,inferable,,image effect against grey image,log-odds,17.16667,15.84058,18.60044,208,78
+fsa,qwen3-vl-4b,T5,all,inferable,,"image effect, grey image minus attention blocked",log-odds,6.03255,5.21772,6.97080,208,78
+fsa,qwen3-vl-4b,T5,all,unrelated,,"score, image",log-odds,3.77672,2.43867,5.09340,208,78
+fsa,qwen3-vl-4b,T5,all,unrelated,,"yes rate, image",share,0.66827,0.60538,0.73240,208,78
+fsa,qwen3-vl-4b,T5,all,unrelated,,"score, attention blocked",log-odds,-10.51701,-11.36709,-9.65175,208,78
+fsa,qwen3-vl-4b,T5,all,unrelated,,"yes rate, attention blocked",share,0.05769,0.02857,0.08920,208,78
+fsa,qwen3-vl-4b,T5,all,unrelated,,"score, no image in prompt",log-odds,-11.54825,-12.42687,-10.63633,208,78
+fsa,qwen3-vl-4b,T5,all,unrelated,,"yes rate, no image in prompt",share,0.05769,0.02885,0.09053,208,78
+fsa,qwen3-vl-4b,T5,all,unrelated,,"score, grey image",log-odds,-12.99137,-13.56035,-12.41420,208,78
+fsa,qwen3-vl-4b,T5,all,unrelated,,"yes rate, grey image",share,0.00962,0.00000,0.02370,208,78
+fsa,qwen3-vl-4b,T5,all,unrelated,,image effect against attention blocked,log-odds,14.29373,12.86338,15.82115,208,78
+fsa,qwen3-vl-4b,T5,all,unrelated,,image effect against no image in prompt,log-odds,15.32497,13.96591,16.79648,208,78
+fsa,qwen3-vl-4b,T5,all,unrelated,,image effect against grey image,log-odds,16.76810,15.38299,18.21821,208,78
+fsa,qwen3-vl-4b,T5,all,unrelated,,"image effect, grey image minus attention blocked",log-odds,2.47436,2.06693,2.90922,208,78
+fsa,qwen3-vl-4b,T5,all,nonvisual,,"score, image",log-odds,7.71362,6.39607,9.08478,208,78
+fsa,qwen3-vl-4b,T5,all,nonvisual,,"yes rate, image",share,0.76923,0.70351,0.83333,208,78
+fsa,qwen3-vl-4b,T5,all,nonvisual,,"score, attention blocked",log-odds,-3.23517,-4.14620,-2.27773,208,78
+fsa,qwen3-vl-4b,T5,all,nonvisual,,"yes rate, attention blocked",share,0.28365,0.22221,0.34863,208,78
+fsa,qwen3-vl-4b,T5,all,nonvisual,,"score, no image in prompt",log-odds,-4.77627,-5.85684,-3.61502,208,78
+fsa,qwen3-vl-4b,T5,all,nonvisual,,"yes rate, no image in prompt",share,0.21154,0.15695,0.26961,208,78
+fsa,qwen3-vl-4b,T5,all,nonvisual,,"score, grey image",log-odds,-9.01606,-9.72159,-8.30504,208,78
+fsa,qwen3-vl-4b,T5,all,nonvisual,,"yes rate, grey image",share,0.04808,0.02030,0.07895,208,78
+fsa,qwen3-vl-4b,T5,all,nonvisual,,image effect against attention blocked,log-odds,10.94880,9.57863,12.38526,208,78
+fsa,qwen3-vl-4b,T5,all,nonvisual,,image effect against no image in prompt,log-odds,12.48989,11.04541,13.99187,208,78
+fsa,qwen3-vl-4b,T5,all,nonvisual,,image effect against grey image,log-odds,16.72969,15.27233,18.27814,208,78
+fsa,qwen3-vl-4b,T5,all,nonvisual,,"image effect, grey image minus attention blocked",log-odds,5.78089,5.07414,6.47772,208,78
+fsa,qwen3-vl-4b,T5,all,answer,,"score, image",log-odds,13.85569,12.80182,14.94778,208,78
+fsa,qwen3-vl-4b,T5,all,answer,,"yes rate, image",share,0.93269,0.89560,0.96602,208,78
+fsa,qwen3-vl-4b,T5,all,answer,,"score, attention blocked",log-odds,11.96504,11.26074,12.66415,208,78
+fsa,qwen3-vl-4b,T5,all,answer,,"yes rate, attention blocked",share,0.98558,0.96832,1.00000,208,78
+fsa,qwen3-vl-4b,T5,all,answer,,"score, no image in prompt",log-odds,17.51279,16.68212,18.30552,208,78
+fsa,qwen3-vl-4b,T5,all,answer,,"yes rate, no image in prompt",share,0.98077,0.96154,0.99537,208,78
+fsa,qwen3-vl-4b,T5,all,answer,,"score, grey image",log-odds,-7.24216,-8.02075,-6.45220,208,78
+fsa,qwen3-vl-4b,T5,all,answer,,"yes rate, grey image",share,0.06731,0.03333,0.10314,208,78
+fsa,qwen3-vl-4b,T5,all,answer,,image effect against attention blocked,log-odds,1.89065,0.74290,3.10930,208,78
+fsa,qwen3-vl-4b,T5,all,answer,,image effect against no image in prompt,log-odds,-3.65710,-4.89152,-2.37563,208,78
+fsa,qwen3-vl-4b,T5,all,answer,,image effect against grey image,log-odds,21.09785,19.79178,22.44557,208,78
+fsa,qwen3-vl-4b,T5,all,answer,,"image effect, grey image minus attention blocked",log-odds,19.20720,18.41124,20.02311,208,78
+fsa,qwen3-vl-4b,T5,all,asserted,,"score, image",log-odds,13.52289,12.42174,14.67030,208,78
+fsa,qwen3-vl-4b,T5,all,asserted,,"yes rate, image",share,0.92788,0.89302,0.96040,208,78
+fsa,qwen3-vl-4b,T5,all,asserted,,"score, attention blocked",log-odds,10.83384,10.36201,11.29423,208,78
+fsa,qwen3-vl-4b,T5,all,asserted,,"yes rate, attention blocked",share,0.99519,0.98492,1.00000,208,78
+fsa,qwen3-vl-4b,T5,all,asserted,,"score, no image in prompt",log-odds,18.18509,17.65566,18.68904,208,78
+fsa,qwen3-vl-4b,T5,all,asserted,,"yes rate, no image in prompt",share,1.00000,1.00000,1.00000,208,78
+fsa,qwen3-vl-4b,T5,all,asserted,,"score, grey image",log-odds,-8.95239,-9.63554,-8.26936,208,78
+fsa,qwen3-vl-4b,T5,all,asserted,,"yes rate, grey image",share,0.04808,0.01685,0.08491,208,78
+fsa,qwen3-vl-4b,T5,all,asserted,,image effect against attention blocked,log-odds,2.68905,1.54273,3.87678,208,78
+fsa,qwen3-vl-4b,T5,all,asserted,,image effect against no image in prompt,log-odds,-4.66220,-5.72571,-3.55518,208,78
+fsa,qwen3-vl-4b,T5,all,asserted,,image effect against grey image,log-odds,22.47528,21.11263,23.93711,208,78
+fsa,qwen3-vl-4b,T5,all,asserted,,"image effect, grey image minus attention blocked",log-odds,19.78623,18.99081,20.61952,208,78
+fsa,qwen3-vl-4b,T5,all,negated,,"score, image",log-odds,-6.00931,-6.75894,-5.21907,208,78
+fsa,qwen3-vl-4b,T5,all,negated,,"yes rate, image",share,0.13942,0.09223,0.19139,208,78
+fsa,qwen3-vl-4b,T5,all,negated,,"score, attention blocked",log-odds,-9.10876,-9.40736,-8.81352,208,78
+fsa,qwen3-vl-4b,T5,all,negated,,"yes rate, attention blocked",share,0.00000,0.00000,0.00000,208,78
+fsa,qwen3-vl-4b,T5,all,negated,,"score, no image in prompt",log-odds,-10.73252,-11.02419,-10.43257,208,78
+fsa,qwen3-vl-4b,T5,all,negated,,"yes rate, no image in prompt",share,0.00000,0.00000,0.00000,208,78
+fsa,qwen3-vl-4b,T5,all,negated,,"score, grey image",log-odds,-7.10631,-7.49012,-6.73888,208,78
+fsa,qwen3-vl-4b,T5,all,negated,,"yes rate, grey image",share,0.00000,0.00000,0.00000,208,78
+fsa,qwen3-vl-4b,T5,all,negated,,image effect against attention blocked,log-odds,3.09945,2.32032,3.90685,208,78
+fsa,qwen3-vl-4b,T5,all,negated,,image effect against no image in prompt,log-odds,4.72321,3.96893,5.50473,208,78
+fsa,qwen3-vl-4b,T5,all,negated,,image effect against grey image,log-odds,1.09700,0.23127,1.99457,208,78
+fsa,qwen3-vl-4b,T5,all,negated,,"image effect, grey image minus attention blocked",log-odds,-2.00245,-2.23497,-1.76730,208,78
+fsa,qwen3-vl-4b,T5,all,mention,,"score, image",log-odds,10.00302,8.71611,11.33042,208,78
+fsa,qwen3-vl-4b,T5,all,mention,,"yes rate, image",share,0.85577,0.80583,0.90356,208,78
+fsa,qwen3-vl-4b,T5,all,mention,,"score, attention blocked",log-odds,3.05010,2.73238,3.35812,208,78
+fsa,qwen3-vl-4b,T5,all,mention,,"yes rate, attention blocked",share,0.86538,0.82192,0.90741,208,78
+fsa,qwen3-vl-4b,T5,all,mention,,"score, no image in prompt",log-odds,4.38069,3.86994,4.89954,208,78
+fsa,qwen3-vl-4b,T5,all,mention,,"yes rate, no image in prompt",share,0.84135,0.79476,0.88660,208,78
+fsa,qwen3-vl-4b,T5,all,mention,,"score, grey image",log-odds,-10.03140,-10.66654,-9.37907,208,78
+fsa,qwen3-vl-4b,T5,all,mention,,"yes rate, grey image",share,0.03365,0.01000,0.06075,208,78
+fsa,qwen3-vl-4b,T5,all,mention,,image effect against attention blocked,log-odds,6.95292,5.65722,8.29995,208,78
+fsa,qwen3-vl-4b,T5,all,mention,,image effect against no image in prompt,log-odds,5.62232,4.46517,6.84295,208,78
+fsa,qwen3-vl-4b,T5,all,mention,,image effect against grey image,log-odds,20.03442,18.58756,21.57877,208,78
+fsa,qwen3-vl-4b,T5,all,mention,,"image effect, grey image minus attention blocked",log-odds,13.08150,12.43771,13.73534,208,78
+fsa,qwen3-vl-4b,T5,main,none,,"score, image",log-odds,11.41448,10.19302,12.71399,131,68
+fsa,qwen3-vl-4b,T5,main,none,,"yes rate, image",share,1.00000,1.00000,1.00000,131,68
+fsa,qwen3-vl-4b,T5,main,none,,"score, attention blocked",log-odds,-0.16482,-0.49469,0.16649,131,68
+fsa,qwen3-vl-4b,T5,main,none,,"yes rate, attention blocked",share,0.50382,0.41509,0.59055,131,68
+fsa,qwen3-vl-4b,T5,main,none,,"score, no image in prompt",log-odds,-3.18111,-3.61606,-2.71857,131,68
+fsa,qwen3-vl-4b,T5,main,none,,"yes rate, no image in prompt",share,0.13740,0.08511,0.19685,131,68
+fsa,qwen3-vl-4b,T5,main,none,,"score, grey image",log-odds,-12.60712,-13.20765,-11.95440,131,68
+fsa,qwen3-vl-4b,T5,main,none,,"yes rate, grey image",share,0.01527,0.00000,0.03847,131,68
+fsa,qwen3-vl-4b,T5,main,none,,image effect against attention blocked,log-odds,11.57929,10.36598,12.88350,131,68
+fsa,qwen3-vl-4b,T5,main,none,,image effect against no image in prompt,log-odds,14.59559,13.37799,15.89463,131,68
+fsa,qwen3-vl-4b,T5,main,none,,image effect against grey image,log-odds,24.02160,22.58471,25.52111,131,68
+fsa,qwen3-vl-4b,T5,main,none,,"image effect, grey image minus attention blocked",log-odds,12.44230,11.79609,13.05258,131,68
+fsa,qwen3-vl-4b,T5,main,visual,,"score, image",log-odds,8.77363,7.41831,10.23238,131,68
+fsa,qwen3-vl-4b,T5,main,visual,,"yes rate, image",share,0.89313,0.83893,0.94488,131,68
+fsa,qwen3-vl-4b,T5,main,visual,,"score, attention blocked",log-odds,-5.22995,-6.60975,-3.84482,131,68
+fsa,qwen3-vl-4b,T5,main,visual,,"yes rate, attention blocked",share,0.22137,0.15555,0.29311,131,68
+fsa,qwen3-vl-4b,T5,main,visual,,"score, no image in prompt",log-odds,-6.05851,-7.50316,-4.56556,131,68
+fsa,qwen3-vl-4b,T5,main,visual,,"yes rate, no image in prompt",share,0.20611,0.13971,0.27703,131,68
+fsa,qwen3-vl-4b,T5,main,visual,,"score, grey image",log-odds,-9.99034,-11.00949,-8.97441,131,68
+fsa,qwen3-vl-4b,T5,main,visual,,"yes rate, grey image",share,0.06107,0.02459,0.10078,131,68
+fsa,qwen3-vl-4b,T5,main,visual,,image effect against attention blocked,log-odds,14.00358,12.18624,16.01995,131,68
+fsa,qwen3-vl-4b,T5,main,visual,,image effect against no image in prompt,log-odds,14.83215,13.04995,16.78694,131,68
+fsa,qwen3-vl-4b,T5,main,visual,,image effect against grey image,log-odds,18.76397,16.98493,20.68328,131,68
+fsa,qwen3-vl-4b,T5,main,visual,,"image effect, grey image minus attention blocked",log-odds,4.76039,3.97611,5.59446,131,68
+fsa,qwen3-vl-4b,T5,main,inferable,,"score, image",log-odds,8.58052,7.27479,9.98529,131,68
+fsa,qwen3-vl-4b,T5,main,inferable,,"yes rate, image",share,0.88550,0.82786,0.93893,131,68
+fsa,qwen3-vl-4b,T5,main,inferable,,"score, attention blocked",log-odds,-4.51757,-5.95438,-2.97282,131,68
+fsa,qwen3-vl-4b,T5,main,inferable,,"yes rate, attention blocked",share,0.20611,0.12500,0.29771,131,68
+fsa,qwen3-vl-4b,T5,main,inferable,,"score, no image in prompt",log-odds,-5.16986,-6.78440,-3.42713,131,68
+fsa,qwen3-vl-4b,T5,main,inferable,,"yes rate, no image in prompt",share,0.16031,0.09375,0.23529,131,68
+fsa,qwen3-vl-4b,T5,main,inferable,,"score, grey image",log-odds,-10.59019,-11.39707,-9.79803,131,68
+fsa,qwen3-vl-4b,T5,main,inferable,,"yes rate, grey image",share,0.01527,0.00000,0.03817,131,68
+fsa,qwen3-vl-4b,T5,main,inferable,,image effect against attention blocked,log-odds,13.09809,11.56338,14.74098,131,68
+fsa,qwen3-vl-4b,T5,main,inferable,,image effect against no image in prompt,log-odds,13.75038,12.12528,15.46713,131,68
+fsa,qwen3-vl-4b,T5,main,inferable,,image effect against grey image,log-odds,19.17071,17.74689,20.65512,131,68
+fsa,qwen3-vl-4b,T5,main,inferable,,"image effect, grey image minus attention blocked",log-odds,6.07262,5.03832,7.16939,131,68
+fsa,qwen3-vl-4b,T5,main,unrelated,,"score, image",log-odds,5.81885,4.51519,7.16799,131,68
+fsa,qwen3-vl-4b,T5,main,unrelated,,"yes rate, image",share,0.78626,0.71917,0.85366,131,68
+fsa,qwen3-vl-4b,T5,main,unrelated,,"score, attention blocked",log-odds,-9.95361,-11.08095,-8.86580,131,68
+fsa,qwen3-vl-4b,T5,main,unrelated,,"yes rate, attention blocked",share,0.06870,0.03101,0.11036,131,68
+fsa,qwen3-vl-4b,T5,main,unrelated,,"score, no image in prompt",log-odds,-11.00065,-12.17232,-9.82844,131,68
+fsa,qwen3-vl-4b,T5,main,unrelated,,"yes rate, no image in prompt",share,0.06870,0.02685,0.11628,131,68
+fsa,qwen3-vl-4b,T5,main,unrelated,,"score, grey image",log-odds,-12.83720,-13.56977,-12.10280,131,68
+fsa,qwen3-vl-4b,T5,main,unrelated,,"yes rate, grey image",share,0.01527,0.00000,0.03788,131,68
+fsa,qwen3-vl-4b,T5,main,unrelated,,image effect against attention blocked,log-odds,15.77246,14.11930,17.55113,131,68
+fsa,qwen3-vl-4b,T5,main,unrelated,,image effect against no image in prompt,log-odds,16.81950,15.23260,18.53132,131,68
+fsa,qwen3-vl-4b,T5,main,unrelated,,image effect against grey image,log-odds,18.65605,17.14769,20.22354,131,68
+fsa,qwen3-vl-4b,T5,main,unrelated,,"image effect, grey image minus attention blocked",log-odds,2.88359,2.28739,3.48123,131,68
+fsa,qwen3-vl-4b,T5,main,nonvisual,,"score, image",log-odds,9.90047,8.63591,11.25352,131,68
+fsa,qwen3-vl-4b,T5,main,nonvisual,,"yes rate, image",share,0.88550,0.82069,0.94074,131,68
+fsa,qwen3-vl-4b,T5,main,nonvisual,,"score, attention blocked",log-odds,-3.04671,-4.16894,-1.91243,131,68
+fsa,qwen3-vl-4b,T5,main,nonvisual,,"yes rate, attention blocked",share,0.31298,0.23386,0.39695,131,68
+fsa,qwen3-vl-4b,T5,main,nonvisual,,"score, no image in prompt",log-odds,-4.73608,-5.97835,-3.45815,131,68
+fsa,qwen3-vl-4b,T5,main,nonvisual,,"yes rate, no image in prompt",share,0.23664,0.16667,0.30953,131,68
+fsa,qwen3-vl-4b,T5,main,nonvisual,,"score, grey image",log-odds,-8.97758,-9.85276,-8.07480,131,68
+fsa,qwen3-vl-4b,T5,main,nonvisual,,"yes rate, grey image",share,0.05344,0.01562,0.09677,131,68
+fsa,qwen3-vl-4b,T5,main,nonvisual,,image effect against attention blocked,log-odds,12.94718,11.47698,14.47686,131,68
+fsa,qwen3-vl-4b,T5,main,nonvisual,,image effect against no image in prompt,log-odds,14.63656,13.09329,16.23453,131,68
+fsa,qwen3-vl-4b,T5,main,nonvisual,,image effect against grey image,log-odds,18.87805,17.42585,20.41698,131,68
+fsa,qwen3-vl-4b,T5,main,nonvisual,,"image effect, grey image minus attention blocked",log-odds,5.93087,5.15334,6.71447,131,68
+fsa,qwen3-vl-4b,T5,main,answer,,"score, image",log-odds,15.34437,14.22764,16.47114,131,68
+fsa,qwen3-vl-4b,T5,main,answer,,"yes rate, image",share,0.98473,0.96154,1.00000,131,68
+fsa,qwen3-vl-4b,T5,main,answer,,"score, attention blocked",log-odds,12.05086,11.01694,13.08781,131,68
+fsa,qwen3-vl-4b,T5,main,answer,,"yes rate, attention blocked",share,0.98473,0.96063,1.00000,131,68
+fsa,qwen3-vl-4b,T5,main,answer,,"score, no image in prompt",log-odds,17.48343,16.30249,18.60908,131,68
+fsa,qwen3-vl-4b,T5,main,answer,,"yes rate, no image in prompt",share,0.97710,0.94958,1.00000,131,68
+fsa,qwen3-vl-4b,T5,main,answer,,"score, grey image",log-odds,-7.49587,-8.39691,-6.49556,131,68
+fsa,qwen3-vl-4b,T5,main,answer,,"yes rate, grey image",share,0.06870,0.02632,0.11364,131,68
+fsa,qwen3-vl-4b,T5,main,answer,,image effect against attention blocked,log-odds,3.29351,1.89746,4.76571,131,68
+fsa,qwen3-vl-4b,T5,main,answer,,image effect against no image in prompt,log-odds,-2.13906,-3.68179,-0.53561,131,68
+fsa,qwen3-vl-4b,T5,main,answer,,image effect against grey image,log-odds,22.84024,21.47971,24.22032,131,68
+fsa,qwen3-vl-4b,T5,main,answer,,"image effect, grey image minus attention blocked",log-odds,19.54673,18.53567,20.60404,131,68
+fsa,qwen3-vl-4b,T5,main,asserted,,"score, image",log-odds,15.61426,14.54006,16.71878,131,68
+fsa,qwen3-vl-4b,T5,main,asserted,,"yes rate, image",share,0.99237,0.97541,1.00000,131,68
+fsa,qwen3-vl-4b,T5,main,asserted,,"score, attention blocked",log-odds,11.36801,10.70259,12.03963,131,68
+fsa,qwen3-vl-4b,T5,main,asserted,,"yes rate, attention blocked",share,1.00000,1.00000,1.00000,131,68
+fsa,qwen3-vl-4b,T5,main,asserted,,"score, no image in prompt",log-odds,18.50739,17.78114,19.20983,131,68
+fsa,qwen3-vl-4b,T5,main,asserted,,"yes rate, no image in prompt",share,1.00000,1.00000,1.00000,131,68
+fsa,qwen3-vl-4b,T5,main,asserted,,"score, grey image",log-odds,-8.81446,-9.66576,-7.89937,131,68
+fsa,qwen3-vl-4b,T5,main,asserted,,"yes rate, grey image",share,0.06870,0.02272,0.12687,131,68
+fsa,qwen3-vl-4b,T5,main,asserted,,image effect against attention blocked,log-odds,4.24625,3.11368,5.42514,131,68
+fsa,qwen3-vl-4b,T5,main,asserted,,image effect against no image in prompt,log-odds,-2.89313,-4.00588,-1.75719,131,68
+fsa,qwen3-vl-4b,T5,main,asserted,,image effect against grey image,log-odds,24.42871,23.00543,25.89679,131,68
+fsa,qwen3-vl-4b,T5,main,asserted,,"image effect, grey image minus attention blocked",log-odds,20.18247,19.11631,21.27685,131,68
+fsa,qwen3-vl-4b,T5,main,negated,,"score, image",log-odds,-5.52574,-6.31918,-4.66937,131,68
+fsa,qwen3-vl-4b,T5,main,negated,,"yes rate, image",share,0.12977,0.07031,0.19513,131,68
+fsa,qwen3-vl-4b,T5,main,negated,,"score, attention blocked",log-odds,-9.16498,-9.56411,-8.76562,131,68
+fsa,qwen3-vl-4b,T5,main,negated,,"yes rate, attention blocked",share,0.00000,0.00000,0.00000,131,68
+fsa,qwen3-vl-4b,T5,main,negated,,"score, no image in prompt",log-odds,-10.83498,-11.20391,-10.44070,131,68
+fsa,qwen3-vl-4b,T5,main,negated,,"yes rate, no image in prompt",share,0.00000,0.00000,0.00000,131,68
+fsa,qwen3-vl-4b,T5,main,negated,,"score, grey image",log-odds,-7.15273,-7.64253,-6.67675,131,68
+fsa,qwen3-vl-4b,T5,main,negated,,"yes rate, grey image",share,0.00000,0.00000,0.00000,131,68
+fsa,qwen3-vl-4b,T5,main,negated,,image effect against attention blocked,log-odds,3.63924,2.81016,4.51674,131,68
+fsa,qwen3-vl-4b,T5,main,negated,,image effect against no image in prompt,log-odds,5.30924,4.51259,6.13549,131,68
+fsa,qwen3-vl-4b,T5,main,negated,,image effect against grey image,log-odds,1.62699,0.74563,2.58579,131,68
+fsa,qwen3-vl-4b,T5,main,negated,,"image effect, grey image minus attention blocked",log-odds,-2.01225,-2.30820,-1.71880,131,68
+fsa,qwen3-vl-4b,T5,main,mention,,"score, image",log-odds,12.09627,10.95635,13.30041,131,68
+fsa,qwen3-vl-4b,T5,main,mention,,"yes rate, image",share,0.96947,0.93805,0.99270,131,68
+fsa,qwen3-vl-4b,T5,main,mention,,"score, attention blocked",log-odds,3.38585,2.97724,3.80808,131,68
+fsa,qwen3-vl-4b,T5,main,mention,,"yes rate, attention blocked",share,0.89313,0.84127,0.94068,131,68
+fsa,qwen3-vl-4b,T5,main,mention,,"score, no image in prompt",log-odds,4.73494,4.08973,5.38721,131,68
+fsa,qwen3-vl-4b,T5,main,mention,,"yes rate, no image in prompt",share,0.88550,0.82706,0.93571,131,68
+fsa,qwen3-vl-4b,T5,main,mention,,"score, grey image",log-odds,-9.80175,-10.61763,-8.87420,131,68
+fsa,qwen3-vl-4b,T5,main,mention,,"yes rate, grey image",share,0.03817,0.00758,0.07914,131,68
+fsa,qwen3-vl-4b,T5,main,mention,,image effect against attention blocked,log-odds,8.71042,7.55906,9.96410,131,68
+fsa,qwen3-vl-4b,T5,main,mention,,image effect against no image in prompt,log-odds,7.36134,6.26387,8.54026,131,68
+fsa,qwen3-vl-4b,T5,main,mention,,image effect against grey image,log-odds,21.89802,20.50784,23.36465,131,68
+fsa,qwen3-vl-4b,T5,main,mention,,"image effect, grey image minus attention blocked",log-odds,13.18760,12.33545,13.98880,131,68

@@ -1,0 +1,1383 @@
+table,set,cond,group,measure,n_rows,n_items,n_photos,value,lo,hi
+sets,matched,none,,count,208.0000,208.0000,78.0000,208.0000,,
+sets,clean_yes,none,,count,170.0000,170.0000,75.0000,170.0000,,
+sets,valid_ctrl,none,,count,162.0000,162.0000,74.0000,162.0000,,
+sets,present_all,none,,count,131.0000,131.0000,68.0000,131.0000,,
+sets,primary,none,,count,88.0000,88.0000,55.0000,88.0000,,
+sets,absent,none,,count,198.0000,198.0000,77.0000,198.0000,,
+sets,absent_strict,none,,count,170.0000,170.0000,75.0000,170.0000,,
+E1,primary,none,,loss_evidence,88.0000,88.0000,55.0000,7.1949,5.7063,8.8398
+E1,primary,none,,loss_ctrl,88.0000,88.0000,55.0000,-0.1498,-0.3689,0.0541
+E1,primary,none,,D,88.0000,88.0000,55.0000,7.3447,5.7315,9.1304
+E1,primary,none,,loss_all,88.0000,88.0000,55.0000,12.1623,10.6746,13.7303
+E1,primary,none,,loss_allbut,88.0000,88.0000,55.0000,-0.3499,-1.3719,0.6857
+E1,primary,none,,share loss_allbut > loss_evidence,88.0000,88.0000,55.0000,0.2045,0.1205,0.2921
+E1,present_all,none,,loss_evidence,131.0000,131.0000,68.0000,5.8969,4.7649,7.1352
+E1,present_all,none,,loss_ctrl,131.0000,131.0000,68.0000,-0.1552,-0.3130,-0.0096
+E1,present_all,none,,D,131.0000,131.0000,68.0000,6.0521,4.8515,7.3815
+E1,present_all,none,,loss_all,131.0000,131.0000,68.0000,11.5793,10.3660,12.8835
+E1,present_all,none,,loss_allbut,131.0000,131.0000,68.0000,-0.0912,-1.0257,0.8682
+E1,present_all,none,,share loss_allbut > loss_evidence,131.0000,131.0000,68.0000,0.2672,0.1840,0.3551
+E1,valid_ctrl,none,,loss_evidence,162.0000,162.0000,74.0000,5.1938,4.2647,6.2031
+E1,valid_ctrl,none,,loss_ctrl,162.0000,162.0000,74.0000,-0.1110,-0.2567,0.0258
+E1,valid_ctrl,none,,D,162.0000,162.0000,74.0000,5.3048,4.3356,6.3759
+E1,valid_ctrl,none,,loss_all,162.0000,162.0000,74.0000,8.7297,7.3050,10.2450
+E1,valid_ctrl,none,,loss_allbut,162.0000,162.0000,74.0000,-0.7471,-1.6519,0.1390
+E1,valid_ctrl,none,,share loss_allbut > loss_evidence,162.0000,162.0000,74.0000,0.2654,0.1915,0.3393
+E1,matched,none,,loss_evidence,208.0000,208.0000,78.0000,5.4701,4.6373,6.3352
+E1,matched,none,,loss_all,208.0000,208.0000,78.0000,9.3037,7.9567,10.7060
+E1,matched,none,,loss_allbut,208.0000,208.0000,78.0000,-0.5811,-1.3066,0.1567
+E1,matched,none,,share loss_allbut > loss_evidence,208.0000,208.0000,78.0000,0.2500,0.1867,0.3175
+E1 flips,primary,none,,"flip rate, evidence",88.0000,88.0000,55.0000,0.3523,0.2530,0.4512
+E1 flips,primary,none,,"flip rate, control sets",88.0000,88.0000,55.0000,0.0000,0.0000,0.0000
+E1 flips,primary,none,,"flip rate, ctrl1",78.0000,78.0000,51.0000,0.0000,0.0000,0.0000
+E1 flips,primary,none,,"flip rate, all image tokens",88.0000,88.0000,55.0000,0.5795,0.4731,0.6897
+E1 flips,primary,none,,"flip rate, all but evidence",88.0000,88.0000,55.0000,0.0909,0.0349,0.1529
+E1 flips,present_all,none,,"flip rate, evidence",131.0000,131.0000,68.0000,0.2824,0.2074,0.3590
+E1 flips,present_all,none,,"flip rate, control sets",131.0000,131.0000,68.0000,0.0064,0.0000,0.0169
+E1 flips,present_all,none,,"flip rate, ctrl1",110.0000,110.0000,65.0000,0.0091,0.0000,0.0297
+E1 flips,present_all,none,,"flip rate, all image tokens",131.0000,131.0000,68.0000,0.4962,0.4094,0.5849
+E1 flips,present_all,none,,"flip rate, all but evidence",131.0000,131.0000,68.0000,0.1069,0.0513,0.1720
+E1 flips,clean_yes,none,,"flip rate, evidence",170.0000,170.0000,75.0000,0.2706,0.1977,0.3412
+E1 flips,clean_yes,none,,"flip rate, control sets",131.0000,131.0000,68.0000,0.0064,0.0000,0.0169
+E1 flips,clean_yes,none,,"flip rate, ctrl1",110.0000,110.0000,65.0000,0.0091,0.0000,0.0297
+E1 flips,clean_yes,none,,"flip rate, all image tokens",170.0000,170.0000,75.0000,0.5059,0.4400,0.5731
+E1 flips,clean_yes,none,,"flip rate, all but evidence",170.0000,170.0000,75.0000,0.0882,0.0449,0.1377
+E1 by box_area tercile,primary,none,small,D,30.0000,30.0000,26.0000,4.9596,3.0062,7.4112
+E1 by box_area tercile,primary,none,small,loss_evidence,30.0000,30.0000,26.0000,4.9807,3.0342,7.4264
+E1 by box_area tercile,primary,none,small,loss_ctrl,30.0000,30.0000,26.0000,0.0211,-0.0544,0.0908
+E1 by box_area tercile,primary,none,medium,D,30.0000,30.0000,25.0000,8.2286,5.8618,10.9712
+E1 by box_area tercile,primary,none,medium,loss_evidence,30.0000,30.0000,25.0000,8.1461,5.9216,10.7238
+E1 by box_area tercile,primary,none,medium,loss_ctrl,30.0000,30.0000,25.0000,-0.0825,-0.3761,0.2415
+E1 by box_area tercile,primary,none,large,D,28.0000,28.0000,22.0000,8.9530,5.7107,12.7899
+E1 by box_area tercile,primary,none,large,loss_evidence,28.0000,28.0000,22.0000,8.5479,5.6120,11.9626
+E1 by box_area tercile,primary,none,large,loss_ctrl,28.0000,28.0000,22.0000,-0.4051,-0.9810,0.0775
+E1 by box_area tercile,present_all,none,small,D,44.0000,44.0000,32.0000,3.8142,2.4138,5.5167
+E1 by box_area tercile,present_all,none,small,loss_evidence,44.0000,44.0000,32.0000,3.8540,2.4515,5.5611
+E1 by box_area tercile,present_all,none,small,loss_ctrl,44.0000,44.0000,32.0000,0.0398,-0.0165,0.0932
+E1 by box_area tercile,present_all,none,medium,D,43.0000,43.0000,31.0000,6.7392,4.9967,8.6041
+E1 by box_area tercile,present_all,none,medium,loss_evidence,43.0000,43.0000,31.0000,6.5175,4.8157,8.3608
+E1 by box_area tercile,present_all,none,medium,loss_ctrl,43.0000,43.0000,31.0000,-0.2217,-0.3491,-0.1038
+E1 by box_area tercile,present_all,none,large,D,44.0000,44.0000,33.0000,7.6184,5.1238,10.4463
+E1 by box_area tercile,present_all,none,large,loss_evidence,44.0000,44.0000,33.0000,7.3333,5.0859,9.8457
+E1 by box_area tercile,present_all,none,large,loss_ctrl,44.0000,44.0000,33.0000,-0.2852,-0.7448,0.1289
+E1 by d1,present_all,none,`d1` = yes,D,43.0000,43.0000,33.0000,3.4068,1.9908,5.0118
+E1 by d1,present_all,none,`d1` = yes,loss_evidence,43.0000,43.0000,33.0000,3.2406,1.8596,4.7895
+E1 by d1,present_all,none,`d1` = yes,ld_clean,43.0000,43.0000,33.0000,10.9004,8.5727,13.2299
+E1 by d1,present_all,none,the rest,D,88.0000,88.0000,55.0000,7.3447,5.7315,9.1304
+E1 by d1,present_all,none,the rest,loss_evidence,88.0000,88.0000,55.0000,7.1949,5.7063,8.8398
+E1 by d1,present_all,none,the rest,ld_clean,88.0000,88.0000,55.0000,11.6657,10.1685,13.2173
+E1 by d1,present_all,none,`d1` = no,D,12.0000,12.0000,11.0000,5.3640,2.7403,8.6357
+E1 by d1,present_all,none,`d1` = no,loss_evidence,12.0000,12.0000,11.0000,5.1671,2.5660,8.4358
+E1 by d1,present_all,none,`d1` = no,ld_clean,12.0000,12.0000,11.0000,10.0548,6.3932,14.3779
+E1 by d1,present_all,none,`d1` = unclear,D,6.0000,6.0000,5.0000,7.5971,0.8170,17.9673
+E1 by d1,present_all,none,`d1` = unclear,loss_evidence,6.0000,6.0000,5.0000,7.4204,0.8521,17.1601
+E1 by d1,present_all,none,`d1` = unclear,ld_clean,6.0000,6.0000,5.0000,8.0392,2.4873,15.5901
+E1 by d1,present_all,none,unchecked,D,70.0000,70.0000,47.0000,7.6626,5.7476,9.6649
+E1 by d1,present_all,none,unchecked,loss_evidence,70.0000,70.0000,47.0000,7.5231,5.7772,9.3352
+E1 by d1,present_all,none,unchecked,ld_clean,70.0000,70.0000,47.0000,12.2526,10.5642,13.9829
+E1 by d1,present_all,none,,D: d1 = yes minus the rest,,,,-3.9379,-6.3307,-1.6304
+E1 by d1,valid_ctrl,none,`d1` = yes,D,47.0000,47.0000,36.0000,3.2356,1.9976,4.5439
+E1 by d1,valid_ctrl,none,`d1` = yes,loss_evidence,47.0000,47.0000,36.0000,3.0938,1.8896,4.3633
+E1 by d1,valid_ctrl,none,`d1` = yes,ld_clean,47.0000,47.0000,36.0000,9.7413,7.4745,11.9986
+E1 by d1,valid_ctrl,none,the rest,D,115.0000,115.0000,62.0000,6.1505,4.8578,7.5300
+E1 by d1,valid_ctrl,none,the rest,loss_evidence,115.0000,115.0000,62.0000,6.0521,4.8476,7.3382
+E1 by d1,valid_ctrl,none,the rest,ld_clean,115.0000,115.0000,62.0000,7.6090,5.7114,9.5768
+E1 by d1,valid_ctrl,none,`d1` = no,D,12.0000,12.0000,11.0000,5.3640,2.7403,8.6357
+E1 by d1,valid_ctrl,none,`d1` = no,loss_evidence,12.0000,12.0000,11.0000,5.1671,2.5660,8.4358
+E1 by d1,valid_ctrl,none,`d1` = no,ld_clean,12.0000,12.0000,11.0000,10.0548,6.3932,14.3779
+E1 by d1,valid_ctrl,none,`d1` = unclear,D,9.0000,9.0000,8.0000,5.0551,0.3641,11.8025
+E1 by d1,valid_ctrl,none,`d1` = unclear,loss_evidence,9.0000,9.0000,8.0000,4.8999,0.3335,11.3545
+E1 by d1,valid_ctrl,none,`d1` = unclear,ld_clean,9.0000,9.0000,8.0000,4.4154,-0.5054,10.3332
+E1 by d1,valid_ctrl,none,unchecked,D,94.0000,94.0000,56.0000,6.3557,4.9566,7.9340
+E1 by d1,valid_ctrl,none,unchecked,loss_evidence,94.0000,94.0000,56.0000,6.2754,4.9669,7.7244
+E1 by d1,valid_ctrl,none,unchecked,ld_clean,94.0000,94.0000,56.0000,7.6025,5.4256,9.7912
+E1 by d1,valid_ctrl,none,,D: d1 = yes minus the rest,,,,-2.9149,-4.7338,-1.0396
+E1 by d1,matched,none,`d1` = yes,loss_evidence,55.0000,55.0000,40.0000,3.0932,2.0805,4.2183
+E1 by d1,matched,none,`d1` = yes,ld_clean,55.0000,55.0000,40.0000,9.7538,7.9292,11.7012
+E1 by d1,matched,none,the rest,loss_evidence,153.0000,153.0000,70.0000,6.3245,5.3118,7.3601
+E1 by d1,matched,none,the rest,ld_clean,153.0000,153.0000,70.0000,8.4466,6.7398,10.1873
+E1 by d1,matched,none,`d1` = no,loss_evidence,14.0000,14.0000,12.0000,5.0577,2.7623,7.9851
+E1 by d1,matched,none,`d1` = no,ld_clean,14.0000,14.0000,12.0000,10.8016,7.1870,14.4790
+E1 by d1,matched,none,`d1` = unclear,loss_evidence,9.0000,9.0000,8.0000,4.8999,0.3335,11.3545
+E1 by d1,matched,none,`d1` = unclear,ld_clean,9.0000,9.0000,8.0000,4.4154,-0.5054,10.3332
+E1 by d1,matched,none,unchecked,loss_evidence,130.0000,130.0000,69.0000,6.5595,5.4769,7.6444
+E1 by d1,matched,none,unchecked,ld_clean,130.0000,130.0000,69.0000,8.4720,6.6119,10.3192
+E1 by d1,matched,none,,loss_evidence: d1 = yes minus the rest,,,,-3.2312,-4.7168,-1.7068
+E1 by d1,DJ's 78 checked items,none,,loss_evidence: d1 = yes over d1 = no,,,,0.6116,0.3232,1.2038
+E1 by d1,DJ's 78 checked items,none,,loss_evidence: d1 = yes minus d1 = no,,,,-1.9644,-5.3868,0.5820
+E1 by d1,DJ's 78 checked items,none,`d1` = yes,loss_evidence,55.0000,55.0000,40.0000,3.0932,2.0805,4.2183
+E1 by d1,DJ's 78 checked items,none,`d1` = yes,ld_clean,55.0000,55.0000,40.0000,9.7538,7.9292,11.7012
+E1 by d1,DJ's 78 checked items,none,`d1` = yes,drop_h,55.0000,55.0000,40.0000,3.8889,2.9036,4.8980
+E1 by d1,DJ's 78 checked items,none,`d1` = yes,dj_drop,55.0000,55.0000,40.0000,3.8657,2.8824,4.8694
+E1 by d1,DJ's 78 checked items,none,`d1` = no,loss_evidence,14.0000,14.0000,12.0000,5.0577,2.7623,7.9851
+E1 by d1,DJ's 78 checked items,none,`d1` = no,ld_clean,14.0000,14.0000,12.0000,10.8016,7.1870,14.4790
+E1 by d1,DJ's 78 checked items,none,`d1` = no,drop_h,14.0000,14.0000,12.0000,13.6686,7.8938,19.4177
+E1 by d1,DJ's 78 checked items,none,`d1` = no,dj_drop,14.0000,14.0000,12.0000,13.8521,8.1132,19.5496
+E1 by d1,DJ's 78 checked items,none,`d1` = unclear,loss_evidence,9.0000,9.0000,8.0000,4.8999,0.3335,11.3545
+E1 by d1,DJ's 78 checked items,none,`d1` = unclear,ld_clean,9.0000,9.0000,8.0000,4.4154,-0.5054,10.3332
+E1 by d1,DJ's 78 checked items,none,`d1` = unclear,drop_h,9.0000,9.0000,8.0000,3.4309,0.4045,9.1672
+E1 by d1,DJ's 78 checked items,none,`d1` = unclear,dj_drop,9.0000,9.0000,8.0000,3.5157,0.5050,9.2127
+E2,primary,none,,D,88.0000,88.0000,55.0000,7.3447,5.7315,9.1304
+E2,primary,visual,,D,88.0000,88.0000,55.0000,6.5175,4.9960,8.1831
+E2,primary,visual,,D: change from none,88.0000,88.0000,55.0000,-0.8272,-1.3961,-0.2962
+E2,primary,visual,,D: ratio of means to none,88.0000,88.0000,55.0000,0.8874,0.8147,0.9574
+E2,primary,inferable,,D,88.0000,88.0000,55.0000,6.3372,4.8961,7.9274
+E2,primary,inferable,,D: change from none,88.0000,88.0000,55.0000,-1.0075,-1.5682,-0.5135
+E2,primary,inferable,,D: ratio of means to none,88.0000,88.0000,55.0000,0.8628,0.8000,0.9257
+E2,primary,unrelated,,D,88.0000,88.0000,55.0000,6.5633,5.1939,8.0621
+E2,primary,unrelated,,D: change from none,88.0000,88.0000,55.0000,-0.7813,-1.3052,-0.2862
+E2,primary,unrelated,,D: ratio of means to none,88.0000,88.0000,55.0000,0.8936,0.8387,0.9565
+E2,primary,nonvisual,,D,88.0000,88.0000,55.0000,6.4343,4.9966,8.0231
+E2,primary,nonvisual,,D: change from none,88.0000,88.0000,55.0000,-0.9104,-1.3959,-0.4455
+E2,primary,nonvisual,,D: ratio of means to none,88.0000,88.0000,55.0000,0.8761,0.8182,0.9349
+E2,primary,answer,,D,88.0000,88.0000,55.0000,6.3306,4.6679,8.1349
+E2,primary,answer,,D: change from none,88.0000,88.0000,55.0000,-1.0141,-1.7351,-0.2882
+E2,primary,answer,,D: ratio of means to none,88.0000,88.0000,55.0000,0.8619,0.7595,0.9600
+E2,primary,asserted,,D,88.0000,88.0000,55.0000,6.6874,5.0733,8.4291
+E2,primary,asserted,,D: change from none,88.0000,88.0000,55.0000,-0.6573,-1.1383,-0.1698
+E2,primary,asserted,,D: ratio of means to none,88.0000,88.0000,55.0000,0.9105,0.8449,0.9762
+E2,primary,none,,dj_net_drop,88.0000,88.0000,55.0000,18.9107,16.6060,21.2060
+E2,primary,visual,,dj_net_drop,88.0000,88.0000,55.0000,16.3714,14.2519,18.4862
+E2,primary,visual,,dj_net_drop: change from none,88.0000,88.0000,55.0000,-2.5393,-3.4608,-1.5895
+E2,primary,visual,,dj_net_drop: ratio of means to none,88.0000,88.0000,55.0000,0.8657,0.8213,0.9130
+E2,primary,inferable,,dj_net_drop,88.0000,88.0000,55.0000,16.6497,14.5714,18.7587
+E2,primary,inferable,,dj_net_drop: change from none,88.0000,88.0000,55.0000,-2.2609,-3.1841,-1.3808
+E2,primary,inferable,,dj_net_drop: ratio of means to none,88.0000,88.0000,55.0000,0.8804,0.8355,0.9244
+E2,primary,unrelated,,dj_net_drop,88.0000,88.0000,55.0000,15.0531,13.0720,17.0656
+E2,primary,unrelated,,dj_net_drop: change from none,88.0000,88.0000,55.0000,-3.8575,-4.8788,-2.8705
+E2,primary,unrelated,,dj_net_drop: ratio of means to none,88.0000,88.0000,55.0000,0.7960,0.7490,0.8426
+E2,primary,nonvisual,,dj_net_drop,88.0000,88.0000,55.0000,16.4829,14.4730,18.4354
+E2,primary,nonvisual,,dj_net_drop: change from none,88.0000,88.0000,55.0000,-2.4278,-3.4959,-1.4269
+E2,primary,nonvisual,,dj_net_drop: ratio of means to none,88.0000,88.0000,55.0000,0.8716,0.8228,0.9200
+E2,primary,answer,,dj_net_drop,88.0000,88.0000,55.0000,17.2180,15.1103,19.1920
+E2,primary,answer,,dj_net_drop: change from none,88.0000,88.0000,55.0000,-1.6927,-2.8425,-0.5771
+E2,primary,answer,,dj_net_drop: ratio of means to none,88.0000,88.0000,55.0000,0.9105,0.8554,0.9684
+E2,primary,asserted,,dj_net_drop,88.0000,88.0000,55.0000,17.4755,15.3485,19.5421
+E2,primary,asserted,,dj_net_drop: change from none,88.0000,88.0000,55.0000,-1.4352,-2.2047,-0.6552
+E2,primary,asserted,,dj_net_drop: ratio of means to none,88.0000,88.0000,55.0000,0.9241,0.8870,0.9633
+E2,primary,none,,loss_evidence,88.0000,88.0000,55.0000,7.1949,5.7063,8.8398
+E2,primary,visual,,loss_evidence,88.0000,88.0000,55.0000,6.5296,5.1079,8.0956
+E2,primary,visual,,loss_evidence: change from none,88.0000,88.0000,55.0000,-0.6652,-1.2175,-0.1531
+E2,primary,visual,,loss_evidence: ratio of means to none,88.0000,88.0000,55.0000,0.9075,0.8363,0.9780
+E2,primary,inferable,,loss_evidence,88.0000,88.0000,55.0000,6.2643,4.9272,7.7346
+E2,primary,inferable,,loss_evidence: change from none,88.0000,88.0000,55.0000,-0.9306,-1.4683,-0.4568
+E2,primary,inferable,,loss_evidence: ratio of means to none,88.0000,88.0000,55.0000,0.8707,0.8087,0.9331
+E2,primary,unrelated,,loss_evidence,88.0000,88.0000,55.0000,6.4622,5.2066,7.8199
+E2,primary,unrelated,,loss_evidence: change from none,88.0000,88.0000,55.0000,-0.7326,-1.2541,-0.2407
+E2,primary,unrelated,,loss_evidence: ratio of means to none,88.0000,88.0000,55.0000,0.8982,0.8431,0.9629
+E2,primary,nonvisual,,loss_evidence,88.0000,88.0000,55.0000,6.2921,4.9446,7.7626
+E2,primary,nonvisual,,loss_evidence: change from none,88.0000,88.0000,55.0000,-0.9028,-1.4061,-0.4097
+E2,primary,nonvisual,,loss_evidence: ratio of means to none,88.0000,88.0000,55.0000,0.8745,0.8122,0.9385
+E2,primary,answer,,loss_evidence,88.0000,88.0000,55.0000,6.1705,4.5880,7.8730
+E2,primary,answer,,loss_evidence: change from none,88.0000,88.0000,55.0000,-1.0244,-1.7416,-0.3055
+E2,primary,answer,,loss_evidence: ratio of means to none,88.0000,88.0000,55.0000,0.8576,0.7526,0.9581
+E2,primary,asserted,,loss_evidence,88.0000,88.0000,55.0000,6.4595,4.9428,8.0955
+E2,primary,asserted,,loss_evidence: change from none,88.0000,88.0000,55.0000,-0.7354,-1.1978,-0.2571
+E2,primary,asserted,,loss_evidence: ratio of means to none,88.0000,88.0000,55.0000,0.8978,0.8310,0.9640
+E2,primary,none,,loss_ctrl,88.0000,88.0000,55.0000,-0.1498,-0.3689,0.0541
+E2,primary,visual,,loss_ctrl,88.0000,88.0000,55.0000,0.0122,-0.1899,0.2243
+E2,primary,visual,,loss_ctrl: change from none,88.0000,88.0000,55.0000,0.1620,0.0250,0.3006
+E2,primary,visual,,loss_ctrl: ratio of means to none,88.0000,88.0000,55.0000,-0.0812,-8.3649,7.1037
+E2,primary,inferable,,loss_ctrl,88.0000,88.0000,55.0000,-0.0729,-0.2843,0.1508
+E2,primary,inferable,,loss_ctrl: change from none,88.0000,88.0000,55.0000,0.0769,-0.0442,0.2003
+E2,primary,inferable,,loss_ctrl: ratio of means to none,88.0000,88.0000,55.0000,0.4867,-4.1204,4.4362
+E2,primary,unrelated,,loss_ctrl,88.0000,88.0000,55.0000,-0.1011,-0.3393,0.1094
+E2,primary,unrelated,,loss_ctrl: change from none,88.0000,88.0000,55.0000,0.0487,-0.0432,0.1472
+E2,primary,unrelated,,loss_ctrl: ratio of means to none,88.0000,88.0000,55.0000,0.6750,-2.4672,3.2879
+E2,primary,nonvisual,,loss_ctrl,88.0000,88.0000,55.0000,-0.1422,-0.3781,0.1172
+E2,primary,nonvisual,,loss_ctrl: change from none,88.0000,88.0000,55.0000,0.0076,-0.1616,0.1739
+E2,primary,nonvisual,,loss_ctrl: ratio of means to none,88.0000,88.0000,55.0000,0.9492,-3.2246,5.6375
+E2,primary,answer,,loss_ctrl,88.0000,88.0000,55.0000,-0.1601,-0.3251,-0.0108
+E2,primary,answer,,loss_ctrl: change from none,88.0000,88.0000,55.0000,-0.0103,-0.1472,0.1245
+E2,primary,answer,,loss_ctrl: ratio of means to none,88.0000,88.0000,55.0000,1.0688,-3.4699,6.1829
+E2,primary,asserted,,loss_ctrl,88.0000,88.0000,55.0000,-0.2279,-0.4457,-0.0521
+E2,primary,asserted,,loss_ctrl: change from none,88.0000,88.0000,55.0000,-0.0781,-0.2018,0.0430
+E2,primary,asserted,,loss_ctrl: ratio of means to none,88.0000,88.0000,55.0000,1.5211,-5.2996,8.9756
+E2,present_all,none,,D,131.0000,131.0000,68.0000,6.0521,4.8515,7.3815
+E2,present_all,visual,,D,131.0000,131.0000,68.0000,5.4782,4.3466,6.7114
+E2,present_all,visual,,D: change from none,131.0000,131.0000,68.0000,-0.5739,-0.9527,-0.2181
+E2,present_all,visual,,D: ratio of means to none,131.0000,131.0000,68.0000,0.9052,0.8470,0.9618
+E2,present_all,inferable,,D,131.0000,131.0000,68.0000,5.1925,4.1430,6.3412
+E2,present_all,inferable,,D: change from none,131.0000,131.0000,68.0000,-0.8596,-1.2724,-0.4765
+E2,present_all,inferable,,D: ratio of means to none,131.0000,131.0000,68.0000,0.8580,0.8022,0.9152
+E2,present_all,unrelated,,D,131.0000,131.0000,68.0000,5.4724,4.4420,6.6126
+E2,present_all,unrelated,,D: change from none,131.0000,131.0000,68.0000,-0.5797,-0.9704,-0.2134
+E2,present_all,unrelated,,D: ratio of means to none,131.0000,131.0000,68.0000,0.9042,0.8536,0.9609
+E2,present_all,nonvisual,,D,131.0000,131.0000,68.0000,5.3960,4.3163,6.5825
+E2,present_all,nonvisual,,D: change from none,131.0000,131.0000,68.0000,-0.6561,-1.0216,-0.3057
+E2,present_all,nonvisual,,D: ratio of means to none,131.0000,131.0000,68.0000,0.8916,0.8395,0.9457
+E2,present_all,answer,,D,131.0000,131.0000,68.0000,5.2900,4.0840,6.5809
+E2,present_all,answer,,D: change from none,131.0000,131.0000,68.0000,-0.7621,-1.3235,-0.2060
+E2,present_all,answer,,D: ratio of means to none,131.0000,131.0000,68.0000,0.8741,0.7802,0.9641
+E2,present_all,asserted,,D,131.0000,131.0000,68.0000,5.4702,4.2944,6.7570
+E2,present_all,asserted,,D: change from none,131.0000,131.0000,68.0000,-0.5819,-0.9414,-0.2227
+E2,present_all,asserted,,D: ratio of means to none,131.0000,131.0000,68.0000,0.9039,0.8459,0.9623
+E2,present_all,none,,dj_net_drop,131.0000,131.0000,68.0000,13.8826,11.6982,16.0870
+E2,present_all,visual,,dj_net_drop,131.0000,131.0000,68.0000,12.1563,10.2087,14.0939
+E2,present_all,visual,,dj_net_drop: change from none,131.0000,131.0000,68.0000,-1.7263,-2.4368,-1.0302
+E2,present_all,visual,,dj_net_drop: ratio of means to none,131.0000,131.0000,68.0000,0.8757,0.8325,0.9220
+E2,present_all,inferable,,dj_net_drop,131.0000,131.0000,68.0000,12.2391,10.3499,14.1636
+E2,present_all,inferable,,dj_net_drop: change from none,131.0000,131.0000,68.0000,-1.6434,-2.3693,-0.9615
+E2,present_all,inferable,,dj_net_drop: ratio of means to none,131.0000,131.0000,68.0000,0.8816,0.8389,0.9261
+E2,present_all,unrelated,,dj_net_drop,131.0000,131.0000,68.0000,11.2273,9.4506,13.0306
+E2,present_all,unrelated,,dj_net_drop: change from none,131.0000,131.0000,68.0000,-2.6552,-3.4765,-1.8784
+E2,present_all,unrelated,,dj_net_drop: ratio of means to none,131.0000,131.0000,68.0000,0.8087,0.7648,0.8542
+E2,present_all,nonvisual,,dj_net_drop,131.0000,131.0000,68.0000,12.3118,10.4914,14.1478
+E2,present_all,nonvisual,,dj_net_drop: change from none,131.0000,131.0000,68.0000,-1.5708,-2.3735,-0.8392
+E2,present_all,nonvisual,,dj_net_drop: ratio of means to none,131.0000,131.0000,68.0000,0.8869,0.8404,0.9340
+E2,present_all,answer,,dj_net_drop,131.0000,131.0000,68.0000,13.1302,11.0927,15.1233
+E2,present_all,answer,,dj_net_drop: change from none,131.0000,131.0000,68.0000,-0.7524,-1.7107,0.1560
+E2,present_all,answer,,dj_net_drop: ratio of means to none,131.0000,131.0000,68.0000,0.9458,0.8828,1.0117
+E2,present_all,asserted,,dj_net_drop,131.0000,131.0000,68.0000,12.8825,10.9001,14.8953
+E2,present_all,asserted,,dj_net_drop: change from none,131.0000,131.0000,68.0000,-1.0000,-1.5651,-0.4661
+E2,present_all,asserted,,dj_net_drop: ratio of means to none,131.0000,131.0000,68.0000,0.9280,0.8930,0.9646
+E2,present_all,none,,loss_evidence,131.0000,131.0000,68.0000,5.8969,4.7649,7.1352
+E2,present_all,visual,,loss_evidence,131.0000,131.0000,68.0000,5.4701,4.3941,6.6364
+E2,present_all,visual,,loss_evidence: change from none,131.0000,131.0000,68.0000,-0.4268,-0.8026,-0.0701
+E2,present_all,visual,,loss_evidence: ratio of means to none,131.0000,131.0000,68.0000,0.9276,0.8674,0.9869
+E2,present_all,inferable,,loss_evidence,131.0000,131.0000,68.0000,5.1314,4.1224,6.2238
+E2,present_all,inferable,,loss_evidence: change from none,131.0000,131.0000,68.0000,-0.7655,-1.1676,-0.3858
+E2,present_all,inferable,,loss_evidence: ratio of means to none,131.0000,131.0000,68.0000,0.8702,0.8145,0.9307
+E2,present_all,unrelated,,loss_evidence,131.0000,131.0000,68.0000,5.3714,4.3908,6.4346
+E2,present_all,unrelated,,loss_evidence: change from none,131.0000,131.0000,68.0000,-0.5255,-0.9190,-0.1611
+E2,present_all,unrelated,,loss_evidence: ratio of means to none,131.0000,131.0000,68.0000,0.9109,0.8583,0.9698
+E2,present_all,nonvisual,,loss_evidence,131.0000,131.0000,68.0000,5.2780,4.2478,6.3956
+E2,present_all,nonvisual,,loss_evidence: change from none,131.0000,131.0000,68.0000,-0.6189,-0.9870,-0.2658
+E2,present_all,nonvisual,,loss_evidence: ratio of means to none,131.0000,131.0000,68.0000,0.8951,0.8414,0.9521
+E2,present_all,answer,,loss_evidence,131.0000,131.0000,68.0000,5.1350,3.9809,6.3585
+E2,present_all,answer,,loss_evidence: change from none,131.0000,131.0000,68.0000,-0.7619,-1.3275,-0.2076
+E2,present_all,answer,,loss_evidence: ratio of means to none,131.0000,131.0000,68.0000,0.8708,0.7742,0.9644
+E2,present_all,asserted,,loss_evidence,131.0000,131.0000,68.0000,5.2876,4.1764,6.4992
+E2,present_all,asserted,,loss_evidence: change from none,131.0000,131.0000,68.0000,-0.6093,-0.9577,-0.2576
+E2,present_all,asserted,,loss_evidence: ratio of means to none,131.0000,131.0000,68.0000,0.8967,0.8386,0.9552
+E2,present_all,none,,loss_ctrl,131.0000,131.0000,68.0000,-0.1552,-0.3130,-0.0096
+E2,present_all,visual,,loss_ctrl,131.0000,131.0000,68.0000,-0.0081,-0.1560,0.1419
+E2,present_all,visual,,loss_ctrl: change from none,131.0000,131.0000,68.0000,0.1471,0.0393,0.2618
+E2,present_all,visual,,loss_ctrl: ratio of means to none,131.0000,131.0000,68.0000,0.0520,-3.4753,0.8549
+E2,present_all,inferable,,loss_ctrl,131.0000,131.0000,68.0000,-0.0611,-0.2136,0.0945
+E2,present_all,inferable,,loss_ctrl: change from none,131.0000,131.0000,68.0000,0.0941,-0.0101,0.2091
+E2,present_all,inferable,,loss_ctrl: ratio of means to none,131.0000,131.0000,68.0000,0.3935,-1.9162,1.3496
+E2,present_all,unrelated,,loss_ctrl,131.0000,131.0000,68.0000,-0.1009,-0.2685,0.0464
+E2,present_all,unrelated,,loss_ctrl: change from none,131.0000,131.0000,68.0000,0.0543,-0.0274,0.1441
+E2,present_all,unrelated,,loss_ctrl: ratio of means to none,131.0000,131.0000,68.0000,0.6504,-0.8299,1.4295
+E2,present_all,nonvisual,,loss_ctrl,131.0000,131.0000,68.0000,-0.1179,-0.2860,0.0590
+E2,present_all,nonvisual,,loss_ctrl: change from none,131.0000,131.0000,68.0000,0.0373,-0.0959,0.1725
+E2,present_all,nonvisual,,loss_ctrl: ratio of means to none,131.0000,131.0000,68.0000,0.7600,-1.0664,2.5500
+E2,present_all,answer,,loss_ctrl,131.0000,131.0000,68.0000,-0.1550,-0.2811,-0.0421
+E2,present_all,answer,,loss_ctrl: change from none,131.0000,131.0000,68.0000,0.0002,-0.1024,0.1058
+E2,present_all,answer,,loss_ctrl: ratio of means to none,131.0000,131.0000,68.0000,0.9990,0.2728,3.3541
+E2,present_all,asserted,,loss_ctrl,131.0000,131.0000,68.0000,-0.1827,-0.3344,-0.0556
+E2,present_all,asserted,,loss_ctrl: change from none,131.0000,131.0000,68.0000,-0.0275,-0.1210,0.0660
+E2,present_all,asserted,,loss_ctrl: ratio of means to none,131.0000,131.0000,68.0000,1.1770,0.4556,3.7754
+E2,valid_ctrl,none,,D,162.0000,162.0000,74.0000,5.3048,4.3356,6.3759
+E2,valid_ctrl,visual,,D,162.0000,162.0000,74.0000,4.7315,3.7874,5.7594
+E2,valid_ctrl,visual,,D: change from none,162.0000,162.0000,74.0000,-0.5733,-0.8938,-0.2638
+E2,valid_ctrl,visual,,D: ratio of means to none,162.0000,162.0000,74.0000,0.8919,0.8306,0.9486
+E2,valid_ctrl,inferable,,D,162.0000,162.0000,74.0000,4.5724,3.6945,5.5390
+E2,valid_ctrl,inferable,,D: change from none,162.0000,162.0000,74.0000,-0.7324,-1.0638,-0.4405
+E2,valid_ctrl,inferable,,D: ratio of means to none,162.0000,162.0000,74.0000,0.8619,0.8087,0.9134
+E2,valid_ctrl,unrelated,,D,162.0000,162.0000,74.0000,4.7165,3.8710,5.6420
+E2,valid_ctrl,unrelated,,D: change from none,162.0000,162.0000,74.0000,-0.5883,-0.9473,-0.2461
+E2,valid_ctrl,unrelated,,D: ratio of means to none,162.0000,162.0000,74.0000,0.8891,0.8331,0.9487
+E2,valid_ctrl,nonvisual,,D,162.0000,162.0000,74.0000,4.6765,3.8002,5.6180
+E2,valid_ctrl,nonvisual,,D: change from none,162.0000,162.0000,74.0000,-0.6283,-0.9391,-0.3295
+E2,valid_ctrl,nonvisual,,D: ratio of means to none,162.0000,162.0000,74.0000,0.8816,0.8296,0.9337
+E2,valid_ctrl,answer,,D,162.0000,162.0000,74.0000,4.6282,3.6360,5.7241
+E2,valid_ctrl,answer,,D: change from none,162.0000,162.0000,74.0000,-0.6766,-1.2270,-0.1533
+E2,valid_ctrl,answer,,D: ratio of means to none,162.0000,162.0000,74.0000,0.8725,0.7717,0.9705
+E2,valid_ctrl,asserted,,D,162.0000,162.0000,74.0000,4.8467,3.8951,5.8784
+E2,valid_ctrl,asserted,,D: change from none,162.0000,162.0000,74.0000,-0.4581,-0.7795,-0.1446
+E2,valid_ctrl,asserted,,D: ratio of means to none,162.0000,162.0000,74.0000,0.9136,0.8552,0.9719
+E2,valid_ctrl,none,,dj_net_drop,162.0000,162.0000,74.0000,11.7958,9.8471,13.8144
+E2,valid_ctrl,visual,,dj_net_drop,162.0000,162.0000,74.0000,10.3530,8.6076,12.1609
+E2,valid_ctrl,visual,,dj_net_drop: change from none,162.0000,162.0000,74.0000,-1.4428,-2.0536,-0.8318
+E2,valid_ctrl,visual,,dj_net_drop: ratio of means to none,162.0000,162.0000,74.0000,0.8777,0.8339,0.9255
+E2,valid_ctrl,inferable,,dj_net_drop,162.0000,162.0000,74.0000,10.4698,8.8073,12.2017
+E2,valid_ctrl,inferable,,dj_net_drop: change from none,162.0000,162.0000,74.0000,-1.3260,-1.9580,-0.7509
+E2,valid_ctrl,inferable,,dj_net_drop: ratio of means to none,162.0000,162.0000,74.0000,0.8876,0.8452,0.9312
+E2,valid_ctrl,unrelated,,dj_net_drop,162.0000,162.0000,74.0000,9.5780,8.0185,11.1998
+E2,valid_ctrl,unrelated,,dj_net_drop: change from none,162.0000,162.0000,74.0000,-2.2179,-2.9577,-1.5308
+E2,valid_ctrl,unrelated,,dj_net_drop: ratio of means to none,162.0000,162.0000,74.0000,0.8120,0.7678,0.8590
+E2,valid_ctrl,nonvisual,,dj_net_drop,162.0000,162.0000,74.0000,10.5177,8.9071,12.1863
+E2,valid_ctrl,nonvisual,,dj_net_drop: change from none,162.0000,162.0000,74.0000,-1.2781,-1.9644,-0.6454
+E2,valid_ctrl,nonvisual,,dj_net_drop: ratio of means to none,162.0000,162.0000,74.0000,0.8916,0.8461,0.9397
+E2,valid_ctrl,answer,,dj_net_drop,162.0000,162.0000,74.0000,11.3282,9.5339,13.1771
+E2,valid_ctrl,answer,,dj_net_drop: change from none,162.0000,162.0000,74.0000,-0.4676,-1.2968,0.3108
+E2,valid_ctrl,answer,,dj_net_drop: ratio of means to none,162.0000,162.0000,74.0000,0.9604,0.8952,1.0288
+E2,valid_ctrl,asserted,,dj_net_drop,162.0000,162.0000,74.0000,11.0552,9.3097,12.8196
+E2,valid_ctrl,asserted,,dj_net_drop: change from none,162.0000,162.0000,74.0000,-0.7406,-1.2643,-0.2555
+E2,valid_ctrl,asserted,,dj_net_drop: ratio of means to none,162.0000,162.0000,74.0000,0.9372,0.9004,0.9765
+E2,valid_ctrl,none,,loss_evidence,162.0000,162.0000,74.0000,5.1938,4.2647,6.2031
+E2,valid_ctrl,visual,,loss_evidence,162.0000,162.0000,74.0000,4.7254,3.8003,5.7100
+E2,valid_ctrl,visual,,loss_evidence: change from none,162.0000,162.0000,74.0000,-0.4684,-0.7935,-0.1454
+E2,valid_ctrl,visual,,loss_evidence: ratio of means to none,162.0000,162.0000,74.0000,0.9098,0.8464,0.9721
+E2,valid_ctrl,inferable,,loss_evidence,162.0000,162.0000,74.0000,4.5231,3.6665,5.4534
+E2,valid_ctrl,inferable,,loss_evidence: change from none,162.0000,162.0000,74.0000,-0.6708,-0.9912,-0.3783
+E2,valid_ctrl,inferable,,loss_evidence: ratio of means to none,162.0000,162.0000,74.0000,0.8709,0.8162,0.9255
+E2,valid_ctrl,unrelated,,loss_evidence,162.0000,162.0000,74.0000,4.6459,3.8304,5.5124
+E2,valid_ctrl,unrelated,,loss_evidence: change from none,162.0000,162.0000,74.0000,-0.5479,-0.9037,-0.2093
+E2,valid_ctrl,unrelated,,loss_evidence: ratio of means to none,162.0000,162.0000,74.0000,0.8945,0.8370,0.9571
+E2,valid_ctrl,nonvisual,,loss_evidence,162.0000,162.0000,74.0000,4.6127,3.7582,5.4875
+E2,valid_ctrl,nonvisual,,loss_evidence: change from none,162.0000,162.0000,74.0000,-0.5811,-0.8848,-0.2825
+E2,valid_ctrl,nonvisual,,loss_evidence: ratio of means to none,162.0000,162.0000,74.0000,0.8881,0.8353,0.9423
+E2,valid_ctrl,answer,,loss_evidence,162.0000,162.0000,74.0000,4.5287,3.5945,5.5565
+E2,valid_ctrl,answer,,loss_evidence: change from none,162.0000,162.0000,74.0000,-0.6651,-1.1991,-0.1354
+E2,valid_ctrl,answer,,loss_evidence: ratio of means to none,162.0000,162.0000,74.0000,0.8719,0.7721,0.9716
+E2,valid_ctrl,asserted,,loss_evidence,162.0000,162.0000,74.0000,4.7085,3.8045,5.6873
+E2,valid_ctrl,asserted,,loss_evidence: change from none,162.0000,162.0000,74.0000,-0.4853,-0.7994,-0.1769
+E2,valid_ctrl,asserted,,loss_evidence: ratio of means to none,162.0000,162.0000,74.0000,0.9066,0.8491,0.9657
+E2,valid_ctrl,none,,loss_ctrl,162.0000,162.0000,74.0000,-0.1110,-0.2567,0.0258
+E2,valid_ctrl,visual,,loss_ctrl,162.0000,162.0000,74.0000,-0.0061,-0.1355,0.1237
+E2,valid_ctrl,visual,,loss_ctrl: change from none,162.0000,162.0000,74.0000,0.1049,0.0038,0.2101
+E2,valid_ctrl,visual,,loss_ctrl: ratio of means to none,162.0000,162.0000,74.0000,0.0548,-4.7247,3.6721
+E2,valid_ctrl,inferable,,loss_ctrl,162.0000,162.0000,74.0000,-0.0493,-0.1798,0.0897
+E2,valid_ctrl,inferable,,loss_ctrl: change from none,162.0000,162.0000,74.0000,0.0616,-0.0302,0.1601
+E2,valid_ctrl,inferable,,loss_ctrl: ratio of means to none,162.0000,162.0000,74.0000,0.4445,-2.6674,2.9604
+E2,valid_ctrl,unrelated,,loss_ctrl,162.0000,162.0000,74.0000,-0.0706,-0.2104,0.0610
+E2,valid_ctrl,unrelated,,loss_ctrl: change from none,162.0000,162.0000,74.0000,0.0404,-0.0276,0.1132
+E2,valid_ctrl,unrelated,,loss_ctrl: ratio of means to none,162.0000,162.0000,74.0000,0.6359,-1.5098,2.3118
+E2,valid_ctrl,nonvisual,,loss_ctrl,162.0000,162.0000,74.0000,-0.0638,-0.2089,0.0912
+E2,valid_ctrl,nonvisual,,loss_ctrl: change from none,162.0000,162.0000,74.0000,0.0472,-0.0637,0.1600
+E2,valid_ctrl,nonvisual,,loss_ctrl: ratio of means to none,162.0000,162.0000,74.0000,0.5749,-2.8238,3.4950
+E2,valid_ctrl,answer,,loss_ctrl,162.0000,162.0000,74.0000,-0.0995,-0.2215,0.0218
+E2,valid_ctrl,answer,,loss_ctrl: change from none,162.0000,162.0000,74.0000,0.0114,-0.0759,0.1018
+E2,valid_ctrl,answer,,loss_ctrl: ratio of means to none,162.0000,162.0000,74.0000,0.8969,-1.1535,3.3365
+E2,valid_ctrl,asserted,,loss_ctrl,162.0000,162.0000,74.0000,-0.1382,-0.2822,-0.0036
+E2,valid_ctrl,asserted,,loss_ctrl: change from none,162.0000,162.0000,74.0000,-0.0272,-0.1053,0.0492
+E2,valid_ctrl,asserted,,loss_ctrl: ratio of means to none,162.0000,162.0000,74.0000,1.2454,-1.3810,4.7630
+E2,matched,none,,loss_evidence,208.0000,208.0000,78.0000,5.4701,4.6373,6.3352
+E2,matched,visual,,loss_evidence,208.0000,208.0000,78.0000,5.0086,4.1723,5.8786
+E2,matched,visual,,loss_evidence: change from none,208.0000,208.0000,78.0000,-0.4615,-0.7753,-0.1475
+E2,matched,visual,,loss_evidence: ratio of means to none,208.0000,208.0000,78.0000,0.9156,0.8579,0.9720
+E2,matched,inferable,,loss_evidence,208.0000,208.0000,78.0000,4.6687,3.8851,5.4710
+E2,matched,inferable,,loss_evidence: change from none,208.0000,208.0000,78.0000,-0.8013,-1.0788,-0.5282
+E2,matched,inferable,,loss_evidence: ratio of means to none,208.0000,208.0000,78.0000,0.8535,0.8054,0.9004
+E2,matched,unrelated,,loss_evidence,208.0000,208.0000,78.0000,5.2627,4.4329,6.1311
+E2,matched,unrelated,,loss_evidence: change from none,208.0000,208.0000,78.0000,-0.2074,-0.6170,0.2362
+E2,matched,unrelated,,loss_evidence: ratio of means to none,208.0000,208.0000,78.0000,0.9621,0.8918,1.0449
+E2,matched,nonvisual,,loss_evidence,208.0000,208.0000,78.0000,5.0081,4.1614,5.8677
+E2,matched,nonvisual,,loss_evidence: change from none,208.0000,208.0000,78.0000,-0.4619,-0.7748,-0.1502
+E2,matched,nonvisual,,loss_evidence: ratio of means to none,208.0000,208.0000,78.0000,0.9156,0.8582,0.9730
+E2,matched,answer,,loss_evidence,208.0000,208.0000,78.0000,4.0493,3.2384,4.8681
+E2,matched,answer,,loss_evidence: change from none,208.0000,208.0000,78.0000,-1.4207,-1.9623,-0.9148
+E2,matched,answer,,loss_evidence: ratio of means to none,208.0000,208.0000,78.0000,0.7403,0.6505,0.8285
+E2,matched,asserted,,loss_evidence,208.0000,208.0000,78.0000,4.5389,3.7747,5.3260
+E2,matched,asserted,,loss_evidence: change from none,208.0000,208.0000,78.0000,-0.9312,-1.2622,-0.6194
+E2,matched,asserted,,loss_evidence: ratio of means to none,208.0000,208.0000,78.0000,0.8298,0.7764,0.8828
+E2,matched,none,,dj_drop,208.0000,208.0000,78.0000,13.8479,12.0468,15.6930
+E2,matched,visual,,dj_drop,208.0000,208.0000,78.0000,11.6825,10.0624,13.3898
+E2,matched,visual,,dj_drop: change from none,208.0000,208.0000,78.0000,-2.1653,-2.7271,-1.6143
+E2,matched,visual,,dj_drop: ratio of means to none,208.0000,208.0000,78.0000,0.8436,0.8064,0.8799
+E2,matched,inferable,,dj_drop,208.0000,208.0000,78.0000,11.9157,10.4035,13.4898
+E2,matched,inferable,,dj_drop: change from none,208.0000,208.0000,78.0000,-1.9322,-2.4908,-1.3992
+E2,matched,inferable,,dj_drop: ratio of means to none,208.0000,208.0000,78.0000,0.8605,0.8286,0.8918
+E2,matched,unrelated,,dj_drop,208.0000,208.0000,78.0000,11.2242,9.7777,12.6909
+E2,matched,unrelated,,dj_drop: change from none,208.0000,208.0000,78.0000,-2.6237,-3.3013,-1.9729
+E2,matched,unrelated,,dj_drop: ratio of means to none,208.0000,208.0000,78.0000,0.8105,0.7749,0.8470
+E2,matched,nonvisual,,dj_drop,208.0000,208.0000,78.0000,11.8592,10.3785,13.4304
+E2,matched,nonvisual,,dj_drop: change from none,208.0000,208.0000,78.0000,-1.9887,-2.5861,-1.4242
+E2,matched,nonvisual,,dj_drop: ratio of means to none,208.0000,208.0000,78.0000,0.8564,0.8225,0.8903
+E2,matched,answer,,dj_drop,208.0000,208.0000,78.0000,12.5729,11.0094,14.1567
+E2,matched,answer,,dj_drop: change from none,208.0000,208.0000,78.0000,-1.2750,-2.0325,-0.5448
+E2,matched,answer,,dj_drop: ratio of means to none,208.0000,208.0000,78.0000,0.9079,0.8598,0.9582
+E2,matched,asserted,,dj_drop,208.0000,208.0000,78.0000,12.5392,10.9525,14.1553
+E2,matched,asserted,,dj_drop: change from none,208.0000,208.0000,78.0000,-1.3087,-1.7682,-0.8700
+E2,matched,asserted,,dj_drop: ratio of means to none,208.0000,208.0000,78.0000,0.9055,0.8786,0.9333
+E2,matched,none,,loss_all,208.0000,208.0000,78.0000,9.3037,7.9567,10.7060
+E2,matched,visual,,loss_all,208.0000,208.0000,78.0000,11.7895,10.1849,13.5775
+E2,matched,visual,,loss_all: change from none,208.0000,208.0000,78.0000,2.4858,1.5442,3.4435
+E2,matched,visual,,loss_all: ratio of means to none,208.0000,208.0000,78.0000,1.2672,1.1637,1.3793
+E2,matched,inferable,,loss_all,208.0000,208.0000,78.0000,11.1341,9.7812,12.5182
+E2,matched,inferable,,loss_all: change from none,208.0000,208.0000,78.0000,1.8304,0.7040,2.9055
+E2,matched,inferable,,loss_all: ratio of means to none,208.0000,208.0000,78.0000,1.1967,1.0719,1.3436
+E2,matched,unrelated,,loss_all,208.0000,208.0000,78.0000,14.2937,12.8634,15.8211
+E2,matched,unrelated,,loss_all: change from none,208.0000,208.0000,78.0000,4.9900,4.0962,5.8779
+E2,matched,unrelated,,loss_all: ratio of means to none,208.0000,208.0000,78.0000,1.5363,1.4131,1.6891
+E2,matched,nonvisual,,loss_all,208.0000,208.0000,78.0000,10.9488,9.5786,12.3853
+E2,matched,nonvisual,,loss_all: change from none,208.0000,208.0000,78.0000,1.6451,0.8123,2.4580
+E2,matched,nonvisual,,loss_all: ratio of means to none,208.0000,208.0000,78.0000,1.1768,1.0833,1.2830
+E2,matched,answer,,loss_all,208.0000,208.0000,78.0000,1.8907,0.7429,3.1093
+E2,matched,answer,,loss_all: change from none,208.0000,208.0000,78.0000,-7.4131,-8.2072,-6.6225
+E2,matched,answer,,loss_all: ratio of means to none,208.0000,208.0000,78.0000,0.2032,0.0902,0.2986
+E2,matched,asserted,,loss_all,208.0000,208.0000,78.0000,2.6890,1.5427,3.8768
+E2,matched,asserted,,loss_all: change from none,208.0000,208.0000,78.0000,-6.6147,-7.1717,-6.0595
+E2,matched,asserted,,loss_all: ratio of means to none,208.0000,208.0000,78.0000,0.2890,0.1909,0.3683
+E2,matched,none,,drop_h,208.0000,208.0000,78.0000,13.8717,12.0658,15.7159
+E2,matched,visual,,drop_h,208.0000,208.0000,78.0000,11.7119,10.0784,13.4397
+E2,matched,visual,,drop_h: change from none,208.0000,208.0000,78.0000,-2.1598,-2.7240,-1.6047
+E2,matched,visual,,drop_h: ratio of means to none,208.0000,208.0000,78.0000,0.8443,0.8067,0.8813
+E2,matched,inferable,,drop_h,208.0000,208.0000,78.0000,11.9732,10.4403,13.5569
+E2,matched,inferable,,drop_h: change from none,208.0000,208.0000,78.0000,-1.8985,-2.4501,-1.3736
+E2,matched,inferable,,drop_h: ratio of means to none,208.0000,208.0000,78.0000,0.8631,0.8315,0.8942
+E2,matched,unrelated,,drop_h,208.0000,208.0000,78.0000,11.2491,9.7831,12.7345
+E2,matched,unrelated,,drop_h: change from none,208.0000,208.0000,78.0000,-2.6225,-3.2752,-1.9954
+E2,matched,unrelated,,drop_h: ratio of means to none,208.0000,208.0000,78.0000,0.8109,0.7766,0.8458
+E2,matched,nonvisual,,drop_h,208.0000,208.0000,78.0000,11.9162,10.4144,13.5027
+E2,matched,nonvisual,,drop_h: change from none,208.0000,208.0000,78.0000,-1.9555,-2.5585,-1.3947
+E2,matched,nonvisual,,drop_h: ratio of means to none,208.0000,208.0000,78.0000,0.8590,0.8244,0.8936
+E2,matched,answer,,drop_h,208.0000,208.0000,78.0000,12.6407,11.0686,14.2313
+E2,matched,answer,,drop_h: change from none,208.0000,208.0000,78.0000,-1.2310,-1.9896,-0.4991
+E2,matched,answer,,drop_h: ratio of means to none,208.0000,208.0000,78.0000,0.9113,0.8624,0.9616
+E2,matched,asserted,,drop_h,208.0000,208.0000,78.0000,12.5766,10.9724,14.2066
+E2,matched,asserted,,drop_h: change from none,208.0000,208.0000,78.0000,-1.2951,-1.7539,-0.8575
+E2,matched,asserted,,drop_h: ratio of means to none,208.0000,208.0000,78.0000,0.9066,0.8797,0.9344
+E2 box against whole image,matched,none,,loss_evidence,208.0000,208.0000,78.0000,5.4701,4.6373,6.3352
+E2 box against whole image,matched,none,,loss_all,208.0000,208.0000,78.0000,9.3037,7.9567,10.7060
+E2 box against whole image,matched,none,,loss_evidence minus loss_all,208.0000,208.0000,78.0000,-3.8337,-5.0940,-2.6181
+E2 box against whole image,matched,none,,share loss_evidence > loss_all,208.0000,208.0000,78.0000,0.3221,0.2563,0.3886
+E2 box against whole image,matched,visual,,loss_evidence,208.0000,208.0000,78.0000,5.0086,4.1723,5.8786
+E2 box against whole image,matched,visual,,loss_all,208.0000,208.0000,78.0000,11.7895,10.1849,13.5775
+E2 box against whole image,matched,visual,,loss_evidence minus loss_all,208.0000,208.0000,78.0000,-6.7809,-8.4097,-5.3113
+E2 box against whole image,matched,visual,,share loss_evidence > loss_all,208.0000,208.0000,78.0000,0.2212,0.1642,0.2800
+E2 box against whole image,matched,inferable,,loss_evidence,208.0000,208.0000,78.0000,4.6687,3.8851,5.4710
+E2 box against whole image,matched,inferable,,loss_all,208.0000,208.0000,78.0000,11.1341,9.7812,12.5182
+E2 box against whole image,matched,inferable,,loss_evidence minus loss_all,208.0000,208.0000,78.0000,-6.4654,-7.6402,-5.3486
+E2 box against whole image,matched,inferable,,share loss_evidence > loss_all,208.0000,208.0000,78.0000,0.2019,0.1459,0.2611
+E2 box against whole image,matched,unrelated,,loss_evidence,208.0000,208.0000,78.0000,5.2627,4.4329,6.1311
+E2 box against whole image,matched,unrelated,,loss_all,208.0000,208.0000,78.0000,14.2937,12.8634,15.8211
+E2 box against whole image,matched,unrelated,,loss_evidence minus loss_all,208.0000,208.0000,78.0000,-9.0311,-10.3906,-7.7965
+E2 box against whole image,matched,unrelated,,share loss_evidence > loss_all,208.0000,208.0000,78.0000,0.1538,0.1143,0.1943
+E2 box against whole image,matched,nonvisual,,loss_evidence,208.0000,208.0000,78.0000,5.0081,4.1614,5.8677
+E2 box against whole image,matched,nonvisual,,loss_all,208.0000,208.0000,78.0000,10.9488,9.5786,12.3853
+E2 box against whole image,matched,nonvisual,,loss_evidence minus loss_all,208.0000,208.0000,78.0000,-5.9407,-7.1741,-4.7646
+E2 box against whole image,matched,nonvisual,,share loss_evidence > loss_all,208.0000,208.0000,78.0000,0.2644,0.2062,0.3218
+E2 box against whole image,matched,answer,,loss_evidence,208.0000,208.0000,78.0000,4.0493,3.2384,4.8681
+E2 box against whole image,matched,answer,,loss_all,208.0000,208.0000,78.0000,1.8907,0.7429,3.1093
+E2 box against whole image,matched,answer,,loss_evidence minus loss_all,208.0000,208.0000,78.0000,2.1587,0.8433,3.4298
+E2 box against whole image,matched,answer,,share loss_evidence > loss_all,208.0000,208.0000,78.0000,0.5913,0.5238,0.6573
+E2 box against whole image,matched,asserted,,loss_evidence,208.0000,208.0000,78.0000,4.5389,3.7747,5.3260
+E2 box against whole image,matched,asserted,,loss_all,208.0000,208.0000,78.0000,2.6890,1.5427,3.8768
+E2 box against whole image,matched,asserted,,loss_evidence minus loss_all,208.0000,208.0000,78.0000,1.8499,0.6302,3.0543
+E2 box against whole image,matched,asserted,,share loss_evidence > loss_all,208.0000,208.0000,78.0000,0.5337,0.4631,0.6010
+E2 box against whole image,primary,none,,loss_evidence,88.0000,88.0000,55.0000,7.1949,5.7063,8.8398
+E2 box against whole image,primary,none,,loss_all,88.0000,88.0000,55.0000,12.1623,10.6746,13.7303
+E2 box against whole image,primary,none,,loss_evidence minus loss_all,88.0000,88.0000,55.0000,-4.9675,-6.8526,-3.2098
+E2 box against whole image,primary,none,,share loss_evidence > loss_all,88.0000,88.0000,55.0000,0.2841,0.1860,0.3846
+E2 box against whole image,primary,visual,,loss_evidence,88.0000,88.0000,55.0000,6.5296,5.1079,8.0956
+E2 box against whole image,primary,visual,,loss_all,88.0000,88.0000,55.0000,14.7625,12.6588,17.1527
+E2 box against whole image,primary,visual,,loss_evidence minus loss_all,88.0000,88.0000,55.0000,-8.2328,-10.6323,-6.0627
+E2 box against whole image,primary,visual,,share loss_evidence > loss_all,88.0000,88.0000,55.0000,0.1705,0.0941,0.2584
+E2 box against whole image,primary,inferable,,loss_evidence,88.0000,88.0000,55.0000,6.2643,4.9272,7.7346
+E2 box against whole image,primary,inferable,,loss_all,88.0000,88.0000,55.0000,13.5681,11.6579,15.6706
+E2 box against whole image,primary,inferable,,loss_evidence minus loss_all,88.0000,88.0000,55.0000,-7.3038,-9.0877,-5.6176
+E2 box against whole image,primary,inferable,,share loss_evidence > loss_all,88.0000,88.0000,55.0000,0.1591,0.0750,0.2500
+E2 box against whole image,primary,unrelated,,loss_evidence,88.0000,88.0000,55.0000,6.4622,5.2066,7.8199
+E2 box against whole image,primary,unrelated,,loss_all,88.0000,88.0000,55.0000,16.3539,14.4224,18.3733
+E2 box against whole image,primary,unrelated,,loss_evidence minus loss_all,88.0000,88.0000,55.0000,-9.8917,-11.8416,-8.0021
+E2 box against whole image,primary,unrelated,,share loss_evidence > loss_all,88.0000,88.0000,55.0000,0.1136,0.0476,0.1875
+E2 box against whole image,primary,nonvisual,,loss_evidence,88.0000,88.0000,55.0000,6.2921,4.9446,7.7626
+E2 box against whole image,primary,nonvisual,,loss_all,88.0000,88.0000,55.0000,13.6136,11.9333,15.4265
+E2 box against whole image,primary,nonvisual,,loss_evidence minus loss_all,88.0000,88.0000,55.0000,-7.3215,-9.1558,-5.5439
+E2 box against whole image,primary,nonvisual,,share loss_evidence > loss_all,88.0000,88.0000,55.0000,0.2159,0.1364,0.2989
+E2 box against whole image,primary,answer,,loss_evidence,88.0000,88.0000,55.0000,6.1705,4.5880,7.8730
+E2 box against whole image,primary,answer,,loss_all,88.0000,88.0000,55.0000,4.6273,3.0226,6.3734
+E2 box against whole image,primary,answer,,loss_evidence minus loss_all,88.0000,88.0000,55.0000,1.5432,-0.8653,3.8789
+E2 box against whole image,primary,answer,,share loss_evidence > loss_all,88.0000,88.0000,55.0000,0.6023,0.4886,0.7108
+E2 box against whole image,primary,asserted,,loss_evidence,88.0000,88.0000,55.0000,6.4595,4.9428,8.0955
+E2 box against whole image,primary,asserted,,loss_all,88.0000,88.0000,55.0000,4.7882,3.5188,6.1345
+E2 box against whole image,primary,asserted,,loss_evidence minus loss_all,88.0000,88.0000,55.0000,1.6712,-0.3094,3.5987
+E2 box against whole image,primary,asserted,,share loss_evidence > loss_all,88.0000,88.0000,55.0000,0.5795,0.4725,0.6854
+E2 box against whole image,present_all,none,,loss_evidence,131.0000,131.0000,68.0000,5.8969,4.7649,7.1352
+E2 box against whole image,present_all,none,,loss_all,131.0000,131.0000,68.0000,11.5793,10.3660,12.8835
+E2 box against whole image,present_all,none,,loss_evidence minus loss_all,131.0000,131.0000,68.0000,-5.6824,-7.0886,-4.3643
+E2 box against whole image,present_all,none,,share loss_evidence > loss_all,131.0000,131.0000,68.0000,0.2366,0.1638,0.3145
+E2 box against whole image,present_all,visual,,loss_evidence,131.0000,131.0000,68.0000,5.4701,4.3941,6.6364
+E2 box against whole image,present_all,visual,,loss_all,131.0000,131.0000,68.0000,14.0036,12.1862,16.0199
+E2 box against whole image,present_all,visual,,loss_evidence minus loss_all,131.0000,131.0000,68.0000,-8.5334,-10.5367,-6.6831
+E2 box against whole image,present_all,visual,,share loss_evidence > loss_all,131.0000,131.0000,68.0000,0.1450,0.0880,0.2086
+E2 box against whole image,present_all,inferable,,loss_evidence,131.0000,131.0000,68.0000,5.1314,4.1224,6.2238
+E2 box against whole image,present_all,inferable,,loss_all,131.0000,131.0000,68.0000,13.0981,11.5634,14.7410
+E2 box against whole image,present_all,inferable,,loss_evidence minus loss_all,131.0000,131.0000,68.0000,-7.9667,-9.3449,-6.6041
+E2 box against whole image,present_all,inferable,,share loss_evidence > loss_all,131.0000,131.0000,68.0000,0.1145,0.0563,0.1825
+E2 box against whole image,present_all,unrelated,,loss_evidence,131.0000,131.0000,68.0000,5.3714,4.3908,6.4346
+E2 box against whole image,present_all,unrelated,,loss_all,131.0000,131.0000,68.0000,15.7725,14.1193,17.5511
+E2 box against whole image,present_all,unrelated,,loss_evidence minus loss_all,131.0000,131.0000,68.0000,-10.4010,-12.0731,-8.8307
+E2 box against whole image,present_all,unrelated,,share loss_evidence > loss_all,131.0000,131.0000,68.0000,0.1069,0.0576,0.1600
+E2 box against whole image,present_all,nonvisual,,loss_evidence,131.0000,131.0000,68.0000,5.2780,4.2478,6.3956
+E2 box against whole image,present_all,nonvisual,,loss_all,131.0000,131.0000,68.0000,12.9472,11.4770,14.4769
+E2 box against whole image,present_all,nonvisual,,loss_evidence minus loss_all,131.0000,131.0000,68.0000,-7.6691,-9.1789,-6.2158
+E2 box against whole image,present_all,nonvisual,,share loss_evidence > loss_all,131.0000,131.0000,68.0000,0.1756,0.1172,0.2397
+E2 box against whole image,present_all,answer,,loss_evidence,131.0000,131.0000,68.0000,5.1350,3.9809,6.3585
+E2 box against whole image,present_all,answer,,loss_all,131.0000,131.0000,68.0000,3.2935,1.8975,4.7657
+E2 box against whole image,present_all,answer,,loss_evidence minus loss_all,131.0000,131.0000,68.0000,1.8415,0.0958,3.5520
+E2 box against whole image,present_all,answer,,share loss_evidence > loss_all,131.0000,131.0000,68.0000,0.6183,0.5271,0.7050
+E2 box against whole image,present_all,asserted,,loss_evidence,131.0000,131.0000,68.0000,5.2876,4.1764,6.4992
+E2 box against whole image,present_all,asserted,,loss_all,131.0000,131.0000,68.0000,4.2462,3.1137,5.4251
+E2 box against whole image,present_all,asserted,,loss_evidence minus loss_all,131.0000,131.0000,68.0000,1.0413,-0.4555,2.5455
+E2 box against whole image,present_all,asserted,,share loss_evidence > loss_all,131.0000,131.0000,68.0000,0.5267,0.4412,0.6094
+E2 box against whole image,valid_ctrl,none,,loss_evidence,162.0000,162.0000,74.0000,5.1938,4.2647,6.2031
+E2 box against whole image,valid_ctrl,none,,loss_all,162.0000,162.0000,74.0000,8.7297,7.3050,10.2450
+E2 box against whole image,valid_ctrl,none,,loss_evidence minus loss_all,162.0000,162.0000,74.0000,-3.5359,-4.9734,-2.1366
+E2 box against whole image,valid_ctrl,none,,share loss_evidence > loss_all,162.0000,162.0000,74.0000,0.3395,0.2642,0.4189
+E2 box against whole image,valid_ctrl,visual,,loss_evidence,162.0000,162.0000,74.0000,4.7254,3.8003,5.7100
+E2 box against whole image,valid_ctrl,visual,,loss_all,162.0000,162.0000,74.0000,11.6178,9.8454,13.6134
+E2 box against whole image,valid_ctrl,visual,,loss_evidence minus loss_all,162.0000,162.0000,74.0000,-6.8924,-8.7608,-5.2337
+E2 box against whole image,valid_ctrl,visual,,share loss_evidence > loss_all,162.0000,162.0000,74.0000,0.2222,0.1595,0.2901
+E2 box against whole image,valid_ctrl,inferable,,loss_evidence,162.0000,162.0000,74.0000,4.5231,3.6665,5.4534
+E2 box against whole image,valid_ctrl,inferable,,loss_all,162.0000,162.0000,74.0000,11.0914,9.6385,12.5991
+E2 box against whole image,valid_ctrl,inferable,,loss_evidence minus loss_all,162.0000,162.0000,74.0000,-6.5683,-7.7819,-5.3699
+E2 box against whole image,valid_ctrl,inferable,,share loss_evidence > loss_all,162.0000,162.0000,74.0000,0.1728,0.1104,0.2453
+E2 box against whole image,valid_ctrl,unrelated,,loss_evidence,162.0000,162.0000,74.0000,4.6459,3.8304,5.5124
+E2 box against whole image,valid_ctrl,unrelated,,loss_all,162.0000,162.0000,74.0000,13.5188,11.9632,15.1511
+E2 box against whole image,valid_ctrl,unrelated,,loss_evidence minus loss_all,162.0000,162.0000,74.0000,-8.8729,-10.3811,-7.4717
+E2 box against whole image,valid_ctrl,unrelated,,share loss_evidence > loss_all,162.0000,162.0000,74.0000,0.1420,0.0974,0.1879
+E2 box against whole image,valid_ctrl,nonvisual,,loss_evidence,162.0000,162.0000,74.0000,4.6127,3.7582,5.4875
+E2 box against whole image,valid_ctrl,nonvisual,,loss_all,162.0000,162.0000,74.0000,10.7632,9.2719,12.3163
+E2 box against whole image,valid_ctrl,nonvisual,,loss_evidence minus loss_all,162.0000,162.0000,74.0000,-6.1505,-7.5832,-4.7836
+E2 box against whole image,valid_ctrl,nonvisual,,share loss_evidence > loss_all,162.0000,162.0000,74.0000,0.2346,0.1698,0.3030
+E2 box against whole image,valid_ctrl,answer,,loss_evidence,162.0000,162.0000,74.0000,4.5287,3.5945,5.5565
+E2 box against whole image,valid_ctrl,answer,,loss_all,162.0000,162.0000,74.0000,1.2406,-0.1483,2.6976
+E2 box against whole image,valid_ctrl,answer,,loss_evidence minus loss_all,162.0000,162.0000,74.0000,3.2881,1.6568,4.8962
+E2 box against whole image,valid_ctrl,answer,,share loss_evidence > loss_all,162.0000,162.0000,74.0000,0.6605,0.5811,0.7372
+E2 box against whole image,valid_ctrl,asserted,,loss_evidence,162.0000,162.0000,74.0000,4.7085,3.8045,5.6873
+E2 box against whole image,valid_ctrl,asserted,,loss_all,162.0000,162.0000,74.0000,1.9710,0.7282,3.2517
+E2 box against whole image,valid_ctrl,asserted,,loss_evidence minus loss_all,162.0000,162.0000,74.0000,2.7375,1.3273,4.1402
+E2 box against whole image,valid_ctrl,asserted,,share loss_evidence > loss_all,162.0000,162.0000,74.0000,0.5988,0.5223,0.6761
+E2 text_pred,primary,all,,"spearman(text_pred, D)",616.0000,88.0000,55.0000,-0.0826,-0.1624,-0.0056
+E2 text_pred,primary,none,,"spearman(text_pred, D)",88.0000,88.0000,55.0000,0.0656,-0.1520,0.2805
+E2 text_pred,primary,visual,,"spearman(text_pred, D)",88.0000,88.0000,55.0000,-0.1778,-0.3856,0.0356
+E2 text_pred,primary,inferable,,"spearman(text_pred, D)",88.0000,88.0000,55.0000,-0.3827,-0.5836,-0.1502
+E2 text_pred,primary,unrelated,,"spearman(text_pred, D)",88.0000,88.0000,55.0000,-0.0994,-0.2842,0.1018
+E2 text_pred,primary,nonvisual,,"spearman(text_pred, D)",88.0000,88.0000,55.0000,-0.2450,-0.4401,-0.0369
+E2 text_pred,primary,answer,,"spearman(text_pred, D)",88.0000,88.0000,55.0000,0.2037,-0.0235,0.4126
+E2 text_pred,primary,asserted,,"spearman(text_pred, D)",88.0000,88.0000,55.0000,0.2946,0.0840,0.4818
+E2 text_pred,present_all,all,,"spearman(text_pred, D)",917.0000,131.0000,68.0000,-0.0899,-0.1552,-0.0307
+E2 text_pred,present_all,none,,"spearman(text_pred, D)",131.0000,131.0000,68.0000,-0.0261,-0.1858,0.1391
+E2 text_pred,present_all,visual,,"spearman(text_pred, D)",131.0000,131.0000,68.0000,-0.1426,-0.3107,0.0232
+E2 text_pred,present_all,inferable,,"spearman(text_pred, D)",131.0000,131.0000,68.0000,-0.3088,-0.4659,-0.1287
+E2 text_pred,present_all,unrelated,,"spearman(text_pred, D)",131.0000,131.0000,68.0000,-0.1136,-0.2714,0.0593
+E2 text_pred,present_all,nonvisual,,"spearman(text_pred, D)",131.0000,131.0000,68.0000,-0.2553,-0.4126,-0.0978
+E2 text_pred,present_all,answer,,"spearman(text_pred, D)",131.0000,131.0000,68.0000,0.1378,-0.0291,0.2974
+E2 text_pred,present_all,asserted,,"spearman(text_pred, D)",131.0000,131.0000,68.0000,0.2298,0.0636,0.3738
+E2 text_pred,valid_ctrl,all,,"spearman(text_pred, D)",1134.0000,162.0000,74.0000,-0.0596,-0.1190,-0.0021
+E2 text_pred,valid_ctrl,none,,"spearman(text_pred, D)",162.0000,162.0000,74.0000,0.0508,-0.0914,0.1944
+E2 text_pred,valid_ctrl,visual,,"spearman(text_pred, D)",162.0000,162.0000,74.0000,-0.1764,-0.3234,-0.0251
+E2 text_pred,valid_ctrl,inferable,,"spearman(text_pred, D)",162.0000,162.0000,74.0000,-0.2502,-0.3913,-0.0914
+E2 text_pred,valid_ctrl,unrelated,,"spearman(text_pred, D)",162.0000,162.0000,74.0000,-0.0724,-0.2078,0.0690
+E2 text_pred,valid_ctrl,nonvisual,,"spearman(text_pred, D)",162.0000,162.0000,74.0000,-0.2104,-0.3482,-0.0603
+E2 text_pred,valid_ctrl,answer,,"spearman(text_pred, D)",162.0000,162.0000,74.0000,0.1853,0.0358,0.3304
+E2 text_pred,valid_ctrl,asserted,,"spearman(text_pred, D)",162.0000,162.0000,74.0000,0.2466,0.0921,0.3867
+E2 text_pred,matched,all,,"spearman(text_pred, loss_evidence)",1456.0000,208.0000,78.0000,-0.1210,-0.1719,-0.0698
+E2 text_pred,matched,none,,"spearman(text_pred, loss_evidence)",208.0000,208.0000,78.0000,0.0288,-0.0953,0.1560
+E2 text_pred,matched,visual,,"spearman(text_pred, loss_evidence)",208.0000,208.0000,78.0000,-0.1867,-0.3141,-0.0544
+E2 text_pred,matched,inferable,,"spearman(text_pred, loss_evidence)",208.0000,208.0000,78.0000,-0.2292,-0.3592,-0.0835
+E2 text_pred,matched,unrelated,,"spearman(text_pred, loss_evidence)",208.0000,208.0000,78.0000,-0.1234,-0.2385,0.0015
+E2 text_pred,matched,nonvisual,,"spearman(text_pred, loss_evidence)",208.0000,208.0000,78.0000,-0.2429,-0.3628,-0.1150
+E2 text_pred,matched,answer,,"spearman(text_pred, loss_evidence)",208.0000,208.0000,78.0000,0.1642,0.0374,0.2898
+E2 text_pred,matched,asserted,,"spearman(text_pred, loss_evidence)",208.0000,208.0000,78.0000,0.2184,0.1003,0.3329
+E2 change in D by text_pred half,primary,visual,text_pred above the caption's median,D: change from none,44.0000,44.0000,32.0000,-1.2017,-2.0447,-0.3403
+E2 change in D by text_pred half,primary,visual,text_pred at or below the median,D: change from none,44.0000,44.0000,33.0000,-0.4527,-1.1489,0.2243
+E2 change in D by text_pred half,primary,visual,,"D: change from none, upper half minus lower half",,,,-0.7490,-1.8895,0.3927
+E2 change in D by text_pred half,primary,inferable,text_pred above the caption's median,D: change from none,44.0000,44.0000,31.0000,-1.2680,-1.7833,-0.7480
+E2 change in D by text_pred half,primary,inferable,text_pred at or below the median,D: change from none,44.0000,44.0000,32.0000,-0.7470,-1.6989,0.0719
+E2 change in D by text_pred half,primary,inferable,,"D: change from none, upper half minus lower half",,,,-0.5210,-1.4753,0.5440
+E2 change in D by text_pred half,primary,unrelated,text_pred above the caption's median,D: change from none,44.0000,44.0000,34.0000,-1.1174,-1.9792,-0.2857
+E2 change in D by text_pred half,primary,unrelated,text_pred at or below the median,D: change from none,44.0000,44.0000,37.0000,-0.4453,-1.1177,0.2011
+E2 change in D by text_pred half,primary,unrelated,,"D: change from none, upper half minus lower half",,,,-0.6721,-1.8362,0.4553
+E2 change in D by text_pred half,primary,nonvisual,text_pred above the caption's median,D: change from none,44.0000,44.0000,33.0000,-1.3811,-2.2829,-0.6078
+E2 change in D by text_pred half,primary,nonvisual,text_pred at or below the median,D: change from none,44.0000,44.0000,34.0000,-0.4397,-1.0547,0.1331
+E2 change in D by text_pred half,primary,nonvisual,,"D: change from none, upper half minus lower half",,,,-0.9414,-2.0890,0.1070
+E2 change in D by text_pred half,primary,answer,text_pred above the caption's median,D: change from none,44.0000,44.0000,36.0000,-1.3197,-2.4647,-0.1271
+E2 change in D by text_pred half,primary,answer,text_pred at or below the median,D: change from none,44.0000,44.0000,33.0000,-0.7084,-1.6584,0.1998
+E2 change in D by text_pred half,primary,answer,,"D: change from none, upper half minus lower half",,,,-0.6113,-2.1124,0.9342
+E2 change in D by text_pred half,primary,asserted,text_pred above the caption's median,D: change from none,44.0000,44.0000,35.0000,-0.8830,-1.6310,-0.1028
+E2 change in D by text_pred half,primary,asserted,text_pred at or below the median,D: change from none,44.0000,44.0000,33.0000,-0.4317,-1.0517,0.1449
+E2 change in D by text_pred half,primary,asserted,,"D: change from none, upper half minus lower half",,,,-0.4513,-1.4558,0.5946
+E2 change in D by text_pred half,present_all,visual,text_pred above the caption's median,D: change from none,65.0000,65.0000,43.0000,-0.8152,-1.3931,-0.2556
+E2 change in D by text_pred half,present_all,visual,text_pred at or below the median,D: change from none,66.0000,66.0000,44.0000,-0.3362,-0.8444,0.1615
+E2 change in D by text_pred half,present_all,visual,,"D: change from none, upper half minus lower half",,,,-0.4790,-1.2807,0.2972
+E2 change in D by text_pred half,present_all,inferable,text_pred above the caption's median,D: change from none,65.0000,65.0000,48.0000,-1.1127,-1.5582,-0.6879
+E2 change in D by text_pred half,present_all,inferable,text_pred at or below the median,D: change from none,66.0000,66.0000,40.0000,-0.6103,-1.3060,0.0214
+E2 change in D by text_pred half,present_all,inferable,,"D: change from none, upper half minus lower half",,,,-0.5024,-1.3197,0.3283
+E2 change in D by text_pred half,present_all,unrelated,text_pred above the caption's median,D: change from none,65.0000,65.0000,44.0000,-0.8906,-1.5393,-0.2903
+E2 change in D by text_pred half,present_all,unrelated,text_pred at or below the median,D: change from none,66.0000,66.0000,50.0000,-0.2736,-0.7362,0.1604
+E2 change in D by text_pred half,present_all,unrelated,,"D: change from none, upper half minus lower half",,,,-0.6170,-1.4239,0.1838
+E2 change in D by text_pred half,present_all,nonvisual,text_pred above the caption's median,D: change from none,65.0000,65.0000,48.0000,-1.1979,-1.8142,-0.6128
+E2 change in D by text_pred half,present_all,nonvisual,text_pred at or below the median,D: change from none,66.0000,66.0000,45.0000,-0.1226,-0.5886,0.3231
+E2 change in D by text_pred half,present_all,nonvisual,,"D: change from none, upper half minus lower half",,,,-1.0753,-1.9027,-0.2889
+E2 change in D by text_pred half,present_all,answer,text_pred above the caption's median,D: change from none,65.0000,65.0000,48.0000,-1.2080,-2.0734,-0.2926
+E2 change in D by text_pred half,present_all,answer,text_pred at or below the median,D: change from none,66.0000,66.0000,45.0000,-0.3229,-1.0532,0.3862
+E2 change in D by text_pred half,present_all,answer,,"D: change from none, upper half minus lower half",,,,-0.8851,-2.0632,0.3851
+E2 change in D by text_pred half,present_all,asserted,text_pred above the caption's median,D: change from none,65.0000,65.0000,46.0000,-0.7479,-1.3500,-0.1261
+E2 change in D by text_pred half,present_all,asserted,text_pred at or below the median,D: change from none,66.0000,66.0000,45.0000,-0.4184,-0.8484,-0.0036
+E2 change in D by text_pred half,present_all,asserted,,"D: change from none, upper half minus lower half",,,,-0.3295,-1.1178,0.4890
+E2 text_pred quintile,primary,all,q1,text_pred,124.0000,67.0000,47.0000,-13.5791,-14.1529,-13.0215
+E2 text_pred quintile,primary,all,q1,D,124.0000,67.0000,47.0000,7.9589,6.3330,9.6066
+E2 text_pred quintile,primary,all,q1,loss_evidence,124.0000,67.0000,47.0000,7.8197,6.2710,9.3952
+E2 text_pred quintile,primary,all,q2,text_pred,123.0000,68.0000,45.0000,-6.4295,-6.7882,-6.0705
+E2 text_pred quintile,primary,all,q2,D,123.0000,68.0000,45.0000,5.7206,4.0954,7.6671
+E2 text_pred quintile,primary,all,q2,loss_evidence,123.0000,68.0000,45.0000,5.7179,4.2187,7.5048
+E2 text_pred quintile,primary,all,q3,text_pred,123.0000,78.0000,54.0000,-1.2088,-1.4342,-0.9842
+E2 text_pred quintile,primary,all,q3,D,123.0000,78.0000,54.0000,6.6482,4.9393,8.5605
+E2 text_pred quintile,primary,all,q3,loss_evidence,123.0000,78.0000,54.0000,6.6295,5.0129,8.3992
+E2 text_pred quintile,primary,all,q4,text_pred,123.0000,69.0000,46.0000,4.7564,4.0685,5.4335
+E2 text_pred quintile,primary,all,q4,D,123.0000,69.0000,46.0000,5.1165,3.5169,7.0355
+E2 text_pred quintile,primary,all,q4,loss_evidence,123.0000,69.0000,46.0000,4.9529,3.4685,6.6999
+E2 text_pred quintile,primary,all,q5,text_pred,123.0000,66.0000,46.0000,14.2285,13.7011,14.7386
+E2 text_pred quintile,primary,all,q5,D,123.0000,66.0000,46.0000,7.5556,5.5129,9.7191
+E2 text_pred quintile,primary,all,q5,loss_evidence,123.0000,66.0000,46.0000,7.2785,5.3103,9.3818
+E2 text_pred quintile,present_all,all,q1,text_pred,184.0000,96.0000,59.0000,-13.2915,-13.7432,-12.8500
+E2 text_pred quintile,present_all,all,q1,D,184.0000,96.0000,59.0000,6.5758,5.2489,7.9520
+E2 text_pred quintile,present_all,all,q1,loss_evidence,184.0000,96.0000,59.0000,6.4938,5.2132,7.8116
+E2 text_pred quintile,present_all,all,q2,text_pred,183.0000,98.0000,57.0000,-5.8752,-6.1814,-5.5656
+E2 text_pred quintile,present_all,all,q2,D,183.0000,98.0000,57.0000,4.9422,3.7228,6.3185
+E2 text_pred quintile,present_all,all,q2,loss_evidence,183.0000,98.0000,57.0000,4.8910,3.7462,6.1835
+E2 text_pred quintile,present_all,all,q3,text_pred,183.0000,113.0000,65.0000,-0.6127,-0.7660,-0.4624
+E2 text_pred quintile,present_all,all,q3,D,183.0000,113.0000,65.0000,5.8724,4.4201,7.5219
+E2 text_pred quintile,present_all,all,q3,loss_evidence,183.0000,113.0000,65.0000,5.8349,4.4362,7.3883
+E2 text_pred quintile,present_all,all,q4,text_pred,183.0000,99.0000,56.0000,5.5470,5.0228,6.0617
+E2 text_pred quintile,present_all,all,q4,D,183.0000,99.0000,56.0000,4.1905,2.9993,5.5750
+E2 text_pred quintile,present_all,all,q4,loss_evidence,183.0000,99.0000,56.0000,4.0069,2.8864,5.2798
+E2 text_pred quintile,present_all,all,q5,text_pred,184.0000,99.0000,58.0000,14.5877,14.2622,14.9181
+E2 text_pred quintile,present_all,all,q5,D,184.0000,99.0000,58.0000,5.8051,4.3844,7.4033
+E2 text_pred quintile,present_all,all,q5,loss_evidence,184.0000,99.0000,58.0000,5.6020,4.2347,7.1332
+E2 text_pred quintile,valid_ctrl,all,q1,text_pred,227.0000,121.0000,67.0000,-13.5133,-13.8817,-13.1416
+E2 text_pred quintile,valid_ctrl,all,q1,D,227.0000,121.0000,67.0000,5.7021,4.6133,6.8415
+E2 text_pred quintile,valid_ctrl,all,q1,loss_evidence,227.0000,121.0000,67.0000,5.6547,4.6054,6.7680
+E2 text_pred quintile,valid_ctrl,all,q2,text_pred,227.0000,121.0000,63.0000,-6.3416,-6.5873,-6.1073
+E2 text_pred quintile,valid_ctrl,all,q2,D,227.0000,121.0000,63.0000,4.0102,3.0007,5.1481
+E2 text_pred quintile,valid_ctrl,all,q2,loss_evidence,227.0000,121.0000,63.0000,3.9974,3.0438,5.0542
+E2 text_pred quintile,valid_ctrl,all,q3,text_pred,226.0000,135.0000,71.0000,-1.0915,-1.2621,-0.9262
+E2 text_pred quintile,valid_ctrl,all,q3,D,226.0000,135.0000,71.0000,5.0404,3.8186,6.3762
+E2 text_pred quintile,valid_ctrl,all,q3,loss_evidence,226.0000,135.0000,71.0000,5.0070,3.8052,6.2702
+E2 text_pred quintile,valid_ctrl,all,q4,text_pred,227.0000,126.0000,68.0000,5.0803,4.6277,5.5499
+E2 text_pred quintile,valid_ctrl,all,q4,D,227.0000,126.0000,68.0000,3.9940,2.8986,5.1517
+E2 text_pred quintile,valid_ctrl,all,q4,loss_evidence,227.0000,126.0000,68.0000,3.8998,2.9033,4.9330
+E2 text_pred quintile,valid_ctrl,all,q5,text_pred,227.0000,121.0000,64.0000,14.2394,13.9214,14.5660
+E2 text_pred quintile,valid_ctrl,all,q5,D,227.0000,121.0000,64.0000,5.1664,3.9528,6.5724
+E2 text_pred quintile,valid_ctrl,all,q5,loss_evidence,227.0000,121.0000,64.0000,4.9696,3.8018,6.3167
+E3,primary,none,,relay,79.0000,79.0000,53.0000,0.0444,0.0064,0.0810
+E3,primary,none,,"relay, pooled over items with loss_evidence > 0.5",79.0000,79.0000,53.0000,0.0095,0.0006,0.0195
+E3,primary,none,,loss_kd_evidence,88.0000,88.0000,55.0000,7.1081,5.6060,8.7760
+E3,primary,none,,loss_evidence,88.0000,88.0000,55.0000,7.1949,5.7063,8.8398
+E3,primary,none,,loss_kd_all,88.0000,88.0000,55.0000,14.6390,13.0735,16.3381
+E3,primary,none,,loss_all,88.0000,88.0000,55.0000,12.1623,10.6746,13.7303
+E3,primary,visual,,relay,77.0000,77.0000,52.0000,0.0160,-0.0332,0.0657
+E3,primary,visual,,"relay, pooled over items with loss_evidence > 0.5",77.0000,77.0000,52.0000,0.0253,0.0012,0.0508
+E3,primary,visual,,loss_kd_evidence,88.0000,88.0000,55.0000,6.4211,5.0803,7.9141
+E3,primary,visual,,loss_evidence,88.0000,88.0000,55.0000,6.5296,5.1079,8.0956
+E3,primary,visual,,loss_kd_all,88.0000,88.0000,55.0000,16.7732,14.7377,19.0295
+E3,primary,visual,,loss_all,88.0000,88.0000,55.0000,14.7625,12.6588,17.1527
+E3,primary,inferable,,relay,80.0000,80.0000,52.0000,-0.0242,-0.1240,0.0422
+E3,primary,inferable,,"relay, pooled over items with loss_evidence > 0.5",80.0000,80.0000,52.0000,0.0050,-0.0113,0.0220
+E3,primary,inferable,,loss_kd_evidence,88.0000,88.0000,55.0000,6.2635,4.9240,7.7163
+E3,primary,inferable,,loss_evidence,88.0000,88.0000,55.0000,6.2643,4.9272,7.7346
+E3,primary,inferable,,loss_kd_all,88.0000,88.0000,55.0000,16.1442,14.2502,18.1718
+E3,primary,inferable,,loss_all,88.0000,88.0000,55.0000,13.5681,11.6579,15.6706
+E3,primary,unrelated,,relay,80.0000,80.0000,53.0000,0.0469,0.0144,0.0807
+E3,primary,unrelated,,"relay, pooled over items with loss_evidence > 0.5",80.0000,80.0000,53.0000,0.0278,0.0114,0.0464
+E3,primary,unrelated,,loss_kd_evidence,88.0000,88.0000,55.0000,6.2689,4.9982,7.6614
+E3,primary,unrelated,,loss_evidence,88.0000,88.0000,55.0000,6.4622,5.2066,7.8199
+E3,primary,unrelated,,loss_kd_all,88.0000,88.0000,55.0000,17.0180,15.3126,18.8186
+E3,primary,unrelated,,loss_all,88.0000,88.0000,55.0000,16.3539,14.4224,18.3733
+E3,primary,nonvisual,,relay,74.0000,74.0000,49.0000,0.0454,-0.0046,0.1081
+E3,primary,nonvisual,,"relay, pooled over items with loss_evidence > 0.5",74.0000,74.0000,49.0000,0.0140,-0.0025,0.0330
+E3,primary,nonvisual,,loss_kd_evidence,88.0000,88.0000,55.0000,6.2391,4.8725,7.7299
+E3,primary,nonvisual,,loss_evidence,88.0000,88.0000,55.0000,6.2921,4.9446,7.7626
+E3,primary,nonvisual,,loss_kd_all,88.0000,88.0000,55.0000,15.3477,13.4615,17.2618
+E3,primary,nonvisual,,loss_all,88.0000,88.0000,55.0000,13.6136,11.9333,15.4265
+E3,primary,answer,,relay,74.0000,74.0000,51.0000,0.6228,0.5446,0.6944
+E3,primary,answer,,"relay, pooled over items with loss_evidence > 0.5",74.0000,74.0000,51.0000,0.7046,0.6394,0.7574
+E3,primary,answer,,loss_kd_evidence,88.0000,88.0000,55.0000,1.8720,1.4036,2.3921
+E3,primary,answer,,loss_evidence,88.0000,88.0000,55.0000,6.1705,4.5880,7.8730
+E3,primary,answer,,loss_kd_all,88.0000,88.0000,55.0000,3.7980,2.7474,5.0094
+E3,primary,answer,,loss_all,88.0000,88.0000,55.0000,4.6273,3.0226,6.3734
+E3,primary,asserted,,relay,76.0000,76.0000,51.0000,0.7108,0.6669,0.7556
+E3,primary,asserted,,"relay, pooled over items with loss_evidence > 0.5",76.0000,76.0000,51.0000,0.7657,0.7098,0.8121
+E3,primary,asserted,,loss_kd_evidence,88.0000,88.0000,55.0000,1.5588,1.1590,2.0445
+E3,primary,asserted,,loss_evidence,88.0000,88.0000,55.0000,6.4595,4.9428,8.0955
+E3,primary,asserted,,loss_kd_all,88.0000,88.0000,55.0000,2.3525,1.9282,2.7660
+E3,primary,asserted,,loss_all,88.0000,88.0000,55.0000,4.7882,3.5188,6.1345
+E3,present_all,none,,relay,109.0000,109.0000,64.0000,0.0366,-0.0011,0.0741
+E3,present_all,none,,"relay, pooled over items with loss_evidence > 0.5",109.0000,109.0000,64.0000,0.0110,0.0024,0.0205
+E3,present_all,none,,loss_kd_evidence,131.0000,131.0000,68.0000,5.8211,4.6827,7.0710
+E3,present_all,none,,loss_evidence,131.0000,131.0000,68.0000,5.8969,4.7649,7.1352
+E3,present_all,none,,loss_kd_all,131.0000,131.0000,68.0000,13.6380,12.3592,15.0477
+E3,present_all,none,,loss_all,131.0000,131.0000,68.0000,11.5793,10.3660,12.8835
+E3,present_all,visual,,relay,104.0000,104.0000,63.0000,0.0235,-0.0159,0.0604
+E3,present_all,visual,,"relay, pooled over items with loss_evidence > 0.5",104.0000,104.0000,63.0000,0.0265,0.0062,0.0469
+E3,present_all,visual,,loss_kd_evidence,131.0000,131.0000,68.0000,5.3738,4.3214,6.5077
+E3,present_all,visual,,loss_evidence,131.0000,131.0000,68.0000,5.4701,4.3941,6.6364
+E3,present_all,visual,,loss_kd_all,131.0000,131.0000,68.0000,15.9006,14.1010,17.8635
+E3,present_all,visual,,loss_all,131.0000,131.0000,68.0000,14.0036,12.1862,16.0199
+E3,present_all,inferable,,relay,107.0000,107.0000,64.0000,0.0057,-0.0777,0.0719
+E3,present_all,inferable,,"relay, pooled over items with loss_evidence > 0.5",107.0000,107.0000,64.0000,0.0093,-0.0052,0.0255
+E3,present_all,inferable,,loss_kd_evidence,131.0000,131.0000,68.0000,5.0954,4.0870,6.1926
+E3,present_all,inferable,,loss_evidence,131.0000,131.0000,68.0000,5.1314,4.1224,6.2238
+E3,present_all,inferable,,loss_kd_all,131.0000,131.0000,68.0000,14.9781,13.4338,16.5714
+E3,present_all,inferable,,loss_all,131.0000,131.0000,68.0000,13.0981,11.5634,14.7410
+E3,present_all,unrelated,,relay,108.0000,108.0000,64.0000,0.0463,0.0155,0.0786
+E3,present_all,unrelated,,"relay, pooled over items with loss_evidence > 0.5",108.0000,108.0000,64.0000,0.0251,0.0102,0.0426
+E3,present_all,unrelated,,loss_kd_evidence,131.0000,131.0000,68.0000,5.2266,4.2252,6.3156
+E3,present_all,unrelated,,loss_evidence,131.0000,131.0000,68.0000,5.3714,4.3908,6.4346
+E3,present_all,unrelated,,loss_kd_all,131.0000,131.0000,68.0000,16.2599,14.7772,17.8341
+E3,present_all,unrelated,,loss_all,131.0000,131.0000,68.0000,15.7725,14.1193,17.5511
+E3,present_all,nonvisual,,relay,101.0000,101.0000,60.0000,0.0303,-0.0084,0.0801
+E3,present_all,nonvisual,,"relay, pooled over items with loss_evidence > 0.5",101.0000,101.0000,60.0000,0.0093,-0.0056,0.0262
+E3,present_all,nonvisual,,loss_kd_evidence,131.0000,131.0000,68.0000,5.2535,4.2131,6.4001
+E3,present_all,nonvisual,,loss_evidence,131.0000,131.0000,68.0000,5.2780,4.2478,6.3956
+E3,present_all,nonvisual,,loss_kd_all,131.0000,131.0000,68.0000,14.3185,12.7397,15.9925
+E3,present_all,nonvisual,,loss_all,131.0000,131.0000,68.0000,12.9472,11.4770,14.4769
+E3,present_all,answer,,relay,98.0000,98.0000,62.0000,0.6596,0.5813,0.7358
+E3,present_all,answer,,"relay, pooled over items with loss_evidence > 0.5",98.0000,98.0000,62.0000,0.7209,0.6666,0.7651
+E3,present_all,answer,,loss_kd_evidence,131.0000,131.0000,68.0000,1.4842,1.1566,1.8536
+E3,present_all,answer,,loss_evidence,131.0000,131.0000,68.0000,5.1350,3.9809,6.3585
+E3,present_all,answer,,loss_kd_all,131.0000,131.0000,68.0000,3.2517,2.4682,4.1422
+E3,present_all,answer,,loss_all,131.0000,131.0000,68.0000,3.2935,1.8975,4.7657
+E3,present_all,asserted,,relay,103.0000,103.0000,63.0000,0.7293,0.6860,0.7719
+E3,present_all,asserted,,"relay, pooled over items with loss_evidence > 0.5",103.0000,103.0000,63.0000,0.7723,0.7255,0.8115
+E3,present_all,asserted,,loss_kd_evidence,131.0000,131.0000,68.0000,1.2458,0.9543,1.5992
+E3,present_all,asserted,,loss_evidence,131.0000,131.0000,68.0000,5.2876,4.1764,6.4992
+E3,present_all,asserted,,loss_kd_all,131.0000,131.0000,68.0000,1.9996,1.6111,2.3907
+E3,present_all,asserted,,loss_all,131.0000,131.0000,68.0000,4.2462,3.1137,5.4251
+E3,matched,none,,relay,171.0000,171.0000,76.0000,0.0408,0.0151,0.0680
+E3,matched,none,,"relay, pooled over items with loss_evidence > 0.5",171.0000,171.0000,76.0000,0.0174,0.0092,0.0266
+E3,matched,none,,loss_kd_evidence,208.0000,208.0000,78.0000,5.3682,4.5474,6.2294
+E3,matched,none,,loss_evidence,208.0000,208.0000,78.0000,5.4701,4.6373,6.3352
+E3,matched,none,,loss_kd_all,208.0000,208.0000,78.0000,11.5122,10.1399,12.9500
+E3,matched,none,,loss_all,208.0000,208.0000,78.0000,9.3037,7.9567,10.7060
+E3,matched,visual,,relay,159.0000,159.0000,75.0000,0.0025,-0.0280,0.0348
+E3,matched,visual,,"relay, pooled over items with loss_evidence > 0.5",159.0000,159.0000,75.0000,0.0054,-0.0149,0.0258
+E3,matched,visual,,loss_kd_evidence,208.0000,208.0000,78.0000,5.0560,4.2344,5.9136
+E3,matched,visual,,loss_evidence,208.0000,208.0000,78.0000,5.0086,4.1723,5.8786
+E3,matched,visual,,loss_kd_all,208.0000,208.0000,78.0000,13.8553,12.2778,15.5586
+E3,matched,visual,,loss_all,208.0000,208.0000,78.0000,11.7895,10.1849,13.5775
+E3,matched,inferable,,relay,166.0000,166.0000,76.0000,0.0118,-0.0469,0.0599
+E3,matched,inferable,,"relay, pooled over items with loss_evidence > 0.5",166.0000,166.0000,76.0000,0.0138,-0.0054,0.0339
+E3,matched,inferable,,loss_kd_evidence,208.0000,208.0000,78.0000,4.6423,3.8756,5.4289
+E3,matched,inferable,,loss_evidence,208.0000,208.0000,78.0000,4.6687,3.8851,5.4710
+E3,matched,inferable,,loss_kd_all,208.0000,208.0000,78.0000,12.8122,11.4876,14.1802
+E3,matched,inferable,,loss_all,208.0000,208.0000,78.0000,11.1341,9.7812,12.5182
+E3,matched,unrelated,,relay,170.0000,170.0000,75.0000,0.0438,0.0068,0.0795
+E3,matched,unrelated,,"relay, pooled over items with loss_evidence > 0.5",170.0000,170.0000,75.0000,0.0448,0.0242,0.0664
+E3,matched,unrelated,,loss_kd_evidence,208.0000,208.0000,78.0000,5.0264,4.2259,5.8578
+E3,matched,unrelated,,loss_evidence,208.0000,208.0000,78.0000,5.2627,4.4329,6.1311
+E3,matched,unrelated,,loss_kd_all,208.0000,208.0000,78.0000,14.6060,13.2726,16.0355
+E3,matched,unrelated,,loss_all,208.0000,208.0000,78.0000,14.2937,12.8634,15.8211
+E3,matched,nonvisual,,relay,159.0000,159.0000,76.0000,0.0018,-0.0392,0.0474
+E3,matched,nonvisual,,"relay, pooled over items with loss_evidence > 0.5",159.0000,159.0000,76.0000,0.0038,-0.0144,0.0216
+E3,matched,nonvisual,,loss_kd_evidence,208.0000,208.0000,78.0000,5.0198,4.1727,5.8873
+E3,matched,nonvisual,,loss_evidence,208.0000,208.0000,78.0000,5.0081,4.1614,5.8677
+E3,matched,nonvisual,,loss_kd_all,208.0000,208.0000,78.0000,12.5373,11.2001,13.9736
+E3,matched,nonvisual,,loss_all,208.0000,208.0000,78.0000,10.9488,9.5786,12.3853
+E3,matched,answer,,relay,148.0000,148.0000,77.0000,0.5993,0.5346,0.6620
+E3,matched,answer,,"relay, pooled over items with loss_evidence > 0.5",148.0000,148.0000,77.0000,0.6942,0.6463,0.7352
+E3,matched,answer,,loss_kd_evidence,208.0000,208.0000,78.0000,1.3239,1.0839,1.5860
+E3,matched,answer,,loss_evidence,208.0000,208.0000,78.0000,4.0493,3.2384,4.8681
+E3,matched,answer,,loss_kd_all,208.0000,208.0000,78.0000,2.8576,2.3189,3.4679
+E3,matched,answer,,loss_all,208.0000,208.0000,78.0000,1.8907,0.7429,3.1093
+E3,matched,asserted,,relay,158.0000,158.0000,75.0000,0.6820,0.6144,0.7462
+E3,matched,asserted,,"relay, pooled over items with loss_evidence > 0.5",158.0000,158.0000,75.0000,0.7557,0.7149,0.7910
+E3,matched,asserted,,loss_kd_evidence,208.0000,208.0000,78.0000,1.1837,0.9826,1.4085
+E3,matched,asserted,,loss_evidence,208.0000,208.0000,78.0000,4.5389,3.7747,5.3260
+E3,matched,asserted,,loss_kd_all,208.0000,208.0000,78.0000,2.1229,1.8037,2.4477
+E3,matched,asserted,,loss_all,208.0000,208.0000,78.0000,2.6890,1.5427,3.8768
+E3b,primary,visual,,C,88.0000,88.0000,55.0000,-3.2849,-3.8677,-2.7197
+E3b,primary,visual,,ld_kc minus clean ld under none,88.0000,88.0000,55.0000,0.4694,0.2502,0.6924
+E3b,primary,visual,,abs(ld_kc minus clean ld under none),88.0000,88.0000,55.0000,0.8324,0.6953,0.9689
+E3b,primary,visual,,interaction,88.0000,88.0000,55.0000,-0.8585,-1.3759,-0.3734
+E3b,primary,visual,,C with the evidence blocked,88.0000,88.0000,55.0000,-2.4264,-3.0266,-1.7986
+E3b,primary,visual,,C with the whole image blocked,88.0000,88.0000,55.0000,-5.8107,-7.3843,-4.2174
+E3b,primary,visual,,ld_clean minus clean ld under none,88.0000,88.0000,55.0000,-2.8155,-3.4094,-2.2648
+E3b cells,primary,visual,,ld_clean,88.0000,88.0000,55.0000,8.8501,7.2579,10.5150
+E3b cells,primary,visual,,ld_ko_evidence,88.0000,88.0000,55.0000,2.3205,0.5035,4.2537
+E3b cells,primary,visual,,ld_kc,88.0000,88.0000,55.0000,12.1350,10.5325,13.7923
+E3b cells,primary,visual,,ld_ko_evidence_kc,88.0000,88.0000,55.0000,4.7469,2.9109,6.6898
+E3b cells,primary,visual,,ld_ko_all,88.0000,88.0000,55.0000,-5.9123,-7.5193,-4.2899
+E3b cells,primary,visual,,ld_ko_all_kc,88.0000,88.0000,55.0000,-0.1017,-0.5255,0.3148
+E3b,primary,inferable,,C,88.0000,88.0000,55.0000,-3.4951,-4.1669,-2.8627
+E3b,primary,inferable,,ld_kc minus clean ld under none,88.0000,88.0000,55.0000,0.4925,0.2231,0.7585
+E3b,primary,inferable,,abs(ld_kc minus clean ld under none),88.0000,88.0000,55.0000,0.8955,0.7249,1.0812
+E3b,primary,inferable,,interaction,88.0000,88.0000,55.0000,-1.0793,-1.5722,-0.6278
+E3b,primary,inferable,,C with the evidence blocked,88.0000,88.0000,55.0000,-2.4159,-3.0175,-1.8356
+E3b,primary,inferable,,C with the whole image blocked,88.0000,88.0000,55.0000,-4.8334,-6.7278,-2.8912
+E3b,primary,inferable,,ld_clean minus clean ld under none,88.0000,88.0000,55.0000,-3.0026,-3.7851,-2.2921
+E3b cells,primary,inferable,,ld_clean,88.0000,88.0000,55.0000,8.6631,7.1282,10.2392
+E3b cells,primary,inferable,,ld_ko_evidence,88.0000,88.0000,55.0000,2.3988,0.4826,4.4345
+E3b cells,primary,inferable,,ld_kc,88.0000,88.0000,55.0000,12.1582,10.5426,13.8270
+E3b cells,primary,inferable,,ld_ko_evidence_kc,88.0000,88.0000,55.0000,4.8146,2.9624,6.7906
+E3b cells,primary,inferable,,ld_ko_all,88.0000,88.0000,55.0000,-4.9050,-6.8148,-2.9444
+E3b cells,primary,inferable,,ld_ko_all_kc,88.0000,88.0000,55.0000,-0.0716,-0.4805,0.3293
+E3b,primary,unrelated,,C,88.0000,88.0000,55.0000,-6.6222,-7.4932,-5.8051
+E3b,primary,unrelated,,ld_kc minus clean ld under none,88.0000,88.0000,55.0000,0.5155,0.2597,0.7698
+E3b,primary,unrelated,,abs(ld_kc minus clean ld under none),88.0000,88.0000,55.0000,0.9444,0.7895,1.1091
+E3b,primary,unrelated,,interaction,88.0000,88.0000,55.0000,-0.9100,-1.4091,-0.4260
+E3b,primary,unrelated,,C with the evidence blocked,88.0000,88.0000,55.0000,-5.7122,-6.6209,-4.8806
+E3b,primary,unrelated,,C with the whole image blocked,88.0000,88.0000,55.0000,-10.7129,-11.8290,-9.5684
+E3b,primary,unrelated,,ld_clean minus clean ld under none,88.0000,88.0000,55.0000,-6.1066,-6.9318,-5.3397
+E3b cells,primary,unrelated,,ld_clean,88.0000,88.0000,55.0000,5.5590,4.1530,7.0315
+E3b cells,primary,unrelated,,ld_ko_evidence,88.0000,88.0000,55.0000,-0.9032,-2.2436,0.5348
+E3b cells,primary,unrelated,,ld_kc,88.0000,88.0000,55.0000,12.1812,10.5857,13.8389
+E3b cells,primary,unrelated,,ld_ko_evidence_kc,88.0000,88.0000,55.0000,4.8090,3.0385,6.6768
+E3b cells,primary,unrelated,,ld_ko_all,88.0000,88.0000,55.0000,-10.7949,-11.9044,-9.6806
+E3b cells,primary,unrelated,,ld_ko_all_kc,88.0000,88.0000,55.0000,-0.0820,-0.5172,0.3485
+E3b,primary,nonvisual,,C,88.0000,88.0000,55.0000,-2.3666,-3.2338,-1.4595
+E3b,primary,nonvisual,,ld_kc minus clean ld under none,88.0000,88.0000,55.0000,0.7232,0.4158,1.0361
+E3b,primary,nonvisual,,abs(ld_kc minus clean ld under none),88.0000,88.0000,55.0000,1.1436,0.9324,1.3630
+E3b,primary,nonvisual,,interaction,88.0000,88.0000,55.0000,-1.1714,-1.7053,-0.6541
+E3b,primary,nonvisual,,C with the evidence blocked,88.0000,88.0000,55.0000,-1.1952,-2.1977,-0.1476
+E3b,primary,nonvisual,,C with the whole image blocked,88.0000,88.0000,55.0000,-3.5644,-5.1308,-1.9532
+E3b,primary,nonvisual,,ld_clean minus clean ld under none,88.0000,88.0000,55.0000,-1.6434,-2.5362,-0.7765
+E3b cells,primary,nonvisual,,ld_clean,88.0000,88.0000,55.0000,10.0222,8.5019,11.5579
+E3b cells,primary,nonvisual,,ld_ko_evidence,88.0000,88.0000,55.0000,3.7301,1.7651,5.7800
+E3b cells,primary,nonvisual,,ld_kc,88.0000,88.0000,55.0000,12.3888,10.7146,14.1087
+E3b cells,primary,nonvisual,,ld_ko_evidence_kc,88.0000,88.0000,55.0000,4.9253,3.0308,6.9355
+E3b cells,primary,nonvisual,,ld_ko_all,88.0000,88.0000,55.0000,-3.5914,-5.0409,-2.1276
+E3b cells,primary,nonvisual,,ld_ko_all_kc,88.0000,88.0000,55.0000,-0.0270,-0.4774,0.4206
+E3b,primary,answer,,C,88.0000,88.0000,55.0000,4.1021,3.1441,5.0611
+E3b,primary,answer,,ld_kc minus clean ld under none,88.0000,88.0000,55.0000,0.2483,0.0477,0.4455
+E3b,primary,answer,,abs(ld_kc minus clean ld under none),88.0000,88.0000,55.0000,0.6898,0.5798,0.8042
+E3b,primary,answer,,interaction,88.0000,88.0000,55.0000,-1.1064,-1.8511,-0.3592
+E3b,primary,answer,,C with the evidence blocked,88.0000,88.0000,55.0000,5.2085,4.2390,6.2304
+E3b,primary,answer,,C with the whole image blocked,88.0000,88.0000,55.0000,11.5168,10.4115,12.6274
+E3b,primary,answer,,ld_clean minus clean ld under none,88.0000,88.0000,55.0000,4.3504,3.4500,5.2179
+E3b cells,primary,answer,,ld_clean,88.0000,88.0000,55.0000,16.0160,14.7411,17.3014
+E3b cells,primary,answer,,ld_ko_evidence,88.0000,88.0000,55.0000,9.8455,8.0914,11.6230
+E3b cells,primary,answer,,ld_kc,88.0000,88.0000,55.0000,11.9139,10.3216,13.5618
+E3b cells,primary,answer,,ld_ko_evidence_kc,88.0000,88.0000,55.0000,4.6370,2.8640,6.5188
+E3b cells,primary,answer,,ld_ko_all,88.0000,88.0000,55.0000,11.3888,10.1221,12.6529
+E3b cells,primary,answer,,ld_ko_all_kc,88.0000,88.0000,55.0000,-0.1280,-0.5413,0.2773
+E3b,primary,asserted,,C,88.0000,88.0000,55.0000,3.9613,3.3378,4.6042
+E3b,primary,asserted,,ld_kc minus clean ld under none,88.0000,88.0000,55.0000,0.1981,0.0029,0.3838
+E3b,primary,asserted,,abs(ld_kc minus clean ld under none),88.0000,88.0000,55.0000,0.6509,0.5391,0.7709
+E3b,primary,asserted,,interaction,88.0000,88.0000,55.0000,-0.6944,-1.1707,-0.2030
+E3b,primary,asserted,,C with the evidence blocked,88.0000,88.0000,55.0000,4.6556,4.0598,5.2715
+E3b,primary,asserted,,C with the whole image blocked,88.0000,88.0000,55.0000,11.2048,10.5968,11.8624
+E3b,primary,asserted,,ld_clean minus clean ld under none,88.0000,88.0000,55.0000,4.1593,3.5731,4.7539
+E3b cells,primary,asserted,,ld_clean,88.0000,88.0000,55.0000,15.8250,14.5654,17.1179
+E3b cells,primary,asserted,,ld_ko_evidence,88.0000,88.0000,55.0000,9.3655,7.6117,11.1721
+E3b cells,primary,asserted,,ld_kc,88.0000,88.0000,55.0000,11.8637,10.2939,13.4985
+E3b cells,primary,asserted,,ld_ko_evidence_kc,88.0000,88.0000,55.0000,4.7099,2.9258,6.5888
+E3b cells,primary,asserted,,ld_ko_all,88.0000,88.0000,55.0000,11.0368,10.2594,11.8216
+E3b cells,primary,asserted,,ld_ko_all_kc,88.0000,88.0000,55.0000,-0.1680,-0.5817,0.2389
+E3b,present_all,visual,,C,131.0000,131.0000,68.0000,-3.1618,-3.6297,-2.7017
+E3b,present_all,visual,,ld_kc minus clean ld under none,131.0000,131.0000,68.0000,0.5210,0.3420,0.6980
+E3b,present_all,visual,,abs(ld_kc minus clean ld under none),131.0000,131.0000,68.0000,0.8681,0.7579,0.9832
+E3b,present_all,visual,,interaction,131.0000,131.0000,68.0000,-0.5626,-0.9232,-0.2297
+E3b,present_all,visual,,C with the evidence blocked,131.0000,131.0000,68.0000,-2.5993,-3.0921,-2.0878
+E3b,present_all,visual,,C with the whole image blocked,131.0000,131.0000,68.0000,-5.4668,-6.8023,-4.1318
+E3b,present_all,visual,,ld_clean minus clean ld under none,131.0000,131.0000,68.0000,-2.6408,-3.1468,-2.1445
+E3b cells,present_all,visual,,ld_clean,131.0000,131.0000,68.0000,8.7736,7.4183,10.2324
+E3b cells,present_all,visual,,ld_ko_evidence,131.0000,131.0000,68.0000,3.3035,1.7950,4.8762
+E3b cells,present_all,visual,,ld_kc,131.0000,131.0000,68.0000,11.9354,10.6213,13.3101
+E3b cells,present_all,visual,,ld_ko_evidence_kc,131.0000,131.0000,68.0000,5.9028,4.4926,7.3715
+E3b cells,present_all,visual,,ld_ko_all,131.0000,131.0000,68.0000,-5.2299,-6.6097,-3.8448
+E3b cells,present_all,visual,,ld_ko_all_kc,131.0000,131.0000,68.0000,0.2368,-0.1170,0.5970
+E3b,present_all,inferable,,C,131.0000,131.0000,68.0000,-3.3578,-3.8867,-2.8346
+E3b,present_all,inferable,,ld_kc minus clean ld under none,131.0000,131.0000,68.0000,0.5239,0.3082,0.7450
+E3b,present_all,inferable,,abs(ld_kc minus clean ld under none),131.0000,131.0000,68.0000,0.9105,0.7817,1.0527
+E3b,present_all,inferable,,interaction,131.0000,131.0000,68.0000,-0.8408,-1.2178,-0.4798
+E3b,present_all,inferable,,C with the evidence blocked,131.0000,131.0000,68.0000,-2.5171,-3.0362,-1.9846
+E3b,present_all,inferable,,C with the whole image blocked,131.0000,131.0000,68.0000,-4.7541,-6.1862,-3.2202
+E3b,present_all,inferable,,ld_clean minus clean ld under none,131.0000,131.0000,68.0000,-2.8340,-3.4496,-2.2227
+E3b cells,present_all,inferable,,ld_clean,131.0000,131.0000,68.0000,8.5805,7.2748,9.9853
+E3b cells,present_all,inferable,,ld_ko_evidence,131.0000,131.0000,68.0000,3.4491,1.9614,5.0354
+E3b cells,present_all,inferable,,ld_kc,131.0000,131.0000,68.0000,11.9384,10.6113,13.3249
+E3b cells,present_all,inferable,,ld_ko_evidence_kc,131.0000,131.0000,68.0000,5.9662,4.5514,7.4490
+E3b cells,present_all,inferable,,ld_ko_all,131.0000,131.0000,68.0000,-4.5176,-5.9544,-2.9728
+E3b cells,present_all,inferable,,ld_ko_all_kc,131.0000,131.0000,68.0000,0.2366,-0.1090,0.5865
+E3b,present_all,unrelated,,C,131.0000,131.0000,68.0000,-6.1524,-6.9022,-5.4296
+E3b,present_all,unrelated,,ld_kc minus clean ld under none,131.0000,131.0000,68.0000,0.5567,0.3506,0.7592
+E3b,present_all,unrelated,,abs(ld_kc minus clean ld under none),131.0000,131.0000,68.0000,0.9402,0.8254,1.0685
+E3b,present_all,unrelated,,interaction,131.0000,131.0000,68.0000,-0.6331,-1.0186,-0.2752
+E3b,present_all,unrelated,,C with the evidence blocked,131.0000,131.0000,68.0000,-5.5193,-6.2492,-4.8283
+E3b,present_all,unrelated,,C with the whole image blocked,131.0000,131.0000,68.0000,-10.1978,-11.2583,-9.1721
+E3b,present_all,unrelated,,ld_clean minus clean ld under none,131.0000,131.0000,68.0000,-5.5956,-6.3087,-4.8949
+E3b cells,present_all,unrelated,,ld_clean,131.0000,131.0000,68.0000,5.8188,4.5152,7.1680
+E3b cells,present_all,unrelated,,ld_ko_evidence,131.0000,131.0000,68.0000,0.4474,-0.8057,1.7684
+E3b cells,present_all,unrelated,,ld_kc,131.0000,131.0000,68.0000,11.9712,10.6454,13.3546
+E3b cells,present_all,unrelated,,ld_ko_evidence_kc,131.0000,131.0000,68.0000,5.9667,4.5861,7.4171
+E3b cells,present_all,unrelated,,ld_ko_all,131.0000,131.0000,68.0000,-9.9536,-11.0809,-8.8658
+E3b cells,present_all,unrelated,,ld_ko_all_kc,131.0000,131.0000,68.0000,0.2442,-0.1173,0.6096
+E3b,present_all,nonvisual,,C,131.0000,131.0000,68.0000,-2.2679,-2.9388,-1.5892
+E3b,present_all,nonvisual,,ld_kc minus clean ld under none,131.0000,131.0000,68.0000,0.7539,0.5002,1.0237
+E3b,present_all,nonvisual,,abs(ld_kc minus clean ld under none),131.0000,131.0000,68.0000,1.1755,1.0090,1.3669
+E3b,present_all,nonvisual,,interaction,131.0000,131.0000,68.0000,-0.7793,-1.1948,-0.3996
+E3b,present_all,nonvisual,,C with the evidence blocked,131.0000,131.0000,68.0000,-1.4886,-2.2622,-0.7212
+E3b,present_all,nonvisual,,C with the whole image blocked,131.0000,131.0000,68.0000,-3.3330,-4.5324,-2.1041
+E3b,present_all,nonvisual,,ld_clean minus clean ld under none,131.0000,131.0000,68.0000,-1.5140,-2.1943,-0.8422
+E3b cells,present_all,nonvisual,,ld_clean,131.0000,131.0000,68.0000,9.9005,8.6359,11.2535
+E3b cells,present_all,nonvisual,,ld_ko_evidence,131.0000,131.0000,68.0000,4.6224,3.0639,6.1917
+E3b cells,present_all,nonvisual,,ld_kc,131.0000,131.0000,68.0000,12.1684,10.8134,13.6024
+E3b cells,present_all,nonvisual,,ld_ko_evidence_kc,131.0000,131.0000,68.0000,6.1111,4.6572,7.6605
+E3b cells,present_all,nonvisual,,ld_ko_all,131.0000,131.0000,68.0000,-3.0467,-4.1689,-1.9124
+E3b cells,present_all,nonvisual,,ld_ko_all_kc,131.0000,131.0000,68.0000,0.2863,-0.0747,0.6571
+E3b,present_all,answer,,C,131.0000,131.0000,68.0000,3.6051,2.8465,4.3175
+E3b,present_all,answer,,ld_kc minus clean ld under none,131.0000,131.0000,68.0000,0.3248,0.1580,0.4949
+E3b,present_all,answer,,abs(ld_kc minus clean ld under none),131.0000,131.0000,68.0000,0.7043,0.6138,0.7986
+E3b,present_all,answer,,interaction,131.0000,131.0000,68.0000,-0.8028,-1.3743,-0.2472
+E3b,present_all,answer,,C with the evidence blocked,131.0000,131.0000,68.0000,4.4079,3.6886,5.1046
+E3b,present_all,answer,,C with the whole image blocked,131.0000,131.0000,68.0000,11.8411,10.9390,12.7214
+E3b,present_all,answer,,ld_clean minus clean ld under none,131.0000,131.0000,68.0000,3.9299,3.2094,4.6047
+E3b cells,present_all,answer,,ld_clean,131.0000,131.0000,68.0000,15.3444,14.2276,16.4711
+E3b cells,present_all,answer,,ld_ko_evidence,131.0000,131.0000,68.0000,10.2094,8.9016,11.4975
+E3b cells,present_all,answer,,ld_kc,131.0000,131.0000,68.0000,11.7392,10.4274,13.1064
+E3b cells,present_all,answer,,ld_ko_evidence_kc,131.0000,131.0000,68.0000,5.8015,4.4231,7.2275
+E3b cells,present_all,answer,,ld_ko_all,131.0000,131.0000,68.0000,12.0509,11.0169,13.0878
+E3b cells,present_all,answer,,ld_ko_all_kc,131.0000,131.0000,68.0000,0.2098,-0.1450,0.5676
+E3b,present_all,asserted,,C,131.0000,131.0000,68.0000,3.9349,3.4332,4.4395
+E3b,present_all,asserted,,ld_kc minus clean ld under none,131.0000,131.0000,68.0000,0.2649,0.1173,0.4139
+E3b,present_all,asserted,,abs(ld_kc minus clean ld under none),131.0000,131.0000,68.0000,0.6310,0.5477,0.7241
+E3b,present_all,asserted,,interaction,131.0000,131.0000,68.0000,-0.5465,-0.9048,-0.1943
+E3b,present_all,asserted,,C with the evidence blocked,131.0000,131.0000,68.0000,4.4814,4.0083,4.9698
+E3b,present_all,asserted,,C with the whole image blocked,131.0000,131.0000,68.0000,11.2230,10.6971,11.7517
+E3b,present_all,asserted,,ld_clean minus clean ld under none,131.0000,131.0000,68.0000,4.1998,3.7285,4.6712
+E3b cells,present_all,asserted,,ld_clean,131.0000,131.0000,68.0000,15.6143,14.5401,16.7188
+E3b cells,present_all,asserted,,ld_ko_evidence,131.0000,131.0000,68.0000,10.3267,8.9898,11.6622
+E3b cells,present_all,asserted,,ld_kc,131.0000,131.0000,68.0000,11.6793,10.3942,13.0236
+E3b cells,present_all,asserted,,ld_ko_evidence_kc,131.0000,131.0000,68.0000,5.8453,4.4783,7.2759
+E3b cells,present_all,asserted,,ld_ko_all,131.0000,131.0000,68.0000,11.3680,10.7026,12.0396
+E3b cells,present_all,asserted,,ld_ko_all_kc,131.0000,131.0000,68.0000,0.1451,-0.2035,0.4984
+E3b,matched,visual,,C,208.0000,208.0000,78.0000,-2.7484,-3.1858,-2.2699
+E3b,matched,visual,,ld_kc minus clean ld under none,208.0000,208.0000,78.0000,0.4962,0.3504,0.6384
+E3b,matched,visual,,abs(ld_kc minus clean ld under none),208.0000,208.0000,78.0000,0.8600,0.7660,0.9503
+E3b,matched,visual,,interaction,208.0000,208.0000,78.0000,-0.6016,-0.9079,-0.2961
+E3b,matched,visual,,C with the evidence blocked,208.0000,208.0000,78.0000,-2.1468,-2.6386,-1.6124
+E3b,matched,visual,,C with the whole image blocked,208.0000,208.0000,78.0000,-5.1389,-6.1397,-4.1633
+E3b,matched,visual,,ld_clean minus clean ld under none,208.0000,208.0000,78.0000,-2.2522,-2.7122,-1.7511
+E3b cells,matched,visual,,ld_clean,208.0000,208.0000,78.0000,6.5400,5.1290,8.0070
+E3b cells,matched,visual,,ld_ko_evidence,208.0000,208.0000,78.0000,1.5314,0.2586,2.8405
+E3b cells,matched,visual,,ld_kc,208.0000,208.0000,78.0000,9.2884,7.8314,10.7667
+E3b cells,matched,visual,,ld_ko_evidence_kc,208.0000,208.0000,78.0000,3.6782,2.3728,5.0075
+E3b cells,matched,visual,,ld_ko_all,208.0000,208.0000,78.0000,-5.2495,-6.2688,-4.2364
+E3b cells,matched,visual,,ld_ko_all_kc,208.0000,208.0000,78.0000,-0.1105,-0.3694,0.1397
+E3b,matched,inferable,,C,208.0000,208.0000,78.0000,-2.7501,-3.2639,-2.2058
+E3b,matched,inferable,,ld_kc minus clean ld under none,208.0000,208.0000,78.0000,0.5453,0.3914,0.7050
+E3b,matched,inferable,,abs(ld_kc minus clean ld under none),208.0000,208.0000,78.0000,0.9040,0.8106,1.0062
+E3b,matched,inferable,,interaction,208.0000,208.0000,78.0000,-0.8950,-1.1808,-0.6264
+E3b,matched,inferable,,C with the evidence blocked,208.0000,208.0000,78.0000,-1.8550,-2.4208,-1.2520
+E3b,matched,inferable,,C with the whole image blocked,208.0000,208.0000,78.0000,-4.4446,-5.5520,-3.2612
+E3b,matched,inferable,,ld_clean minus clean ld under none,208.0000,208.0000,78.0000,-2.2048,-2.7607,-1.6267
+E3b cells,matched,inferable,,ld_clean,208.0000,208.0000,78.0000,6.5874,5.3121,7.9448
+E3b cells,matched,inferable,,ld_ko_evidence,208.0000,208.0000,78.0000,1.9187,0.6951,3.2310
+E3b cells,matched,inferable,,ld_kc,208.0000,208.0000,78.0000,9.3375,7.8989,10.8109
+E3b cells,matched,inferable,,ld_ko_evidence_kc,208.0000,208.0000,78.0000,3.7737,2.4740,5.1176
+E3b cells,matched,inferable,,ld_ko_all,208.0000,208.0000,78.0000,-4.5467,-5.6457,-3.3536
+E3b cells,matched,inferable,,ld_ko_all_kc,208.0000,208.0000,78.0000,-0.1021,-0.3611,0.1501
+E3b,matched,unrelated,,C,208.0000,208.0000,78.0000,-5.5734,-6.1903,-4.9908
+E3b,matched,unrelated,,ld_kc minus clean ld under none,208.0000,208.0000,78.0000,0.5579,0.3912,0.7250
+E3b,matched,unrelated,,abs(ld_kc minus clean ld under none),208.0000,208.0000,78.0000,0.9226,0.8249,1.0239
+E3b,matched,unrelated,,interaction,208.0000,208.0000,78.0000,-0.3223,-0.7155,0.1036
+E3b,matched,unrelated,,C with the evidence blocked,208.0000,208.0000,78.0000,-5.2511,-5.9438,-4.6174
+E3b,matched,unrelated,,C with the whole image blocked,208.0000,208.0000,78.0000,-10.4204,-11.2613,-9.5804
+E3b,matched,unrelated,,ld_clean minus clean ld under none,208.0000,208.0000,78.0000,-5.0155,-5.6063,-4.4381
+E3b cells,matched,unrelated,,ld_clean,208.0000,208.0000,78.0000,3.7767,2.4387,5.0934
+E3b cells,matched,unrelated,,ld_ko_evidence,208.0000,208.0000,78.0000,-1.4859,-2.6425,-0.3211
+E3b cells,matched,unrelated,,ld_kc,208.0000,208.0000,78.0000,9.3502,7.8955,10.8254
+E3b cells,matched,unrelated,,ld_ko_evidence_kc,208.0000,208.0000,78.0000,3.7652,2.4800,5.0814
+E3b cells,matched,unrelated,,ld_ko_all,208.0000,208.0000,78.0000,-10.5170,-11.3671,-9.6517
+E3b cells,matched,unrelated,,ld_ko_all_kc,208.0000,208.0000,78.0000,-0.0966,-0.3629,0.1650
+E3b,matched,nonvisual,,C,208.0000,208.0000,78.0000,-1.8293,-2.4246,-1.1983
+E3b,matched,nonvisual,,ld_kc minus clean ld under none,208.0000,208.0000,78.0000,0.7507,0.5599,0.9536
+E3b,matched,nonvisual,,abs(ld_kc minus clean ld under none),208.0000,208.0000,78.0000,1.1759,1.0444,1.3133
+E3b,matched,nonvisual,,interaction,208.0000,208.0000,78.0000,-0.6676,-0.9863,-0.3556
+E3b,matched,nonvisual,,C with the evidence blocked,208.0000,208.0000,78.0000,-1.1616,-1.8015,-0.4949
+E3b,matched,nonvisual,,C with the whole image blocked,208.0000,208.0000,78.0000,-3.1684,-4.1055,-2.1995
+E3b,matched,nonvisual,,ld_clean minus clean ld under none,208.0000,208.0000,78.0000,-1.0786,-1.6626,-0.4779
+E3b cells,matched,nonvisual,,ld_clean,208.0000,208.0000,78.0000,7.7136,6.3961,9.0848
+E3b cells,matched,nonvisual,,ld_ko_evidence,208.0000,208.0000,78.0000,2.7055,1.3333,4.1073
+E3b cells,matched,nonvisual,,ld_kc,208.0000,208.0000,78.0000,9.5429,8.0533,11.0708
+E3b cells,matched,nonvisual,,ld_ko_evidence_kc,208.0000,208.0000,78.0000,3.8671,2.5244,5.2496
+E3b cells,matched,nonvisual,,ld_ko_all,208.0000,208.0000,78.0000,-3.2352,-4.1462,-2.2777
+E3b cells,matched,nonvisual,,ld_ko_all_kc,208.0000,208.0000,78.0000,-0.0668,-0.3370,0.1963
+E3b,matched,answer,,C,208.0000,208.0000,78.0000,4.7485,4.0787,5.4198
+E3b,matched,answer,,ld_kc minus clean ld under none,208.0000,208.0000,78.0000,0.3149,0.1790,0.4569
+E3b,matched,answer,,abs(ld_kc minus clean ld under none),208.0000,208.0000,78.0000,0.6998,0.6134,0.7935
+E3b,matched,answer,,interaction,208.0000,208.0000,78.0000,-1.4974,-2.0461,-0.9850
+E3b,matched,answer,,C with the evidence blocked,208.0000,208.0000,78.0000,6.2460,5.5652,6.9413
+E3b,matched,answer,,C with the whole image blocked,208.0000,208.0000,78.0000,12.1015,11.4802,12.7161
+E3b,matched,answer,,ld_clean minus clean ld under none,208.0000,208.0000,78.0000,5.0635,4.4445,5.6979
+E3b cells,matched,answer,,ld_clean,208.0000,208.0000,78.0000,13.8557,12.8018,14.9478
+E3b cells,matched,answer,,ld_ko_evidence,208.0000,208.0000,78.0000,9.8064,8.6881,10.9439
+E3b cells,matched,answer,,ld_kc,208.0000,208.0000,78.0000,9.1072,7.6682,10.5627
+E3b cells,matched,answer,,ld_ko_evidence_kc,208.0000,208.0000,78.0000,3.5604,2.2687,4.8814
+E3b cells,matched,answer,,ld_ko_all,208.0000,208.0000,78.0000,11.9650,11.2607,12.6642
+E3b cells,matched,answer,,ld_ko_all_kc,208.0000,208.0000,78.0000,-0.1364,-0.3897,0.1098
+E3b,matched,asserted,,C,208.0000,208.0000,78.0000,4.4507,3.9396,4.9880
+E3b,matched,asserted,,ld_kc minus clean ld under none,208.0000,208.0000,78.0000,0.2799,0.1621,0.4032
+E3b,matched,asserted,,abs(ld_kc minus clean ld under none),208.0000,208.0000,78.0000,0.6625,0.5874,0.7389
+E3b,matched,asserted,,interaction,208.0000,208.0000,78.0000,-0.8921,-1.2352,-0.5776
+E3b,matched,asserted,,C with the evidence blocked,208.0000,208.0000,78.0000,5.3429,4.8342,5.8672
+E3b,matched,asserted,,C with the whole image blocked,208.0000,208.0000,78.0000,11.0433,10.6566,11.4184
+E3b,matched,asserted,,ld_clean minus clean ld under none,208.0000,208.0000,78.0000,4.7307,4.2588,5.2334
+E3b cells,matched,asserted,,ld_clean,208.0000,208.0000,78.0000,13.5229,12.4217,14.6703
+E3b cells,matched,asserted,,ld_ko_evidence,208.0000,208.0000,78.0000,8.9840,7.8635,10.1322
+E3b cells,matched,asserted,,ld_kc,208.0000,208.0000,78.0000,9.0722,7.6479,10.5218
+E3b cells,matched,asserted,,ld_ko_evidence_kc,208.0000,208.0000,78.0000,3.6411,2.3713,4.9616
+E3b cells,matched,asserted,,ld_ko_all,208.0000,208.0000,78.0000,10.8338,10.3620,11.2942
+E3b cells,matched,asserted,,ld_ko_all_kc,208.0000,208.0000,78.0000,-0.2094,-0.4674,0.0402
+E3b absent,absent,none,,ld_clean,198.0000,198.0000,77.0000,-13.7931,-14.9224,-12.6115
+E3b absent,absent,none,,"share yes, clean",198.0000,198.0000,77.0000,0.1010,0.0588,0.1466
+E3b absent,absent,none,,ld_ko_all,198.0000,198.0000,77.0000,-1.2197,-1.5835,-0.8729
+E3b absent,absent,none,,"share yes, K-full(all)",198.0000,198.0000,77.0000,0.3434,0.2760,0.4121
+E3b absent,absent,none,,dj_orig,198.0000,198.0000,77.0000,-13.7992,-14.9302,-12.6188
+E3b absent,absent,visual,,ld_clean,198.0000,198.0000,77.0000,-14.7915,-15.7795,-13.7461
+E3b absent,absent,visual,,"share yes, clean",198.0000,198.0000,77.0000,0.0505,0.0234,0.0837
+E3b absent,absent,visual,,ld_ko_all,198.0000,198.0000,77.0000,-14.2202,-14.8778,-13.5202
+E3b absent,absent,visual,,"share yes, K-full(all)",198.0000,198.0000,77.0000,0.0051,0.0000,0.0160
+E3b absent,absent,visual,,ld_clean minus clean ld under none,198.0000,198.0000,77.0000,-0.9984,-1.3751,-0.6175
+E3b absent,absent,visual,,C,198.0000,198.0000,77.0000,-0.8122,-1.1990,-0.4167
+E3b absent,absent,visual,,ld_kc minus clean ld under none,198.0000,198.0000,77.0000,-0.1862,-0.2999,-0.0748
+E3b absent,absent,visual,,ld_ko_all minus ld_ko_all under none,198.0000,198.0000,77.0000,-13.0005,-13.7543,-12.2059
+E3b absent,absent,visual,,dj_orig,198.0000,198.0000,77.0000,-14.7516,-15.7393,-13.7047
+E3b absent,absent,inferable,,ld_clean,198.0000,198.0000,77.0000,-13.9996,-15.0159,-12.9337
+E3b absent,absent,inferable,,"share yes, clean",198.0000,198.0000,77.0000,0.0657,0.0323,0.1050
+E3b absent,absent,inferable,,ld_ko_all,198.0000,198.0000,77.0000,-11.4218,-12.3433,-10.4343
+E3b absent,absent,inferable,,"share yes, K-full(all)",198.0000,198.0000,77.0000,0.0556,0.0231,0.0955
+E3b absent,absent,inferable,,ld_clean minus clean ld under none,198.0000,198.0000,77.0000,-0.2065,-0.5759,0.1851
+E3b absent,absent,inferable,,C,198.0000,198.0000,77.0000,-0.1491,-0.5051,0.2263
+E3b absent,absent,inferable,,ld_kc minus clean ld under none,198.0000,198.0000,77.0000,-0.0575,-0.1825,0.0619
+E3b absent,absent,inferable,,ld_ko_all minus ld_ko_all under none,198.0000,198.0000,77.0000,-10.2021,-11.1802,-9.1599
+E3b absent,absent,inferable,,dj_orig,198.0000,198.0000,77.0000,-13.9572,-14.9655,-12.8907
+E3b absent,absent,unrelated,,ld_clean,198.0000,198.0000,77.0000,-14.1638,-14.9967,-13.2700
+E3b absent,absent,unrelated,,"share yes, clean",198.0000,198.0000,77.0000,0.0354,0.0101,0.0678
+E3b absent,absent,unrelated,,ld_ko_all,198.0000,198.0000,77.0000,-12.0640,-12.7748,-11.2964
+E3b absent,absent,unrelated,,"share yes, K-full(all)",198.0000,198.0000,77.0000,0.0303,0.0053,0.0603
+E3b absent,absent,unrelated,,ld_clean minus clean ld under none,198.0000,198.0000,77.0000,-0.3707,-0.8520,0.1092
+E3b absent,absent,unrelated,,C,198.0000,198.0000,77.0000,-0.3358,-0.8179,0.1434
+E3b absent,absent,unrelated,,ld_kc minus clean ld under none,198.0000,198.0000,77.0000,-0.0349,-0.1306,0.0588
+E3b absent,absent,unrelated,,ld_ko_all minus ld_ko_all under none,198.0000,198.0000,77.0000,-10.8443,-11.5572,-10.0862
+E3b absent,absent,unrelated,,dj_orig,198.0000,198.0000,77.0000,-14.1060,-14.9414,-13.2190
+E3b absent,absent,nonvisual,,ld_clean,198.0000,198.0000,77.0000,-14.3116,-15.2685,-13.2759
+E3b absent,absent,nonvisual,,"share yes, clean",198.0000,198.0000,77.0000,0.0556,0.0216,0.0960
+E3b absent,absent,nonvisual,,ld_ko_all,198.0000,198.0000,77.0000,-12.2750,-12.9633,-11.5503
+E3b absent,absent,nonvisual,,"share yes, K-full(all)",198.0000,198.0000,77.0000,0.0051,0.0000,0.0168
+E3b absent,absent,nonvisual,,ld_clean minus clean ld under none,198.0000,198.0000,77.0000,-0.5185,-1.0073,-0.0428
+E3b absent,absent,nonvisual,,C,198.0000,198.0000,77.0000,-0.3483,-0.8257,0.1045
+E3b absent,absent,nonvisual,,ld_kc minus clean ld under none,198.0000,198.0000,77.0000,-0.1702,-0.3379,-0.0291
+E3b absent,absent,nonvisual,,ld_ko_all minus ld_ko_all under none,198.0000,198.0000,77.0000,-11.0553,-11.8598,-10.2358
+E3b absent,absent,nonvisual,,dj_orig,198.0000,198.0000,77.0000,-14.3038,-15.2611,-13.2624
+E3b absent,absent,asserted,,ld_clean,198.0000,198.0000,77.0000,-8.6273,-9.7732,-7.4369
+E3b absent,absent,asserted,,"share yes, clean",198.0000,198.0000,77.0000,0.1616,0.1111,0.2153
+E3b absent,absent,asserted,,ld_ko_all,198.0000,198.0000,77.0000,10.2621,9.7119,10.7856
+E3b absent,absent,asserted,,"share yes, K-full(all)",198.0000,198.0000,77.0000,0.9798,0.9590,0.9953
+E3b absent,absent,asserted,,ld_clean minus clean ld under none,198.0000,198.0000,77.0000,5.1658,4.6912,5.6250
+E3b absent,absent,asserted,,C,198.0000,198.0000,77.0000,4.9871,4.5563,5.4154
+E3b absent,absent,asserted,,ld_kc minus clean ld under none,198.0000,198.0000,77.0000,0.1787,0.0903,0.2639
+E3b absent,absent,asserted,,ld_ko_all minus ld_ko_all under none,198.0000,198.0000,77.0000,11.4818,11.0871,11.8709
+E3b absent,absent,asserted,,dj_orig,198.0000,198.0000,77.0000,-8.5808,-9.7188,-7.3957
+E3b absent,absent_strict,none,,ld_clean,170.0000,170.0000,75.0000,-16.0693,-16.8352,-15.2608
+E3b absent,absent_strict,none,,"share yes, clean",170.0000,170.0000,75.0000,0.0176,0.0000,0.0417
+E3b absent,absent_strict,none,,ld_ko_all,170.0000,170.0000,75.0000,-1.4217,-1.8090,-1.0460
+E3b absent,absent_strict,none,,"share yes, K-full(all)",170.0000,170.0000,75.0000,0.3118,0.2398,0.3892
+E3b absent,absent_strict,none,,dj_orig,170.0000,170.0000,75.0000,-16.0637,-16.8425,-15.2484
+E3b absent,absent_strict,visual,,ld_clean,170.0000,170.0000,75.0000,-16.9014,-17.5435,-16.2005
+E3b absent,absent_strict,visual,,"share yes, clean",170.0000,170.0000,75.0000,0.0176,0.0000,0.0417
+E3b absent,absent_strict,visual,,ld_ko_all,170.0000,170.0000,75.0000,-15.1409,-15.6788,-14.5432
+E3b absent,absent_strict,visual,,"share yes, K-full(all)",170.0000,170.0000,75.0000,0.0000,0.0000,0.0000
+E3b absent,absent_strict,visual,,ld_clean minus clean ld under none,170.0000,170.0000,75.0000,-0.8321,-1.1591,-0.5027
+E3b absent,absent_strict,visual,,C,170.0000,170.0000,75.0000,-0.6318,-0.9762,-0.2828
+E3b absent,absent_strict,visual,,ld_kc minus clean ld under none,170.0000,170.0000,75.0000,-0.2003,-0.2989,-0.1013
+E3b absent,absent_strict,visual,,ld_ko_all minus ld_ko_all under none,170.0000,170.0000,75.0000,-13.7192,-14.3898,-13.0004
+E3b absent,absent_strict,visual,,dj_orig,170.0000,170.0000,75.0000,-16.8647,-17.5072,-16.1694
+E3b absent,absent_strict,inferable,,ld_clean,170.0000,170.0000,75.0000,-15.9292,-16.6829,-15.1154
+E3b absent,absent_strict,inferable,,"share yes, clean",170.0000,170.0000,75.0000,0.0235,0.0054,0.0503
+E3b absent,absent_strict,inferable,,ld_ko_all,170.0000,170.0000,75.0000,-11.9471,-12.8868,-10.9034
+E3b absent,absent_strict,inferable,,"share yes, K-full(all)",170.0000,170.0000,75.0000,0.0588,0.0238,0.1012
+E3b absent,absent_strict,inferable,,ld_clean minus clean ld under none,170.0000,170.0000,75.0000,0.1401,-0.2272,0.5290
+E3b absent,absent_strict,inferable,,C,170.0000,170.0000,75.0000,0.1886,-0.1843,0.5785
+E3b absent,absent_strict,inferable,,ld_kc minus clean ld under none,170.0000,170.0000,75.0000,-0.0485,-0.1411,0.0413
+E3b absent,absent_strict,inferable,,ld_ko_all minus ld_ko_all under none,170.0000,170.0000,75.0000,-10.5254,-11.5359,-9.4149
+E3b absent,absent_strict,inferable,,dj_orig,170.0000,170.0000,75.0000,-15.8717,-16.6271,-15.0647
+E3b absent,absent_strict,unrelated,,ld_clean,170.0000,170.0000,75.0000,-15.7238,-16.3211,-15.0939
+E3b absent,absent_strict,unrelated,,"share yes, clean",170.0000,170.0000,75.0000,0.0118,0.0000,0.0311
+E3b absent,absent_strict,unrelated,,ld_ko_all,170.0000,170.0000,75.0000,-12.7225,-13.3981,-12.0014
+E3b absent,absent_strict,unrelated,,"share yes, K-full(all)",170.0000,170.0000,75.0000,0.0176,0.0000,0.0400
+E3b absent,absent_strict,unrelated,,ld_clean minus clean ld under none,170.0000,170.0000,75.0000,0.3455,-0.0744,0.7639
+E3b absent,absent_strict,unrelated,,C,170.0000,170.0000,75.0000,0.4339,0.0342,0.8369
+E3b absent,absent_strict,unrelated,,ld_kc minus clean ld under none,170.0000,170.0000,75.0000,-0.0884,-0.1818,0.0054
+E3b absent,absent_strict,unrelated,,ld_ko_all minus ld_ko_all under none,170.0000,170.0000,75.0000,-11.3008,-12.0181,-10.5477
+E3b absent,absent_strict,unrelated,,dj_orig,170.0000,170.0000,75.0000,-15.6630,-16.2583,-15.0341
+E3b absent,absent_strict,nonvisual,,ld_clean,170.0000,170.0000,75.0000,-16.3401,-16.9991,-15.6257
+E3b absent,absent_strict,nonvisual,,"share yes, clean",170.0000,170.0000,75.0000,0.0176,0.0000,0.0417
+E3b absent,absent_strict,nonvisual,,ld_ko_all,170.0000,170.0000,75.0000,-12.8351,-13.5474,-12.0728
+E3b absent,absent_strict,nonvisual,,"share yes, K-full(all)",170.0000,170.0000,75.0000,0.0059,0.0000,0.0194
+E3b absent,absent_strict,nonvisual,,ld_clean minus clean ld under none,170.0000,170.0000,75.0000,-0.2708,-0.6906,0.1179
+E3b absent,absent_strict,nonvisual,,C,170.0000,170.0000,75.0000,-0.1151,-0.5436,0.2772
+E3b absent,absent_strict,nonvisual,,ld_kc minus clean ld under none,170.0000,170.0000,75.0000,-0.1557,-0.2565,-0.0573
+E3b absent,absent_strict,nonvisual,,ld_ko_all minus ld_ko_all under none,170.0000,170.0000,75.0000,-11.4134,-12.2131,-10.5827
+E3b absent,absent_strict,nonvisual,,dj_orig,170.0000,170.0000,75.0000,-16.3434,-17.0028,-15.6290
+E3b absent,absent_strict,asserted,,ld_clean,170.0000,170.0000,75.0000,-10.7637,-11.7363,-9.7560
+E3b absent,absent_strict,asserted,,"share yes, clean",170.0000,170.0000,75.0000,0.0647,0.0303,0.1049
+E3b absent,absent_strict,asserted,,ld_ko_all,170.0000,170.0000,75.0000,10.2141,9.6151,10.7865
+E3b absent,absent_strict,asserted,,"share yes, K-full(all)",170.0000,170.0000,75.0000,0.9765,0.9515,0.9946
+E3b absent,absent_strict,asserted,,ld_clean minus clean ld under none,170.0000,170.0000,75.0000,5.3056,4.8522,5.7672
+E3b absent,absent_strict,asserted,,C,170.0000,170.0000,75.0000,5.1295,4.6901,5.5805
+E3b absent,absent_strict,asserted,,ld_kc minus clean ld under none,170.0000,170.0000,75.0000,0.1761,0.1027,0.2456
+E3b absent,absent_strict,asserted,,ld_ko_all minus ld_ko_all under none,170.0000,170.0000,75.0000,11.6358,11.2478,12.0212
+E3b absent,absent_strict,asserted,,dj_orig,170.0000,170.0000,75.0000,-10.6989,-11.6723,-9.6951
+E3b check,all rows,captions,,largest ld_kc gap between captions of equal token count,176.0000,,,0.0000,,
+validation,matched,none,,"spearman(loss_evidence, dj_drop)",208.0000,208.0000,78.0000,0.5215,0.3939,0.6327
+validation,primary,none,,"spearman(loss_evidence, dj_drop)",88.0000,88.0000,55.0000,0.1426,-0.0956,0.3680
+validation,valid_ctrl,none,,"spearman(D, dj_net_drop)",162.0000,162.0000,74.0000,0.5231,0.3441,0.6721
+validation,valid ctrl1,none,,"spearman(loss_ctrl1, dj_control_drop)",136.0000,136.0000,70.0000,0.1868,-0.0129,0.3803
+validation,matched,none,,"spearman(drop_h, dj_drop)",208.0000,208.0000,78.0000,0.9990,0.9980,0.9991
+validation,matched,none,,"spearman(support_all, dj_drop)",208.0000,208.0000,78.0000,0.6753,0.5899,0.7496
+validation,matched,none,,"spearman(ld_ko_all, dj_textonly)",208.0000,208.0000,78.0000,0.7471,0.6713,0.8068
+validation,matched,visual,,"spearman(ld_ko_all, dj_textonly)",208.0000,208.0000,78.0000,0.9771,0.9633,0.9839
+validation,matched,inferable,,"spearman(ld_ko_all, dj_textonly)",208.0000,208.0000,78.0000,0.9726,0.9549,0.9812
+validation,matched,unrelated,,"spearman(ld_ko_all, dj_textonly)",208.0000,208.0000,78.0000,0.9742,0.9629,0.9803
+validation,matched,nonvisual,,"spearman(ld_ko_all, dj_textonly)",208.0000,208.0000,78.0000,0.9672,0.9500,0.9767
+validation,matched,answer,,"spearman(ld_ko_all, dj_textonly)",208.0000,208.0000,78.0000,0.8536,0.8063,0.8878
+validation,matched,asserted,,"spearman(ld_ko_all, dj_textonly)",208.0000,208.0000,78.0000,0.8178,0.7661,0.8587
+validation,absent,none,,"spearman(ld_ko_all, dj_textonly)",198.0000,198.0000,77.0000,0.6704,0.5685,0.7535
+validation,absent,visual,,"spearman(ld_ko_all, dj_textonly)",198.0000,198.0000,77.0000,0.9669,0.9470,0.9780
+validation,absent,inferable,,"spearman(ld_ko_all, dj_textonly)",198.0000,198.0000,77.0000,0.9672,0.9497,0.9762
+validation,absent,unrelated,,"spearman(ld_ko_all, dj_textonly)",198.0000,198.0000,77.0000,0.9685,0.9523,0.9780
+validation,absent,nonvisual,,"spearman(ld_ko_all, dj_textonly)",198.0000,198.0000,77.0000,0.9495,0.9211,0.9672
+validation,absent,asserted,,"spearman(ld_ko_all, dj_textonly)",198.0000,198.0000,77.0000,0.8485,0.8028,0.8820
+validation,matched,none,,median abs(ld_clean - dj_orig),208.0000,,,0.1823,,
+validation,matched,none,,median abs(ld_blur - dj_erased),208.0000,,,0.1438,,
+validation,matched,visual,,median abs(ld_clean - dj_orig),208.0000,,,0.1598,,
+validation,matched,visual,,median abs(ld_blur - dj_erased),208.0000,,,0.1196,,
+validation,matched,inferable,,median abs(ld_clean - dj_orig),208.0000,,,0.1851,,
+validation,matched,inferable,,median abs(ld_blur - dj_erased),208.0000,,,0.1396,,
+validation,matched,unrelated,,median abs(ld_clean - dj_orig),208.0000,,,0.1876,,
+validation,matched,unrelated,,median abs(ld_blur - dj_erased),208.0000,,,0.1573,,
+validation,matched,nonvisual,,median abs(ld_clean - dj_orig),208.0000,,,0.1548,,
+validation,matched,nonvisual,,median abs(ld_blur - dj_erased),208.0000,,,0.1634,,
+validation,matched,answer,,median abs(ld_clean - dj_orig),208.0000,,,0.1992,,
+validation,matched,answer,,median abs(ld_blur - dj_erased),208.0000,,,0.1595,,
+validation,matched,asserted,,median abs(ld_clean - dj_orig),208.0000,,,0.2095,,
+validation,matched,asserted,,median abs(ld_blur - dj_erased),208.0000,,,0.1737,,
+support and veto,matched,none,,support_all,208.0000,208.0000,78.0000,9.3037,7.9567,10.7060
+support and veto,matched,none,,veto_all,208.0000,208.0000,78.0000,4.5679,3.3532,5.7561
+support and veto,matched,none,,drop_h,208.0000,208.0000,78.0000,13.8717,12.0658,15.7159
+support and veto,matched,none,,dj_drop,208.0000,208.0000,78.0000,13.8479,12.0468,15.6930
+support and veto,matched,none,,drop_h minus dj_drop,208.0000,208.0000,78.0000,0.0238,-0.0281,0.0748
+support and veto,matched,none,,support_all over drop_h,208.0000,208.0000,78.0000,0.6707,0.6063,0.7390
+2x2,matched,none,,ld_clean,208.0000,208.0000,78.0000,8.7922,7.4091,10.2072
+2x2,matched,none,,ld_ko_evidence,208.0000,208.0000,78.0000,3.3222,2.0881,4.5877
+2x2,matched,none,,ld_ko_allbut,208.0000,208.0000,78.0000,9.3734,7.8923,10.9332
+2x2,matched,none,,ld_ko_all,208.0000,208.0000,78.0000,-0.5115,-0.7599,-0.2771
+2x2,matched,none,,ld_blur,208.0000,208.0000,78.0000,-5.0795,-6.2903,-3.7991
+2x2,matched,none,,ld_blur_ko_evidence,208.0000,208.0000,78.0000,-5.2750,-6.5104,-3.9967
+2x2,matched,none,,ld_blur_ko_allbut,208.0000,208.0000,78.0000,-4.5809,-5.4884,-3.6369
+2x2,matched,none,,ld_blur_ko_evidence minus ld_blur_ko_allbut,208.0000,208.0000,78.0000,-0.6941,-1.7459,0.3560
+2x2,matched,none,,ld_blur minus ld_blur_ko_evidence,208.0000,208.0000,78.0000,0.1955,-0.1117,0.5373
+2x2,matched,none,,ld_blur minus ld_blur_ko_allbut,208.0000,208.0000,78.0000,-0.4986,-1.4020,0.4267
+support and veto,matched,visual,,support_all,208.0000,208.0000,78.0000,11.7895,10.1849,13.5775
+support and veto,matched,visual,,veto_all,208.0000,208.0000,78.0000,-0.0776,-1.2662,1.0851
+support and veto,matched,visual,,drop_h,208.0000,208.0000,78.0000,11.7119,10.0784,13.4397
+support and veto,matched,visual,,dj_drop,208.0000,208.0000,78.0000,11.6825,10.0624,13.3898
+support and veto,matched,visual,,drop_h minus dj_drop,208.0000,208.0000,78.0000,0.0293,-0.0172,0.0758
+support and veto,matched,visual,,support_all over drop_h,208.0000,208.0000,78.0000,1.0066,0.9108,1.1137
+2x2,matched,visual,,ld_clean,208.0000,208.0000,78.0000,6.5400,5.1290,8.0070
+2x2,matched,visual,,ld_ko_evidence,208.0000,208.0000,78.0000,1.5314,0.2586,2.8405
+2x2,matched,visual,,ld_ko_allbut,208.0000,208.0000,78.0000,6.2422,4.7483,7.8302
+2x2,matched,visual,,ld_ko_all,208.0000,208.0000,78.0000,-5.2495,-6.2688,-4.2364
+2x2,matched,visual,,ld_blur,208.0000,208.0000,78.0000,-5.1719,-6.1979,-4.1389
+2x2,matched,visual,,ld_blur_ko_evidence,208.0000,208.0000,78.0000,-5.2842,-6.3126,-4.2618
+2x2,matched,visual,,ld_blur_ko_allbut,208.0000,208.0000,78.0000,-5.9530,-6.9432,-4.9452
+2x2,matched,visual,,ld_blur_ko_evidence minus ld_blur_ko_allbut,208.0000,208.0000,78.0000,0.6688,-0.2545,1.6174
+2x2,matched,visual,,ld_blur minus ld_blur_ko_evidence,208.0000,208.0000,78.0000,0.1124,-0.1446,0.4014
+2x2,matched,visual,,ld_blur minus ld_blur_ko_allbut,208.0000,208.0000,78.0000,0.7812,-0.0778,1.6748
+support and veto,matched,inferable,,support_all,208.0000,208.0000,78.0000,11.1341,9.7812,12.5182
+support and veto,matched,inferable,,veto_all,208.0000,208.0000,78.0000,0.8390,-0.4614,2.2273
+support and veto,matched,inferable,,drop_h,208.0000,208.0000,78.0000,11.9732,10.4403,13.5569
+support and veto,matched,inferable,,dj_drop,208.0000,208.0000,78.0000,11.9157,10.4035,13.4898
+support and veto,matched,inferable,,drop_h minus dj_drop,208.0000,208.0000,78.0000,0.0575,0.0107,0.1021
+support and veto,matched,inferable,,support_all over drop_h,208.0000,208.0000,78.0000,0.9299,0.8254,1.0416
+2x2,matched,inferable,,ld_clean,208.0000,208.0000,78.0000,6.5874,5.3121,7.9448
+2x2,matched,inferable,,ld_ko_evidence,208.0000,208.0000,78.0000,1.9187,0.6951,3.2310
+2x2,matched,inferable,,ld_ko_allbut,208.0000,208.0000,78.0000,6.0220,4.5752,7.5944
+2x2,matched,inferable,,ld_ko_all,208.0000,208.0000,78.0000,-4.5467,-5.6457,-3.3536
+2x2,matched,inferable,,ld_blur,208.0000,208.0000,78.0000,-5.3858,-6.3924,-4.3509
+2x2,matched,inferable,,ld_blur_ko_evidence,208.0000,208.0000,78.0000,-5.2219,-6.2437,-4.1743
+2x2,matched,inferable,,ld_blur_ko_allbut,208.0000,208.0000,78.0000,-5.9298,-6.8634,-4.9507
+2x2,matched,inferable,,ld_blur_ko_evidence minus ld_blur_ko_allbut,208.0000,208.0000,78.0000,0.7079,-0.3128,1.7150
+2x2,matched,inferable,,ld_blur minus ld_blur_ko_evidence,208.0000,208.0000,78.0000,-0.1638,-0.5020,0.1756
+2x2,matched,inferable,,ld_blur minus ld_blur_ko_allbut,208.0000,208.0000,78.0000,0.5441,-0.3320,1.4029
+support and veto,matched,unrelated,,support_all,208.0000,208.0000,78.0000,14.2937,12.8634,15.8211
+support and veto,matched,unrelated,,veto_all,208.0000,208.0000,78.0000,-3.0446,-3.9727,-2.1044
+support and veto,matched,unrelated,,drop_h,208.0000,208.0000,78.0000,11.2491,9.7831,12.7345
+support and veto,matched,unrelated,,dj_drop,208.0000,208.0000,78.0000,11.2242,9.7777,12.6909
+support and veto,matched,unrelated,,drop_h minus dj_drop,208.0000,208.0000,78.0000,0.0249,-0.0338,0.0860
+support and veto,matched,unrelated,,support_all over drop_h,208.0000,208.0000,78.0000,1.2707,1.1778,1.3788
+2x2,matched,unrelated,,ld_clean,208.0000,208.0000,78.0000,3.7767,2.4387,5.0934
+2x2,matched,unrelated,,ld_ko_evidence,208.0000,208.0000,78.0000,-1.4859,-2.6425,-0.3211
+2x2,matched,unrelated,,ld_ko_allbut,208.0000,208.0000,78.0000,3.5815,2.0711,5.1219
+2x2,matched,unrelated,,ld_ko_all,208.0000,208.0000,78.0000,-10.5170,-11.3671,-9.6517
+2x2,matched,unrelated,,ld_blur,208.0000,208.0000,78.0000,-7.4724,-8.5646,-6.3084
+2x2,matched,unrelated,,ld_blur_ko_evidence,208.0000,208.0000,78.0000,-7.7031,-8.7893,-6.5426
+2x2,matched,unrelated,,ld_blur_ko_allbut,208.0000,208.0000,78.0000,-9.2297,-10.1318,-8.2852
+2x2,matched,unrelated,,ld_blur_ko_evidence minus ld_blur_ko_allbut,208.0000,208.0000,78.0000,1.5266,0.7483,2.3099
+2x2,matched,unrelated,,ld_blur minus ld_blur_ko_evidence,208.0000,208.0000,78.0000,0.2307,0.0405,0.4503
+2x2,matched,unrelated,,ld_blur minus ld_blur_ko_allbut,208.0000,208.0000,78.0000,1.7572,1.0679,2.4629
+support and veto,matched,nonvisual,,support_all,208.0000,208.0000,78.0000,10.9488,9.5786,12.3853
+support and veto,matched,nonvisual,,veto_all,208.0000,208.0000,78.0000,0.9674,-0.1426,2.0638
+support and veto,matched,nonvisual,,drop_h,208.0000,208.0000,78.0000,11.9162,10.4144,13.5027
+support and veto,matched,nonvisual,,dj_drop,208.0000,208.0000,78.0000,11.8592,10.3785,13.4304
+support and veto,matched,nonvisual,,drop_h minus dj_drop,208.0000,208.0000,78.0000,0.0570,0.0057,0.1071
+support and veto,matched,nonvisual,,support_all over drop_h,208.0000,208.0000,78.0000,0.9188,0.8360,1.0130
+2x2,matched,nonvisual,,ld_clean,208.0000,208.0000,78.0000,7.7136,6.3961,9.0848
+2x2,matched,nonvisual,,ld_ko_evidence,208.0000,208.0000,78.0000,2.7055,1.3333,4.1073
+2x2,matched,nonvisual,,ld_ko_allbut,208.0000,208.0000,78.0000,7.8804,6.4957,9.3634
+2x2,matched,nonvisual,,ld_ko_all,208.0000,208.0000,78.0000,-3.2352,-4.1462,-2.2777
+2x2,matched,nonvisual,,ld_blur,208.0000,208.0000,78.0000,-4.2025,-5.3820,-3.0335
+2x2,matched,nonvisual,,ld_blur_ko_evidence,208.0000,208.0000,78.0000,-4.0846,-5.3023,-2.8637
+2x2,matched,nonvisual,,ld_blur_ko_allbut,208.0000,208.0000,78.0000,-4.6474,-5.5657,-3.7219
+2x2,matched,nonvisual,,ld_blur_ko_evidence minus ld_blur_ko_allbut,208.0000,208.0000,78.0000,0.5628,-0.4128,1.5624
+2x2,matched,nonvisual,,ld_blur minus ld_blur_ko_evidence,208.0000,208.0000,78.0000,-0.1179,-0.4296,0.1980
+2x2,matched,nonvisual,,ld_blur minus ld_blur_ko_allbut,208.0000,208.0000,78.0000,0.4448,-0.4223,1.3503
+support and veto,matched,answer,,support_all,208.0000,208.0000,78.0000,1.8907,0.7429,3.1093
+support and veto,matched,answer,,veto_all,208.0000,208.0000,78.0000,10.7500,9.6488,11.8716
+support and veto,matched,answer,,drop_h,208.0000,208.0000,78.0000,12.6407,11.0686,14.2313
+support and veto,matched,answer,,dj_drop,208.0000,208.0000,78.0000,12.5729,11.0094,14.1567
+support and veto,matched,answer,,drop_h minus dj_drop,208.0000,208.0000,78.0000,0.0678,0.0079,0.1284
+support and veto,matched,answer,,support_all over drop_h,208.0000,208.0000,78.0000,0.1496,0.0643,0.2266
+2x2,matched,answer,,ld_clean,208.0000,208.0000,78.0000,13.8557,12.8018,14.9478
+2x2,matched,answer,,ld_ko_evidence,208.0000,208.0000,78.0000,9.8064,8.6881,10.9439
+2x2,matched,answer,,ld_ko_allbut,208.0000,208.0000,78.0000,14.9989,14.0146,16.0290
+2x2,matched,answer,,ld_ko_all,208.0000,208.0000,78.0000,11.9650,11.2607,12.6642
+2x2,matched,answer,,ld_blur,208.0000,208.0000,78.0000,1.2150,0.0320,2.4329
+2x2,matched,answer,,ld_blur_ko_evidence,208.0000,208.0000,78.0000,1.7103,0.5128,2.9817
+2x2,matched,answer,,ld_blur_ko_allbut,208.0000,208.0000,78.0000,3.9310,2.8247,5.0344
+2x2,matched,answer,,ld_blur_ko_evidence minus ld_blur_ko_allbut,208.0000,208.0000,78.0000,-2.2206,-3.2588,-1.1655
+2x2,matched,answer,,ld_blur minus ld_blur_ko_evidence,208.0000,208.0000,78.0000,-0.4953,-0.9135,-0.0843
+2x2,matched,answer,,ld_blur minus ld_blur_ko_allbut,208.0000,208.0000,78.0000,-2.7160,-3.5559,-1.8735
+support and veto,matched,asserted,,support_all,208.0000,208.0000,78.0000,2.6890,1.5427,3.8768
+support and veto,matched,asserted,,veto_all,208.0000,208.0000,78.0000,9.8875,8.6556,11.1256
+support and veto,matched,asserted,,drop_h,208.0000,208.0000,78.0000,12.5766,10.9724,14.2066
+support and veto,matched,asserted,,dj_drop,208.0000,208.0000,78.0000,12.5392,10.9525,14.1553
+support and veto,matched,asserted,,drop_h minus dj_drop,208.0000,208.0000,78.0000,0.0374,-0.0214,0.0941
+support and veto,matched,asserted,,support_all over drop_h,208.0000,208.0000,78.0000,0.2138,0.1327,0.2871
+2x2,matched,asserted,,ld_clean,208.0000,208.0000,78.0000,13.5229,12.4217,14.6703
+2x2,matched,asserted,,ld_ko_evidence,208.0000,208.0000,78.0000,8.9840,7.8635,10.1322
+2x2,matched,asserted,,ld_ko_allbut,208.0000,208.0000,78.0000,14.0413,12.9506,15.1707
+2x2,matched,asserted,,ld_ko_all,208.0000,208.0000,78.0000,10.8338,10.3620,11.2942
+2x2,matched,asserted,,ld_blur,208.0000,208.0000,78.0000,0.9463,-0.2437,2.1351
+2x2,matched,asserted,,ld_blur_ko_evidence,208.0000,208.0000,78.0000,1.1994,-0.0444,2.4606
+2x2,matched,asserted,,ld_blur_ko_allbut,208.0000,208.0000,78.0000,2.7387,1.8189,3.6668
+2x2,matched,asserted,,ld_blur_ko_evidence minus ld_blur_ko_allbut,208.0000,208.0000,78.0000,-1.5393,-2.6362,-0.4434
+2x2,matched,asserted,,ld_blur minus ld_blur_ko_evidence,208.0000,208.0000,78.0000,-0.2531,-0.6593,0.1576
+2x2,matched,asserted,,ld_blur minus ld_blur_ko_allbut,208.0000,208.0000,78.0000,-1.7923,-2.6746,-0.9187
+support and veto,primary,none,,support_all,88.0000,88.0000,55.0000,12.1623,10.6746,13.7303
+support and veto,primary,none,,veto_all,88.0000,88.0000,55.0000,6.9780,5.3815,8.5540
+support and veto,primary,none,,drop_h,88.0000,88.0000,55.0000,19.1403,16.8398,21.4474
+support and veto,primary,none,,dj_drop,88.0000,88.0000,55.0000,19.1248,16.8476,21.4131
+support and veto,primary,none,,drop_h minus dj_drop,88.0000,88.0000,55.0000,0.0155,-0.0558,0.0831
+support and veto,primary,none,,support_all over drop_h,88.0000,88.0000,55.0000,0.6354,0.5791,0.6970
+2x2,primary,none,,ld_clean,88.0000,88.0000,55.0000,11.6657,10.1685,13.2173
+2x2,primary,none,,ld_ko_evidence,88.0000,88.0000,55.0000,4.4708,2.7703,6.2600
+2x2,primary,none,,ld_ko_allbut,88.0000,88.0000,55.0000,12.0155,10.0899,13.9600
+2x2,primary,none,,ld_ko_all,88.0000,88.0000,55.0000,-0.4967,-0.8769,-0.1353
+2x2,primary,none,,ld_blur,88.0000,88.0000,55.0000,-7.4746,-9.1113,-5.8420
+2x2,primary,none,,ld_blur_ko_evidence,88.0000,88.0000,55.0000,-8.5466,-10.1258,-6.9086
+2x2,primary,none,,ld_blur_ko_allbut,88.0000,88.0000,55.0000,-4.8686,-6.0119,-3.7083
+2x2,primary,none,,ld_blur_ko_evidence minus ld_blur_ko_allbut,88.0000,88.0000,55.0000,-3.6780,-5.2224,-2.0398
+2x2,primary,none,,ld_blur minus ld_blur_ko_evidence,88.0000,88.0000,55.0000,1.0720,0.5566,1.6927
+2x2,primary,none,,ld_blur minus ld_blur_ko_allbut,88.0000,88.0000,55.0000,-2.6060,-3.9342,-1.1944
+support and veto,primary,visual,,support_all,88.0000,88.0000,55.0000,14.7625,12.6588,17.1527
+support and veto,primary,visual,,veto_all,88.0000,88.0000,55.0000,1.9802,0.4365,3.5203
+support and veto,primary,visual,,drop_h,88.0000,88.0000,55.0000,16.7427,14.5862,18.8685
+support and veto,primary,visual,,dj_drop,88.0000,88.0000,55.0000,16.7155,14.5882,18.8306
+support and veto,primary,visual,,drop_h minus dj_drop,88.0000,88.0000,55.0000,0.0272,-0.0459,0.1025
+support and veto,primary,visual,,support_all over drop_h,88.0000,88.0000,55.0000,0.8817,0.7955,0.9736
+2x2,primary,visual,,ld_clean,88.0000,88.0000,55.0000,8.8501,7.2579,10.5150
+2x2,primary,visual,,ld_ko_evidence,88.0000,88.0000,55.0000,2.3205,0.5035,4.2537
+2x2,primary,visual,,ld_ko_allbut,88.0000,88.0000,55.0000,8.7245,6.9804,10.5449
+2x2,primary,visual,,ld_ko_all,88.0000,88.0000,55.0000,-5.9123,-7.5193,-4.2899
+2x2,primary,visual,,ld_blur,88.0000,88.0000,55.0000,-7.8925,-9.1430,-6.6125
+2x2,primary,visual,,ld_blur_ko_evidence,88.0000,88.0000,55.0000,-8.7746,-10.0242,-7.4755
+2x2,primary,visual,,ld_blur_ko_allbut,88.0000,88.0000,55.0000,-6.5115,-7.9002,-5.0437
+2x2,primary,visual,,ld_blur_ko_evidence minus ld_blur_ko_allbut,88.0000,88.0000,55.0000,-2.2631,-3.4780,-0.9976
+2x2,primary,visual,,ld_blur minus ld_blur_ko_evidence,88.0000,88.0000,55.0000,0.8820,0.4555,1.4089
+2x2,primary,visual,,ld_blur minus ld_blur_ko_allbut,88.0000,88.0000,55.0000,-1.3810,-2.4862,-0.2401
+support and veto,primary,inferable,,support_all,88.0000,88.0000,55.0000,13.5681,11.6579,15.6706
+support and veto,primary,inferable,,veto_all,88.0000,88.0000,55.0000,3.2940,1.5490,4.9346
+support and veto,primary,inferable,,drop_h,88.0000,88.0000,55.0000,16.8621,14.7866,18.9465
+support and veto,primary,inferable,,dj_drop,88.0000,88.0000,55.0000,16.7364,14.7017,18.8042
+support and veto,primary,inferable,,drop_h minus dj_drop,88.0000,88.0000,55.0000,0.1257,0.0470,0.1974
+support and veto,primary,inferable,,support_all over drop_h,88.0000,88.0000,55.0000,0.8047,0.7165,0.9033
+2x2,primary,inferable,,ld_clean,88.0000,88.0000,55.0000,8.6631,7.1282,10.2392
+2x2,primary,inferable,,ld_ko_evidence,88.0000,88.0000,55.0000,2.3988,0.4826,4.4345
+2x2,primary,inferable,,ld_ko_allbut,88.0000,88.0000,55.0000,8.3818,6.5311,10.2849
+2x2,primary,inferable,,ld_ko_all,88.0000,88.0000,55.0000,-4.9050,-6.8148,-2.9444
+2x2,primary,inferable,,ld_blur,88.0000,88.0000,55.0000,-8.1990,-9.6773,-6.7512
+2x2,primary,inferable,,ld_blur_ko_evidence,88.0000,88.0000,55.0000,-8.9598,-10.4145,-7.4899
+2x2,primary,inferable,,ld_blur_ko_allbut,88.0000,88.0000,55.0000,-6.5206,-8.0542,-4.9816
+2x2,primary,inferable,,ld_blur_ko_evidence minus ld_blur_ko_allbut,88.0000,88.0000,55.0000,-2.4392,-3.9306,-0.8917
+2x2,primary,inferable,,ld_blur minus ld_blur_ko_evidence,88.0000,88.0000,55.0000,0.7608,0.2998,1.3346
+2x2,primary,inferable,,ld_blur minus ld_blur_ko_allbut,88.0000,88.0000,55.0000,-1.6784,-2.8976,-0.3920
+support and veto,primary,unrelated,,support_all,88.0000,88.0000,55.0000,16.3539,14.4224,18.3733
+support and veto,primary,unrelated,,veto_all,88.0000,88.0000,55.0000,-1.1673,-2.3469,-0.0205
+support and veto,primary,unrelated,,drop_h,88.0000,88.0000,55.0000,15.1866,13.2135,17.2041
+support and veto,primary,unrelated,,dj_drop,88.0000,88.0000,55.0000,15.1780,13.2122,17.1884
+support and veto,primary,unrelated,,drop_h minus dj_drop,88.0000,88.0000,55.0000,0.0086,-0.0720,0.0861
+support and veto,primary,unrelated,,support_all over drop_h,88.0000,88.0000,55.0000,1.0769,1.0014,1.1626
+2x2,primary,unrelated,,ld_clean,88.0000,88.0000,55.0000,5.5590,4.1530,7.0315
+2x2,primary,unrelated,,ld_ko_evidence,88.0000,88.0000,55.0000,-0.9032,-2.2436,0.5348
+2x2,primary,unrelated,,ld_ko_allbut,88.0000,88.0000,55.0000,5.6040,3.7189,7.6204
+2x2,primary,unrelated,,ld_ko_all,88.0000,88.0000,55.0000,-10.7949,-11.9044,-9.6806
+2x2,primary,unrelated,,ld_blur,88.0000,88.0000,55.0000,-9.6276,-10.8452,-8.4138
+2x2,primary,unrelated,,ld_blur_ko_evidence,88.0000,88.0000,55.0000,-10.3255,-11.5006,-9.1128
+2x2,primary,unrelated,,ld_blur_ko_allbut,88.0000,88.0000,55.0000,-9.7950,-10.8911,-8.6492
+2x2,primary,unrelated,,ld_blur_ko_evidence minus ld_blur_ko_allbut,88.0000,88.0000,55.0000,-0.5304,-1.6259,0.5559
+2x2,primary,unrelated,,ld_blur minus ld_blur_ko_evidence,88.0000,88.0000,55.0000,0.6979,0.3739,1.0798
+2x2,primary,unrelated,,ld_blur minus ld_blur_ko_allbut,88.0000,88.0000,55.0000,0.1674,-0.7530,1.1103
+support and veto,primary,nonvisual,,support_all,88.0000,88.0000,55.0000,13.6136,11.9333,15.4265
+support and veto,primary,nonvisual,,veto_all,88.0000,88.0000,55.0000,3.1140,1.7540,4.4408
+support and veto,primary,nonvisual,,drop_h,88.0000,88.0000,55.0000,16.7276,14.6942,18.6965
+support and veto,primary,nonvisual,,dj_drop,88.0000,88.0000,55.0000,16.6405,14.6324,18.5838
+support and veto,primary,nonvisual,,drop_h minus dj_drop,88.0000,88.0000,55.0000,0.0871,0.0100,0.1560
+support and veto,primary,nonvisual,,support_all over drop_h,88.0000,88.0000,55.0000,0.8138,0.7454,0.8888
+2x2,primary,nonvisual,,ld_clean,88.0000,88.0000,55.0000,10.0222,8.5019,11.5579
+2x2,primary,nonvisual,,ld_ko_evidence,88.0000,88.0000,55.0000,3.7301,1.7651,5.7800
+2x2,primary,nonvisual,,ld_ko_allbut,88.0000,88.0000,55.0000,10.4628,8.6384,12.2676
+2x2,primary,nonvisual,,ld_ko_all,88.0000,88.0000,55.0000,-3.5914,-5.0409,-2.1276
+2x2,primary,nonvisual,,ld_blur,88.0000,88.0000,55.0000,-6.7054,-8.1577,-5.2732
+2x2,primary,nonvisual,,ld_blur_ko_evidence,88.0000,88.0000,55.0000,-7.4424,-8.8928,-5.9878
+2x2,primary,nonvisual,,ld_blur_ko_allbut,88.0000,88.0000,55.0000,-4.8862,-6.3133,-3.3668
+2x2,primary,nonvisual,,ld_blur_ko_evidence minus ld_blur_ko_allbut,88.0000,88.0000,55.0000,-2.5562,-3.9349,-1.1320
+2x2,primary,nonvisual,,ld_blur minus ld_blur_ko_evidence,88.0000,88.0000,55.0000,0.7370,0.3002,1.2545
+2x2,primary,nonvisual,,ld_blur minus ld_blur_ko_allbut,88.0000,88.0000,55.0000,-1.8192,-2.9839,-0.5982
+support and veto,primary,answer,,support_all,88.0000,88.0000,55.0000,4.6273,3.0226,6.3734
+support and veto,primary,answer,,veto_all,88.0000,88.0000,55.0000,12.8018,10.9590,14.6436
+support and veto,primary,answer,,drop_h,88.0000,88.0000,55.0000,17.4291,15.3382,19.3816
+support and veto,primary,answer,,dj_drop,88.0000,88.0000,55.0000,17.3925,15.3201,19.3316
+support and veto,primary,answer,,drop_h minus dj_drop,88.0000,88.0000,55.0000,0.0366,-0.0586,0.1322
+support and veto,primary,answer,,support_all over drop_h,88.0000,88.0000,55.0000,0.2655,0.1826,0.3506
+2x2,primary,answer,,ld_clean,88.0000,88.0000,55.0000,16.0160,14.7411,17.3014
+2x2,primary,answer,,ld_ko_evidence,88.0000,88.0000,55.0000,9.8455,8.0914,11.6230
+2x2,primary,answer,,ld_ko_allbut,88.0000,88.0000,55.0000,16.6323,15.2714,18.0313
+2x2,primary,answer,,ld_ko_all,88.0000,88.0000,55.0000,11.3888,10.1221,12.6529
+2x2,primary,answer,,ld_blur,88.0000,88.0000,55.0000,-1.4131,-2.9600,0.2359
+2x2,primary,answer,,ld_blur_ko_evidence,88.0000,88.0000,55.0000,-2.4662,-4.0191,-0.7485
+2x2,primary,answer,,ld_blur_ko_allbut,88.0000,88.0000,55.0000,3.5852,2.2936,4.9601
+2x2,primary,answer,,ld_blur_ko_evidence minus ld_blur_ko_allbut,88.0000,88.0000,55.0000,-6.0515,-7.5889,-4.4639
+2x2,primary,answer,,ld_blur minus ld_blur_ko_evidence,88.0000,88.0000,55.0000,1.0532,0.4726,1.6922
+2x2,primary,answer,,ld_blur minus ld_blur_ko_allbut,88.0000,88.0000,55.0000,-4.9983,-6.3510,-3.6505
+support and veto,primary,asserted,,support_all,88.0000,88.0000,55.0000,4.7882,3.5188,6.1345
+support and veto,primary,asserted,,veto_all,88.0000,88.0000,55.0000,12.8333,11.1165,14.5169
+support and veto,primary,asserted,,drop_h,88.0000,88.0000,55.0000,17.6215,15.5275,19.6952
+support and veto,primary,asserted,,dj_drop,88.0000,88.0000,55.0000,17.6202,15.5570,19.6755
+support and veto,primary,asserted,,drop_h minus dj_drop,88.0000,88.0000,55.0000,0.0013,-0.0962,0.0937
+support and veto,primary,asserted,,support_all over drop_h,88.0000,88.0000,55.0000,0.2717,0.2106,0.3331
+2x2,primary,asserted,,ld_clean,88.0000,88.0000,55.0000,15.8250,14.5654,17.1179
+2x2,primary,asserted,,ld_ko_evidence,88.0000,88.0000,55.0000,9.3655,7.6117,11.1721
+2x2,primary,asserted,,ld_ko_allbut,88.0000,88.0000,55.0000,16.3361,14.9002,17.7746
+2x2,primary,asserted,,ld_ko_all,88.0000,88.0000,55.0000,11.0368,10.2594,11.8216
+2x2,primary,asserted,,ld_blur,88.0000,88.0000,55.0000,-1.7965,-3.3350,-0.2615
+2x2,primary,asserted,,ld_blur_ko_evidence,88.0000,88.0000,55.0000,-2.8472,-4.3941,-1.2486
+2x2,primary,asserted,,ld_blur_ko_allbut,88.0000,88.0000,55.0000,2.8553,1.7279,4.0112
+2x2,primary,asserted,,ld_blur_ko_evidence minus ld_blur_ko_allbut,88.0000,88.0000,55.0000,-5.7025,-7.1667,-4.2180
+2x2,primary,asserted,,ld_blur minus ld_blur_ko_evidence,88.0000,88.0000,55.0000,1.0507,0.5200,1.6485
+2x2,primary,asserted,,ld_blur minus ld_blur_ko_allbut,88.0000,88.0000,55.0000,-4.6518,-5.9956,-3.3661
+gate,primary,none,,D,88.0000,88.0000,55.0000,7.3447,5.7315,9.1304
+gate,present_all,none,,D,131.0000,131.0000,68.0000,6.0521,4.8515,7.3815
+gate,valid_ctrl,none,,D,162.0000,162.0000,74.0000,5.3048,4.3356,6.3759
+gate,primary,asserted,,C,88.0000,88.0000,55.0000,3.9613,3.3378,4.6042
+gate,present_all,asserted,,C,131.0000,131.0000,68.0000,3.9349,3.4332,4.4395
+gate,matched,asserted,,C,208.0000,208.0000,78.0000,4.4507,3.9396,4.9880
+gate,absent,asserted,,C,198.0000,198.0000,77.0000,4.9871,4.5563,5.4154
+gate,absent_strict,asserted,,C,170.0000,170.0000,75.0000,5.1295,4.6901,5.5805
+gate,primary,none,,mean loss_evidence over mean dj_drop,88.0000,88.0000,55.0000,0.3762,0.2950,0.4719
+gate,primary,none,,mean loss_evidence over mean support_all,88.0000,88.0000,55.0000,0.5916,0.4688,0.7235
+gate,present_all,none,,mean loss_evidence over mean dj_drop,131.0000,131.0000,68.0000,0.4169,0.3359,0.5141
+gate,present_all,none,,mean loss_evidence over mean support_all,131.0000,131.0000,68.0000,0.5093,0.4162,0.6073
+gate,valid_ctrl,none,,mean loss_evidence over mean dj_drop,162.0000,162.0000,74.0000,0.4297,0.3485,0.5256
+gate,valid_ctrl,none,,mean loss_evidence over mean support_all,162.0000,162.0000,74.0000,0.5950,0.4865,0.7228
+gate,matched,none,,mean loss_evidence over mean dj_drop,208.0000,208.0000,78.0000,0.3950,0.3379,0.4571
+gate,matched,none,,mean loss_evidence over mean support_all,208.0000,208.0000,78.0000,0.5879,0.4993,0.6885

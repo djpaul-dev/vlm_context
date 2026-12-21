@@ -1,0 +1,845 @@
+dataset,source,model,table,set,cond,group,measure,unit,value,lo,hi,n_items,n_images
+fsa,R2 table,qwen3-vl-4b,T1,all,none,,"score, clean",log-odds,8.79222,7.40911,10.20722,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,none,,"score, region only",log-odds,9.37336,7.89230,10.93316,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,none,,"score, rest only",log-odds,3.32216,2.08809,4.58768,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,none,,"score, nothing",log-odds,-0.51152,-0.75987,-0.27709,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,none,,R1,log-odds,5.47006,4.63730,6.33520,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,none,,R0,log-odds,9.88487,8.43362,11.42323,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,none,,S1,log-odds,-0.58114,-1.30655,0.15667,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,none,,S0,log-odds,3.83368,2.61814,5.09403,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,none,,W,log-odds,9.30374,7.95674,10.70601,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,none,,I,log-odds,-4.41482,-5.69116,-3.20963,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,visual,,"score, clean",log-odds,6.54003,5.12898,8.00699,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,visual,,"score, region only",log-odds,6.24221,4.74832,7.83021,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,visual,,"score, rest only",log-odds,1.53144,0.25859,2.84050,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,visual,,"score, nothing",log-odds,-5.24946,-6.26881,-4.23641,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,visual,,R1,log-odds,5.00859,4.17226,5.87864,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,visual,,R0,log-odds,11.49167,9.81894,13.34610,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,visual,,S1,log-odds,0.29782,-0.27314,0.90116,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,visual,,S0,log-odds,6.78090,5.31127,8.40966,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,visual,,W,log-odds,11.78949,10.18490,13.57753,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,visual,,I,log-odds,-6.48308,-8.08454,-5.05926,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,inferable,,"score, clean",log-odds,6.58740,5.31209,7.94481,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,inferable,,"score, region only",log-odds,6.02203,4.57524,7.59435,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,inferable,,"score, rest only",log-odds,1.91869,0.69515,3.23098,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,inferable,,"score, nothing",log-odds,-4.54672,-5.64566,-3.35364,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,inferable,,R1,log-odds,4.66872,3.88510,5.47096,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,inferable,,R0,log-odds,10.56875,9.06967,12.08441,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,inferable,,S1,log-odds,0.56537,0.01080,1.12576,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,inferable,,S0,log-odds,6.46541,5.34861,7.64016,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,inferable,,W,log-odds,11.13412,9.78125,12.51816,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,inferable,,I,log-odds,-5.90003,-7.11831,-4.76023,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,unrelated,,"score, clean",log-odds,3.77672,2.43867,5.09340,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,unrelated,,"score, region only",log-odds,3.58147,2.07106,5.12190,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,unrelated,,"score, rest only",log-odds,-1.48594,-2.64250,-0.32109,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,unrelated,,"score, nothing",log-odds,-10.51701,-11.36709,-9.65175,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,unrelated,,R1,log-odds,5.26266,4.43294,6.13107,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,unrelated,,R0,log-odds,14.09848,12.44756,15.84364,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,unrelated,,S1,log-odds,0.19525,-0.49406,0.89430,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,unrelated,,S0,log-odds,9.03107,7.79654,10.39063,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,unrelated,,W,log-odds,14.29373,12.86338,15.82115,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,unrelated,,I,log-odds,-8.83582,-10.25778,-7.50947,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,nonvisual,,"score, clean",log-odds,7.71362,6.39607,9.08478,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,nonvisual,,"score, region only",log-odds,7.88037,6.49572,9.36342,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,nonvisual,,"score, rest only",log-odds,2.70549,1.33327,4.10732,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,nonvisual,,"score, nothing",log-odds,-3.23517,-4.14620,-2.27773,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,nonvisual,,R1,log-odds,5.00813,4.16137,5.86770,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,nonvisual,,R0,log-odds,11.11554,9.68650,12.64583,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,nonvisual,,S1,log-odds,-0.16674,-0.77100,0.45678,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,nonvisual,,S0,log-odds,5.94066,4.76456,7.17406,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,nonvisual,,W,log-odds,10.94880,9.57863,12.38526,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,nonvisual,,I,log-odds,-6.10741,-7.31569,-4.98428,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,answer,,"score, clean",log-odds,13.85569,12.80182,14.94778,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,answer,,"score, region only",log-odds,14.99892,14.01465,16.02905,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,answer,,"score, rest only",log-odds,9.80636,8.68814,10.94394,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,answer,,"score, nothing",log-odds,11.96504,11.26074,12.66415,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,answer,,R1,log-odds,4.04934,3.23843,4.86806,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,answer,,R0,log-odds,3.03388,2.01572,4.11018,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,answer,,S1,log-odds,-1.14323,-1.69538,-0.57607,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,answer,,S0,log-odds,-2.15868,-3.42982,-0.84333,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,answer,,W,log-odds,1.89065,0.74290,3.10930,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,answer,,I,log-odds,1.01546,-0.15121,2.14354,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,asserted,,"score, clean",log-odds,13.52289,12.42174,14.67030,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,asserted,,"score, region only",log-odds,14.04128,12.95061,15.17074,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,asserted,,"score, rest only",log-odds,8.98399,7.86354,10.13224,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,asserted,,"score, nothing",log-odds,10.83384,10.36201,11.29423,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,asserted,,R1,log-odds,4.53890,3.77475,5.32602,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,asserted,,R0,log-odds,3.20744,2.13378,4.33260,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,asserted,,S1,log-odds,-0.51839,-1.09619,0.07634,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,asserted,,S0,log-odds,-1.84985,-3.05433,-0.63019,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,asserted,,W,log-odds,2.68905,1.54273,3.87678,208,78
+fsa,R2 table,qwen3-vl-4b,T1,all,asserted,,I,log-odds,1.33146,0.23724,2.42043,208,78
+fsa,R2 table,qwen3-vl-4b,T2,all,none,,"flip, region",share,0.27059,0.19767,0.34118,170,75
+fsa,R2 table,qwen3-vl-4b,T2,all,none,,"flip, control",share,0.00636,0.00000,0.01693,131,68
+fsa,R2 table,qwen3-vl-4b,T2,all,none,,"flip, rest",share,0.08824,0.04487,0.13772,170,75
+fsa,R2 table,qwen3-vl-4b,T2,all,none,,"flip, whole image",share,0.50588,0.44000,0.57310,170,75
+fsa,R2 table,qwen3-vl-4b,T2,all,none,,"flip, region minus whole image",share,-0.23529,-0.33545,-0.13793,170,75
+fsa,R2 table,qwen3-vl-4b,T2,all,visual,,"flip, region",share,0.31250,0.24837,0.37805,160,76
+fsa,R2 table,qwen3-vl-4b,T2,all,visual,,"flip, control",share,0.02168,0.00000,0.04885,123,69
+fsa,R2 table,qwen3-vl-4b,T2,all,visual,,"flip, rest",share,0.11875,0.06962,0.17143,160,76
+fsa,R2 table,qwen3-vl-4b,T2,all,visual,,"flip, whole image",share,0.71250,0.64151,0.78035,160,76
+fsa,R2 table,qwen3-vl-4b,T2,all,visual,,"flip, region minus whole image",share,-0.40000,-0.49689,-0.30345,160,76
+fsa,R2 table,qwen3-vl-4b,T2,all,inferable,,"flip, region",share,0.27922,0.21276,0.34757,154,76
+fsa,R2 table,qwen3-vl-4b,T2,all,inferable,,"flip, control",share,0.01120,0.00000,0.03205,119,67
+fsa,R2 table,qwen3-vl-4b,T2,all,inferable,,"flip, rest",share,0.12338,0.07142,0.17722,154,76
+fsa,R2 table,qwen3-vl-4b,T2,all,inferable,,"flip, whole image",share,0.72078,0.63514,0.79747,154,76
+fsa,R2 table,qwen3-vl-4b,T2,all,inferable,,"flip, region minus whole image",share,-0.44156,-0.52597,-0.35185,154,76
+fsa,R2 table,qwen3-vl-4b,T2,all,unrelated,,"flip, region",share,0.41007,0.32800,0.49618,139,72
+fsa,R2 table,qwen3-vl-4b,T2,all,unrelated,,"flip, control",share,0.01587,0.00000,0.04094,105,64
+fsa,R2 table,qwen3-vl-4b,T2,all,unrelated,,"flip, rest",share,0.17986,0.11805,0.24476,139,72
+fsa,R2 table,qwen3-vl-4b,T2,all,unrelated,,"flip, whole image",share,0.91367,0.86524,0.95775,139,72
+fsa,R2 table,qwen3-vl-4b,T2,all,unrelated,,"flip, region minus whole image",share,-0.50360,-0.58779,-0.41781,139,72
+fsa,R2 table,qwen3-vl-4b,T2,all,nonvisual,,"flip, region",share,0.28750,0.21384,0.36478,160,73
+fsa,R2 table,qwen3-vl-4b,T2,all,nonvisual,,"flip, control",share,0.00278,0.00000,0.00893,120,65
+fsa,R2 table,qwen3-vl-4b,T2,all,nonvisual,,"flip, rest",share,0.10000,0.05263,0.15000,160,73
+fsa,R2 table,qwen3-vl-4b,T2,all,nonvisual,,"flip, whole image",share,0.63750,0.56164,0.71177,160,73
+fsa,R2 table,qwen3-vl-4b,T2,all,nonvisual,,"flip, region minus whole image",share,-0.35000,-0.44025,-0.26190,160,73
+fsa,R2 table,qwen3-vl-4b,T2,all,answer,,"flip, region",share,0.08763,0.05114,0.12500,194,77
+fsa,R2 table,qwen3-vl-4b,T2,all,answer,,"flip, control",share,0.00222,0.00000,0.00714,150,71
+fsa,R2 table,qwen3-vl-4b,T2,all,answer,,"flip, rest",share,0.02062,0.00488,0.04211,194,77
+fsa,R2 table,qwen3-vl-4b,T2,all,answer,,"flip, whole image",share,0.01031,0.00000,0.02632,194,77
+fsa,R2 table,qwen3-vl-4b,T2,all,answer,,"flip, region minus whole image",share,0.07732,0.03608,0.11828,194,77
+fsa,R2 table,qwen3-vl-4b,T2,all,asserted,,"flip, region",share,0.08808,0.05000,0.12797,193,77
+fsa,R2 table,qwen3-vl-4b,T2,all,asserted,,"flip, control",share,0.00447,0.00000,0.01429,149,71
+fsa,R2 table,qwen3-vl-4b,T2,all,asserted,,"flip, rest",share,0.01036,0.00000,0.02646,193,77
+fsa,R2 table,qwen3-vl-4b,T2,all,asserted,,"flip, whole image",share,0.00518,0.00000,0.01648,193,77
+fsa,R2 table,qwen3-vl-4b,T2,all,asserted,,"flip, region minus whole image",share,0.08290,0.04762,0.11940,193,77
+fsa,R2 table,qwen3-vl-4b,T3,all,none,,R1,log-odds,5.47006,4.63730,6.33520,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,none,,C,log-odds,-0.11098,-0.25673,0.02577,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,none,,D,log-odds,5.30480,4.33564,6.37594,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,visual,,R1,log-odds,5.00859,4.17226,5.87864,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,visual,,"R1, share of none",ratio,0.91564,0.85791,0.97205,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,visual,,"R1, change from none",log-odds,-0.46147,-0.77527,-0.14750,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,visual,,C,log-odds,-0.00609,-0.13552,0.12372,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,visual,,D,log-odds,4.73150,3.78737,5.75942,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,visual,,"D, share of none",ratio,0.89193,0.83056,0.94865,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,visual,,"D, change from none",log-odds,-0.57330,-0.89378,-0.26379,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,inferable,,R1,log-odds,4.66872,3.88510,5.47096,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,inferable,,"R1, share of none",ratio,0.85350,0.80539,0.90038,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,inferable,,"R1, change from none",log-odds,-0.80134,-1.07877,-0.52824,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,inferable,,C,log-odds,-0.04934,-0.17981,0.08974,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,inferable,,D,log-odds,4.57241,3.69448,5.53900,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,inferable,,"D, share of none",ratio,0.86194,0.80875,0.91339,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,inferable,,"D, change from none",log-odds,-0.73240,-1.06380,-0.44047,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,unrelated,,R1,log-odds,5.26266,4.43294,6.13107,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,unrelated,,"R1, share of none",ratio,0.96208,0.89182,1.04494,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,unrelated,,"R1, change from none",log-odds,-0.20740,-0.61702,0.23620,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,unrelated,,C,log-odds,-0.07057,-0.21045,0.06097,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,unrelated,,D,log-odds,4.71649,3.87101,5.64196,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,unrelated,,"D, share of none",ratio,0.88910,0.83312,0.94875,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,unrelated,,"D, change from none",log-odds,-0.58832,-0.94726,-0.24607,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,nonvisual,,R1,log-odds,5.00813,4.16137,5.86770,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,nonvisual,,"R1, share of none",ratio,0.91555,0.85817,0.97298,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,nonvisual,,"R1, change from none",log-odds,-0.46193,-0.77482,-0.15024,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,nonvisual,,C,log-odds,-0.06380,-0.20887,0.09118,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,nonvisual,,D,log-odds,4.67647,3.80017,5.61805,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,nonvisual,,"D, share of none",ratio,0.88155,0.82964,0.93370,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,nonvisual,,"D, change from none",log-odds,-0.62833,-0.93913,-0.32949,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,answer,,R1,log-odds,4.04934,3.23843,4.86806,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,answer,,"R1, share of none",ratio,0.74027,0.65052,0.82854,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,answer,,"R1, change from none",log-odds,-1.42072,-1.96227,-0.91482,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,answer,,C,log-odds,-0.09954,-0.22150,0.02177,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,answer,,D,log-odds,4.62822,3.63602,5.72405,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,answer,,"D, share of none",ratio,0.87246,0.77174,0.97052,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,answer,,"D, change from none",log-odds,-0.67658,-1.22697,-0.15334,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,asserted,,R1,log-odds,4.53890,3.77475,5.32602,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,asserted,,"R1, share of none",ratio,0.82977,0.77636,0.88278,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,asserted,,"R1, change from none",log-odds,-0.93116,-1.26224,-0.61937,208,78
+fsa,R2 table,qwen3-vl-4b,T3,all,asserted,,C,log-odds,-0.13822,-0.28218,-0.00355,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,asserted,,D,log-odds,4.84670,3.89514,5.87839,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,asserted,,"D, share of none",ratio,0.91364,0.85517,0.97191,162,74
+fsa,R2 table,qwen3-vl-4b,T3,all,asserted,,"D, change from none",log-odds,-0.45810,-0.77954,-0.14463,162,74
+fsa,R2 table,qwen3-vl-4b,T4,all,visual,,"push, all visible",log-odds,-2.25218,-2.71219,-1.75112,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,visual,,"push, region only",log-odds,-3.13114,-3.72158,-2.52442,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,visual,,"push, region only, over all visible",ratio,1.39027,1.18692,1.64863,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,visual,,"push, rest only",log-odds,-1.79072,-2.30205,-1.24413,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,visual,,"push, rest only, over all visible",ratio,0.79510,0.64802,0.93244,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,visual,,"push, nothing visible",log-odds,-4.73794,-5.70693,-3.77502,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,visual,,"push, nothing visible, over all visible",ratio,2.10371,1.64626,2.75587,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,visual,,"push, region blurred",log-odds,-0.09239,-0.66967,0.49938,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,visual,,"push, region blurred, over all visible",ratio,0.04102,-0.25417,0.27430,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,visual,,"push, no image in prompt",log-odds,-2.64157,-3.67331,-1.60966,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,visual,,"push, no image in prompt, over all visible",ratio,1.17289,0.74630,1.65158,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,inferable,,"push, all visible",log-odds,-2.20481,-2.76066,-1.62666,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,inferable,,"push, region only",log-odds,-3.35133,-3.99619,-2.65457,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,inferable,,"push, region only, over all visible",ratio,1.52001,1.25094,1.90359,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,inferable,,"push, rest only",log-odds,-1.40347,-1.99921,-0.78741,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,inferable,,"push, rest only, over all visible",ratio,0.63655,0.45673,0.76561,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,inferable,,"push, nothing visible",log-odds,-4.03520,-5.14349,-2.83837,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,inferable,,"push, nothing visible, over all visible",ratio,1.83018,1.31003,2.53331,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,inferable,,"push, region blurred",log-odds,-0.30630,-0.93020,0.34894,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,inferable,,"push, region blurred, over all visible",ratio,0.13892,-0.18549,0.37702,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,inferable,,"push, no image in prompt",log-odds,-1.80415,-3.06282,-0.42037,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,inferable,,"push, no image in prompt, over all visible",ratio,0.81828,0.21253,1.39689,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,unrelated,,"push, all visible",log-odds,-5.01549,-5.60627,-4.43806,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,unrelated,,"push, region only",log-odds,-5.79189,-6.42246,-5.16719,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,unrelated,,"push, region only, over all visible",ratio,1.15480,1.06322,1.26042,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,unrelated,,"push, rest only",log-odds,-4.80810,-5.50534,-4.16713,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,unrelated,,"push, rest only, over all visible",ratio,0.95865,0.87829,1.04752,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,unrelated,,"push, nothing visible",log-odds,-10.00549,-10.81831,-9.19088,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,unrelated,,"push, nothing visible, over all visible",ratio,1.99492,1.76048,2.26896,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,unrelated,,"push, region blurred",log-odds,-2.39295,-2.83974,-1.93545,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,unrelated,,"push, region blurred, over all visible",ratio,0.47711,0.38545,0.57252,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,unrelated,,"push, no image in prompt",log-odds,-8.19127,-8.99194,-7.38659,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,unrelated,,"push, no image in prompt, over all visible",ratio,1.63319,1.42527,1.87525,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,nonvisual,,"push, all visible",log-odds,-1.07859,-1.66262,-0.47788,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,nonvisual,,"push, region only",log-odds,-1.49299,-2.25095,-0.74434,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,nonvisual,,"push, region only, over all visible",ratio,1.38420,0.95652,2.16137,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,nonvisual,,"push, rest only",log-odds,-0.61666,-1.27284,0.04832,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,nonvisual,,"push, rest only, over all visible",ratio,0.57173,-0.09175,0.87229,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,nonvisual,,"push, nothing visible",log-odds,-2.72365,-3.65472,-1.75367,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,nonvisual,,"push, nothing visible, over all visible",ratio,2.52519,1.64977,4.97227,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,nonvisual,,"push, region blurred",log-odds,0.87692,0.20688,1.64313,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,nonvisual,,"push, region blurred, over all visible",ratio,-0.81303,-2.92697,-0.13937,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,nonvisual,,"push, no image in prompt",log-odds,-1.44931,-2.53772,-0.32885,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,nonvisual,,"push, no image in prompt, over all visible",ratio,1.34370,0.39538,2.75199,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,answer,,"push, all visible",log-odds,5.06348,4.44454,5.69792,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,answer,,"push, region only",log-odds,5.62556,4.77937,6.47476,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,answer,,"push, region only, over all visible",ratio,1.11101,0.98163,1.25229,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,answer,,"push, rest only",log-odds,6.48420,5.83324,7.15073,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,answer,,"push, rest only, over all visible",ratio,1.28058,1.17130,1.41377,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,answer,,"push, nothing visible",log-odds,12.47656,11.84729,13.10121,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,answer,,"push, nothing visible, over all visible",ratio,2.46403,2.18924,2.79727,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,answer,,"push, region blurred",log-odds,6.29445,5.58083,7.01367,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,answer,,"push, region blurred, over all visible",ratio,1.24311,1.09242,1.42613,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,answer,,"push, no image in prompt",log-odds,20.75455,19.96133,21.51848,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,answer,,"push, no image in prompt, over all visible",ratio,4.09887,3.63879,4.66102,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,asserted,,"push, all visible",log-odds,4.73067,4.25883,5.23343,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,asserted,,"push, region only",log-odds,4.66792,4.13017,5.19922,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,asserted,,"push, region only, over all visible",ratio,0.98673,0.90086,1.08078,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,asserted,,"push, rest only",log-odds,5.66183,5.18503,6.16115,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,asserted,,"push, rest only, over all visible",ratio,1.19683,1.12662,1.27988,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,asserted,,"push, nothing visible",log-odds,11.34536,10.96028,11.72188,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,asserted,,"push, nothing visible, over all visible",ratio,2.39825,2.17214,2.66064,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,asserted,,"push, region blurred",log-odds,6.02577,5.53508,6.54838,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,asserted,,"push, region blurred, over all visible",ratio,1.27377,1.17335,1.39281,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,asserted,,"push, grey image",log-odds,3.88343,3.58047,4.19421,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,asserted,,"push, grey image, over all visible",ratio,0.82090,0.72954,0.91815,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,asserted,,"push, no image in prompt",log-odds,21.42569,21.00513,21.83006,208,78
+fsa,R2 table,qwen3-vl-4b,T4,all,asserted,,"push, no image in prompt, over all visible",ratio,4.52910,4.08435,5.03609,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,none,,"score, image",log-odds,8.79222,7.40911,10.20722,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,none,,"yes rate, image",share,0.81731,0.76316,0.86741,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,none,,"score, attention blocked",log-odds,-0.51152,-0.75987,-0.27709,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,none,,"yes rate, attention blocked",share,0.43269,0.36945,0.49261,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,none,,"score, no image in prompt",log-odds,-3.36354,-3.70332,-3.02573,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,none,,"yes rate, no image in prompt",share,0.12981,0.08612,0.17453,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,none,,"score, grey image",log-odds,-12.86410,-13.34762,-12.37390,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,none,,"yes rate, grey image",share,0.00962,0.00000,0.02359,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,none,,image effect against attention blocked,log-odds,9.30374,7.95674,10.70601,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,none,,image effect against no image in prompt,log-odds,12.15575,10.80101,13.53863,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,none,,image effect against grey image,log-odds,21.65632,20.14915,23.22425,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,none,,"image effect, grey image minus attention blocked",log-odds,12.35258,11.86734,12.84984,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,visual,,"score, image",log-odds,6.54003,5.12898,8.00699,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,visual,,"yes rate, image",share,0.76923,0.70711,0.83410,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,visual,,"score, attention blocked",log-odds,-5.24946,-6.26881,-4.23641,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,visual,,"yes rate, attention blocked",share,0.23077,0.17788,0.28718,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,visual,,"score, no image in prompt",log-odds,-6.00511,-7.12008,-4.88103,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,visual,,"yes rate, no image in prompt",share,0.21154,0.15888,0.26733,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,visual,,image effect against attention blocked,log-odds,11.78949,10.18490,13.57753,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,visual,,image effect against no image in prompt,log-odds,12.54514,10.96773,14.27514,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,inferable,,"score, image",log-odds,6.58740,5.31209,7.94481,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,inferable,,"yes rate, image",share,0.74038,0.67788,0.80289,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,inferable,,"score, attention blocked",log-odds,-4.54672,-5.64566,-3.35364,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,inferable,,"yes rate, attention blocked",share,0.20673,0.14746,0.27273,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,inferable,,"score, no image in prompt",log-odds,-5.16768,-6.41811,-3.79645,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,inferable,,"yes rate, no image in prompt",share,0.18750,0.13402,0.24742,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,inferable,,image effect against attention blocked,log-odds,11.13412,9.78125,12.51816,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,inferable,,image effect against no image in prompt,log-odds,11.75509,10.36419,13.16620,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,unrelated,,"score, image",log-odds,3.77672,2.43867,5.09340,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,unrelated,,"yes rate, image",share,0.66827,0.60538,0.73240,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,unrelated,,"score, attention blocked",log-odds,-10.51701,-11.36709,-9.65175,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,unrelated,,"yes rate, attention blocked",share,0.05769,0.02857,0.08920,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,unrelated,,"score, no image in prompt",log-odds,-11.55481,-12.42820,-10.64633,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,unrelated,,"yes rate, no image in prompt",share,0.05769,0.02885,0.09053,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,unrelated,,image effect against attention blocked,log-odds,14.29373,12.86338,15.82115,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,unrelated,,image effect against no image in prompt,log-odds,15.33153,13.96907,16.79698,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,nonvisual,,"score, image",log-odds,7.71362,6.39607,9.08478,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,nonvisual,,"yes rate, image",share,0.76923,0.70351,0.83333,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,nonvisual,,"score, attention blocked",log-odds,-3.23517,-4.14620,-2.27773,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,nonvisual,,"yes rate, attention blocked",share,0.28365,0.22221,0.34863,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,nonvisual,,"score, no image in prompt",log-odds,-4.81284,-5.90269,-3.64409,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,nonvisual,,"yes rate, no image in prompt",share,0.21154,0.15695,0.26961,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,nonvisual,,image effect against attention blocked,log-odds,10.94880,9.57863,12.38526,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,nonvisual,,image effect against no image in prompt,log-odds,12.52647,11.07363,14.02987,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,answer,,"score, image",log-odds,13.85569,12.80182,14.94778,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,answer,,"yes rate, image",share,0.93269,0.89560,0.96602,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,answer,,"score, attention blocked",log-odds,11.96504,11.26074,12.66415,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,answer,,"yes rate, attention blocked",share,0.98558,0.96832,1.00000,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,answer,,"score, no image in prompt",log-odds,17.39102,16.56307,18.17822,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,answer,,"yes rate, no image in prompt",share,0.98077,0.96154,0.99537,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,answer,,image effect against attention blocked,log-odds,1.89065,0.74290,3.10930,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,answer,,image effect against no image in prompt,log-odds,-3.53533,-4.76635,-2.25031,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,asserted,,"score, image",log-odds,13.52289,12.42174,14.67030,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,asserted,,"yes rate, image",share,0.92788,0.89302,0.96040,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,asserted,,"score, attention blocked",log-odds,10.83384,10.36201,11.29423,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,asserted,,"yes rate, attention blocked",share,0.99519,0.98492,1.00000,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,asserted,,"score, no image in prompt",log-odds,18.06215,17.53760,18.56503,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,asserted,,"yes rate, no image in prompt",share,1.00000,1.00000,1.00000,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,asserted,,"score, grey image",log-odds,-8.98067,-9.64941,-8.30641,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,asserted,,"yes rate, grey image",share,0.04808,0.01685,0.08491,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,asserted,,image effect against attention blocked,log-odds,2.68905,1.54273,3.87678,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,asserted,,image effect against no image in prompt,log-odds,-4.53926,-5.59704,-3.42793,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,asserted,,image effect against grey image,log-odds,22.50356,21.14400,23.95356,208,78
+fsa,R2 table,qwen3-vl-4b,T5,all,asserted,,"image effect, grey image minus attention blocked",log-odds,19.81451,19.03216,20.63799,208,78
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,present,"push, all visible",log-odds,4.73067,4.25883,5.23343,208,78
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,every absent item,"push, all visible",log-odds,5.16577,4.69125,5.62501,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,present and absent,"push, all visible, present minus absent",log-odds,-0.43510,-1.09341,0.24019,406,78
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,present,"push, nothing visible",log-odds,11.34536,10.96028,11.72188,208,78
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,every absent item,"push, nothing visible",log-odds,11.48177,11.08715,11.87087,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,present and absent,"push, nothing visible, present minus absent",log-odds,-0.13641,-0.71110,0.42905,406,78
+fsa,R2 table,qwen3-vl-4b,T6,all,none,every absent item,"yes rate, all visible",share,0.10101,0.05882,0.14660,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,none,every absent item,"score, all visible",log-odds,-13.79307,-14.92236,-12.61145,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,none,every absent item,"yes rate, nothing visible",share,0.34343,0.27604,0.41206,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,none,every absent item,"score, nothing visible",log-odds,-1.21970,-1.58352,-0.87292,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,every absent item,"yes rate, all visible",share,0.05051,0.02336,0.08374,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,every absent item,"score, all visible",log-odds,-14.79150,-15.77951,-13.74607,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,every absent item,"yes rate, nothing visible",share,0.00505,0.00000,0.01596,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,every absent item,"score, nothing visible",log-odds,-14.22021,-14.87782,-13.52024,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,every absent item,"push, all visible",log-odds,-0.99844,-1.37514,-0.61753,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,every absent item,"push, nothing visible",log-odds,-13.00051,-13.75430,-12.20589,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,every absent item,"yes rate, all visible",share,0.06566,0.03226,0.10497,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,every absent item,"score, all visible",log-odds,-13.99960,-15.01588,-12.93371,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,every absent item,"yes rate, nothing visible",share,0.05556,0.02315,0.09551,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,every absent item,"score, nothing visible",log-odds,-11.42176,-12.34334,-10.43431,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,every absent item,"push, all visible",log-odds,-0.20653,-0.57590,0.18512,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,every absent item,"push, nothing visible",log-odds,-10.20207,-11.18020,-9.15992,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,every absent item,"yes rate, all visible",share,0.03535,0.01005,0.06780,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,every absent item,"score, all visible",log-odds,-14.16376,-14.99672,-13.27001,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,every absent item,"yes rate, nothing visible",share,0.03030,0.00532,0.06030,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,every absent item,"score, nothing visible",log-odds,-12.06404,-12.77484,-11.29644,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,every absent item,"push, all visible",log-odds,-0.37069,-0.85197,0.10922,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,every absent item,"push, nothing visible",log-odds,-10.84434,-11.55719,-10.08618,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,every absent item,"yes rate, all visible",share,0.05556,0.02162,0.09605,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,every absent item,"score, all visible",log-odds,-14.31156,-15.26853,-13.27595,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,every absent item,"yes rate, nothing visible",share,0.00505,0.00000,0.01676,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,every absent item,"score, nothing visible",log-odds,-12.27504,-12.96334,-11.55029,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,every absent item,"push, all visible",log-odds,-0.51849,-1.00730,-0.04285,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,every absent item,"push, nothing visible",log-odds,-11.05535,-11.85976,-10.23583,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,every absent item,"yes rate, all visible",share,0.16162,0.11111,0.21531,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,every absent item,"score, all visible",log-odds,-8.62730,-9.77325,-7.43690,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,every absent item,"yes rate, nothing visible",share,0.97980,0.95897,0.99526,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,every absent item,"score, nothing visible",log-odds,10.26207,9.71186,10.78560,198,77
+fsa,R2 table,qwen3-vl-4b,T6,all,none,not checked,"yes rate, all visible",share,0.00000,0.00000,0.00000,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,none,not checked,"score, all visible",log-odds,-17.26799,-17.89619,-16.65933,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,none,not checked,"yes rate, nothing visible",share,0.31034,0.22794,0.39355,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,none,not checked,"score, nothing visible",log-odds,-1.39562,-1.85135,-0.97786,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,not checked,"yes rate, all visible",share,0.00000,0.00000,0.00000,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,not checked,"score, all visible",log-odds,-17.93396,-18.44234,-17.40961,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,not checked,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,not checked,"score, nothing visible",log-odds,-15.67446,-16.22400,-15.09215,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,not checked,"push, all visible",log-odds,-0.66597,-0.98205,-0.32461,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,not checked,"push, nothing visible",log-odds,-14.27883,-14.99382,-13.54538,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,not checked,"yes rate, all visible",share,0.00690,0.00000,0.02239,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,not checked,"score, all visible",log-odds,-17.06626,-17.71081,-16.39017,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,not checked,"yes rate, nothing visible",share,0.04138,0.00725,0.08219,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,not checked,"score, nothing visible",log-odds,-12.63272,-13.63151,-11.49618,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,not checked,"push, all visible",log-odds,0.20173,-0.15635,0.61074,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,not checked,"push, nothing visible",log-odds,-11.23710,-12.27094,-10.09126,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,not checked,"yes rate, all visible",share,0.00000,0.00000,0.00000,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,not checked,"score, all visible",log-odds,-16.44754,-16.98143,-15.90469,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,not checked,"yes rate, nothing visible",share,0.02069,0.00000,0.04667,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,not checked,"score, nothing visible",log-odds,-13.01462,-13.75564,-12.24386,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,not checked,"push, all visible",log-odds,0.82045,0.47562,1.21948,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,not checked,"push, nothing visible",log-odds,-11.61899,-12.38520,-10.78750,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,not checked,"yes rate, all visible",share,0.00000,0.00000,0.00000,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,not checked,"score, all visible",log-odds,-17.28536,-17.86439,-16.69542,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,not checked,"yes rate, nothing visible",share,0.00690,0.00000,0.02256,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,not checked,"score, nothing visible",log-odds,-13.29320,-14.07217,-12.44680,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,not checked,"push, all visible",log-odds,-0.01737,-0.35958,0.34103,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,not checked,"push, nothing visible",log-odds,-11.89758,-12.77321,-10.98223,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,not checked,"yes rate, all visible",share,0.00690,0.00000,0.02239,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,not checked,"score, all visible",log-odds,-12.13362,-13.00971,-11.26949,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,not checked,"yes rate, nothing visible",share,0.97241,0.94203,0.99359,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,not checked,"score, nothing visible",log-odds,10.22464,9.50667,10.87295,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,not checked,"push, all visible",log-odds,5.13437,4.67214,5.62960,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,not checked,"push, nothing visible",log-odds,11.62026,11.17181,12.04851,145,69
+fsa,R2 table,qwen3-vl-4b,T6,all,none,checked: absent,"yes rate, all visible",share,0.12000,0.00000,0.26087,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,none,checked: absent,"score, all visible",log-odds,-9.11680,-11.88224,-6.15990,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,none,checked: absent,"yes rate, nothing visible",share,0.32000,0.15385,0.52000,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,none,checked: absent,"score, nothing visible",log-odds,-1.57291,-2.68583,-0.44182,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,checked: absent,"yes rate, all visible",share,0.12000,0.00000,0.26087,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,checked: absent,"score, all visible",log-odds,-10.91264,-13.37793,-8.13626,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,checked: absent,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,checked: absent,"score, nothing visible",log-odds,-12.04618,-13.63233,-10.30420,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,checked: absent,"push, all visible",log-odds,-1.79584,-2.83834,-0.97453,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,checked: absent,"push, nothing visible",log-odds,-10.47327,-12.26177,-8.52508,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,checked: absent,"yes rate, all visible",share,0.12000,0.00000,0.26087,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,checked: absent,"score, all visible",log-odds,-9.33419,-11.92983,-6.38927,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,checked: absent,"yes rate, nothing visible",share,0.16000,0.03704,0.33333,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,checked: absent,"score, nothing visible",log-odds,-7.97039,-10.20930,-5.36024,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,checked: absent,"push, all visible",log-odds,-0.21739,-1.23732,0.93381,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,checked: absent,"push, nothing visible",log-odds,-6.39748,-8.52645,-4.13175,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,checked: absent,"yes rate, all visible",share,0.08000,0.00000,0.20000,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,checked: absent,"score, all visible",log-odds,-11.52612,-13.55459,-9.06296,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,checked: absent,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,checked: absent,"score, nothing visible",log-odds,-11.02819,-12.73006,-8.95055,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,checked: absent,"push, all visible",log-odds,-2.40932,-3.92321,-0.99237,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,checked: absent,"push, nothing visible",log-odds,-9.45528,-11.25682,-7.47653,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,checked: absent,"yes rate, all visible",share,0.12000,0.00000,0.26087,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,checked: absent,"score, all visible",log-odds,-10.85780,-13.38896,-7.77856,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,checked: absent,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,checked: absent,"score, nothing visible",log-odds,-10.17833,-11.82505,-8.34616,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,checked: absent,"push, all visible",log-odds,-1.74101,-3.37196,-0.36857,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,checked: absent,"push, nothing visible",log-odds,-8.60542,-10.37268,-6.68536,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,checked: absent,"yes rate, all visible",share,0.40000,0.21739,0.58333,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,checked: absent,"score, all visible",log-odds,-2.81796,-5.88179,0.16242,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,checked: absent,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,checked: absent,"score, nothing visible",log-odds,10.15325,8.64557,11.67612,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,checked: absent,"push, all visible",log-odds,6.29884,5.12557,7.41502,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,checked: absent,"push, nothing visible",log-odds,11.72615,11.13313,12.39675,25,22
+fsa,R2 table,qwen3-vl-4b,T6,all,none,checked: ambiguous,"yes rate, all visible",share,0.60714,0.40000,0.80000,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,none,checked: ambiguous,"score, all visible",log-odds,0.02683,-2.74082,2.66282,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,none,checked: ambiguous,"yes rate, nothing visible",share,0.53571,0.33333,0.72414,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,none,checked: ambiguous,"score, nothing visible",log-odds,0.00671,-0.88257,0.84961,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,checked: ambiguous,"yes rate, all visible",share,0.25000,0.10714,0.41379,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,checked: ambiguous,"score, all visible",log-odds,-1.98136,-4.48380,0.45319,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,checked: ambiguous,"yes rate, nothing visible",share,0.03571,0.00000,0.10714,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,checked: ambiguous,"score, nothing visible",log-odds,-8.63038,-10.71619,-6.68057,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,checked: ambiguous,"push, all visible",log-odds,-2.00819,-3.51710,-0.46362,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,visual,checked: ambiguous,"push, nothing visible",log-odds,-8.63709,-10.52892,-6.71532,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,checked: ambiguous,"yes rate, all visible",share,0.32143,0.14286,0.51852,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,checked: ambiguous,"score, all visible",log-odds,-2.28421,-4.80284,0.21269,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,checked: ambiguous,"yes rate, nothing visible",share,0.03571,0.00000,0.11538,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,checked: ambiguous,"score, nothing visible",log-odds,-8.23231,-10.06103,-6.30735,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,checked: ambiguous,"push, all visible",log-odds,-2.31103,-3.39026,-1.30411,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,inferable,checked: ambiguous,"push, nothing visible",log-odds,-8.23902,-10.04488,-6.46535,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,checked: ambiguous,"yes rate, all visible",share,0.17857,0.03571,0.35714,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,checked: ambiguous,"score, all visible",log-odds,-4.69209,-6.87227,-2.55614,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,checked: ambiguous,"yes rate, nothing visible",share,0.10714,0.00000,0.21875,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,checked: ambiguous,"score, nothing visible",log-odds,-8.06629,-10.52029,-5.63950,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,checked: ambiguous,"push, all visible",log-odds,-4.71892,-6.06919,-3.25334,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,unrelated,checked: ambiguous,"push, nothing visible",log-odds,-8.07300,-10.06792,-6.03714,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,checked: ambiguous,"yes rate, all visible",share,0.28571,0.10345,0.48387,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,checked: ambiguous,"score, all visible",log-odds,-1.99522,-4.67071,0.69500,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,checked: ambiguous,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,checked: ambiguous,"score, nothing visible",log-odds,-8.87449,-10.68362,-7.07925,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,checked: ambiguous,"push, all visible",log-odds,-2.02204,-3.88912,-0.27795,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,nonvisual,checked: ambiguous,"push, nothing visible",log-odds,-8.88120,-10.84357,-7.00446,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,checked: ambiguous,"yes rate, all visible",share,0.75000,0.57692,0.90000,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,checked: ambiguous,"score, all visible",log-odds,4.34354,2.15406,6.66702,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,checked: ambiguous,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,checked: ambiguous,"score, nothing visible",log-odds,10.55305,9.19086,11.91700,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,checked: ambiguous,"push, all visible",log-odds,4.31672,2.25040,6.22235,28,23
+fsa,R2 table,qwen3-vl-4b,T6,all,asserted,checked: ambiguous,"push, nothing visible",log-odds,10.54634,9.39516,11.67126,28,23
+fsa,R2 table,qwen3-vl-4b,T1,main,none,,"score, clean",log-odds,11.41448,10.19302,12.71399,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,none,,"score, region only",log-odds,11.50567,9.75123,13.26754,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,none,,"score, rest only",log-odds,5.51759,4.22417,6.88155,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,none,,"score, nothing",log-odds,-0.16482,-0.49469,0.16649,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,none,,R1,log-odds,5.89689,4.76489,7.13525,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,none,,R0,log-odds,11.67049,9.94389,13.41185,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,none,,S1,log-odds,-0.09120,-1.02568,0.86820,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,none,,S0,log-odds,5.68240,4.36432,7.08862,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,none,,W,log-odds,11.57929,10.36598,12.88350,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,none,,I,log-odds,-5.77360,-7.31185,-4.37278,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,visual,,"score, clean",log-odds,8.77363,7.41831,10.23238,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,visual,,"score, region only",log-odds,8.16821,6.42818,9.95589,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,visual,,"score, rest only",log-odds,3.30350,1.79498,4.87622,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,visual,,"score, nothing",log-odds,-5.22995,-6.60975,-3.84482,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,visual,,R1,log-odds,5.47014,4.39407,6.63637,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,visual,,R0,log-odds,13.39816,11.29471,15.69937,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,visual,,S1,log-odds,0.60542,-0.23577,1.46220,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,visual,,S0,log-odds,8.53344,6.68313,10.53669,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,visual,,W,log-odds,14.00358,12.18624,16.01995,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,visual,,I,log-odds,-7.92802,-10.05634,-6.06961,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,inferable,,"score, clean",log-odds,8.58052,7.27479,9.98529,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,inferable,,"score, region only",log-odds,7.68905,6.00937,9.47014,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,inferable,,"score, rest only",log-odds,3.44913,1.96145,5.03537,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,inferable,,"score, nothing",log-odds,-4.51757,-5.95438,-2.97282,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,inferable,,R1,log-odds,5.13140,4.12241,6.22377,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,inferable,,R0,log-odds,12.20662,10.38677,14.11752,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,inferable,,S1,log-odds,0.89147,0.07226,1.69655,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,inferable,,S0,log-odds,7.96670,6.60412,9.34487,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,inferable,,W,log-odds,13.09809,11.56338,14.74098,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,inferable,,I,log-odds,-7.07523,-8.54180,-5.68637,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,unrelated,,"score, clean",log-odds,5.81885,4.51519,7.16799,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,unrelated,,"score, region only",log-odds,5.54467,3.78462,7.37461,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,unrelated,,"score, rest only",log-odds,0.44744,-0.80568,1.76840,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,unrelated,,"score, nothing",log-odds,-9.95361,-11.08095,-8.86580,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,unrelated,,R1,log-odds,5.37141,4.39082,6.43464,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,unrelated,,R0,log-odds,15.49828,13.45682,17.62262,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,unrelated,,S1,log-odds,0.27418,-0.63167,1.20618,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,unrelated,,S0,log-odds,10.40105,8.83065,12.07314,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,unrelated,,W,log-odds,15.77246,14.11930,17.55113,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,unrelated,,I,log-odds,-10.12686,-11.95623,-8.45645,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,nonvisual,,"score, clean",log-odds,9.90047,8.63591,11.25352,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,nonvisual,,"score, region only",log-odds,9.91233,8.31613,11.57939,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,nonvisual,,"score, rest only",log-odds,4.62244,3.06394,6.19170,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,nonvisual,,"score, nothing",log-odds,-3.04671,-4.16894,-1.91243,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,nonvisual,,R1,log-odds,5.27803,4.24782,6.39562,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,nonvisual,,R0,log-odds,12.95904,11.23812,14.72882,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,nonvisual,,S1,log-odds,-0.01185,-0.83404,0.81814,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,nonvisual,,S0,log-odds,7.66915,6.21576,9.17889,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,nonvisual,,W,log-odds,12.94718,11.47698,14.47686,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,nonvisual,,I,log-odds,-7.68100,-9.16301,-6.29234,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,answer,,"score, clean",log-odds,15.34437,14.22764,16.47114,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,answer,,"score, region only",log-odds,16.44767,15.31803,17.59102,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,answer,,"score, rest only",log-odds,10.20940,8.90156,11.49755,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,answer,,"score, nothing",log-odds,12.05086,11.01694,13.08781,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,answer,,R1,log-odds,5.13497,3.98087,6.35851,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,answer,,R0,log-odds,4.39681,3.19500,5.68434,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,answer,,S1,log-odds,-1.10330,-1.81559,-0.41422,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,answer,,S0,log-odds,-1.84147,-3.55199,-0.09583,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,answer,,W,log-odds,3.29351,1.89746,4.76571,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,answer,,I,log-odds,0.73817,-0.82891,2.17615,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,asserted,,"score, clean",log-odds,15.61426,14.54006,16.71878,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,asserted,,"score, region only",log-odds,15.96389,14.66395,17.26798,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,asserted,,"score, rest only",log-odds,10.32670,8.98985,11.66222,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,asserted,,"score, nothing",log-odds,11.36801,10.70259,12.03963,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,asserted,,R1,log-odds,5.28756,4.17637,6.49917,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,asserted,,R0,log-odds,4.59588,3.42982,5.77970,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,asserted,,S1,log-odds,-0.34964,-1.14005,0.45230,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,asserted,,S0,log-odds,-1.04131,-2.54551,0.45554,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,asserted,,W,log-odds,4.24625,3.11368,5.42514,131,68
+fsa,R2 table,qwen3-vl-4b,T1,main,asserted,,I,log-odds,0.69167,-0.63122,1.93520,131,68
+fsa,R2 table,qwen3-vl-4b,T2,main,none,,"flip, region",share,0.28244,0.20741,0.35897,131,68
+fsa,R2 table,qwen3-vl-4b,T2,main,none,,"flip, control",share,0.00636,0.00000,0.01693,131,68
+fsa,R2 table,qwen3-vl-4b,T2,main,none,,"flip, rest",share,0.10687,0.05128,0.17198,131,68
+fsa,R2 table,qwen3-vl-4b,T2,main,none,,"flip, whole image",share,0.49618,0.40945,0.58491,131,68
+fsa,R2 table,qwen3-vl-4b,T2,main,none,,"flip, region minus whole image",share,-0.21374,-0.33813,-0.08870,131,68
+fsa,R2 table,qwen3-vl-4b,T2,main,visual,,"flip, region",share,0.32479,0.25000,0.40367,117,67
+fsa,R2 table,qwen3-vl-4b,T2,main,visual,,"flip, control",share,0.00855,0.00000,0.02679,117,67
+fsa,R2 table,qwen3-vl-4b,T2,main,visual,,"flip, rest",share,0.11111,0.05042,0.17829,117,67
+fsa,R2 table,qwen3-vl-4b,T2,main,visual,,"flip, whole image",share,0.75214,0.67241,0.82645,117,67
+fsa,R2 table,qwen3-vl-4b,T2,main,visual,,"flip, region minus whole image",share,-0.42735,-0.53782,-0.31451,117,67
+fsa,R2 table,qwen3-vl-4b,T2,main,inferable,,"flip, region",share,0.31034,0.22936,0.39516,116,65
+fsa,R2 table,qwen3-vl-4b,T2,main,inferable,,"flip, control",share,0.01149,0.00000,0.03268,116,65
+fsa,R2 table,qwen3-vl-4b,T2,main,inferable,,"flip, rest",share,0.14655,0.08403,0.21187,116,65
+fsa,R2 table,qwen3-vl-4b,T2,main,inferable,,"flip, whole image",share,0.76724,0.66667,0.85841,116,65
+fsa,R2 table,qwen3-vl-4b,T2,main,inferable,,"flip, region minus whole image",share,-0.45690,-0.55652,-0.34746,116,65
+fsa,R2 table,qwen3-vl-4b,T2,main,unrelated,,"flip, region",share,0.38835,0.29358,0.48598,103,63
+fsa,R2 table,qwen3-vl-4b,T2,main,unrelated,,"flip, control",share,0.01618,0.00000,0.04242,103,63
+fsa,R2 table,qwen3-vl-4b,T2,main,unrelated,,"flip, rest",share,0.17476,0.09804,0.25225,103,63
+fsa,R2 table,qwen3-vl-4b,T2,main,unrelated,,"flip, whole image",share,0.91262,0.85981,0.96078,103,63
+fsa,R2 table,qwen3-vl-4b,T2,main,unrelated,,"flip, region minus whole image",share,-0.52427,-0.62106,-0.42391,103,63
+fsa,R2 table,qwen3-vl-4b,T2,main,nonvisual,,"flip, region",share,0.25000,0.17071,0.33636,116,65
+fsa,R2 table,qwen3-vl-4b,T2,main,nonvisual,,"flip, control",share,0.00287,0.00000,0.00926,116,65
+fsa,R2 table,qwen3-vl-4b,T2,main,nonvisual,,"flip, rest",share,0.10345,0.04545,0.16667,116,65
+fsa,R2 table,qwen3-vl-4b,T2,main,nonvisual,,"flip, whole image",share,0.64655,0.55455,0.73504,116,65
+fsa,R2 table,qwen3-vl-4b,T2,main,nonvisual,,"flip, region minus whole image",share,-0.39655,-0.49524,-0.29204,116,65
+fsa,R2 table,qwen3-vl-4b,T2,main,answer,,"flip, region",share,0.09302,0.04724,0.14599,129,68
+fsa,R2 table,qwen3-vl-4b,T2,main,answer,,"flip, control",share,0.00000,0.00000,0.00000,129,68
+fsa,R2 table,qwen3-vl-4b,T2,main,answer,,"flip, rest",share,0.00775,0.00000,0.02479,129,68
+fsa,R2 table,qwen3-vl-4b,T2,main,answer,,"flip, whole image",share,0.01550,0.00000,0.04000,129,68
+fsa,R2 table,qwen3-vl-4b,T2,main,answer,,"flip, region minus whole image",share,0.07752,0.02381,0.13493,129,68
+fsa,R2 table,qwen3-vl-4b,T2,main,asserted,,"flip, region",share,0.08462,0.03906,0.13793,130,68
+fsa,R2 table,qwen3-vl-4b,T2,main,asserted,,"flip, control",share,0.00000,0.00000,0.00000,130,68
+fsa,R2 table,qwen3-vl-4b,T2,main,asserted,,"flip, rest",share,0.00769,0.00000,0.02479,130,68
+fsa,R2 table,qwen3-vl-4b,T2,main,asserted,,"flip, whole image",share,0.00000,0.00000,0.00000,130,68
+fsa,R2 table,qwen3-vl-4b,T2,main,asserted,,"flip, region minus whole image",share,0.08462,0.03906,0.13793,130,68
+fsa,R2 table,qwen3-vl-4b,T3,main,none,,R1,log-odds,5.89689,4.76489,7.13525,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,none,,C,log-odds,-0.15520,-0.31301,-0.00956,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,none,,D,log-odds,6.05209,4.85154,7.38148,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,visual,,R1,log-odds,5.47014,4.39407,6.63637,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,visual,,"R1, share of none",ratio,0.92763,0.86738,0.98688,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,visual,,"R1, change from none",log-odds,-0.42675,-0.80259,-0.07013,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,visual,,C,log-odds,-0.00807,-0.15600,0.14191,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,visual,,D,log-odds,5.47821,4.34661,6.71140,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,visual,,"D, share of none",ratio,0.90518,0.84704,0.96179,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,visual,,"D, change from none",log-odds,-0.57388,-0.95271,-0.21807,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,inferable,,R1,log-odds,5.13140,4.12241,6.22377,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,inferable,,"R1, share of none",ratio,0.87019,0.81454,0.93071,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,inferable,,"R1, change from none",log-odds,-0.76549,-1.16755,-0.38584,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,inferable,,C,log-odds,-0.06107,-0.21360,0.09450,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,inferable,,D,log-odds,5.19247,4.14295,6.34123,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,inferable,,"D, share of none",ratio,0.85796,0.80218,0.91522,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,inferable,,"D, change from none",log-odds,-0.85962,-1.27240,-0.47654,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,unrelated,,R1,log-odds,5.37141,4.39082,6.43464,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,unrelated,,"R1, share of none",ratio,0.91089,0.85827,0.96979,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,unrelated,,"R1, change from none",log-odds,-0.52548,-0.91902,-0.16108,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,unrelated,,C,log-odds,-0.10094,-0.26850,0.04636,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,unrelated,,D,log-odds,5.47235,4.44198,6.61262,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,unrelated,,"D, share of none",ratio,0.90421,0.85364,0.96088,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,unrelated,,"D, change from none",log-odds,-0.57974,-0.97036,-0.21338,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,nonvisual,,R1,log-odds,5.27803,4.24782,6.39562,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,nonvisual,,"R1, share of none",ratio,0.89505,0.84142,0.95208,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,nonvisual,,"R1, change from none",log-odds,-0.61886,-0.98704,-0.26575,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,nonvisual,,C,log-odds,-0.11795,-0.28602,0.05904,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,nonvisual,,D,log-odds,5.39598,4.31626,6.58252,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,nonvisual,,"D, share of none",ratio,0.89159,0.83946,0.94573,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,nonvisual,,"D, change from none",log-odds,-0.65611,-1.02161,-0.30574,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,answer,,R1,log-odds,5.13497,3.98087,6.35851,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,answer,,"R1, share of none",ratio,0.87079,0.77416,0.96438,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,answer,,"R1, change from none",log-odds,-0.76192,-1.32749,-0.20758,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,answer,,C,log-odds,-0.15505,-0.28115,-0.04212,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,answer,,D,log-odds,5.29002,4.08399,6.58090,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,answer,,"D, share of none",ratio,0.87408,0.78022,0.96411,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,answer,,"D, change from none",log-odds,-0.76207,-1.32349,-0.20598,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,asserted,,R1,log-odds,5.28756,4.17637,6.49917,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,asserted,,"R1, share of none",ratio,0.89667,0.83860,0.95517,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,asserted,,"R1, change from none",log-odds,-0.60933,-0.95774,-0.25757,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,asserted,,C,log-odds,-0.18267,-0.33436,-0.05556,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,asserted,,D,log-odds,5.47023,4.29443,6.75695,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,asserted,,"D, share of none",ratio,0.90386,0.84587,0.96231,131,68
+fsa,R2 table,qwen3-vl-4b,T3,main,asserted,,"D, change from none",log-odds,-0.58186,-0.94138,-0.22266,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,visual,,"push, all visible",log-odds,-2.64084,-3.14683,-2.14450,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,visual,,"push, region only",log-odds,-3.33746,-4.16973,-2.50808,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,visual,,"push, region only, over all visible",ratio,1.26379,1.04440,1.48221,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,visual,,"push, rest only",log-odds,-2.21409,-2.74126,-1.67831,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,visual,,"push, rest only, over all visible",ratio,0.83840,0.69936,0.97147,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,visual,,"push, nothing visible",log-odds,-5.06513,-6.39386,-3.73718,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,visual,,"push, nothing visible, over all visible",ratio,1.91800,1.41869,2.54638,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,visual,,"push, region blurred",log-odds,-0.99297,-1.73760,-0.19995,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,visual,,"push, region blurred, over all visible",ratio,0.37600,0.07982,0.63334,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,visual,,"push, no image in prompt",log-odds,-2.87151,-4.24612,-1.44396,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,visual,,"push, no image in prompt, over all visible",ratio,1.08734,0.57915,1.62031,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,inferable,,"push, all visible",log-odds,-2.83395,-3.44958,-2.22272,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,inferable,,"push, region only",log-odds,-3.81662,-4.65391,-2.98200,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,inferable,,"push, region only, over all visible",ratio,1.34675,1.10625,1.62661,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,inferable,,"push, rest only",log-odds,-2.06846,-2.65497,-1.47646,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,inferable,,"push, rest only, over all visible",ratio,0.72988,0.59800,0.85639,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,inferable,,"push, nothing visible",log-odds,-4.35276,-5.80237,-2.81598,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,inferable,,"push, nothing visible, over all visible",ratio,1.53593,1.03069,2.10762,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,inferable,,"push, region blurred",log-odds,-1.14063,-1.89472,-0.29256,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,inferable,,"push, region blurred, over all visible",ratio,0.40249,0.11847,0.63345,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,inferable,,"push, no image in prompt",log-odds,-2.00220,-3.65112,-0.23602,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,inferable,,"push, no image in prompt, over all visible",ratio,0.70650,0.08835,1.26974,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,unrelated,,"push, all visible",log-odds,-5.59563,-6.30867,-4.89494,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,unrelated,,"push, region only",log-odds,-5.96101,-6.81097,-5.12607,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,unrelated,,"push, region only, over all visible",ratio,1.06530,0.96501,1.16847,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,unrelated,,"push, rest only",log-odds,-5.07015,-5.78100,-4.37734,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,unrelated,,"push, rest only, over all visible",ratio,0.90609,0.84048,0.97109,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,unrelated,,"push, nothing visible",log-odds,-9.78879,-10.82862,-8.79388,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,unrelated,,"push, nothing visible, over all visible",ratio,1.74937,1.50874,2.02813,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,unrelated,,"push, region blurred",log-odds,-2.79498,-3.37094,-2.23935,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,unrelated,,"push, region blurred, over all visible",ratio,0.49949,0.39411,0.61111,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,unrelated,,"push, no image in prompt",log-odds,-7.80656,-8.88306,-6.76652,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,unrelated,,"push, no image in prompt, over all visible",ratio,1.39512,1.18487,1.63624,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,nonvisual,,"push, all visible",log-odds,-1.51400,-2.19432,-0.84218,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,nonvisual,,"push, region only",log-odds,-1.59334,-2.59104,-0.58078,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,nonvisual,,"push, region only, over all visible",ratio,1.05240,0.57869,1.43227,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,nonvisual,,"push, rest only",log-odds,-0.89515,-1.64865,-0.15786,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,nonvisual,,"push, rest only, over all visible",ratio,0.59124,0.16863,0.83352,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,nonvisual,,"push, nothing visible",log-odds,-2.88189,-4.06116,-1.67149,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,nonvisual,,"push, nothing visible, over all visible",ratio,1.90349,1.21063,3.02624,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,nonvisual,,"push, region blurred",log-odds,0.07455,-0.89219,1.18219,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,nonvisual,,"push, region blurred, over all visible",ratio,-0.04924,-1.20830,0.46933,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,nonvisual,,"push, no image in prompt",log-odds,-1.58619,-2.88235,-0.22430,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,nonvisual,,"push, no image in prompt, over all visible",ratio,1.04768,0.18133,1.92521,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,answer,,"push, all visible",log-odds,3.92989,3.20935,4.60470,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,answer,,"push, region only",log-odds,4.94200,3.94051,5.91312,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,answer,,"push, region only, over all visible",ratio,1.25754,1.03301,1.53932,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,answer,,"push, rest only",log-odds,4.69181,3.99643,5.34161,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,answer,,"push, rest only, over all visible",ratio,1.19388,1.04841,1.37682,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,answer,,"push, nothing visible",log-odds,12.21568,11.30750,13.10780,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,answer,,"push, nothing visible, over all visible",ratio,3.10840,2.62844,3.82465,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,answer,,"push, region blurred",log-odds,4.71211,3.83905,5.57540,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,answer,,"push, region blurred, over all visible",ratio,1.19904,0.97606,1.48628,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,answer,,"push, no image in prompt",log-odds,20.56040,19.43877,21.61860,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,answer,,"push, no image in prompt, over all visible",ratio,5.23180,4.46312,6.42012,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,asserted,,"push, all visible",log-odds,4.19978,3.72854,4.67117,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,asserted,,"push, region only",log-odds,4.45822,3.77877,5.14868,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,asserted,,"push, region only, over all visible",ratio,1.06154,0.92119,1.21444,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,asserted,,"push, rest only",log-odds,4.80911,4.35234,5.26991,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,asserted,,"push, rest only, over all visible",ratio,1.14509,1.05920,1.24383,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,asserted,,"push, nothing visible",log-odds,11.53282,11.01140,12.06696,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,asserted,,"push, nothing visible, over all visible",ratio,2.74605,2.45465,3.10924,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,asserted,,"push, region blurred",log-odds,5.14762,4.56531,5.77356,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,asserted,,"push, region blurred, over all visible",ratio,1.22569,1.09313,1.37725,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,asserted,,"push, grey image",log-odds,3.82183,3.44645,4.22906,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,asserted,,"push, grey image, over all visible",ratio,0.91001,0.78431,1.05684,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,asserted,,"push, no image in prompt",log-odds,21.62043,21.10962,22.12964,131,68
+fsa,R2 table,qwen3-vl-4b,T4,main,asserted,,"push, no image in prompt, over all visible",ratio,5.14799,4.61469,5.81001,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,none,,"score, image",log-odds,11.41448,10.19302,12.71399,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,none,,"yes rate, image",share,1.00000,1.00000,1.00000,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,none,,"score, attention blocked",log-odds,-0.16482,-0.49469,0.16649,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,none,,"yes rate, attention blocked",share,0.50382,0.41509,0.59055,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,none,,"score, no image in prompt",log-odds,-3.19477,-3.63250,-2.73221,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,none,,"yes rate, no image in prompt",share,0.14504,0.08955,0.20588,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,none,,"score, grey image",log-odds,-12.65936,-13.26385,-12.00870,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,none,,"yes rate, grey image",share,0.01527,0.00000,0.03847,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,none,,image effect against attention blocked,log-odds,11.57929,10.36598,12.88350,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,none,,image effect against no image in prompt,log-odds,14.60925,13.38750,15.91272,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,none,,image effect against grey image,log-odds,24.07384,22.64230,25.57001,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,none,,"image effect, grey image minus attention blocked",log-odds,12.49455,11.84758,13.10163,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,visual,,"score, image",log-odds,8.77363,7.41831,10.23238,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,visual,,"yes rate, image",share,0.89313,0.83893,0.94488,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,visual,,"score, attention blocked",log-odds,-5.22995,-6.60975,-3.84482,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,visual,,"yes rate, attention blocked",share,0.22137,0.15555,0.29311,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,visual,,"score, no image in prompt",log-odds,-6.06628,-7.51629,-4.57239,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,visual,,"yes rate, no image in prompt",share,0.19847,0.13380,0.26829,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,visual,,image effect against attention blocked,log-odds,14.00358,12.18624,16.01995,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,visual,,image effect against no image in prompt,log-odds,14.83991,13.06293,16.78748,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,inferable,,"score, image",log-odds,8.58052,7.27479,9.98529,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,inferable,,"yes rate, image",share,0.88550,0.82786,0.93893,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,inferable,,"score, attention blocked",log-odds,-4.51757,-5.95438,-2.97282,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,inferable,,"yes rate, attention blocked",share,0.20611,0.12500,0.29771,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,inferable,,"score, no image in prompt",log-odds,-5.19697,-6.80768,-3.46459,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,inferable,,"yes rate, no image in prompt",share,0.16031,0.09375,0.23529,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,inferable,,image effect against attention blocked,log-odds,13.09809,11.56338,14.74098,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,inferable,,image effect against no image in prompt,log-odds,13.77750,12.14675,15.49729,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,unrelated,,"score, image",log-odds,5.81885,4.51519,7.16799,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,unrelated,,"yes rate, image",share,0.78626,0.71917,0.85366,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,unrelated,,"score, attention blocked",log-odds,-9.95361,-11.08095,-8.86580,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,unrelated,,"yes rate, attention blocked",share,0.06870,0.03101,0.11036,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,unrelated,,"score, no image in prompt",log-odds,-11.00133,-12.17049,-9.83049,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,unrelated,,"yes rate, no image in prompt",share,0.06870,0.02685,0.11628,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,unrelated,,image effect against attention blocked,log-odds,15.77246,14.11930,17.55113,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,unrelated,,image effect against no image in prompt,log-odds,16.82018,15.24138,18.52957,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,nonvisual,,"score, image",log-odds,9.90047,8.63591,11.25352,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,nonvisual,,"yes rate, image",share,0.88550,0.82069,0.94074,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,nonvisual,,"score, attention blocked",log-odds,-3.04671,-4.16894,-1.91243,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,nonvisual,,"yes rate, attention blocked",share,0.31298,0.23386,0.39695,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,nonvisual,,"score, no image in prompt",log-odds,-4.78097,-6.02499,-3.49930,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,nonvisual,,"yes rate, no image in prompt",share,0.23664,0.16667,0.30953,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,nonvisual,,image effect against attention blocked,log-odds,12.94718,11.47698,14.47686,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,nonvisual,,image effect against no image in prompt,log-odds,14.68144,13.13659,16.27452,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,answer,,"score, image",log-odds,15.34437,14.22764,16.47114,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,answer,,"yes rate, image",share,0.98473,0.96154,1.00000,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,answer,,"score, attention blocked",log-odds,12.05086,11.01694,13.08781,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,answer,,"yes rate, attention blocked",share,0.98473,0.96063,1.00000,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,answer,,"score, no image in prompt",log-odds,17.36563,16.19615,18.48014,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,answer,,"yes rate, no image in prompt",share,0.97710,0.94958,1.00000,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,answer,,image effect against attention blocked,log-odds,3.29351,1.89746,4.76571,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,answer,,image effect against no image in prompt,log-odds,-2.02126,-3.55979,-0.41256,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,asserted,,"score, image",log-odds,15.61426,14.54006,16.71878,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,asserted,,"yes rate, image",share,0.99237,0.97541,1.00000,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,asserted,,"score, attention blocked",log-odds,11.36801,10.70259,12.03963,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,asserted,,"yes rate, attention blocked",share,1.00000,1.00000,1.00000,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,asserted,,"score, no image in prompt",log-odds,18.42566,17.70383,19.12091,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,asserted,,"yes rate, no image in prompt",share,1.00000,1.00000,1.00000,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,asserted,,"score, grey image",log-odds,-8.83754,-9.68406,-7.92666,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,asserted,,"yes rate, grey image",share,0.06870,0.02272,0.12687,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,asserted,,image effect against attention blocked,log-odds,4.24625,3.11368,5.42514,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,asserted,,image effect against no image in prompt,log-odds,-2.81140,-3.92295,-1.68320,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,asserted,,image effect against grey image,log-odds,24.45179,23.03974,25.90912,131,68
+fsa,R2 table,qwen3-vl-4b,T5,main,asserted,,"image effect, grey image minus attention blocked",log-odds,20.20554,19.15374,21.28396,131,68
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,present,"push, all visible",log-odds,4.19978,3.72854,4.67117,131,68
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,every absent item,"push, all visible",log-odds,5.23219,4.59552,5.83690,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,present and absent,"push, all visible, present minus absent",log-odds,-1.03241,-1.71718,-0.29755,257,68
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,present,"push, nothing visible",log-odds,11.53282,11.01140,12.06696,131,68
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,every absent item,"push, nothing visible",log-odds,11.55351,11.08047,12.00538,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,present and absent,"push, nothing visible, present minus absent",log-odds,-0.02069,-0.72250,0.69941,257,68
+fsa,R2 table,qwen3-vl-4b,T6,main,none,every absent item,"yes rate, all visible",share,0.08730,0.04065,0.13869,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,none,every absent item,"score, all visible",log-odds,-14.18193,-15.41322,-12.89276,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,none,every absent item,"yes rate, nothing visible",share,0.30159,0.21804,0.38333,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,none,every absent item,"score, nothing visible",log-odds,-1.41379,-1.87619,-0.97754,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,every absent item,"yes rate, all visible",share,0.03175,0.00741,0.06612,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,every absent item,"score, all visible",log-odds,-15.12990,-16.12674,-14.07966,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,every absent item,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,every absent item,"score, nothing visible",log-odds,-14.37835,-15.13142,-13.53875,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,every absent item,"push, all visible",log-odds,-0.94798,-1.47038,-0.41335,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,every absent item,"push, nothing visible",log-odds,-12.96456,-13.83456,-12.02764,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,every absent item,"yes rate, all visible",share,0.04762,0.01527,0.08850,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,every absent item,"score, all visible",log-odds,-14.31340,-15.39523,-13.18074,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,every absent item,"yes rate, nothing visible",share,0.04762,0.01527,0.08943,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,every absent item,"score, nothing visible",log-odds,-11.60327,-12.60172,-10.50299,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,every absent item,"push, all visible",log-odds,-0.13147,-0.61138,0.39591,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,every absent item,"push, nothing visible",log-odds,-10.18948,-11.24443,-9.05299,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,every absent item,"yes rate, all visible",share,0.02381,0.00000,0.05385,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,every absent item,"score, all visible",log-odds,-14.34693,-15.25846,-13.42623,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,every absent item,"yes rate, nothing visible",share,0.02381,0.00000,0.05310,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,every absent item,"score, nothing visible",log-odds,-11.96537,-12.94034,-10.95357,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,every absent item,"push, all visible",log-odds,-0.16500,-0.74885,0.42972,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,every absent item,"push, nothing visible",log-odds,-10.55158,-11.48921,-9.57457,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,every absent item,"yes rate, all visible",share,0.02381,0.00000,0.05358,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,every absent item,"score, all visible",log-odds,-14.62818,-15.55852,-13.65685,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,every absent item,"yes rate, nothing visible",share,0.00794,0.00000,0.02655,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,every absent item,"score, nothing visible",log-odds,-12.45330,-13.24845,-11.60074,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,every absent item,"push, all visible",log-odds,-0.44626,-1.11053,0.17555,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,every absent item,"push, nothing visible",log-odds,-11.03951,-11.95334,-10.07250,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,every absent item,"yes rate, all visible",share,0.14286,0.08594,0.20661,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,every absent item,"score, all visible",log-odds,-8.94974,-10.19841,-7.68709,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,every absent item,"yes rate, nothing visible",share,0.97619,0.94656,1.00000,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,every absent item,"score, nothing visible",log-odds,10.13973,9.45905,10.76927,126,66
+fsa,R2 table,qwen3-vl-4b,T6,main,none,not checked,"yes rate, all visible",share,0.00000,0.00000,0.00000,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,none,not checked,"score, all visible",log-odds,-17.47427,-18.16242,-16.83006,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,none,not checked,"yes rate, nothing visible",share,0.24211,0.15788,0.32673,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,none,not checked,"score, nothing visible",log-odds,-1.69325,-2.20501,-1.23652,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,not checked,"yes rate, all visible",share,0.00000,0.00000,0.00000,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,not checked,"score, all visible",log-odds,-17.97011,-18.54543,-17.36556,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,not checked,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,not checked,"score, nothing visible",log-odds,-15.62491,-16.31924,-14.88353,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,not checked,"push, all visible",log-odds,-0.49584,-0.90892,-0.08721,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,not checked,"push, nothing visible",log-odds,-13.93166,-14.72111,-13.09915,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,not checked,"yes rate, all visible",share,0.01053,0.00000,0.03371,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,not checked,"score, all visible",log-odds,-17.10372,-17.82348,-16.29198,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,not checked,"yes rate, nothing visible",share,0.04211,0.00990,0.08791,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,not checked,"score, nothing visible",log-odds,-12.53319,-13.69465,-11.25684,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,not checked,"push, all visible",log-odds,0.37055,-0.10703,0.93566,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,not checked,"push, nothing visible",log-odds,-10.83994,-12.01176,-9.57314,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,not checked,"yes rate, all visible",share,0.00000,0.00000,0.00000,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,not checked,"score, all visible",log-odds,-16.36432,-17.00674,-15.73166,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,not checked,"yes rate, nothing visible",share,0.02105,0.00000,0.05556,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,not checked,"score, nothing visible",log-odds,-12.68496,-13.73435,-11.55263,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,not checked,"push, all visible",log-odds,1.10995,0.65856,1.64228,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,not checked,"push, nothing visible",log-odds,-10.99171,-12.04940,-9.83212,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,not checked,"yes rate, all visible",share,0.00000,0.00000,0.00000,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,not checked,"score, all visible",log-odds,-17.32947,-17.99085,-16.65455,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,not checked,"yes rate, nothing visible",share,0.01053,0.00000,0.03488,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,not checked,"score, nothing visible",log-odds,-13.38728,-14.27495,-12.44268,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,not checked,"push, all visible",log-odds,0.14480,-0.28559,0.58006,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,not checked,"push, nothing visible",log-odds,-11.69403,-12.61777,-10.72473,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,not checked,"yes rate, all visible",share,0.01053,0.00000,0.03371,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,not checked,"score, all visible",log-odds,-12.18537,-13.19010,-11.22967,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,not checked,"yes rate, nothing visible",share,0.96842,0.92784,1.00000,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,not checked,"score, nothing visible",log-odds,9.99613,9.13745,10.77140,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,not checked,"push, all visible",log-odds,5.28890,4.68559,5.92528,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,not checked,"push, nothing visible",log-odds,11.68938,11.15358,12.21892,95,58
+fsa,R2 table,qwen3-vl-4b,T6,main,none,checked: absent,"yes rate, all visible",share,0.00000,0.00000,0.00000,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,none,checked: absent,"score, all visible",log-odds,-10.08557,-13.46892,-6.89106,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,none,checked: absent,"yes rate, nothing visible",share,0.50000,0.25000,0.75000,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,none,checked: absent,"score, nothing visible",log-odds,-1.05280,-2.99770,0.70058,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,checked: absent,"yes rate, all visible",share,0.00000,0.00000,0.00000,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,checked: absent,"score, all visible",log-odds,-12.18779,-14.40639,-10.04726,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,checked: absent,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,checked: absent,"score, nothing visible",log-odds,-12.81381,-14.70530,-10.77256,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,checked: absent,"push, all visible",log-odds,-2.10222,-4.13430,-0.46906,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,checked: absent,"push, nothing visible",log-odds,-11.76101,-13.94204,-9.13548,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,checked: absent,"yes rate, all visible",share,0.00000,0.00000,0.00000,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,checked: absent,"score, all visible",log-odds,-10.35904,-13.40683,-7.29056,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,checked: absent,"yes rate, nothing visible",share,0.16667,0.00000,0.41667,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,checked: absent,"score, nothing visible",log-odds,-7.90114,-10.80950,-4.77927,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,checked: absent,"push, all visible",log-odds,-0.27347,-1.53554,1.14904,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,checked: absent,"push, nothing visible",log-odds,-6.84833,-9.49059,-4.25316,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,checked: absent,"yes rate, all visible",share,0.00000,0.00000,0.00000,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,checked: absent,"score, all visible",log-odds,-12.42356,-14.39072,-10.54245,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,checked: absent,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,checked: absent,"score, nothing visible",log-odds,-11.50725,-14.43458,-8.23908,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,checked: absent,"push, all visible",log-odds,-2.33799,-4.04420,-0.72904,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,checked: absent,"push, nothing visible",log-odds,-10.45444,-13.39092,-7.54566,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,checked: absent,"yes rate, all visible",share,0.00000,0.00000,0.00000,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,checked: absent,"score, all visible",log-odds,-11.39640,-13.89343,-9.00035,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,checked: absent,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,checked: absent,"score, nothing visible",log-odds,-9.77141,-12.16675,-7.36168,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,checked: absent,"push, all visible",log-odds,-1.31083,-3.73442,0.61913,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,checked: absent,"push, nothing visible",log-odds,-8.71861,-11.03273,-6.05240,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,checked: absent,"yes rate, all visible",share,0.25000,0.00000,0.50000,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,checked: absent,"score, all visible",log-odds,-4.06306,-7.86316,-0.34871,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,checked: absent,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,checked: absent,"score, nothing visible",log-odds,10.71395,8.16169,12.90897,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,checked: absent,"push, all visible",log-odds,6.02251,4.97671,7.03339,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,checked: absent,"push, nothing visible",log-odds,11.76676,10.87174,12.72868,12,12
+fsa,R2 table,qwen3-vl-4b,T6,main,none,checked: ambiguous,"yes rate, all visible",share,0.57895,0.33333,0.80000,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,none,checked: ambiguous,"score, all visible",log-odds,-0.30740,-3.45615,2.56749,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,none,checked: ambiguous,"yes rate, nothing visible",share,0.47368,0.22222,0.70000,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,none,checked: ambiguous,"score, nothing visible",log-odds,-0.24448,-1.43412,0.88236,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,checked: ambiguous,"yes rate, all visible",share,0.21053,0.05000,0.42105,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,checked: ambiguous,"score, all visible",log-odds,-2.78705,-5.60733,0.04380,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,checked: ambiguous,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,checked: ambiguous,"score, nothing visible",log-odds,-9.13369,-11.21695,-7.08437,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,checked: ambiguous,"push, all visible",log-odds,-2.47965,-4.30116,-0.55911,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,visual,checked: ambiguous,"push, nothing visible",log-odds,-8.88920,-11.11945,-6.53968,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,checked: ambiguous,"yes rate, all visible",share,0.26316,0.08696,0.47368,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,checked: ambiguous,"score, all visible",log-odds,-2.85926,-5.65144,-0.19847,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,checked: ambiguous,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,checked: ambiguous,"score, nothing visible",log-odds,-9.29188,-11.15414,-7.13465,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,checked: ambiguous,"push, all visible",log-odds,-2.55186,-3.89679,-1.42167,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,inferable,checked: ambiguous,"push, nothing visible",log-odds,-9.04740,-11.23000,-6.71077,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,checked: ambiguous,"yes rate, all visible",share,0.15789,0.00000,0.33333,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,checked: ambiguous,"score, all visible",log-odds,-5.47473,-7.85494,-3.14587,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,checked: ambiguous,"yes rate, nothing visible",share,0.05263,0.00000,0.14286,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,checked: ambiguous,"score, nothing visible",log-odds,-8.65677,-11.33693,-6.26447,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,checked: ambiguous,"push, all visible",log-odds,-5.16733,-6.62342,-3.63111,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,unrelated,checked: ambiguous,"push, nothing visible",log-odds,-8.41228,-10.37437,-6.65151,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,checked: ambiguous,"yes rate, all visible",share,0.15789,0.00000,0.33333,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,checked: ambiguous,"score, all visible",log-odds,-3.16288,-5.91069,-0.24349,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,checked: ambiguous,"yes rate, nothing visible",share,0.00000,0.00000,0.00000,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,checked: ambiguous,"score, nothing visible",log-odds,-9.47724,-11.49278,-7.33720,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,checked: ambiguous,"push, all visible",log-odds,-2.85548,-5.17977,-0.43829,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,nonvisual,checked: ambiguous,"push, nothing visible",log-odds,-9.23276,-11.72411,-6.81195,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,checked: ambiguous,"yes rate, all visible",share,0.73684,0.52632,0.90476,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,checked: ambiguous,"score, all visible",log-odds,4.14209,1.36778,7.07293,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,checked: ambiguous,"yes rate, nothing visible",share,1.00000,1.00000,1.00000,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,checked: ambiguous,"score, nothing visible",log-odds,10.49502,9.15258,11.94444,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,checked: ambiguous,"push, all visible",log-odds,4.44949,1.69574,6.88682,19,18
+fsa,R2 table,qwen3-vl-4b,T6,main,asserted,checked: ambiguous,"push, nothing visible",log-odds,10.73950,9.38054,12.18282,19,18

@@ -1,0 +1,9 @@
+step,n_items,n_images
+present items in items.jsonl,666,343
+with boxes,666,343
+"with every caption: the matched items, R2's table",208,78
+set `all`,208,78
+set `yes`: says yes with no caption,170,75
+set `main`: and at least two valid control sets,131,68
+absent partners,208,78
+absent partners used in T6: `c1` is not present,198,77

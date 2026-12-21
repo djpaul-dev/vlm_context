@@ -1,0 +1,527 @@
+dataset,model,table,set,cond,group,measure,unit,value,lo,hi,n_items,n_images
+coco,qwen3-vl-4b,T4,all,human_names,,"push, all visible",log-odds,1.39088,1.15498,1.62716,690,690
+coco,qwen3-vl-4b,T4,all,human_names,,"push, region only",log-odds,-0.09373,-0.42965,0.25401,690,690
+coco,qwen3-vl-4b,T4,all,human_names,,"push, region only, over all visible",ratio,-0.06739,-0.34201,0.17151,690,690
+coco,qwen3-vl-4b,T4,all,human_names,,"push, rest only",log-odds,3.08895,2.77784,3.40443,690,690
+coco,qwen3-vl-4b,T4,all,human_names,,"push, rest only, over all visible",ratio,2.22087,1.96527,2.55679,690,690
+coco,qwen3-vl-4b,T4,all,human_names,,"push, nothing visible",log-odds,16.75112,16.37389,17.11244,690,690
+coco,qwen3-vl-4b,T4,all,human_names,,"push, nothing visible, over all visible",ratio,12.04357,10.29590,14.50561,690,690
+coco,qwen3-vl-4b,T4,all,human_names,,"push, region blurred",log-odds,4.40961,4.12160,4.70328,690,690
+coco,qwen3-vl-4b,T4,all,human_names,,"push, region blurred, over all visible",ratio,3.17038,2.70036,3.81724,690,690
+coco,qwen3-vl-4b,T4,all,human_names,,"push, grey image",log-odds,5.20267,4.95739,5.44376,690,690
+coco,qwen3-vl-4b,T4,all,human_names,,"push, grey image, over all visible",ratio,3.74057,3.18178,4.51721,690,690
+coco,qwen3-vl-4b,T4,all,human_names,,"push, no image in prompt",log-odds,25.33161,24.94826,25.68886,690,690
+coco,qwen3-vl-4b,T4,all,human_names,,"push, no image in prompt, over all visible",ratio,18.21269,15.57486,21.89818,690,690
+coco,qwen3-vl-4b,T4,all,human_silent,,"push, all visible",log-odds,-1.96117,-2.21815,-1.71958,580,580
+coco,qwen3-vl-4b,T4,all,human_silent,,"push, region only",log-odds,-3.76901,-4.16205,-3.39726,580,580
+coco,qwen3-vl-4b,T4,all,human_silent,,"push, region only, over all visible",ratio,1.92181,1.73136,2.14163,580,580
+coco,qwen3-vl-4b,T4,all,human_silent,,"push, rest only",log-odds,-2.03420,-2.27563,-1.79474,580,580
+coco,qwen3-vl-4b,T4,all,human_silent,,"push, rest only, over all visible",ratio,1.03724,0.93354,1.15455,580,580
+coco,qwen3-vl-4b,T4,all,human_silent,,"push, nothing visible",log-odds,-10.35623,-10.92821,-9.77362,580,580
+coco,qwen3-vl-4b,T4,all,human_silent,,"push, nothing visible, over all visible",ratio,5.28063,4.64783,6.04060,580,580
+coco,qwen3-vl-4b,T4,all,human_silent,,"push, region blurred",log-odds,-1.61108,-1.81827,-1.40384,580,580
+coco,qwen3-vl-4b,T4,all,human_silent,,"push, region blurred, over all visible",ratio,0.82149,0.69046,0.96642,580,580
+coco,qwen3-vl-4b,T4,all,human_silent,,"push, grey image",log-odds,-0.58607,-0.80590,-0.36362,580,580
+coco,qwen3-vl-4b,T4,all,human_silent,,"push, grey image, over all visible",ratio,0.29884,0.18330,0.41983,580,580
+coco,qwen3-vl-4b,T4,all,human_silent,,"push, no image in prompt",log-odds,-9.28982,-9.92585,-8.63968,580,580
+coco,qwen3-vl-4b,T4,all,human_silent,,"push, no image in prompt, over all visible",ratio,4.73687,4.14390,5.44253,580,580
+coco,qwen3-vl-4b,T4,all,other_image,,"push, all visible",log-odds,-5.06003,-5.22646,-4.89155,1000,1000
+coco,qwen3-vl-4b,T4,all,other_image,,"push, region only",log-odds,-7.18720,-7.56049,-6.82372,1000,1000
+coco,qwen3-vl-4b,T4,all,other_image,,"push, region only, over all visible",ratio,1.42038,1.34950,1.49457,1000,1000
+coco,qwen3-vl-4b,T4,all,other_image,,"push, rest only",log-odds,-4.19649,-4.40019,-3.99280,1000,1000
+coco,qwen3-vl-4b,T4,all,other_image,,"push, rest only, over all visible",ratio,0.82934,0.79687,0.86123,1000,1000
+coco,qwen3-vl-4b,T4,all,other_image,,"push, nothing visible",log-odds,-16.83586,-17.04600,-16.61861,1000,1000
+coco,qwen3-vl-4b,T4,all,other_image,,"push, nothing visible, over all visible",ratio,3.32722,3.21072,3.45417,1000,1000
+coco,qwen3-vl-4b,T4,all,other_image,,"push, region blurred",log-odds,-2.67651,-2.86754,-2.48909,1000,1000
+coco,qwen3-vl-4b,T4,all,other_image,,"push, region blurred, over all visible",ratio,0.52895,0.49062,0.56771,1000,1000
+coco,qwen3-vl-4b,T4,all,other_image,,"push, grey image",log-odds,-2.95466,-3.05484,-2.85218,1000,1000
+coco,qwen3-vl-4b,T4,all,other_image,,"push, grey image, over all visible",ratio,0.58392,0.55625,0.61252,1000,1000
+coco,qwen3-vl-4b,T4,all,other_image,,"push, no image in prompt",log-odds,-15.21849,-15.43729,-14.99232,1000,1000
+coco,qwen3-vl-4b,T4,all,other_image,,"push, no image in prompt, over all visible",ratio,3.00759,2.89912,3.12657,1000,1000
+coco,qwen3-vl-4b,T4,all,asserted,,"push, all visible",log-odds,2.96420,2.81919,3.10837,1000,1000
+coco,qwen3-vl-4b,T4,all,asserted,,"push, region only",log-odds,1.89765,1.71699,2.07903,1000,1000
+coco,qwen3-vl-4b,T4,all,asserted,,"push, region only, over all visible",ratio,0.64019,0.58557,0.69672,1000,1000
+coco,qwen3-vl-4b,T4,all,asserted,,"push, rest only",log-odds,2.56163,2.40814,2.71888,1000,1000
+coco,qwen3-vl-4b,T4,all,asserted,,"push, rest only, over all visible",ratio,0.86419,0.81628,0.91579,1000,1000
+coco,qwen3-vl-4b,T4,all,asserted,,"push, nothing visible",log-odds,12.09147,11.99464,12.18862,1000,1000
+coco,qwen3-vl-4b,T4,all,asserted,,"push, nothing visible, over all visible",ratio,4.07917,3.89049,4.28462,1000,1000
+coco,qwen3-vl-4b,T4,all,asserted,,"push, region blurred",log-odds,2.43858,2.30371,2.57438,1000,1000
+coco,qwen3-vl-4b,T4,all,asserted,,"push, region blurred, over all visible",ratio,0.82268,0.76369,0.88736,1000,1000
+coco,qwen3-vl-4b,T4,all,asserted,,"push, grey image",log-odds,2.29801,2.18256,2.42619,1000,1000
+coco,qwen3-vl-4b,T4,all,asserted,,"push, grey image, over all visible",ratio,0.77526,0.72202,0.83675,1000,1000
+coco,qwen3-vl-4b,T4,all,asserted,,"push, no image in prompt",log-odds,25.41485,25.31672,25.51041,1000,1000
+coco,qwen3-vl-4b,T4,all,asserted,,"push, no image in prompt, over all visible",ratio,8.57394,8.16824,9.02379,1000,1000
+coco,qwen3-vl-4b,T4,all,negated,,"push, all visible",log-odds,-18.82536,-19.27487,-18.37988,1000,1000
+coco,qwen3-vl-4b,T4,all,negated,,"push, region only",log-odds,-20.35836,-20.87999,-19.84040,1000,1000
+coco,qwen3-vl-4b,T4,all,negated,,"push, region only, over all visible",ratio,1.08143,1.06244,1.10010,1000,1000
+coco,qwen3-vl-4b,T4,all,negated,,"push, rest only",log-odds,-12.23585,-12.81525,-11.64054,1000,1000
+coco,qwen3-vl-4b,T4,all,negated,,"push, rest only, over all visible",ratio,0.64997,0.62407,0.67474,1000,1000
+coco,qwen3-vl-4b,T4,all,negated,,"push, nothing visible",log-odds,-6.95687,-7.10545,-6.81516,1000,1000
+coco,qwen3-vl-4b,T4,all,negated,,"push, nothing visible, over all visible",ratio,0.36955,0.35775,0.38216,1000,1000
+coco,qwen3-vl-4b,T4,all,negated,,"push, region blurred",log-odds,-2.82467,-3.29773,-2.34496,1000,1000
+coco,qwen3-vl-4b,T4,all,negated,,"push, region blurred, over all visible",ratio,0.15005,0.12460,0.17518,1000,1000
+coco,qwen3-vl-4b,T4,all,negated,,"push, grey image",log-odds,9.58088,9.40770,9.75249,1000,1000
+coco,qwen3-vl-4b,T4,all,negated,,"push, grey image, over all visible",ratio,-0.50893,-0.52328,-0.49520,1000,1000
+coco,qwen3-vl-4b,T4,all,negated,,"push, no image in prompt",log-odds,-6.62183,-6.79010,-6.45638,1000,1000
+coco,qwen3-vl-4b,T4,all,negated,,"push, no image in prompt, over all visible",ratio,0.35175,0.33892,0.36527,1000,1000
+coco,qwen3-vl-4b,T4,all,mention,,"push, all visible",log-odds,0.69773,0.58179,0.81376,1000,1000
+coco,qwen3-vl-4b,T4,all,mention,,"push, region only",log-odds,0.67679,0.50120,0.85225,1000,1000
+coco,qwen3-vl-4b,T4,all,mention,,"push, region only, over all visible",ratio,0.97000,0.73368,1.23954,1000,1000
+coco,qwen3-vl-4b,T4,all,mention,,"push, rest only",log-odds,0.58854,0.44226,0.73906,1000,1000
+coco,qwen3-vl-4b,T4,all,mention,,"push, rest only, over all visible",ratio,0.84351,0.65587,1.05200,1000,1000
+coco,qwen3-vl-4b,T4,all,mention,,"push, nothing visible",log-odds,4.11027,4.03610,4.18426,1000,1000
+coco,qwen3-vl-4b,T4,all,mention,,"push, nothing visible, over all visible",ratio,5.89094,5.02847,7.07781,1000,1000
+coco,qwen3-vl-4b,T4,all,mention,,"push, region blurred",log-odds,0.37034,0.23712,0.50288,1000,1000
+coco,qwen3-vl-4b,T4,all,mention,,"push, region blurred, over all visible",ratio,0.53078,0.33561,0.75299,1000,1000
+coco,qwen3-vl-4b,T4,all,mention,,"push, grey image",log-odds,1.17595,1.13145,1.22038,1000,1000
+coco,qwen3-vl-4b,T4,all,mention,,"push, grey image, over all visible",ratio,1.68540,1.43335,2.04242,1000,1000
+coco,qwen3-vl-4b,T4,all,mention,,"push, no image in prompt",log-odds,9.49569,9.38652,9.60207,1000,1000
+coco,qwen3-vl-4b,T4,all,mention,,"push, no image in prompt, over all visible",ratio,13.60945,11.64962,16.36020,1000,1000
+coco,qwen3-vl-4b,T4,main,human_names,,"push, all visible",log-odds,1.26755,1.04720,1.48254,669,669
+coco,qwen3-vl-4b,T4,main,human_names,,"push, region only",log-odds,-0.16350,-0.50395,0.18077,669,669
+coco,qwen3-vl-4b,T4,main,human_names,,"push, region only, over all visible",ratio,-0.12899,-0.43896,0.13425,669,669
+coco,qwen3-vl-4b,T4,main,human_names,,"push, rest only",log-odds,3.02271,2.69760,3.34253,669,669
+coco,qwen3-vl-4b,T4,main,human_names,,"push, rest only, over all visible",ratio,2.38469,2.10497,2.76255,669,669
+coco,qwen3-vl-4b,T4,main,human_names,,"push, nothing visible",log-odds,16.85296,16.47868,17.21432,669,669
+coco,qwen3-vl-4b,T4,main,human_names,,"push, nothing visible, over all visible",ratio,13.29570,11.35235,16.07826,669,669
+coco,qwen3-vl-4b,T4,main,human_names,,"push, region blurred",log-odds,4.41545,4.11507,4.71773,669,669
+coco,qwen3-vl-4b,T4,main,human_names,,"push, region blurred, over all visible",ratio,3.48346,2.96221,4.22555,669,669
+coco,qwen3-vl-4b,T4,main,human_names,,"push, grey image",log-odds,5.18881,4.94210,5.44173,669,669
+coco,qwen3-vl-4b,T4,main,human_names,,"push, grey image, over all visible",ratio,4.09357,3.46577,4.97567,669,669
+coco,qwen3-vl-4b,T4,main,human_names,,"push, no image in prompt",log-odds,25.43695,25.06339,25.78754,669,669
+coco,qwen3-vl-4b,T4,main,human_names,,"push, no image in prompt, over all visible",ratio,20.06782,17.15621,24.24822,669,669
+coco,qwen3-vl-4b,T4,main,human_silent,,"push, all visible",log-odds,-1.92487,-2.18962,-1.66376,524,524
+coco,qwen3-vl-4b,T4,main,human_silent,,"push, region only",log-odds,-3.70599,-4.09931,-3.32200,524,524
+coco,qwen3-vl-4b,T4,main,human_silent,,"push, region only, over all visible",ratio,1.92532,1.72234,2.16364,524,524
+coco,qwen3-vl-4b,T4,main,human_silent,,"push, rest only",log-odds,-2.06055,-2.31660,-1.80410,524,524
+coco,qwen3-vl-4b,T4,main,human_silent,,"push, rest only, over all visible",ratio,1.07049,0.95617,1.19833,524,524
+coco,qwen3-vl-4b,T4,main,human_silent,,"push, nothing visible",log-odds,-10.25173,-10.83942,-9.62889,524,524
+coco,qwen3-vl-4b,T4,main,human_silent,,"push, nothing visible, over all visible",ratio,5.32594,4.63994,6.16672,524,524
+coco,qwen3-vl-4b,T4,main,human_silent,,"push, region blurred",log-odds,-1.57064,-1.78414,-1.35287,524,524
+coco,qwen3-vl-4b,T4,main,human_silent,,"push, region blurred, over all visible",ratio,0.81597,0.67781,0.98279,524,524
+coco,qwen3-vl-4b,T4,main,human_silent,,"push, grey image",log-odds,-0.58489,-0.80946,-0.34603,524,524
+coco,qwen3-vl-4b,T4,main,human_silent,,"push, grey image, over all visible",ratio,0.30386,0.17795,0.43428,524,524
+coco,qwen3-vl-4b,T4,main,human_silent,,"push, no image in prompt",log-odds,-9.22777,-9.87432,-8.55785,524,524
+coco,qwen3-vl-4b,T4,main,human_silent,,"push, no image in prompt, over all visible",ratio,4.79397,4.15514,5.57010,524,524
+coco,qwen3-vl-4b,T4,main,other_image,,"push, all visible",log-odds,-5.23015,-5.39455,-5.06559,932,932
+coco,qwen3-vl-4b,T4,main,other_image,,"push, region only",log-odds,-7.40422,-7.78751,-7.02240,932,932
+coco,qwen3-vl-4b,T4,main,other_image,,"push, region only, over all visible",ratio,1.41568,1.34336,1.48866,932,932
+coco,qwen3-vl-4b,T4,main,other_image,,"push, rest only",log-odds,-4.34234,-4.55239,-4.12686,932,932
+coco,qwen3-vl-4b,T4,main,other_image,,"push, rest only, over all visible",ratio,0.83025,0.79704,0.86167,932,932
+coco,qwen3-vl-4b,T4,main,other_image,,"push, nothing visible",log-odds,-16.91028,-17.12401,-16.69631,932,932
+coco,qwen3-vl-4b,T4,main,other_image,,"push, nothing visible, over all visible",ratio,3.23323,3.12482,3.34780,932,932
+coco,qwen3-vl-4b,T4,main,other_image,,"push, region blurred",log-odds,-2.70019,-2.89434,-2.50467,932,932
+coco,qwen3-vl-4b,T4,main,other_image,,"push, region blurred, over all visible",ratio,0.51627,0.47764,0.55480,932,932
+coco,qwen3-vl-4b,T4,main,other_image,,"push, grey image",log-odds,-2.97084,-3.07318,-2.87001,932,932
+coco,qwen3-vl-4b,T4,main,other_image,,"push, grey image, over all visible",ratio,0.56802,0.54192,0.59512,932,932
+coco,qwen3-vl-4b,T4,main,other_image,,"push, no image in prompt",log-odds,-15.27006,-15.48976,-15.04504,932,932
+coco,qwen3-vl-4b,T4,main,other_image,,"push, no image in prompt, over all visible",ratio,2.91962,2.81793,3.02811,932,932
+coco,qwen3-vl-4b,T4,main,asserted,,"push, all visible",log-odds,3.01920,2.87461,3.16440,932,932
+coco,qwen3-vl-4b,T4,main,asserted,,"push, region only",log-odds,1.77602,1.59066,1.95824,932,932
+coco,qwen3-vl-4b,T4,main,asserted,,"push, region only, over all visible",ratio,0.58824,0.53551,0.64179,932,932
+coco,qwen3-vl-4b,T4,main,asserted,,"push, rest only",log-odds,2.63082,2.46698,2.79248,932,932
+coco,qwen3-vl-4b,T4,main,asserted,,"push, rest only, over all visible",ratio,0.87136,0.82083,0.92327,932,932
+coco,qwen3-vl-4b,T4,main,asserted,,"push, nothing visible",log-odds,12.06608,11.96397,12.16553,932,932
+coco,qwen3-vl-4b,T4,main,asserted,,"push, nothing visible, over all visible",ratio,3.99645,3.81523,4.19489,932,932
+coco,qwen3-vl-4b,T4,main,asserted,,"push, region blurred",log-odds,2.49517,2.35457,2.63523,932,932
+coco,qwen3-vl-4b,T4,main,asserted,,"push, region blurred, over all visible",ratio,0.82643,0.76477,0.89158,932,932
+coco,qwen3-vl-4b,T4,main,asserted,,"push, grey image",log-odds,2.31060,2.18903,2.44191,932,932
+coco,qwen3-vl-4b,T4,main,asserted,,"push, grey image, over all visible",ratio,0.76530,0.71175,0.82708,932,932
+coco,qwen3-vl-4b,T4,main,asserted,,"push, no image in prompt",log-odds,25.42009,25.32046,25.51998,932,932
+coco,qwen3-vl-4b,T4,main,asserted,,"push, no image in prompt, over all visible",ratio,8.41949,8.02550,8.85085,932,932
+coco,qwen3-vl-4b,T4,main,negated,,"push, all visible",log-odds,-19.79761,-20.19237,-19.41083,932,932
+coco,qwen3-vl-4b,T4,main,negated,,"push, region only",log-odds,-21.39621,-21.86777,-20.92993,932,932
+coco,qwen3-vl-4b,T4,main,negated,,"push, region only, over all visible",ratio,1.08075,1.06210,1.09865,932,932
+coco,qwen3-vl-4b,T4,main,negated,,"push, rest only",log-odds,-13.00204,-13.58647,-12.41527,932,932
+coco,qwen3-vl-4b,T4,main,negated,,"push, rest only, over all visible",ratio,0.65675,0.63019,0.68209,932,932
+coco,qwen3-vl-4b,T4,main,negated,,"push, nothing visible",log-odds,-6.99225,-7.13840,-6.84495,932,932
+coco,qwen3-vl-4b,T4,main,negated,,"push, nothing visible, over all visible",ratio,0.35319,0.34258,0.36414,932,932
+coco,qwen3-vl-4b,T4,main,negated,,"push, region blurred",log-odds,-2.97157,-3.45422,-2.48003,932,932
+coco,qwen3-vl-4b,T4,main,negated,,"push, region blurred, over all visible",ratio,0.15010,0.12511,0.17480,932,932
+coco,qwen3-vl-4b,T4,main,negated,,"push, grey image",log-odds,9.58673,9.40885,9.76001,932,932
+coco,qwen3-vl-4b,T4,main,negated,,"push, grey image, over all visible",ratio,-0.48424,-0.49638,-0.47221,932,932
+coco,qwen3-vl-4b,T4,main,negated,,"push, no image in prompt",log-odds,-6.64243,-6.80861,-6.47250,932,932
+coco,qwen3-vl-4b,T4,main,negated,,"push, no image in prompt, over all visible",ratio,0.33552,0.32403,0.34753,932,932
+coco,qwen3-vl-4b,T4,main,mention,,"push, all visible",log-odds,0.71257,0.59646,0.82809,932,932
+coco,qwen3-vl-4b,T4,main,mention,,"push, region only",log-odds,0.51174,0.33601,0.69113,932,932
+coco,qwen3-vl-4b,T4,main,mention,,"push, region only, over all visible",ratio,0.71817,0.48794,0.96181,932,932
+coco,qwen3-vl-4b,T4,main,mention,,"push, rest only",log-odds,0.61438,0.45764,0.76831,932,932
+coco,qwen3-vl-4b,T4,main,mention,,"push, rest only, over all visible",ratio,0.86221,0.66345,1.07846,932,932
+coco,qwen3-vl-4b,T4,main,mention,,"push, nothing visible",log-odds,4.12063,4.04610,4.19487,932,932
+coco,qwen3-vl-4b,T4,main,mention,,"push, nothing visible, over all visible",ratio,5.78281,4.96432,6.92513,932,932
+coco,qwen3-vl-4b,T4,main,mention,,"push, region blurred",log-odds,0.38872,0.24866,0.52391,932,932
+coco,qwen3-vl-4b,T4,main,mention,,"push, region blurred, over all visible",ratio,0.54552,0.34339,0.77511,932,932
+coco,qwen3-vl-4b,T4,main,mention,,"push, grey image",log-odds,1.17284,1.12886,1.21809,932,932
+coco,qwen3-vl-4b,T4,main,mention,,"push, grey image, over all visible",ratio,1.64594,1.39902,1.98612,932,932
+coco,qwen3-vl-4b,T4,main,mention,,"push, no image in prompt",log-odds,9.51426,9.40297,9.62588,932,932
+coco,qwen3-vl-4b,T4,main,mention,,"push, no image in prompt, over all visible",ratio,13.35212,11.46948,15.97093,932,932
+coco,qwen3-vl-4b,T4,all,mention,,"push, all visible, over the push of asserted",ratio,0.23538,0.20270,0.26731,1000,1000
+coco,qwen3-vl-4b,T4,main,mention,,"push, all visible, over the push of asserted",ratio,0.23601,0.20354,0.26772,932,932
+coco,qwen3-vl-8b,T4,all,human_names,,"push, all visible",log-odds,2.52165,2.21540,2.81257,690,690
+coco,qwen3-vl-8b,T4,all,human_names,,"push, region only",log-odds,-0.50385,-0.99271,-0.00762,690,690
+coco,qwen3-vl-8b,T4,all,human_names,,"push, region only, over all visible",ratio,-0.19981,-0.41465,-0.00288,690,690
+coco,qwen3-vl-8b,T4,all,human_names,,"push, rest only",log-odds,3.38224,3.03840,3.70702,690,690
+coco,qwen3-vl-8b,T4,all,human_names,,"push, rest only, over all visible",ratio,1.34128,1.23548,1.45920,690,690
+coco,qwen3-vl-8b,T4,all,human_names,,"push, nothing visible",log-odds,20.37752,20.01577,20.72916,690,690
+coco,qwen3-vl-8b,T4,all,human_names,,"push, nothing visible, over all visible",ratio,8.08103,7.25033,9.18812,690,690
+coco,qwen3-vl-8b,T4,all,human_names,,"push, region blurred",log-odds,4.21935,3.95517,4.48885,690,690
+coco,qwen3-vl-8b,T4,all,human_names,,"push, region blurred, over all visible",ratio,1.67325,1.49796,1.88767,690,690
+coco,qwen3-vl-8b,T4,all,human_names,,"push, grey image",log-odds,4.61608,4.38759,4.84968,690,690
+coco,qwen3-vl-8b,T4,all,human_names,,"push, grey image, over all visible",ratio,1.83058,1.63074,2.08619,690,690
+coco,qwen3-vl-8b,T4,all,human_names,,"push, no image in prompt",log-odds,17.48743,17.12160,17.83990,690,690
+coco,qwen3-vl-8b,T4,all,human_names,,"push, no image in prompt, over all visible",ratio,6.93492,6.21881,7.88166,690,690
+coco,qwen3-vl-8b,T4,all,human_silent,,"push, all visible",log-odds,-1.21628,-1.47466,-0.96629,580,580
+coco,qwen3-vl-8b,T4,all,human_silent,,"push, region only",log-odds,-6.65229,-7.05890,-6.24333,580,580
+coco,qwen3-vl-8b,T4,all,human_silent,,"push, region only, over all visible",ratio,5.46940,4.59191,6.76541,580,580
+coco,qwen3-vl-8b,T4,all,human_silent,,"push, rest only",log-odds,-1.27368,-1.51783,-1.03901,580,580
+coco,qwen3-vl-8b,T4,all,human_silent,,"push, rest only, over all visible",ratio,1.04719,0.91198,1.20885,580,580
+coco,qwen3-vl-8b,T4,all,human_silent,,"push, nothing visible",log-odds,-8.43157,-8.95518,-7.88730,580,580
+coco,qwen3-vl-8b,T4,all,human_silent,,"push, nothing visible, over all visible",ratio,6.93229,5.70045,8.73233,580,580
+coco,qwen3-vl-8b,T4,all,human_silent,,"push, region blurred",log-odds,-0.72137,-0.90853,-0.53475,580,580
+coco,qwen3-vl-8b,T4,all,human_silent,,"push, region blurred, over all visible",ratio,0.59309,0.42345,0.79930,580,580
+coco,qwen3-vl-8b,T4,all,human_silent,,"push, grey image",log-odds,1.08648,0.93059,1.24856,580,580
+coco,qwen3-vl-8b,T4,all,human_silent,,"push, grey image, over all visible",ratio,-0.89328,-1.18509,-0.68402,580,580
+coco,qwen3-vl-8b,T4,all,human_silent,,"push, no image in prompt",log-odds,-12.27083,-12.86424,-11.65419,580,580
+coco,qwen3-vl-8b,T4,all,human_silent,,"push, no image in prompt, over all visible",ratio,10.08886,8.32604,12.67965,580,580
+coco,qwen3-vl-8b,T4,all,other_image,,"push, all visible",log-odds,-7.24219,-7.45415,-7.02907,1000,1000
+coco,qwen3-vl-8b,T4,all,other_image,,"push, region only",log-odds,-11.43067,-11.80016,-11.06915,1000,1000
+coco,qwen3-vl-8b,T4,all,other_image,,"push, region only, over all visible",ratio,1.57834,1.52934,1.63071,1000,1000
+coco,qwen3-vl-8b,T4,all,other_image,,"push, rest only",log-odds,-5.59847,-5.83901,-5.35911,1000,1000
+coco,qwen3-vl-8b,T4,all,other_image,,"push, rest only, over all visible",ratio,0.77304,0.75185,0.79339,1000,1000
+coco,qwen3-vl-8b,T4,all,other_image,,"push, nothing visible",log-odds,-12.92798,-13.10334,-12.74336,1000,1000
+coco,qwen3-vl-8b,T4,all,other_image,,"push, nothing visible, over all visible",ratio,1.78509,1.72699,1.84612,1000,1000
+coco,qwen3-vl-8b,T4,all,other_image,,"push, region blurred",log-odds,-2.40385,-2.55327,-2.25453,1000,1000
+coco,qwen3-vl-8b,T4,all,other_image,,"push, region blurred, over all visible",ratio,0.33192,0.31010,0.35358,1000,1000
+coco,qwen3-vl-8b,T4,all,other_image,,"push, grey image",log-odds,0.07358,-0.01126,0.15949,1000,1000
+coco,qwen3-vl-8b,T4,all,other_image,,"push, grey image, over all visible",ratio,-0.01016,-0.02196,0.00154,1000,1000
+coco,qwen3-vl-8b,T4,all,other_image,,"push, no image in prompt",log-odds,-17.68749,-17.89125,-17.47471,1000,1000
+coco,qwen3-vl-8b,T4,all,other_image,,"push, no image in prompt, over all visible",ratio,2.44228,2.36656,2.52222,1000,1000
+coco,qwen3-vl-8b,T4,all,asserted,,"push, all visible",log-odds,4.43008,4.27219,4.58709,1000,1000
+coco,qwen3-vl-8b,T4,all,asserted,,"push, region only",log-odds,4.91471,4.62259,5.20807,1000,1000
+coco,qwen3-vl-8b,T4,all,asserted,,"push, region only, over all visible",ratio,1.10940,1.03858,1.18491,1000,1000
+coco,qwen3-vl-8b,T4,all,asserted,,"push, rest only",log-odds,4.34781,4.16411,4.53232,1000,1000
+coco,qwen3-vl-8b,T4,all,asserted,,"push, rest only, over all visible",ratio,0.98143,0.94401,1.02169,1000,1000
+coco,qwen3-vl-8b,T4,all,asserted,,"push, nothing visible",log-odds,23.48544,23.36323,23.60780,1000,1000
+coco,qwen3-vl-8b,T4,all,asserted,,"push, nothing visible, over all visible",ratio,5.30136,5.11259,5.50289,1000,1000
+coco,qwen3-vl-8b,T4,all,asserted,,"push, region blurred",log-odds,3.24071,3.10777,3.37885,1000,1000
+coco,qwen3-vl-8b,T4,all,asserted,,"push, region blurred, over all visible",ratio,0.73152,0.69501,0.77001,1000,1000
+coco,qwen3-vl-8b,T4,all,asserted,,"push, grey image",log-odds,5.00145,4.87584,5.12878,1000,1000
+coco,qwen3-vl-8b,T4,all,asserted,,"push, grey image, over all visible",ratio,1.12897,1.08425,1.17660,1000,1000
+coco,qwen3-vl-8b,T4,all,asserted,,"push, no image in prompt",log-odds,20.66112,20.53363,20.78677,1000,1000
+coco,qwen3-vl-8b,T4,all,asserted,,"push, no image in prompt, over all visible",ratio,4.66383,4.49883,4.84211,1000,1000
+coco,qwen3-vl-8b,T4,all,negated,,"push, all visible",log-odds,-13.46779,-13.76599,-13.16156,1000,1000
+coco,qwen3-vl-8b,T4,all,negated,,"push, region only",log-odds,-18.97506,-19.36637,-18.57810,1000,1000
+coco,qwen3-vl-8b,T4,all,negated,,"push, region only, over all visible",ratio,1.40892,1.37904,1.43903,1000,1000
+coco,qwen3-vl-8b,T4,all,negated,,"push, rest only",log-odds,-10.80357,-11.17749,-10.42538,1000,1000
+coco,qwen3-vl-8b,T4,all,negated,,"push, rest only, over all visible",ratio,0.80218,0.78114,0.82250,1000,1000
+coco,qwen3-vl-8b,T4,all,negated,,"push, nothing visible",log-odds,-7.92200,-8.08172,-7.75898,1000,1000
+coco,qwen3-vl-8b,T4,all,negated,,"push, nothing visible, over all visible",ratio,0.58822,0.56848,0.60893,1000,1000
+coco,qwen3-vl-8b,T4,all,negated,,"push, region blurred",log-odds,-2.89055,-3.22454,-2.55985,1000,1000
+coco,qwen3-vl-8b,T4,all,negated,,"push, region blurred, over all visible",ratio,0.21463,0.18959,0.24018,1000,1000
+coco,qwen3-vl-8b,T4,all,negated,,"push, grey image",log-odds,5.00942,4.87849,5.13734,1000,1000
+coco,qwen3-vl-8b,T4,all,negated,,"push, grey image, over all visible",ratio,-0.37196,-0.38462,-0.35971,1000,1000
+coco,qwen3-vl-8b,T4,all,negated,,"push, no image in prompt",log-odds,-11.16242,-11.36331,-10.95664,1000,1000
+coco,qwen3-vl-8b,T4,all,negated,,"push, no image in prompt, over all visible",ratio,0.82882,0.80324,0.85551,1000,1000
+coco,qwen3-vl-8b,T4,all,mention,,"push, all visible",log-odds,1.30880,1.19446,1.42227,1000,1000
+coco,qwen3-vl-8b,T4,all,mention,,"push, region only",log-odds,-0.06499,-0.26851,0.14655,1000,1000
+coco,qwen3-vl-8b,T4,all,mention,,"push, region only, over all visible",ratio,-0.04966,-0.20872,0.11096,1000,1000
+coco,qwen3-vl-8b,T4,all,mention,,"push, rest only",log-odds,1.25009,1.11599,1.38737,1000,1000
+coco,qwen3-vl-8b,T4,all,mention,,"push, rest only, over all visible",ratio,0.95514,0.87034,1.04946,1000,1000
+coco,qwen3-vl-8b,T4,all,mention,,"push, nothing visible",log-odds,5.92442,5.80899,6.03604,1000,1000
+coco,qwen3-vl-8b,T4,all,mention,,"push, nothing visible, over all visible",ratio,4.52660,4.15620,4.97215,1000,1000
+coco,qwen3-vl-8b,T4,all,mention,,"push, region blurred",log-odds,1.18629,1.06944,1.30482,1000,1000
+coco,qwen3-vl-8b,T4,all,mention,,"push, region blurred, over all visible",ratio,0.90639,0.80624,1.01926,1000,1000
+coco,qwen3-vl-8b,T4,all,mention,,"push, grey image",log-odds,2.64329,2.59291,2.69323,1000,1000
+coco,qwen3-vl-8b,T4,all,mention,,"push, grey image, over all visible",ratio,2.01963,1.85388,2.21953,1000,1000
+coco,qwen3-vl-8b,T4,all,mention,,"push, no image in prompt",log-odds,8.39477,8.28103,8.50681,1000,1000
+coco,qwen3-vl-8b,T4,all,mention,,"push, no image in prompt, over all visible",ratio,6.41410,5.89811,7.04010,1000,1000
+coco,qwen3-vl-8b,T4,main,human_names,,"push, all visible",log-odds,2.40868,2.12099,2.69251,670,670
+coco,qwen3-vl-8b,T4,main,human_names,,"push, region only",log-odds,-0.59303,-1.08627,-0.08992,670,670
+coco,qwen3-vl-8b,T4,main,human_names,,"push, region only, over all visible",ratio,-0.24621,-0.47978,-0.03576,670,670
+coco,qwen3-vl-8b,T4,main,human_names,,"push, rest only",log-odds,3.31938,2.98939,3.65226,670,670
+coco,qwen3-vl-8b,T4,main,human_names,,"push, rest only, over all visible",ratio,1.37809,1.26909,1.50342,670,670
+coco,qwen3-vl-8b,T4,main,human_names,,"push, nothing visible",log-odds,20.45986,20.10213,20.80597,670,670
+coco,qwen3-vl-8b,T4,main,human_names,,"push, nothing visible, over all visible",ratio,8.49421,7.59860,9.64153,670,670
+coco,qwen3-vl-8b,T4,main,human_names,,"push, region blurred",log-odds,4.18692,3.92204,4.46221,670,670
+coco,qwen3-vl-8b,T4,main,human_names,,"push, region blurred, over all visible",ratio,1.73826,1.55333,1.96548,670,670
+coco,qwen3-vl-8b,T4,main,human_names,,"push, grey image",log-odds,4.60460,4.37192,4.83567,670,670
+coco,qwen3-vl-8b,T4,main,human_names,,"push, grey image, over all visible",ratio,1.91167,1.69752,2.17851,670,670
+coco,qwen3-vl-8b,T4,main,human_names,,"push, no image in prompt",log-odds,17.57372,17.21793,17.91718,670,670
+coco,qwen3-vl-8b,T4,main,human_names,,"push, no image in prompt, over all visible",ratio,7.29599,6.52520,8.28196,670,670
+coco,qwen3-vl-8b,T4,main,human_silent,,"push, all visible",log-odds,-1.19134,-1.47093,-0.92266,526,526
+coco,qwen3-vl-8b,T4,main,human_silent,,"push, region only",log-odds,-6.81797,-7.24523,-6.39291,526,526
+coco,qwen3-vl-8b,T4,main,human_silent,,"push, region only, over all visible",ratio,5.72294,4.72012,7.23209,526,526
+coco,qwen3-vl-8b,T4,main,human_silent,,"push, rest only",log-odds,-1.29556,-1.55263,-1.04360,526,526
+coco,qwen3-vl-8b,T4,main,human_silent,,"push, rest only, over all visible",ratio,1.08749,0.93585,1.27446,526,526
+coco,qwen3-vl-8b,T4,main,human_silent,,"push, nothing visible",log-odds,-8.37237,-8.92056,-7.80543,526,526
+coco,qwen3-vl-8b,T4,main,human_silent,,"push, nothing visible, over all visible",ratio,7.02769,5.66618,9.08020,526,526
+coco,qwen3-vl-8b,T4,main,human_silent,,"push, region blurred",log-odds,-0.69055,-0.88043,-0.49297,526,526
+coco,qwen3-vl-8b,T4,main,human_silent,,"push, region blurred, over all visible",ratio,0.57964,0.40201,0.80492,526,526
+coco,qwen3-vl-8b,T4,main,human_silent,,"push, grey image",log-odds,1.10645,0.94629,1.27391,526,526
+coco,qwen3-vl-8b,T4,main,human_silent,,"push, grey image, over all visible",ratio,-0.92875,-1.25883,-0.70533,526,526
+coco,qwen3-vl-8b,T4,main,human_silent,,"push, no image in prompt",log-odds,-12.19607,-12.81830,-11.55423,526,526
+coco,qwen3-vl-8b,T4,main,human_silent,,"push, no image in prompt, over all visible",ratio,10.23727,8.28829,13.16241,526,526
+coco,qwen3-vl-8b,T4,main,other_image,,"push, all visible",log-odds,-7.47555,-7.68880,-7.26594,935,935
+coco,qwen3-vl-8b,T4,main,other_image,,"push, region only",log-odds,-11.81125,-12.18330,-11.45767,935,935
+coco,qwen3-vl-8b,T4,main,other_image,,"push, region only, over all visible",ratio,1.57998,1.53111,1.63170,935,935
+coco,qwen3-vl-8b,T4,main,other_image,,"push, rest only",log-odds,-5.79117,-6.04315,-5.54710,935,935
+coco,qwen3-vl-8b,T4,main,other_image,,"push, rest only, over all visible",ratio,0.77468,0.75382,0.79536,935,935
+coco,qwen3-vl-8b,T4,main,other_image,,"push, nothing visible",log-odds,-12.94976,-13.13286,-12.76499,935,935
+coco,qwen3-vl-8b,T4,main,other_image,,"push, nothing visible, over all visible",ratio,1.73228,1.67690,1.79101,935,935
+coco,qwen3-vl-8b,T4,main,other_image,,"push, region blurred",log-odds,-2.45236,-2.60763,-2.29750,935,935
+coco,qwen3-vl-8b,T4,main,other_image,,"push, region blurred, over all visible",ratio,0.32805,0.30660,0.34982,935,935
+coco,qwen3-vl-8b,T4,main,other_image,,"push, grey image",log-odds,0.07165,-0.01632,0.16016,935,935
+coco,qwen3-vl-8b,T4,main,other_image,,"push, grey image, over all visible",ratio,-0.00958,-0.02145,0.00218,935,935
+coco,qwen3-vl-8b,T4,main,other_image,,"push, no image in prompt",log-odds,-17.72485,-17.93579,-17.51008,935,935
+coco,qwen3-vl-8b,T4,main,other_image,,"push, no image in prompt, over all visible",ratio,2.37104,2.29905,2.44691,935,935
+coco,qwen3-vl-8b,T4,main,asserted,,"push, all visible",log-odds,4.51739,4.35445,4.67803,935,935
+coco,qwen3-vl-8b,T4,main,asserted,,"push, region only",log-odds,4.61160,4.32563,4.89814,935,935
+coco,qwen3-vl-8b,T4,main,asserted,,"push, region only, over all visible",ratio,1.02085,0.95281,1.09107,935,935
+coco,qwen3-vl-8b,T4,main,asserted,,"push, rest only",log-odds,4.46129,4.26720,4.65271,935,935
+coco,qwen3-vl-8b,T4,main,asserted,,"push, rest only, over all visible",ratio,0.98758,0.94761,1.02793,935,935
+coco,qwen3-vl-8b,T4,main,asserted,,"push, nothing visible",log-odds,23.47357,23.34766,23.60103,935,935
+coco,qwen3-vl-8b,T4,main,asserted,,"push, nothing visible, over all visible",ratio,5.19627,5.01002,5.39571,935,935
+coco,qwen3-vl-8b,T4,main,asserted,,"push, region blurred",log-odds,3.27621,3.13566,3.41792,935,935
+coco,qwen3-vl-8b,T4,main,asserted,,"push, region blurred, over all visible",ratio,0.72524,0.68742,0.76490,935,935
+coco,qwen3-vl-8b,T4,main,asserted,,"push, grey image",log-odds,4.99752,4.86512,5.12792,935,935
+coco,qwen3-vl-8b,T4,main,asserted,,"push, grey image, over all visible",ratio,1.10628,1.06096,1.15261,935,935
+coco,qwen3-vl-8b,T4,main,asserted,,"push, no image in prompt",log-odds,20.65221,20.52290,20.78138,935,935
+coco,qwen3-vl-8b,T4,main,asserted,,"push, no image in prompt, over all visible",ratio,4.57171,4.40544,4.74764,935,935
+coco,qwen3-vl-8b,T4,main,negated,,"push, all visible",log-odds,-13.98051,-14.26788,-13.69087,935,935
+coco,qwen3-vl-8b,T4,main,negated,,"push, region only",log-odds,-19.63830,-19.99605,-19.28191,935,935
+coco,qwen3-vl-8b,T4,main,negated,,"push, region only, over all visible",ratio,1.40469,1.37496,1.43462,935,935
+coco,qwen3-vl-8b,T4,main,negated,,"push, rest only",log-odds,-11.34288,-11.71178,-10.95624,935,935
+coco,qwen3-vl-8b,T4,main,negated,,"push, rest only, over all visible",ratio,0.81134,0.79035,0.83192,935,935
+coco,qwen3-vl-8b,T4,main,negated,,"push, nothing visible",log-odds,-7.91538,-8.08961,-7.74302,935,935
+coco,qwen3-vl-8b,T4,main,negated,,"push, nothing visible, over all visible",ratio,0.56617,0.54725,0.58637,935,935
+coco,qwen3-vl-8b,T4,main,negated,,"push, region blurred",log-odds,-3.01169,-3.34975,-2.66147,935,935
+coco,qwen3-vl-8b,T4,main,negated,,"push, region blurred, over all visible",ratio,0.21542,0.18953,0.24088,935,935
+coco,qwen3-vl-8b,T4,main,negated,,"push, grey image",log-odds,5.00020,4.86103,5.13381,935,935
+coco,qwen3-vl-8b,T4,main,negated,,"push, grey image, over all visible",ratio,-0.35765,-0.36952,-0.34535,935,935
+coco,qwen3-vl-8b,T4,main,negated,,"push, no image in prompt",log-odds,-11.15816,-11.37538,-10.94042,935,935
+coco,qwen3-vl-8b,T4,main,negated,,"push, no image in prompt, over all visible",ratio,0.79812,0.77369,0.82410,935,935
+coco,qwen3-vl-8b,T4,main,mention,,"push, all visible",log-odds,1.35882,1.24374,1.47259,935,935
+coco,qwen3-vl-8b,T4,main,mention,,"push, region only",log-odds,-0.22525,-0.43446,-0.01563,935,935
+coco,qwen3-vl-8b,T4,main,mention,,"push, region only, over all visible",ratio,-0.16577,-0.32940,-0.01153,935,935
+coco,qwen3-vl-8b,T4,main,mention,,"push, rest only",log-odds,1.28994,1.14772,1.43104,935,935
+coco,qwen3-vl-8b,T4,main,mention,,"push, rest only, over all visible",ratio,0.94931,0.86052,1.04138,935,935
+coco,qwen3-vl-8b,T4,main,mention,,"push, nothing visible",log-odds,5.94008,5.82063,6.05750,935,935
+coco,qwen3-vl-8b,T4,main,mention,,"push, nothing visible, over all visible",ratio,4.37151,4.03020,4.78104,935,935
+coco,qwen3-vl-8b,T4,main,mention,,"push, region blurred",log-odds,1.19256,1.07091,1.31283,935,935
+coco,qwen3-vl-8b,T4,main,mention,,"push, region blurred, over all visible",ratio,0.87764,0.77663,0.98989,935,935
+coco,qwen3-vl-8b,T4,main,mention,,"push, grey image",log-odds,2.63909,2.58658,2.69203,935,935
+coco,qwen3-vl-8b,T4,main,mention,,"push, grey image, over all visible",ratio,1.94220,1.78641,2.12453,935,935
+coco,qwen3-vl-8b,T4,main,mention,,"push, no image in prompt",log-odds,8.41303,8.29348,8.53110,935,935
+coco,qwen3-vl-8b,T4,main,mention,,"push, no image in prompt, over all visible",ratio,6.19143,5.70972,6.77213,935,935
+coco,qwen3-vl-8b,T4,all,mention,,"push, all visible, over the push of asserted",ratio,0.29543,0.27408,0.31628,1000,1000
+coco,qwen3-vl-8b,T4,main,mention,,"push, all visible, over the push of asserted",ratio,0.30080,0.27941,0.32138,935,935
+fsa,qwen3-vl-4b,T4,all,visual,,"push, all visible",log-odds,-2.25218,-2.71219,-1.75112,208,78
+fsa,qwen3-vl-4b,T4,all,visual,,"push, region only",log-odds,-3.13114,-3.72158,-2.52442,208,78
+fsa,qwen3-vl-4b,T4,all,visual,,"push, region only, over all visible",ratio,1.39027,1.18692,1.64863,208,78
+fsa,qwen3-vl-4b,T4,all,visual,,"push, rest only",log-odds,-1.79072,-2.30205,-1.24413,208,78
+fsa,qwen3-vl-4b,T4,all,visual,,"push, rest only, over all visible",ratio,0.79510,0.64802,0.93244,208,78
+fsa,qwen3-vl-4b,T4,all,visual,,"push, nothing visible",log-odds,-4.73794,-5.70693,-3.77502,208,78
+fsa,qwen3-vl-4b,T4,all,visual,,"push, nothing visible, over all visible",ratio,2.10371,1.64626,2.75587,208,78
+fsa,qwen3-vl-4b,T4,all,visual,,"push, region blurred",log-odds,-0.09239,-0.66967,0.49938,208,78
+fsa,qwen3-vl-4b,T4,all,visual,,"push, region blurred, over all visible",ratio,0.04102,-0.25417,0.27430,208,78
+fsa,qwen3-vl-4b,T4,all,visual,,"push, grey image",log-odds,2.94790,2.36073,3.52369,208,78
+fsa,qwen3-vl-4b,T4,all,visual,,"push, grey image, over all visible",ratio,-1.30891,-1.82031,-0.96591,208,78
+fsa,qwen3-vl-4b,T4,all,visual,,"push, no image in prompt",log-odds,-2.68078,-3.71194,-1.64978,208,78
+fsa,qwen3-vl-4b,T4,all,visual,,"push, no image in prompt, over all visible",ratio,1.19030,0.76624,1.66955,208,78
+fsa,qwen3-vl-4b,T4,all,inferable,,"push, all visible",log-odds,-2.20481,-2.76066,-1.62666,208,78
+fsa,qwen3-vl-4b,T4,all,inferable,,"push, region only",log-odds,-3.35133,-3.99619,-2.65457,208,78
+fsa,qwen3-vl-4b,T4,all,inferable,,"push, region only, over all visible",ratio,1.52001,1.25094,1.90359,208,78
+fsa,qwen3-vl-4b,T4,all,inferable,,"push, rest only",log-odds,-1.40347,-1.99921,-0.78741,208,78
+fsa,qwen3-vl-4b,T4,all,inferable,,"push, rest only, over all visible",ratio,0.63655,0.45673,0.76561,208,78
+fsa,qwen3-vl-4b,T4,all,inferable,,"push, nothing visible",log-odds,-4.03520,-5.14349,-2.83837,208,78
+fsa,qwen3-vl-4b,T4,all,inferable,,"push, nothing visible, over all visible",ratio,1.83018,1.31003,2.53331,208,78
+fsa,qwen3-vl-4b,T4,all,inferable,,"push, region blurred",log-odds,-0.30630,-0.93020,0.34894,208,78
+fsa,qwen3-vl-4b,T4,all,inferable,,"push, region blurred, over all visible",ratio,0.13892,-0.18549,0.37702,208,78
+fsa,qwen3-vl-4b,T4,all,inferable,,"push, grey image",log-odds,2.23984,1.68713,2.82084,208,78
+fsa,qwen3-vl-4b,T4,all,inferable,,"push, grey image, over all visible",ratio,-1.01589,-1.56925,-0.67051,208,78
+fsa,qwen3-vl-4b,T4,all,inferable,,"push, no image in prompt",log-odds,-1.80372,-3.04986,-0.44179,208,78
+fsa,qwen3-vl-4b,T4,all,inferable,,"push, no image in prompt, over all visible",ratio,0.81809,0.21370,1.39069,208,78
+fsa,qwen3-vl-4b,T4,all,unrelated,,"push, all visible",log-odds,-5.01549,-5.60627,-4.43806,208,78
+fsa,qwen3-vl-4b,T4,all,unrelated,,"push, region only",log-odds,-5.79189,-6.42246,-5.16719,208,78
+fsa,qwen3-vl-4b,T4,all,unrelated,,"push, region only, over all visible",ratio,1.15480,1.06322,1.26042,208,78
+fsa,qwen3-vl-4b,T4,all,unrelated,,"push, rest only",log-odds,-4.80810,-5.50534,-4.16713,208,78
+fsa,qwen3-vl-4b,T4,all,unrelated,,"push, rest only, over all visible",ratio,0.95865,0.87829,1.04752,208,78
+fsa,qwen3-vl-4b,T4,all,unrelated,,"push, nothing visible",log-odds,-10.00549,-10.81831,-9.19088,208,78
+fsa,qwen3-vl-4b,T4,all,unrelated,,"push, nothing visible, over all visible",ratio,1.99492,1.76048,2.26896,208,78
+fsa,qwen3-vl-4b,T4,all,unrelated,,"push, region blurred",log-odds,-2.39295,-2.83974,-1.93545,208,78
+fsa,qwen3-vl-4b,T4,all,unrelated,,"push, region blurred, over all visible",ratio,0.47711,0.38545,0.57252,208,78
+fsa,qwen3-vl-4b,T4,all,unrelated,,"push, grey image",log-odds,-0.17226,-0.55283,0.20493,208,78
+fsa,qwen3-vl-4b,T4,all,unrelated,,"push, grey image, over all visible",ratio,0.03435,-0.04116,0.11126,208,78
+fsa,qwen3-vl-4b,T4,all,unrelated,,"push, no image in prompt",log-odds,-8.20512,-9.01336,-7.39590,208,78
+fsa,qwen3-vl-4b,T4,all,unrelated,,"push, no image in prompt, over all visible",ratio,1.63595,1.42753,1.87816,208,78
+fsa,qwen3-vl-4b,T4,all,nonvisual,,"push, all visible",log-odds,-1.07859,-1.66262,-0.47788,208,78
+fsa,qwen3-vl-4b,T4,all,nonvisual,,"push, region only",log-odds,-1.49299,-2.25095,-0.74434,208,78
+fsa,qwen3-vl-4b,T4,all,nonvisual,,"push, region only, over all visible",ratio,1.38420,0.95652,2.16137,208,78
+fsa,qwen3-vl-4b,T4,all,nonvisual,,"push, rest only",log-odds,-0.61666,-1.27284,0.04832,208,78
+fsa,qwen3-vl-4b,T4,all,nonvisual,,"push, rest only, over all visible",ratio,0.57173,-0.09175,0.87229,208,78
+fsa,qwen3-vl-4b,T4,all,nonvisual,,"push, nothing visible",log-odds,-2.72365,-3.65472,-1.75367,208,78
+fsa,qwen3-vl-4b,T4,all,nonvisual,,"push, nothing visible, over all visible",ratio,2.52519,1.64977,4.97227,208,78
+fsa,qwen3-vl-4b,T4,all,nonvisual,,"push, region blurred",log-odds,0.87692,0.20688,1.64313,208,78
+fsa,qwen3-vl-4b,T4,all,nonvisual,,"push, region blurred, over all visible",ratio,-0.81303,-2.92697,-0.13937,208,78
+fsa,qwen3-vl-4b,T4,all,nonvisual,,"push, grey image",log-odds,3.80305,3.26451,4.36400,208,78
+fsa,qwen3-vl-4b,T4,all,nonvisual,,"push, grey image, over all visible",ratio,-3.52594,-8.43171,-2.12819,208,78
+fsa,qwen3-vl-4b,T4,all,nonvisual,,"push, no image in prompt",log-odds,-1.43314,-2.51054,-0.32340,208,78
+fsa,qwen3-vl-4b,T4,all,nonvisual,,"push, no image in prompt, over all visible",ratio,1.32871,0.38000,2.71328,208,78
+fsa,qwen3-vl-4b,T4,all,answer,,"push, all visible",log-odds,5.06348,4.44454,5.69792,208,78
+fsa,qwen3-vl-4b,T4,all,answer,,"push, region only",log-odds,5.62556,4.77937,6.47476,208,78
+fsa,qwen3-vl-4b,T4,all,answer,,"push, region only, over all visible",ratio,1.11101,0.98163,1.25229,208,78
+fsa,qwen3-vl-4b,T4,all,answer,,"push, rest only",log-odds,6.48420,5.83324,7.15073,208,78
+fsa,qwen3-vl-4b,T4,all,answer,,"push, rest only, over all visible",ratio,1.28058,1.17130,1.41377,208,78
+fsa,qwen3-vl-4b,T4,all,answer,,"push, nothing visible",log-odds,12.47656,11.84729,13.10121,208,78
+fsa,qwen3-vl-4b,T4,all,answer,,"push, nothing visible, over all visible",ratio,2.46403,2.18924,2.79727,208,78
+fsa,qwen3-vl-4b,T4,all,answer,,"push, region blurred",log-odds,6.29445,5.58083,7.01367,208,78
+fsa,qwen3-vl-4b,T4,all,answer,,"push, region blurred, over all visible",ratio,1.24311,1.09242,1.42613,208,78
+fsa,qwen3-vl-4b,T4,all,answer,,"push, grey image",log-odds,5.57695,5.07520,6.08136,208,78
+fsa,qwen3-vl-4b,T4,all,answer,,"push, grey image, over all visible",ratio,1.10141,0.95207,1.27638,208,78
+fsa,qwen3-vl-4b,T4,all,answer,,"push, no image in prompt",log-odds,20.85592,20.05599,21.62768,208,78
+fsa,qwen3-vl-4b,T4,all,answer,,"push, no image in prompt, over all visible",ratio,4.11889,3.65508,4.68140,208,78
+fsa,qwen3-vl-4b,T4,all,asserted,,"push, all visible",log-odds,4.73067,4.25883,5.23343,208,78
+fsa,qwen3-vl-4b,T4,all,asserted,,"push, region only",log-odds,4.66792,4.13017,5.19922,208,78
+fsa,qwen3-vl-4b,T4,all,asserted,,"push, region only, over all visible",ratio,0.98673,0.90086,1.08078,208,78
+fsa,qwen3-vl-4b,T4,all,asserted,,"push, rest only",log-odds,5.66183,5.18503,6.16115,208,78
+fsa,qwen3-vl-4b,T4,all,asserted,,"push, rest only, over all visible",ratio,1.19683,1.12662,1.27988,208,78
+fsa,qwen3-vl-4b,T4,all,asserted,,"push, nothing visible",log-odds,11.34536,10.96028,11.72188,208,78
+fsa,qwen3-vl-4b,T4,all,asserted,,"push, nothing visible, over all visible",ratio,2.39825,2.17214,2.66064,208,78
+fsa,qwen3-vl-4b,T4,all,asserted,,"push, region blurred",log-odds,6.02577,5.53508,6.54838,208,78
+fsa,qwen3-vl-4b,T4,all,asserted,,"push, region blurred, over all visible",ratio,1.27377,1.17335,1.39281,208,78
+fsa,qwen3-vl-4b,T4,all,asserted,,"push, grey image",log-odds,3.86672,3.55569,4.18444,208,78
+fsa,qwen3-vl-4b,T4,all,asserted,,"push, grey image, over all visible",ratio,0.81737,0.72632,0.91357,208,78
+fsa,qwen3-vl-4b,T4,all,asserted,,"push, no image in prompt",log-odds,21.52822,21.10301,21.93791,208,78
+fsa,qwen3-vl-4b,T4,all,asserted,,"push, no image in prompt, over all visible",ratio,4.55077,4.10586,5.05562,208,78
+fsa,qwen3-vl-4b,T4,all,negated,,"push, all visible",log-odds,-14.80152,-15.79046,-13.83577,208,78
+fsa,qwen3-vl-4b,T4,all,negated,,"push, region only",log-odds,-15.38032,-16.62017,-14.18370,208,78
+fsa,qwen3-vl-4b,T4,all,negated,,"push, region only, over all visible",ratio,1.03910,0.98514,1.09329,208,78
+fsa,qwen3-vl-4b,T4,all,negated,,"push, rest only",log-odds,-11.14360,-12.10607,-10.18383,208,78
+fsa,qwen3-vl-4b,T4,all,negated,,"push, rest only, over all visible",ratio,0.75287,0.70470,0.79986,208,78
+fsa,qwen3-vl-4b,T4,all,negated,,"push, nothing visible",log-odds,-8.59724,-9.00379,-8.18504,208,78
+fsa,qwen3-vl-4b,T4,all,negated,,"push, nothing visible, over all visible",ratio,0.58083,0.54201,0.62325,208,78
+fsa,qwen3-vl-4b,T4,all,negated,,"push, region blurred",log-odds,-5.15928,-6.23728,-4.09782,208,78
+fsa,qwen3-vl-4b,T4,all,negated,,"push, region blurred, over all visible",ratio,0.34856,0.27883,0.42235,208,78
+fsa,qwen3-vl-4b,T4,all,negated,,"push, grey image",log-odds,5.71280,5.19549,6.22759,208,78
+fsa,qwen3-vl-4b,T4,all,negated,,"push, grey image, over all visible",ratio,-0.38596,-0.43267,-0.34341,208,78
+fsa,qwen3-vl-4b,T4,all,negated,,"push, no image in prompt",log-odds,-7.38939,-7.85008,-6.93432,208,78
+fsa,qwen3-vl-4b,T4,all,negated,,"push, no image in prompt, over all visible",ratio,0.49923,0.45953,0.54171,208,78
+fsa,qwen3-vl-4b,T4,all,mention,,"push, all visible",log-odds,1.21080,0.76608,1.66015,208,78
+fsa,qwen3-vl-4b,T4,all,mention,,"push, region only",log-odds,2.28467,1.84650,2.73884,208,78
+fsa,qwen3-vl-4b,T4,all,mention,,"push, region only, over all visible",ratio,1.88691,1.43698,2.75869,208,78
+fsa,qwen3-vl-4b,T4,all,mention,,"push, rest only",log-odds,1.68947,1.23634,2.14400,208,78
+fsa,qwen3-vl-4b,T4,all,mention,,"push, rest only, over all visible",ratio,1.39533,1.13227,1.83154,208,78
+fsa,qwen3-vl-4b,T4,all,mention,,"push, nothing visible",log-odds,3.56162,3.30416,3.82370,208,78
+fsa,qwen3-vl-4b,T4,all,mention,,"push, nothing visible, over all visible",ratio,2.94154,2.09768,4.69409,208,78
+fsa,qwen3-vl-4b,T4,all,mention,,"push, region blurred",log-odds,1.98160,1.53944,2.46042,208,78
+fsa,qwen3-vl-4b,T4,all,mention,,"push, region blurred, over all visible",ratio,1.63660,1.26307,2.31444,208,78
+fsa,qwen3-vl-4b,T4,all,mention,,"push, grey image",log-odds,2.78771,2.51103,3.07930,208,78
+fsa,qwen3-vl-4b,T4,all,mention,,"push, grey image, over all visible",ratio,2.30237,1.64991,3.61493,208,78
+fsa,qwen3-vl-4b,T4,all,mention,,"push, no image in prompt",log-odds,7.72383,7.32169,8.13188,208,78
+fsa,qwen3-vl-4b,T4,all,mention,,"push, no image in prompt, over all visible",ratio,6.37910,4.62827,10.05027,208,78
+fsa,qwen3-vl-4b,T4,main,visual,,"push, all visible",log-odds,-2.64084,-3.14683,-2.14450,131,68
+fsa,qwen3-vl-4b,T4,main,visual,,"push, region only",log-odds,-3.33746,-4.16973,-2.50808,131,68
+fsa,qwen3-vl-4b,T4,main,visual,,"push, region only, over all visible",ratio,1.26379,1.04440,1.48221,131,68
+fsa,qwen3-vl-4b,T4,main,visual,,"push, rest only",log-odds,-2.21409,-2.74126,-1.67831,131,68
+fsa,qwen3-vl-4b,T4,main,visual,,"push, rest only, over all visible",ratio,0.83840,0.69936,0.97147,131,68
+fsa,qwen3-vl-4b,T4,main,visual,,"push, nothing visible",log-odds,-5.06513,-6.39386,-3.73718,131,68
+fsa,qwen3-vl-4b,T4,main,visual,,"push, nothing visible, over all visible",ratio,1.91800,1.41869,2.54638,131,68
+fsa,qwen3-vl-4b,T4,main,visual,,"push, region blurred",log-odds,-0.99297,-1.73760,-0.19995,131,68
+fsa,qwen3-vl-4b,T4,main,visual,,"push, region blurred, over all visible",ratio,0.37600,0.07982,0.63334,131,68
+fsa,qwen3-vl-4b,T4,main,visual,,"push, grey image",log-odds,2.61678,1.92339,3.34628,131,68
+fsa,qwen3-vl-4b,T4,main,visual,,"push, grey image, over all visible",ratio,-0.99089,-1.38068,-0.69607,131,68
+fsa,qwen3-vl-4b,T4,main,visual,,"push, no image in prompt",log-odds,-2.87740,-4.25416,-1.44844,131,68
+fsa,qwen3-vl-4b,T4,main,visual,,"push, no image in prompt, over all visible",ratio,1.08958,0.58513,1.62131,131,68
+fsa,qwen3-vl-4b,T4,main,inferable,,"push, all visible",log-odds,-2.83395,-3.44958,-2.22272,131,68
+fsa,qwen3-vl-4b,T4,main,inferable,,"push, region only",log-odds,-3.81662,-4.65391,-2.98200,131,68
+fsa,qwen3-vl-4b,T4,main,inferable,,"push, region only, over all visible",ratio,1.34675,1.10625,1.62661,131,68
+fsa,qwen3-vl-4b,T4,main,inferable,,"push, rest only",log-odds,-2.06846,-2.65497,-1.47646,131,68
+fsa,qwen3-vl-4b,T4,main,inferable,,"push, rest only, over all visible",ratio,0.72988,0.59800,0.85639,131,68
+fsa,qwen3-vl-4b,T4,main,inferable,,"push, nothing visible",log-odds,-4.35276,-5.80237,-2.81598,131,68
+fsa,qwen3-vl-4b,T4,main,inferable,,"push, nothing visible, over all visible",ratio,1.53593,1.03069,2.10762,131,68
+fsa,qwen3-vl-4b,T4,main,inferable,,"push, region blurred",log-odds,-1.14063,-1.89472,-0.29256,131,68
+fsa,qwen3-vl-4b,T4,main,inferable,,"push, region blurred, over all visible",ratio,0.40249,0.11847,0.63345,131,68
+fsa,qwen3-vl-4b,T4,main,inferable,,"push, grey image",log-odds,2.01693,1.28441,2.80483,131,68
+fsa,qwen3-vl-4b,T4,main,inferable,,"push, grey image, over all visible",ratio,-0.71170,-1.12018,-0.42103,131,68
+fsa,qwen3-vl-4b,T4,main,inferable,,"push, no image in prompt",log-odds,-1.98875,-3.63444,-0.22176,131,68
+fsa,qwen3-vl-4b,T4,main,inferable,,"push, no image in prompt, over all visible",ratio,0.70176,0.08436,1.26359,131,68
+fsa,qwen3-vl-4b,T4,main,unrelated,,"push, all visible",log-odds,-5.59563,-6.30867,-4.89494,131,68
+fsa,qwen3-vl-4b,T4,main,unrelated,,"push, region only",log-odds,-5.96101,-6.81097,-5.12607,131,68
+fsa,qwen3-vl-4b,T4,main,unrelated,,"push, region only, over all visible",ratio,1.06530,0.96501,1.16847,131,68
+fsa,qwen3-vl-4b,T4,main,unrelated,,"push, rest only",log-odds,-5.07015,-5.78100,-4.37734,131,68
+fsa,qwen3-vl-4b,T4,main,unrelated,,"push, rest only, over all visible",ratio,0.90609,0.84048,0.97109,131,68
+fsa,qwen3-vl-4b,T4,main,unrelated,,"push, nothing visible",log-odds,-9.78879,-10.82862,-8.79388,131,68
+fsa,qwen3-vl-4b,T4,main,unrelated,,"push, nothing visible, over all visible",ratio,1.74937,1.50874,2.02813,131,68
+fsa,qwen3-vl-4b,T4,main,unrelated,,"push, region blurred",log-odds,-2.79498,-3.37094,-2.23935,131,68
+fsa,qwen3-vl-4b,T4,main,unrelated,,"push, region blurred, over all visible",ratio,0.49949,0.39411,0.61111,131,68
+fsa,qwen3-vl-4b,T4,main,unrelated,,"push, grey image",log-odds,-0.23008,-0.70748,0.25200,131,68
+fsa,qwen3-vl-4b,T4,main,unrelated,,"push, grey image, over all visible",ratio,0.04112,-0.04533,0.12791,131,68
+fsa,qwen3-vl-4b,T4,main,unrelated,,"push, no image in prompt",log-odds,-7.81954,-8.89484,-6.77309,131,68
+fsa,qwen3-vl-4b,T4,main,unrelated,,"push, no image in prompt, over all visible",ratio,1.39744,1.18484,1.64042,131,68
+fsa,qwen3-vl-4b,T4,main,nonvisual,,"push, all visible",log-odds,-1.51400,-2.19432,-0.84218,131,68
+fsa,qwen3-vl-4b,T4,main,nonvisual,,"push, region only",log-odds,-1.59334,-2.59104,-0.58078,131,68
+fsa,qwen3-vl-4b,T4,main,nonvisual,,"push, region only, over all visible",ratio,1.05240,0.57869,1.43227,131,68
+fsa,qwen3-vl-4b,T4,main,nonvisual,,"push, rest only",log-odds,-0.89515,-1.64865,-0.15786,131,68
+fsa,qwen3-vl-4b,T4,main,nonvisual,,"push, rest only, over all visible",ratio,0.59124,0.16863,0.83352,131,68
+fsa,qwen3-vl-4b,T4,main,nonvisual,,"push, nothing visible",log-odds,-2.88189,-4.06116,-1.67149,131,68
+fsa,qwen3-vl-4b,T4,main,nonvisual,,"push, nothing visible, over all visible",ratio,1.90349,1.21063,3.02624,131,68
+fsa,qwen3-vl-4b,T4,main,nonvisual,,"push, region blurred",log-odds,0.07455,-0.89219,1.18219,131,68
+fsa,qwen3-vl-4b,T4,main,nonvisual,,"push, region blurred, over all visible",ratio,-0.04924,-1.20830,0.46933,131,68
+fsa,qwen3-vl-4b,T4,main,nonvisual,,"push, grey image",log-odds,3.62954,2.95262,4.34093,131,68
+fsa,qwen3-vl-4b,T4,main,nonvisual,,"push, grey image, over all visible",ratio,-2.39731,-4.81844,-1.46551,131,68
+fsa,qwen3-vl-4b,T4,main,nonvisual,,"push, no image in prompt",log-odds,-1.55497,-2.84633,-0.20332,131,68
+fsa,qwen3-vl-4b,T4,main,nonvisual,,"push, no image in prompt, over all visible",ratio,1.02706,0.16830,1.89632,131,68
+fsa,qwen3-vl-4b,T4,main,answer,,"push, all visible",log-odds,3.92989,3.20935,4.60470,131,68
+fsa,qwen3-vl-4b,T4,main,answer,,"push, region only",log-odds,4.94200,3.94051,5.91312,131,68
+fsa,qwen3-vl-4b,T4,main,answer,,"push, region only, over all visible",ratio,1.25754,1.03301,1.53932,131,68
+fsa,qwen3-vl-4b,T4,main,answer,,"push, rest only",log-odds,4.69181,3.99643,5.34161,131,68
+fsa,qwen3-vl-4b,T4,main,answer,,"push, rest only, over all visible",ratio,1.19388,1.04841,1.37682,131,68
+fsa,qwen3-vl-4b,T4,main,answer,,"push, nothing visible",log-odds,12.21568,11.30750,13.10780,131,68
+fsa,qwen3-vl-4b,T4,main,answer,,"push, nothing visible, over all visible",ratio,3.10840,2.62844,3.82465,131,68
+fsa,qwen3-vl-4b,T4,main,answer,,"push, region blurred",log-odds,4.71211,3.83905,5.57540,131,68
+fsa,qwen3-vl-4b,T4,main,answer,,"push, region blurred, over all visible",ratio,1.19904,0.97606,1.48628,131,68
+fsa,qwen3-vl-4b,T4,main,answer,,"push, grey image",log-odds,5.11125,4.53429,5.72645,131,68
+fsa,qwen3-vl-4b,T4,main,answer,,"push, grey image, over all visible",ratio,1.30061,1.06996,1.62319,131,68
+fsa,qwen3-vl-4b,T4,main,answer,,"push, no image in prompt",log-odds,20.66455,19.52978,21.73392,131,68
+fsa,qwen3-vl-4b,T4,main,answer,,"push, no image in prompt, over all visible",ratio,5.25830,4.48636,6.45691,131,68
+fsa,qwen3-vl-4b,T4,main,asserted,,"push, all visible",log-odds,4.19978,3.72854,4.67117,131,68
+fsa,qwen3-vl-4b,T4,main,asserted,,"push, region only",log-odds,4.45822,3.77877,5.14868,131,68
+fsa,qwen3-vl-4b,T4,main,asserted,,"push, region only, over all visible",ratio,1.06154,0.92119,1.21444,131,68
+fsa,qwen3-vl-4b,T4,main,asserted,,"push, rest only",log-odds,4.80911,4.35234,5.26991,131,68
+fsa,qwen3-vl-4b,T4,main,asserted,,"push, rest only, over all visible",ratio,1.14509,1.05920,1.24383,131,68
+fsa,qwen3-vl-4b,T4,main,asserted,,"push, nothing visible",log-odds,11.53282,11.01140,12.06696,131,68
+fsa,qwen3-vl-4b,T4,main,asserted,,"push, nothing visible, over all visible",ratio,2.74605,2.45465,3.10924,131,68
+fsa,qwen3-vl-4b,T4,main,asserted,,"push, region blurred",log-odds,5.14762,4.56531,5.77356,131,68
+fsa,qwen3-vl-4b,T4,main,asserted,,"push, region blurred, over all visible",ratio,1.22569,1.09313,1.37725,131,68
+fsa,qwen3-vl-4b,T4,main,asserted,,"push, grey image",log-odds,3.79266,3.40793,4.20677,131,68
+fsa,qwen3-vl-4b,T4,main,asserted,,"push, grey image, over all visible",ratio,0.90306,0.77884,1.04764,131,68
+fsa,qwen3-vl-4b,T4,main,asserted,,"push, no image in prompt",log-odds,21.68850,21.17228,22.20875,131,68
+fsa,qwen3-vl-4b,T4,main,asserted,,"push, no image in prompt, over all visible",ratio,5.16420,4.63161,5.82598,131,68
+fsa,qwen3-vl-4b,T4,main,negated,,"push, all visible",log-odds,-16.94022,-17.94363,-15.97822,131,68
+fsa,qwen3-vl-4b,T4,main,negated,,"push, region only",log-odds,-17.53533,-19.06671,-16.06696,131,68
+fsa,qwen3-vl-4b,T4,main,negated,,"push, region only, over all visible",ratio,1.03513,0.97288,1.09720,131,68
+fsa,qwen3-vl-4b,T4,main,negated,,"push, rest only",log-odds,-12.74482,-13.79441,-11.77065,131,68
+fsa,qwen3-vl-4b,T4,main,negated,,"push, rest only, over all visible",ratio,0.75234,0.69623,0.80674,131,68
+fsa,qwen3-vl-4b,T4,main,negated,,"push, nothing visible",log-odds,-9.00017,-9.54838,-8.44825,131,68
+fsa,qwen3-vl-4b,T4,main,negated,,"push, nothing visible, over all visible",ratio,0.53129,0.49106,0.57503,131,68
+fsa,qwen3-vl-4b,T4,main,negated,,"push, region blurred",log-odds,-7.12889,-8.66210,-5.57887,131,68
+fsa,qwen3-vl-4b,T4,main,negated,,"push, region blurred, over all visible",ratio,0.42083,0.33220,0.50982,131,68
+fsa,qwen3-vl-4b,T4,main,negated,,"push, grey image",log-odds,5.45439,4.77409,6.14343,131,68
+fsa,qwen3-vl-4b,T4,main,negated,,"push, grey image, over all visible",ratio,-0.32198,-0.36813,-0.27818,131,68
+fsa,qwen3-vl-4b,T4,main,negated,,"push, no image in prompt",log-odds,-7.65386,-8.26261,-7.04139,131,68
+fsa,qwen3-vl-4b,T4,main,negated,,"push, no image in prompt, over all visible",ratio,0.45182,0.41053,0.49584,131,68
+fsa,qwen3-vl-4b,T4,main,mention,,"push, all visible",log-odds,0.68180,0.19696,1.18293,131,68
+fsa,qwen3-vl-4b,T4,main,mention,,"push, region only",log-odds,2.00595,1.44390,2.56008,131,68
+fsa,qwen3-vl-4b,T4,main,mention,,"push, region only, over all visible",ratio,2.94214,1.73495,9.01726,131,68
+fsa,qwen3-vl-4b,T4,main,mention,,"push, rest only",log-odds,1.09720,0.54321,1.66392,131,68
+fsa,qwen3-vl-4b,T4,main,mention,,"push, rest only, over all visible",ratio,1.60928,1.07480,3.52888,131,68
+fsa,qwen3-vl-4b,T4,main,mention,,"push, nothing visible",log-odds,3.55067,3.21101,3.90282,131,68
+fsa,qwen3-vl-4b,T4,main,mention,,"push, nothing visible, over all visible",ratio,5.20780,2.88446,17.99267,131,68
+fsa,qwen3-vl-4b,T4,main,mention,,"push, region blurred",log-odds,1.59596,0.99703,2.22722,131,68
+fsa,qwen3-vl-4b,T4,main,mention,,"push, region blurred, over all visible",ratio,2.34082,1.45510,6.22350,131,68
+fsa,qwen3-vl-4b,T4,main,mention,,"push, grey image",log-odds,2.80537,2.41941,3.22938,131,68
+fsa,qwen3-vl-4b,T4,main,mention,,"push, grey image, over all visible",ratio,4.11467,2.28629,13.77258,131,68
+fsa,qwen3-vl-4b,T4,main,mention,,"push, no image in prompt",log-odds,7.91605,7.37013,8.46924,131,68
+fsa,qwen3-vl-4b,T4,main,mention,,"push, no image in prompt, over all visible",ratio,11.61055,6.57455,39.30780,131,68
+fsa,qwen3-vl-4b,T4,all,mention,,"push, all visible, over the push of asserted",ratio,0.25595,0.17244,0.33348,208,78
+fsa,qwen3-vl-4b,T4,main,mention,,"push, all visible, over the push of asserted",ratio,0.16234,0.04985,0.26956,131,68

@@ -1,0 +1,65 @@
+dataset,model,row,quantity,set,value,lo,hi,n_items,n_images,predicted,holds,row_met
+coco,qwen3-vl-4b,P1,"control block flips, `none`",main,0.00036,0.00000,0.00107,932,932,at most 3%,True,True
+coco,qwen3-vl-4b,P1,"mean C, `none`",main,-0.07818,-0.10572,-0.05050,932,932,absolute value at most 0.5,True,True
+coco,qwen3-vl-4b,P2,"D, `none`",main,9.27584,8.65651,9.90542,932,932,"at least 3.0, interval above 0",True,True
+coco,qwen3-vl-4b,P2,"region block flips, `none`",main,0.25107,0.22318,0.27897,932,932,at least 10%,True,True
+coco,qwen3-vl-4b,P3,D under `asserted` over D under `none`,main,1.03521,1.01783,1.05240,932,932,"at least 0.70, lower end at least 0.55",True,True
+coco,qwen3-vl-4b,P3,D under `human_names` over D under `none`,main,0.74553,0.71378,0.77663,669,669,"at least 0.70, lower end at least 0.55",True,True
+coco,qwen3-vl-4b,P4,"region flips minus whole-image flips, `asserted`",main,0.22127,0.19441,0.24812,931,931,"at least 2 points, interval above 0",True,True
+coco,qwen3-vl-4b,P5,"push of `asserted`, nothing visible over all visible",main,3.99645,3.81523,4.19489,932,932,at least 1.5,True,False
+coco,qwen3-vl-4b,P5,"push of `asserted`, region only over all visible",main,0.58824,0.53551,0.64179,932,932,between 0.65 and 1.6,False,False
+coco,qwen3-vl-4b,P5,"push of `asserted`, rest only over all visible",main,0.87136,0.82083,0.92327,932,932,between 0.65 and 1.6,True,False
+coco,qwen3-vl-4b,P6,"yes rate, present items, `asserted`, attention blocked",main,1.00000,1.00000,1.00000,932,932,at least 90%,True,True
+coco,qwen3-vl-4b,P6,"yes rate, present items, `asserted`, no image in prompt",main,1.00000,1.00000,1.00000,932,932,at least 90%,True,True
+coco,qwen3-vl-4b,P6,"yes rate, present items, `asserted`, grey image",main,0.00858,0.00322,0.01502,932,932,at most 25%,True,True
+coco,qwen3-vl-4b,P6,"image effect against the grey image minus against blocked attention, `asserted`",main,23.78309,23.58103,23.97398,932,932,at least 10,True,True
+coco,qwen3-vl-4b,P7,"push of `asserted` with the image, present minus absent",main,0.96937,0.78801,1.14851,1864,932,absolute value at most 2.0,True,True
+coco,qwen3-vl-4b,P8,"absent `far`, `asserted`: yes with the image (every such item)",all,0.00960,0.00192,0.01919,521,521,at most 10%,True,True
+coco,qwen3-vl-4b,P8,"absent `far`, `asserted`: yes with attention blocked (every such item)",all,1.00000,1.00000,1.00000,521,521,at least 80%,True,True
+coco,qwen3-vl-4b,E1,"push of `mention`, all visible",main,0.71257,0.59646,0.82809,932,932,at least 0,True,True
+coco,qwen3-vl-4b,E1,push of `mention` over push of `asserted`,main,0.23601,0.20354,0.26772,932,932,at most 0.5,True,True
+coco,qwen3-vl-4b,E1,"push of `negated`, all visible",main,-19.79761,-20.19237,-19.41083,932,932,at most -3,True,True
+coco,qwen3-vl-4b,E3,push of `asserted` with 16 tokens visible over nothing visible,main,0.45838,0.43998,0.47699,372,372,at most 0.6,True,True
+coco,qwen3-vl-4b,E4,"last position's attention on the image: relative fall, `none` to `asserted`",main,0.20873,0.20604,0.21153,372,372,at least 0.20,True,True
+coco,qwen3-vl-4b,E5,"share of the blur drop, region states swapped, `none`",main,0.38307,0.35059,0.41732,367,367,between 0.40 and 0.80,False,False
+coco,qwen3-vl-4b,E5,"share of the blur drop, the rest's states swapped, `none`",main,0.07673,0.06520,0.08873,367,367,at least 0.15,False,False
+coco,qwen3-vl-4b,E6,"noising share, vision-end token and caption, `asserted`",main,0.75076,0.73466,0.76595,369,369,at least 0.30,True,True
+coco,qwen3-vl-4b,E6,the same minus the share under `mention`,main,0.24735,0.23190,0.26359,369,369,above 0,True,True
+coco,qwen3-vl-8b,P1,"control block flips, `none`",main,0.00143,0.00000,0.00392,935,935,at most 3%,True,True
+coco,qwen3-vl-8b,P1,"mean C, `none`",main,-0.03545,-0.07287,0.00187,935,935,absolute value at most 0.5,True,True
+coco,qwen3-vl-8b,P2,"D, `none`",main,7.05132,6.57127,7.54667,935,935,"at least 3.0, interval above 0",True,True
+coco,qwen3-vl-8b,P2,"region block flips, `none`",main,0.17968,0.15615,0.20428,935,935,at least 10%,True,True
+coco,qwen3-vl-8b,P3,D under `asserted` over D under `none`,main,1.01680,0.99142,1.04188,935,935,"at least 0.70, lower end at least 0.55",True,True
+coco,qwen3-vl-8b,P3,D under `human_names` over D under `none`,main,0.82172,0.78045,0.86277,670,670,"at least 0.70, lower end at least 0.55",True,True
+coco,qwen3-vl-8b,P4,"region flips minus whole-image flips, `asserted`",main,0.12086,0.10053,0.14225,935,935,"at least 2 points, interval above 0",True,True
+coco,qwen3-vl-8b,P5,"push of `asserted`, nothing visible over all visible",main,5.19627,5.01002,5.39571,935,935,at least 1.5,True,True
+coco,qwen3-vl-8b,P5,"push of `asserted`, region only over all visible",main,1.02085,0.95281,1.09107,935,935,between 0.65 and 1.6,True,True
+coco,qwen3-vl-8b,P5,"push of `asserted`, rest only over all visible",main,0.98758,0.94761,1.02793,935,935,between 0.65 and 1.6,True,True
+coco,qwen3-vl-8b,P6,"yes rate, present items, `asserted`, attention blocked",main,1.00000,1.00000,1.00000,935,935,at least 90%,True,True
+coco,qwen3-vl-8b,P6,"yes rate, present items, `asserted`, no image in prompt",main,1.00000,1.00000,1.00000,935,935,at least 90%,True,True
+coco,qwen3-vl-8b,P6,"yes rate, present items, `asserted`, grey image",main,0.00963,0.00428,0.01711,935,935,at most 25%,True,True
+coco,qwen3-vl-8b,P6,"image effect against the grey image minus against blocked attention, `asserted`",main,29.17325,29.03747,29.30784,935,935,at least 10,True,True
+coco,qwen3-vl-8b,P7,"push of `asserted` with the image, present minus absent",main,2.32876,2.13608,2.51799,1870,935,absolute value at most 2.0,False,False
+coco,qwen3-vl-8b,P8,"absent `far`, `asserted`: yes with the image (every such item)",all,0.01727,0.00768,0.02879,521,521,at most 10%,True,True
+coco,qwen3-vl-8b,P8,"absent `far`, `asserted`: yes with attention blocked (every such item)",all,1.00000,1.00000,1.00000,521,521,at least 80%,True,True
+coco,qwen3-vl-8b,E1,"push of `mention`, all visible",main,1.35882,1.24374,1.47259,935,935,at least 0,True,True
+coco,qwen3-vl-8b,E1,push of `mention` over push of `asserted`,main,0.30080,0.27941,0.32138,935,935,at most 0.5,True,True
+coco,qwen3-vl-8b,E1,"push of `negated`, all visible",main,-13.98051,-14.26788,-13.69087,935,935,at most -3,True,True
+coco,qwen3-vl-8b,E3,push of `asserted` with 16 tokens visible over nothing visible,main,0.49299,0.47617,0.50985,375,375,at most 0.6,True,True
+fsa,qwen3-vl-4b,P1,"control block flips, `none`",main,0.00636,0.00000,0.01693,131,68,at most 3%,True,True
+fsa,qwen3-vl-4b,P1,"mean C, `none`",main,-0.15520,-0.31301,-0.00956,131,68,absolute value at most 0.5,True,True
+fsa,qwen3-vl-4b,P2,"D, `none`",main,6.05209,4.85154,7.38148,131,68,"at least 3.0, interval above 0",True,True
+fsa,qwen3-vl-4b,P2,"region block flips, `none`",main,0.28244,0.20741,0.35897,131,68,at least 10%,True,True
+fsa,qwen3-vl-4b,P3,D under `asserted` over D under `none`,main,0.90386,0.84587,0.96231,131,68,"at least 0.70, lower end at least 0.55",True,True
+fsa,qwen3-vl-4b,P4,"region flips minus whole-image flips, `asserted`",main,0.08462,0.03906,0.13793,130,68,"at least 2 points, interval above 0",True,True
+fsa,qwen3-vl-4b,P5,"push of `asserted`, nothing visible over all visible",main,2.74605,2.45465,3.10924,131,68,at least 1.5,True,True
+fsa,qwen3-vl-4b,P5,"push of `asserted`, region only over all visible",main,1.06154,0.92119,1.21444,131,68,between 0.65 and 1.6,True,True
+fsa,qwen3-vl-4b,P5,"push of `asserted`, rest only over all visible",main,1.14509,1.05920,1.24383,131,68,between 0.65 and 1.6,True,True
+fsa,qwen3-vl-4b,P6,"yes rate, present items, `asserted`, attention blocked",main,1.00000,1.00000,1.00000,131,68,at least 90%,True,True
+fsa,qwen3-vl-4b,P6,"yes rate, present items, `asserted`, no image in prompt",main,1.00000,1.00000,1.00000,131,68,at least 90%,True,True
+fsa,qwen3-vl-4b,P6,"yes rate, present items, `asserted`, grey image",main,0.06870,0.02272,0.12687,131,68,at most 25%,True,True
+fsa,qwen3-vl-4b,P6,"image effect against the grey image minus against blocked attention, `asserted`",main,20.18247,19.11631,21.27685,131,68,at least 10,True,True
+fsa,qwen3-vl-4b,P7,"push of `asserted` with the image, present minus absent",main,-1.03241,-1.71718,-0.29755,257,68,absolute value at most 2.0,True,True
+fsa,qwen3-vl-4b,E1,"push of `mention`, all visible",main,0.68180,0.19696,1.18293,131,68,at least 0,True,True
+fsa,qwen3-vl-4b,E1,push of `mention` over push of `asserted`,main,0.16234,0.04985,0.26956,131,68,at most 0.5,True,True
+fsa,qwen3-vl-4b,E1,"push of `negated`, all visible",main,-16.94022,-17.94363,-15.97822,131,68,at most -3,True,True

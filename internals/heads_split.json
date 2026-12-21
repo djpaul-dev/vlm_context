@@ -1,0 +1,419 @@
+{
+ "seed": 0,
+ "source": "present, primary",
+ "primary_items": 88,
+ "primary_photos": 55,
+ "rule": "One item per photo, drawn at random. Terciles of box_area are taken over those items. 50 items are drawn, as equal a number from each tercile as possible, and within each tercile they alternate between discovery and held-out.",
+ "tercile_edges": [
+  0.0506,
+  0.1855
+ ],
+ "n_discovery": 25,
+ "n_heldout": 25,
+ "discovery": [
+  "2017689883_A1_P",
+  "2017696664_A2_P",
+  "2017699494_A2_P",
+  "2017699511_A1_P",
+  "2017760722_A1_P",
+  "2017763396_A0_P",
+  "2017763880_A1_P",
+  "2017770197_A2_P",
+  "2017772368_A1_P",
+  "2017800133_A0_P",
+  "2017801627_A0_P",
+  "2017826271_A1_P",
+  "2017835902_A0_P",
+  "2017868120_A2_P",
+  "2017869609_A1_P",
+  "2017871866_A1_P",
+  "2017871869_A2_P",
+  "2017871872_A0_P",
+  "2017872300_A2_P",
+  "2017877217_A3_P",
+  "2017877228_A0_P",
+  "2017877263_A1_P",
+  "2017877264_A1_P",
+  "2017877283_A2_P",
+  "2017877300_A3_P"
+ ],
+ "heldout": [
+  "2017689649_A1_P",
+  "2017689791_A1_P",
+  "2017690018_A1_P",
+  "2017694719_A1_P",
+  "2017696569_A1_P",
+  "2017699058_A0_P",
+  "2017699273_A0_P",
+  "2017761945_A2_P",
+  "2017762936_A0_P",
+  "2017763141_A0_P",
+  "2017763884_A2_P",
+  "2017772387_A2_P",
+  "2017774339_A1_P",
+  "2017790531_A0_P",
+  "2017805006_A0_P",
+  "2017866370_A0_P",
+  "2017871778_A3_P",
+  "2017871862_A0_P",
+  "2017871871_A4_P",
+  "2017871889_A1_P",
+  "2017877216_A4_P",
+  "2017877248_A6_P",
+  "2017877255_A3_P",
+  "2017877267_A3_P",
+  "2017877268_A1_P"
+ ],
+ "items": [
+  {
+   "item": "2017689649_A1_P",
+   "lccn": "2017689649",
+   "box_area": 0.05,
+   "tercile": 0,
+   "split": "heldout"
+  },
+  {
+   "item": "2017689791_A1_P",
+   "lccn": "2017689791",
+   "box_area": 0.315,
+   "tercile": 2,
+   "split": "heldout"
+  },
+  {
+   "item": "2017689883_A1_P",
+   "lccn": "2017689883",
+   "box_area": 0.0216,
+   "tercile": 0,
+   "split": "discovery"
+  },
+  {
+   "item": "2017690018_A1_P",
+   "lccn": "2017690018",
+   "box_area": 0.121,
+   "tercile": 1,
+   "split": "heldout"
+  },
+  {
+   "item": "2017694719_A1_P",
+   "lccn": "2017694719",
+   "box_area": 0.3774,
+   "tercile": 2,
+   "split": "heldout"
+  },
+  {
+   "item": "2017696569_A1_P",
+   "lccn": "2017696569",
+   "box_area": 0.261,
+   "tercile": 2,
+   "split": "heldout"
+  },
+  {
+   "item": "2017696664_A2_P",
+   "lccn": "2017696664",
+   "box_area": 0.0416,
+   "tercile": 0,
+   "split": "discovery"
+  },
+  {
+   "item": "2017699058_A0_P",
+   "lccn": "2017699058",
+   "box_area": 0.399,
+   "tercile": 2,
+   "split": "heldout"
+  },
+  {
+   "item": "2017699273_A0_P",
+   "lccn": "2017699273",
+   "box_area": 0.413,
+   "tercile": 2,
+   "split": "heldout"
+  },
+  {
+   "item": "2017699494_A2_P",
+   "lccn": "2017699494",
+   "box_area": 0.1209,
+   "tercile": 1,
+   "split": "discovery"
+  },
+  {
+   "item": "2017699511_A1_P",
+   "lccn": "2017699511",
+   "box_area": 0.0572,
+   "tercile": 1,
+   "split": "discovery"
+  },
+  {
+   "item": "2017760722_A1_P",
+   "lccn": "2017760722",
+   "box_area": 0.4183,
+   "tercile": 2,
+   "split": "discovery"
+  },
+  {
+   "item": "2017761945_A2_P",
+   "lccn": "2017761945",
+   "box_area": 0.1456,
+   "tercile": 1,
+   "split": "heldout"
+  },
+  {
+   "item": "2017762936_A0_P",
+   "lccn": "2017762936",
+   "box_area": 0.007,
+   "tercile": 0,
+   "split": "heldout"
+  },
+  {
+   "item": "2017763141_A0_P",
+   "lccn": "2017763141",
+   "box_area": 0.1855,
+   "tercile": 1,
+   "split": "heldout"
+  },
+  {
+   "item": "2017763396_A0_P",
+   "lccn": "2017763396",
+   "box_area": 0.0705,
+   "tercile": 1,
+   "split": "discovery"
+  },
+  {
+   "item": "2017763880_A1_P",
+   "lccn": "2017763880",
+   "box_area": 0.3496,
+   "tercile": 2,
+   "split": "discovery"
+  },
+  {
+   "item": "2017763884_A2_P",
+   "lccn": "2017763884",
+   "box_area": 0.072,
+   "tercile": 1,
+   "split": "heldout"
+  },
+  {
+   "item": "2017770197_A2_P",
+   "lccn": "2017770197",
+   "box_area": 0.2788,
+   "tercile": 2,
+   "split": "discovery"
+  },
+  {
+   "item": "2017772368_A1_P",
+   "lccn": "2017772368",
+   "box_area": 0.0504,
+   "tercile": 0,
+   "split": "discovery"
+  },
+  {
+   "item": "2017772387_A2_P",
+   "lccn": "2017772387",
+   "box_area": 0.0009,
+   "tercile": 0,
+   "split": "heldout"
+  },
+  {
+   "item": "2017774339_A1_P",
+   "lccn": "2017774339",
+   "box_area": 0.3654,
+   "tercile": 2,
+   "split": "heldout"
+  },
+  {
+   "item": "2017790531_A0_P",
+   "lccn": "2017790531",
+   "box_area": 0.1774,
+   "tercile": 1,
+   "split": "heldout"
+  },
+  {
+   "item": "2017800133_A0_P",
+   "lccn": "2017800133",
+   "box_area": 0.0077,
+   "tercile": 0,
+   "split": "discovery"
+  },
+  {
+   "item": "2017801627_A0_P",
+   "lccn": "2017801627",
+   "box_area": 0.1914,
+   "tercile": 2,
+   "split": "discovery"
+  },
+  {
+   "item": "2017805006_A0_P",
+   "lccn": "2017805006",
+   "box_area": 0.116,
+   "tercile": 1,
+   "split": "heldout"
+  },
+  {
+   "item": "2017826271_A1_P",
+   "lccn": "2017826271",
+   "box_area": 0.3016,
+   "tercile": 2,
+   "split": "discovery"
+  },
+  {
+   "item": "2017835902_A0_P",
+   "lccn": "2017835902",
+   "box_area": 0.008,
+   "tercile": 0,
+   "split": "discovery"
+  },
+  {
+   "item": "2017866370_A0_P",
+   "lccn": "2017866370",
+   "box_area": 0.0784,
+   "tercile": 1,
+   "split": "heldout"
+  },
+  {
+   "item": "2017868120_A2_P",
+   "lccn": "2017868120",
+   "box_area": 0.0065,
+   "tercile": 0,
+   "split": "discovery"
+  },
+  {
+   "item": "2017869609_A1_P",
+   "lccn": "2017869609",
+   "box_area": 0.0171,
+   "tercile": 0,
+   "split": "discovery"
+  },
+  {
+   "item": "2017871778_A3_P",
+   "lccn": "2017871778",
+   "box_area": 0.2187,
+   "tercile": 2,
+   "split": "heldout"
+  },
+  {
+   "item": "2017871862_A0_P",
+   "lccn": "2017871862",
+   "box_area": 0.176,
+   "tercile": 1,
+   "split": "heldout"
+  },
+  {
+   "item": "2017871866_A1_P",
+   "lccn": "2017871866",
+   "box_area": 0.066,
+   "tercile": 1,
+   "split": "discovery"
+  },
+  {
+   "item": "2017871869_A2_P",
+   "lccn": "2017871869",
+   "box_area": 0.1798,
+   "tercile": 1,
+   "split": "discovery"
+  },
+  {
+   "item": "2017871871_A4_P",
+   "lccn": "2017871871",
+   "box_area": 0.0048,
+   "tercile": 0,
+   "split": "heldout"
+  },
+  {
+   "item": "2017871872_A0_P",
+   "lccn": "2017871872",
+   "box_area": 0.2356,
+   "tercile": 2,
+   "split": "discovery"
+  },
+  {
+   "item": "2017871889_A1_P",
+   "lccn": "2017871889",
+   "box_area": 0.187,
+   "tercile": 2,
+   "split": "heldout"
+  },
+  {
+   "item": "2017872300_A2_P",
+   "lccn": "2017872300",
+   "box_area": 0.343,
+   "tercile": 2,
+   "split": "discovery"
+  },
+  {
+   "item": "2017877216_A4_P",
+   "lccn": "2017877216",
+   "box_area": 0.0546,
+   "tercile": 1,
+   "split": "heldout"
+  },
+  {
+   "item": "2017877217_A3_P",
+   "lccn": "2017877217",
+   "box_area": 0.164,
+   "tercile": 1,
+   "split": "discovery"
+  },
+  {
+   "item": "2017877228_A0_P",
+   "lccn": "2017877228",
+   "box_area": 0.1375,
+   "tercile": 1,
+   "split": "discovery"
+  },
+  {
+   "item": "2017877248_A6_P",
+   "lccn": "2017877248",
+   "box_area": 0.0483,
+   "tercile": 0,
+   "split": "heldout"
+  },
+  {
+   "item": "2017877255_A3_P",
+   "lccn": "2017877255",
+   "box_area": 0.02,
+   "tercile": 0,
+   "split": "heldout"
+  },
+  {
+   "item": "2017877263_A1_P",
+   "lccn": "2017877263",
+   "box_area": 0.1411,
+   "tercile": 1,
+   "split": "discovery"
+  },
+  {
+   "item": "2017877264_A1_P",
+   "lccn": "2017877264",
+   "box_area": 0.0196,
+   "tercile": 0,
+   "split": "discovery"
+  },
+  {
+   "item": "2017877267_A3_P",
+   "lccn": "2017877267",
+   "box_area": 0.021,
+   "tercile": 0,
+   "split": "heldout"
+  },
+  {
+   "item": "2017877268_A1_P",
+   "lccn": "2017877268",
+   "box_area": 0.0406,
+   "tercile": 0,
+   "split": "heldout"
+  },
+  {
+   "item": "2017877283_A2_P",
+   "lccn": "2017877283",
+   "box_area": 0.003,
+   "tercile": 0,
+   "split": "discovery"
+  },
+  {
+   "item": "2017877300_A3_P",
+   "lccn": "2017877300",
+   "box_area": 0.216,
+   "tercile": 2,
+   "split": "discovery"
+  }
+ ]
+}

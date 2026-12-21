@@ -1,0 +1,12 @@
+results/*.tmp
+results/probe_*
+# V1: shard files are partial checkpoints; the merged tables are committed
+results/v1/parts/
+results/v1/*.tmp
+# the audit pack holds photos: keep the images and the zip out of git
+audit/*.zip
+audit/images/
+# the root .gitignore ignores every folder called data; internals/data holds the COCO item list
+!data/
+# 20 COCO photos with boxes: Flickr pictures under mixed licences, so not for a public repo without credits
+report/v1/coco_boxes_check.jpg

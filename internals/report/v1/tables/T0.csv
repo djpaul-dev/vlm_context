@@ -1,0 +1,38 @@
+dataset,model,step,pairs_or_items,images
+coco,,images in val2017,5000,
+coco,,with an annotated object,4952,
+coco,,"image and category pairs, category not person",11938,4934
+coco,,1. no crowd annotation of the category,11719,4896
+coco,,2. one to three instances,10305,4640
+coco,,"3. boxes cover 2% to 30% of the image, each at least 0.5%",4444,2856
+coco,,"4. at least 4 tokens, at most 40% of the image's tokens",4400,2839
+coco,,images with a present item,,2839
+coco,,images with a present and an absent item,,2839
+coco,,"drawn at random, at most 40 present items per category",,1000
+coco,,present items,1000,1000
+coco,,absent items,1000,1000
+fsa,,present items in items.jsonl,666,343
+fsa,,with boxes,666,343
+fsa,,"with every caption: the matched items, R2's table",208,78
+fsa,,absent partners,208,78
+coco,qwen3-vl-4b,set `all`,1000,1000
+coco,qwen3-vl-4b,set `yes`: says yes with no caption,944,944
+coco,qwen3-vl-4b,set `main`: and at least two valid control sets,932,932
+coco,qwen3-vl-4b,`main` items that have `human_names`,669,
+coco,qwen3-vl-4b,`main` items that have `human_silent`,524,
+coco,qwen3-vl-4b,absent items beside `all`,1000,1000
+coco,qwen3-vl-4b,absent items beside `main`,932,932
+coco,qwen3-vl-8b,set `all`,1000,1000
+coco,qwen3-vl-8b,set `yes`: says yes with no caption,947,947
+coco,qwen3-vl-8b,set `main`: and at least two valid control sets,935,935
+coco,qwen3-vl-8b,`main` items that have `human_names`,670,
+coco,qwen3-vl-8b,`main` items that have `human_silent`,526,
+coco,qwen3-vl-8b,absent items beside `all`,1000,1000
+coco,qwen3-vl-8b,absent items beside `main`,935,935
+fsa,qwen3-vl-4b,set `all`,208,78
+fsa,qwen3-vl-4b,set `yes`: says yes with no caption,170,75
+fsa,qwen3-vl-4b,set `main`: and at least two valid control sets,131,68
+fsa,qwen3-vl-4b,absent items beside `all`,208,78
+fsa,qwen3-vl-4b,"absent items beside `all`, without those checked and found present (used in T6)",198,77
+fsa,qwen3-vl-4b,absent items beside `main`,131,68
+fsa,qwen3-vl-4b,"absent items beside `main`, without those checked and found present (used in T6)",126,66

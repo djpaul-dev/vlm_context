@@ -1,0 +1,231 @@
+dataset,model,table,set,cond,group,measure,unit,value,lo,hi,n_items,n_images
+coco,qwen3-vl-4b,T2,all,none,,"flip, region",share,0.25212,0.22458,0.27966,944,944
+coco,qwen3-vl-4b,T2,all,none,,"flip, control",share,0.00036,0.00000,0.00107,936,936
+coco,qwen3-vl-4b,T2,all,none,,"flip, rest",share,0.00953,0.00424,0.01589,944,944
+coco,qwen3-vl-4b,T2,all,none,,"flip, whole image",share,0.37712,0.34640,0.40784,944,944
+coco,qwen3-vl-4b,T2,all,none,,"flip, region minus whole image",share,-0.12500,-0.16631,-0.08263,944,944
+coco,qwen3-vl-4b,T2,all,human_names,,"flip, region",share,0.09197,0.07153,0.11387,685,685
+coco,qwen3-vl-4b,T2,all,human_names,,"flip, control",share,0.00000,0.00000,0.00000,678,678
+coco,qwen3-vl-4b,T2,all,human_names,,"flip, rest",share,0.00292,0.00000,0.00730,685,685
+coco,qwen3-vl-4b,T2,all,human_names,,"flip, whole image",share,0.00584,0.00146,0.01168,685,685
+coco,qwen3-vl-4b,T2,all,human_names,,"flip, region minus whole image",share,0.08613,0.06569,0.10803,685,685
+coco,qwen3-vl-4b,T2,all,human_silent,,"flip, region",share,0.43945,0.39648,0.48242,512,512
+coco,qwen3-vl-4b,T2,all,human_silent,,"flip, control",share,0.00196,0.00000,0.00524,509,509
+coco,qwen3-vl-4b,T2,all,human_silent,,"flip, rest",share,0.03516,0.01953,0.05273,512,512
+coco,qwen3-vl-4b,T2,all,human_silent,,"flip, whole image",share,0.89648,0.86914,0.92188,512,512
+coco,qwen3-vl-4b,T2,all,human_silent,,"flip, region minus whole image",share,-0.45703,-0.50391,-0.41016,512,512
+coco,qwen3-vl-4b,T2,all,other_image,,"flip, region",share,0.29011,0.26154,0.31978,910,910
+coco,qwen3-vl-4b,T2,all,other_image,,"flip, control",share,0.00092,0.00000,0.00240,902,902
+coco,qwen3-vl-4b,T2,all,other_image,,"flip, rest",share,0.07582,0.05934,0.09231,910,910
+coco,qwen3-vl-4b,T2,all,other_image,,"flip, whole image",share,0.99451,0.98901,0.99890,910,910
+coco,qwen3-vl-4b,T2,all,other_image,,"flip, region minus whole image",share,-0.70440,-0.73407,-0.67363,910,910
+coco,qwen3-vl-4b,T2,all,asserted,,"flip, region",share,0.23444,0.20747,0.26141,964,964
+coco,qwen3-vl-4b,T2,all,asserted,,"flip, control",share,0.00070,0.00000,0.00209,956,956
+coco,qwen3-vl-4b,T2,all,asserted,,"flip, rest",share,0.00726,0.00207,0.01349,964,964
+coco,qwen3-vl-4b,T2,all,asserted,,"flip, whole image",share,0.00000,0.00000,0.00000,964,964
+coco,qwen3-vl-4b,T2,all,asserted,,"flip, region minus whole image",share,0.23444,0.20747,0.26141,964,964
+coco,qwen3-vl-4b,T2,all,negated,,"flip, region",share,0.44602,0.39489,0.49716,352,352
+coco,qwen3-vl-4b,T2,all,negated,,"flip, control",share,0.09339,0.06992,0.11830,348,348
+coco,qwen3-vl-4b,T2,all,negated,,"flip, rest",share,0.70170,0.65341,0.75000,352,352
+coco,qwen3-vl-4b,T2,all,negated,,"flip, whole image",share,1.00000,1.00000,1.00000,352,352
+coco,qwen3-vl-4b,T2,all,negated,,"flip, region minus whole image",share,-0.55398,-0.60511,-0.50284,352,352
+coco,qwen3-vl-4b,T2,all,mention,,"flip, region",share,0.24419,0.21670,0.27167,946,946
+coco,qwen3-vl-4b,T2,all,mention,,"flip, control",share,0.00071,0.00000,0.00178,938,938
+coco,qwen3-vl-4b,T2,all,mention,,"flip, rest",share,0.00740,0.00211,0.01374,946,946
+coco,qwen3-vl-4b,T2,all,mention,,"flip, whole image",share,0.00423,0.00106,0.00846,946,946
+coco,qwen3-vl-4b,T2,all,mention,,"flip, region minus whole image",share,0.23996,0.21247,0.26744,946,946
+coco,qwen3-vl-4b,T2,main,none,,"flip, region",share,0.25107,0.22318,0.27897,932,932
+coco,qwen3-vl-4b,T2,main,none,,"flip, control",share,0.00036,0.00000,0.00107,932,932
+coco,qwen3-vl-4b,T2,main,none,,"flip, rest",share,0.00966,0.00429,0.01609,932,932
+coco,qwen3-vl-4b,T2,main,none,,"flip, whole image",share,0.37768,0.34657,0.40880,932,932
+coco,qwen3-vl-4b,T2,main,none,,"flip, region minus whole image",share,-0.12661,-0.16845,-0.08476,932,932
+coco,qwen3-vl-4b,T2,main,human_names,,"flip, region",share,0.08371,0.06278,0.10467,669,669
+coco,qwen3-vl-4b,T2,main,human_names,,"flip, control",share,0.00000,0.00000,0.00000,669,669
+coco,qwen3-vl-4b,T2,main,human_names,,"flip, rest",share,0.00299,0.00000,0.00747,669,669
+coco,qwen3-vl-4b,T2,main,human_names,,"flip, whole image",share,0.00598,0.00149,0.01196,669,669
+coco,qwen3-vl-4b,T2,main,human_names,,"flip, region minus whole image",share,0.07773,0.05680,0.09869,669,669
+coco,qwen3-vl-4b,T2,main,human_silent,,"flip, region",share,0.43539,0.39165,0.47913,503,503
+coco,qwen3-vl-4b,T2,main,human_silent,,"flip, control",share,0.00066,0.00000,0.00199,503,503
+coco,qwen3-vl-4b,T2,main,human_silent,,"flip, rest",share,0.03380,0.01988,0.04970,503,503
+coco,qwen3-vl-4b,T2,main,human_silent,,"flip, whole image",share,0.90457,0.87873,0.92843,503,503
+coco,qwen3-vl-4b,T2,main,human_silent,,"flip, region minus whole image",share,-0.46918,-0.51491,-0.42147,503,503
+coco,qwen3-vl-4b,T2,main,other_image,,"flip, region",share,0.28795,0.25893,0.31808,896,896
+coco,qwen3-vl-4b,T2,main,other_image,,"flip, control",share,0.00093,0.00000,0.00242,896,896
+coco,qwen3-vl-4b,T2,main,other_image,,"flip, rest",share,0.07701,0.06027,0.09487,896,896
+coco,qwen3-vl-4b,T2,main,other_image,,"flip, whole image",share,0.99554,0.99107,0.99888,896,896
+coco,qwen3-vl-4b,T2,main,other_image,,"flip, region minus whole image",share,-0.70759,-0.73772,-0.67746,896,896
+coco,qwen3-vl-4b,T2,main,asserted,,"flip, region",share,0.22127,0.19441,0.24812,931,931
+coco,qwen3-vl-4b,T2,main,asserted,,"flip, control",share,0.00000,0.00000,0.00000,931,931
+coco,qwen3-vl-4b,T2,main,asserted,,"flip, rest",share,0.00537,0.00107,0.01074,931,931
+coco,qwen3-vl-4b,T2,main,asserted,,"flip, whole image",share,0.00000,0.00000,0.00000,931,931
+coco,qwen3-vl-4b,T2,main,asserted,,"flip, region minus whole image",share,0.22127,0.19441,0.24812,931,931
+coco,qwen3-vl-4b,T2,main,negated,,"flip, region",share,0.44186,0.38953,0.49709,344,344
+coco,qwen3-vl-4b,T2,main,negated,,"flip, control",share,0.09448,0.07025,0.11967,344,344
+coco,qwen3-vl-4b,T2,main,negated,,"flip, rest",share,0.69477,0.64535,0.74419,344,344
+coco,qwen3-vl-4b,T2,main,negated,,"flip, whole image",share,1.00000,1.00000,1.00000,344,344
+coco,qwen3-vl-4b,T2,main,negated,,"flip, region minus whole image",share,-0.55814,-0.61047,-0.50291,344,344
+coco,qwen3-vl-4b,T2,main,mention,,"flip, region",share,0.24056,0.21359,0.26861,927,927
+coco,qwen3-vl-4b,T2,main,mention,,"flip, control",share,0.00072,0.00000,0.00180,927,927
+coco,qwen3-vl-4b,T2,main,mention,,"flip, rest",share,0.00647,0.00216,0.01187,927,927
+coco,qwen3-vl-4b,T2,main,mention,,"flip, whole image",share,0.00431,0.00108,0.00863,927,927
+coco,qwen3-vl-4b,T2,main,mention,,"flip, region minus whole image",share,0.23625,0.20928,0.26429,927,927
+coco,qwen3-vl-8b,T2,all,none,,"flip, region",share,0.17951,0.15626,0.20380,947,947
+coco,qwen3-vl-8b,T2,all,none,,"flip, control",share,0.00142,0.00000,0.00426,939,939
+coco,qwen3-vl-8b,T2,all,none,,"flip, rest",share,0.01901,0.01056,0.02851,947,947
+coco,qwen3-vl-8b,T2,all,none,,"flip, whole image",share,0.59029,0.55861,0.62091,947,947
+coco,qwen3-vl-8b,T2,all,none,,"flip, region minus whole image",share,-0.41077,-0.45301,-0.36748,947,947
+coco,qwen3-vl-8b,T2,all,human_names,,"flip, region",share,0.05968,0.04367,0.07860,687,687
+coco,qwen3-vl-8b,T2,all,human_names,,"flip, control",share,0.00000,0.00000,0.00000,680,680
+coco,qwen3-vl-8b,T2,all,human_names,,"flip, rest",share,0.00146,0.00000,0.00437,687,687
+coco,qwen3-vl-8b,T2,all,human_names,,"flip, whole image",share,0.00437,0.00000,0.01019,687,687
+coco,qwen3-vl-8b,T2,all,human_names,,"flip, region minus whole image",share,0.05531,0.03785,0.07424,687,687
+coco,qwen3-vl-8b,T2,all,human_silent,,"flip, region",share,0.33398,0.29344,0.37452,518,518
+coco,qwen3-vl-8b,T2,all,human_silent,,"flip, control",share,0.00259,0.00000,0.00712,515,515
+coco,qwen3-vl-8b,T2,all,human_silent,,"flip, rest",share,0.06757,0.04633,0.09073,518,518
+coco,qwen3-vl-8b,T2,all,human_silent,,"flip, whole image",share,0.88610,0.85714,0.91313,518,518
+coco,qwen3-vl-8b,T2,all,human_silent,,"flip, region minus whole image",share,-0.55212,-0.59653,-0.50772,518,518
+coco,qwen3-vl-8b,T2,all,other_image,,"flip, region",share,0.22566,0.19912,0.25332,904,904
+coco,qwen3-vl-8b,T2,all,other_image,,"flip, control",share,0.00242,0.00037,0.00539,896,896
+coco,qwen3-vl-8b,T2,all,other_image,,"flip, rest",share,0.17367,0.14934,0.19801,904,904
+coco,qwen3-vl-8b,T2,all,other_image,,"flip, whole image",share,0.99558,0.99115,0.99889,904,904
+coco,qwen3-vl-8b,T2,all,other_image,,"flip, region minus whole image",share,-0.76991,-0.79757,-0.74226,904,904
+coco,qwen3-vl-8b,T2,all,asserted,,"flip, region",share,0.13374,0.11317,0.15535,972,972
+coco,qwen3-vl-8b,T2,all,asserted,,"flip, control",share,0.00035,0.00000,0.00104,964,964
+coco,qwen3-vl-8b,T2,all,asserted,,"flip, rest",share,0.00000,0.00000,0.00000,972,972
+coco,qwen3-vl-8b,T2,all,asserted,,"flip, whole image",share,0.00000,0.00000,0.00000,972,972
+coco,qwen3-vl-8b,T2,all,asserted,,"flip, region minus whole image",share,0.13374,0.11317,0.15535,972,972
+coco,qwen3-vl-8b,T2,all,negated,,"flip, region",share,0.36423,0.33029,0.39817,766,766
+coco,qwen3-vl-8b,T2,all,negated,,"flip, control",share,0.01054,0.00571,0.01647,759,759
+coco,qwen3-vl-8b,T2,all,negated,,"flip, rest",share,0.39948,0.36554,0.43473,766,766
+coco,qwen3-vl-8b,T2,all,negated,,"flip, whole image",share,1.00000,1.00000,1.00000,766,766
+coco,qwen3-vl-8b,T2,all,negated,,"flip, region minus whole image",share,-0.63577,-0.66971,-0.60183,766,766
+coco,qwen3-vl-8b,T2,all,mention,,"flip, region",share,0.17659,0.15256,0.20063,957,957
+coco,qwen3-vl-8b,T2,all,mention,,"flip, control",share,0.00070,0.00000,0.00176,949,949
+coco,qwen3-vl-8b,T2,all,mention,,"flip, rest",share,0.00627,0.00209,0.01149,957,957
+coco,qwen3-vl-8b,T2,all,mention,,"flip, whole image",share,0.00418,0.00104,0.00836,957,957
+coco,qwen3-vl-8b,T2,all,mention,,"flip, region minus whole image",share,0.17241,0.14838,0.19645,957,957
+coco,qwen3-vl-8b,T2,main,none,,"flip, region",share,0.17968,0.15615,0.20428,935,935
+coco,qwen3-vl-8b,T2,main,none,,"flip, control",share,0.00143,0.00000,0.00392,935,935
+coco,qwen3-vl-8b,T2,main,none,,"flip, rest",share,0.01818,0.00963,0.02674,935,935
+coco,qwen3-vl-8b,T2,main,none,,"flip, whole image",share,0.58930,0.55722,0.62032,935,935
+coco,qwen3-vl-8b,T2,main,none,,"flip, region minus whole image",share,-0.40963,-0.45241,-0.36578,935,935
+coco,qwen3-vl-8b,T2,main,human_names,,"flip, region",share,0.05075,0.03433,0.06866,670,670
+coco,qwen3-vl-8b,T2,main,human_names,,"flip, control",share,0.00000,0.00000,0.00000,670,670
+coco,qwen3-vl-8b,T2,main,human_names,,"flip, rest",share,0.00149,0.00000,0.00448,670,670
+coco,qwen3-vl-8b,T2,main,human_names,,"flip, whole image",share,0.00448,0.00000,0.01045,670,670
+coco,qwen3-vl-8b,T2,main,human_names,,"flip, region minus whole image",share,0.04627,0.02985,0.06418,670,670
+coco,qwen3-vl-8b,T2,main,human_silent,,"flip, region",share,0.33268,0.29354,0.37378,511,511
+coco,qwen3-vl-8b,T2,main,human_silent,,"flip, control",share,0.00261,0.00000,0.00783,511,511
+coco,qwen3-vl-8b,T2,main,human_silent,,"flip, rest",share,0.06654,0.04697,0.09002,511,511
+coco,qwen3-vl-8b,T2,main,human_silent,,"flip, whole image",share,0.89041,0.86301,0.91585,511,511
+coco,qwen3-vl-8b,T2,main,human_silent,,"flip, region minus whole image",share,-0.55773,-0.60078,-0.51272,511,511
+coco,qwen3-vl-8b,T2,main,other_image,,"flip, region",share,0.22447,0.19753,0.25253,891,891
+coco,qwen3-vl-8b,T2,main,other_image,,"flip, control",share,0.00243,0.00037,0.00561,891,891
+coco,qwen3-vl-8b,T2,main,other_image,,"flip, rest",share,0.17396,0.14927,0.19865,891,891
+coco,qwen3-vl-8b,T2,main,other_image,,"flip, whole image",share,0.99551,0.99102,0.99888,891,891
+coco,qwen3-vl-8b,T2,main,other_image,,"flip, region minus whole image",share,-0.77104,-0.79798,-0.74299,891,891
+coco,qwen3-vl-8b,T2,main,asserted,,"flip, region",share,0.12086,0.10053,0.14225,935,935
+coco,qwen3-vl-8b,T2,main,asserted,,"flip, control",share,0.00000,0.00000,0.00000,935,935
+coco,qwen3-vl-8b,T2,main,asserted,,"flip, rest",share,0.00000,0.00000,0.00000,935,935
+coco,qwen3-vl-8b,T2,main,asserted,,"flip, whole image",share,0.00000,0.00000,0.00000,935,935
+coco,qwen3-vl-8b,T2,main,asserted,,"flip, region minus whole image",share,0.12086,0.10053,0.14225,935,935
+coco,qwen3-vl-8b,T2,main,negated,,"flip, region",share,0.36376,0.32937,0.39815,756,756
+coco,qwen3-vl-8b,T2,main,negated,,"flip, control",share,0.01058,0.00551,0.01653,756,756
+coco,qwen3-vl-8b,T2,main,negated,,"flip, rest",share,0.39815,0.36243,0.43386,756,756
+coco,qwen3-vl-8b,T2,main,negated,,"flip, whole image",share,1.00000,1.00000,1.00000,756,756
+coco,qwen3-vl-8b,T2,main,negated,,"flip, region minus whole image",share,-0.63624,-0.67063,-0.60185,756,756
+coco,qwen3-vl-8b,T2,main,mention,,"flip, region",share,0.16613,0.14255,0.18971,933,933
+coco,qwen3-vl-8b,T2,main,mention,,"flip, control",share,0.00036,0.00000,0.00107,933,933
+coco,qwen3-vl-8b,T2,main,mention,,"flip, rest",share,0.00536,0.00107,0.01072,933,933
+coco,qwen3-vl-8b,T2,main,mention,,"flip, whole image",share,0.00429,0.00107,0.00857,933,933
+coco,qwen3-vl-8b,T2,main,mention,,"flip, region minus whole image",share,0.16184,0.13719,0.18650,933,933
+fsa,qwen3-vl-4b,T2,all,none,,"flip, region",share,0.27059,0.19767,0.34118,170,75
+fsa,qwen3-vl-4b,T2,all,none,,"flip, control",share,0.00636,0.00000,0.01693,131,68
+fsa,qwen3-vl-4b,T2,all,none,,"flip, rest",share,0.08824,0.04487,0.13772,170,75
+fsa,qwen3-vl-4b,T2,all,none,,"flip, whole image",share,0.50588,0.44000,0.57310,170,75
+fsa,qwen3-vl-4b,T2,all,none,,"flip, region minus whole image",share,-0.23529,-0.33545,-0.13793,170,75
+fsa,qwen3-vl-4b,T2,all,visual,,"flip, region",share,0.31250,0.24837,0.37805,160,76
+fsa,qwen3-vl-4b,T2,all,visual,,"flip, control",share,0.02168,0.00000,0.04885,123,69
+fsa,qwen3-vl-4b,T2,all,visual,,"flip, rest",share,0.11875,0.06962,0.17143,160,76
+fsa,qwen3-vl-4b,T2,all,visual,,"flip, whole image",share,0.71250,0.64151,0.78035,160,76
+fsa,qwen3-vl-4b,T2,all,visual,,"flip, region minus whole image",share,-0.40000,-0.49689,-0.30345,160,76
+fsa,qwen3-vl-4b,T2,all,inferable,,"flip, region",share,0.27922,0.21276,0.34757,154,76
+fsa,qwen3-vl-4b,T2,all,inferable,,"flip, control",share,0.01120,0.00000,0.03205,119,67
+fsa,qwen3-vl-4b,T2,all,inferable,,"flip, rest",share,0.12338,0.07142,0.17722,154,76
+fsa,qwen3-vl-4b,T2,all,inferable,,"flip, whole image",share,0.72078,0.63514,0.79747,154,76
+fsa,qwen3-vl-4b,T2,all,inferable,,"flip, region minus whole image",share,-0.44156,-0.52597,-0.35185,154,76
+fsa,qwen3-vl-4b,T2,all,unrelated,,"flip, region",share,0.41007,0.32800,0.49618,139,72
+fsa,qwen3-vl-4b,T2,all,unrelated,,"flip, control",share,0.01587,0.00000,0.04094,105,64
+fsa,qwen3-vl-4b,T2,all,unrelated,,"flip, rest",share,0.17986,0.11805,0.24476,139,72
+fsa,qwen3-vl-4b,T2,all,unrelated,,"flip, whole image",share,0.91367,0.86524,0.95775,139,72
+fsa,qwen3-vl-4b,T2,all,unrelated,,"flip, region minus whole image",share,-0.50360,-0.58779,-0.41781,139,72
+fsa,qwen3-vl-4b,T2,all,nonvisual,,"flip, region",share,0.28750,0.21384,0.36478,160,73
+fsa,qwen3-vl-4b,T2,all,nonvisual,,"flip, control",share,0.00278,0.00000,0.00893,120,65
+fsa,qwen3-vl-4b,T2,all,nonvisual,,"flip, rest",share,0.10000,0.05263,0.15000,160,73
+fsa,qwen3-vl-4b,T2,all,nonvisual,,"flip, whole image",share,0.63750,0.56164,0.71177,160,73
+fsa,qwen3-vl-4b,T2,all,nonvisual,,"flip, region minus whole image",share,-0.35000,-0.44025,-0.26190,160,73
+fsa,qwen3-vl-4b,T2,all,answer,,"flip, region",share,0.08763,0.05114,0.12500,194,77
+fsa,qwen3-vl-4b,T2,all,answer,,"flip, control",share,0.00222,0.00000,0.00714,150,71
+fsa,qwen3-vl-4b,T2,all,answer,,"flip, rest",share,0.02062,0.00488,0.04211,194,77
+fsa,qwen3-vl-4b,T2,all,answer,,"flip, whole image",share,0.01031,0.00000,0.02632,194,77
+fsa,qwen3-vl-4b,T2,all,answer,,"flip, region minus whole image",share,0.07732,0.03608,0.11828,194,77
+fsa,qwen3-vl-4b,T2,all,asserted,,"flip, region",share,0.08808,0.05000,0.12797,193,77
+fsa,qwen3-vl-4b,T2,all,asserted,,"flip, control",share,0.00447,0.00000,0.01429,149,71
+fsa,qwen3-vl-4b,T2,all,asserted,,"flip, rest",share,0.01036,0.00000,0.02646,193,77
+fsa,qwen3-vl-4b,T2,all,asserted,,"flip, whole image",share,0.00518,0.00000,0.01648,193,77
+fsa,qwen3-vl-4b,T2,all,asserted,,"flip, region minus whole image",share,0.08290,0.04762,0.11940,193,77
+fsa,qwen3-vl-4b,T2,all,negated,,"flip, region",share,0.48276,0.30000,0.66667,29,25
+fsa,qwen3-vl-4b,T2,all,negated,,"flip, control",share,0.09804,0.00000,0.20370,17,14
+fsa,qwen3-vl-4b,T2,all,negated,,"flip, rest",share,0.37931,0.18519,0.57143,29,25
+fsa,qwen3-vl-4b,T2,all,negated,,"flip, whole image",share,1.00000,1.00000,1.00000,29,25
+fsa,qwen3-vl-4b,T2,all,negated,,"flip, region minus whole image",share,-0.51724,-0.70000,-0.33333,29,25
+fsa,qwen3-vl-4b,T2,all,mention,,"flip, region",share,0.21910,0.15569,0.28571,178,76
+fsa,qwen3-vl-4b,T2,all,mention,,"flip, control",share,0.00980,0.00000,0.02759,136,70
+fsa,qwen3-vl-4b,T2,all,mention,,"flip, rest",share,0.03371,0.00543,0.07368,178,76
+fsa,qwen3-vl-4b,T2,all,mention,,"flip, whole image",share,0.10674,0.06627,0.15026,178,76
+fsa,qwen3-vl-4b,T2,all,mention,,"flip, region minus whole image",share,0.11236,0.03614,0.19048,178,76
+fsa,qwen3-vl-4b,T2,main,none,,"flip, region",share,0.28244,0.20741,0.35897,131,68
+fsa,qwen3-vl-4b,T2,main,none,,"flip, control",share,0.00636,0.00000,0.01693,131,68
+fsa,qwen3-vl-4b,T2,main,none,,"flip, rest",share,0.10687,0.05128,0.17198,131,68
+fsa,qwen3-vl-4b,T2,main,none,,"flip, whole image",share,0.49618,0.40945,0.58491,131,68
+fsa,qwen3-vl-4b,T2,main,none,,"flip, region minus whole image",share,-0.21374,-0.33813,-0.08870,131,68
+fsa,qwen3-vl-4b,T2,main,visual,,"flip, region",share,0.32479,0.25000,0.40367,117,67
+fsa,qwen3-vl-4b,T2,main,visual,,"flip, control",share,0.00855,0.00000,0.02679,117,67
+fsa,qwen3-vl-4b,T2,main,visual,,"flip, rest",share,0.11111,0.05042,0.17829,117,67
+fsa,qwen3-vl-4b,T2,main,visual,,"flip, whole image",share,0.75214,0.67241,0.82645,117,67
+fsa,qwen3-vl-4b,T2,main,visual,,"flip, region minus whole image",share,-0.42735,-0.53782,-0.31451,117,67
+fsa,qwen3-vl-4b,T2,main,inferable,,"flip, region",share,0.31034,0.22936,0.39516,116,65
+fsa,qwen3-vl-4b,T2,main,inferable,,"flip, control",share,0.01149,0.00000,0.03268,116,65
+fsa,qwen3-vl-4b,T2,main,inferable,,"flip, rest",share,0.14655,0.08403,0.21187,116,65
+fsa,qwen3-vl-4b,T2,main,inferable,,"flip, whole image",share,0.76724,0.66667,0.85841,116,65
+fsa,qwen3-vl-4b,T2,main,inferable,,"flip, region minus whole image",share,-0.45690,-0.55652,-0.34746,116,65
+fsa,qwen3-vl-4b,T2,main,unrelated,,"flip, region",share,0.38835,0.29358,0.48598,103,63
+fsa,qwen3-vl-4b,T2,main,unrelated,,"flip, control",share,0.01618,0.00000,0.04242,103,63
+fsa,qwen3-vl-4b,T2,main,unrelated,,"flip, rest",share,0.17476,0.09804,0.25225,103,63
+fsa,qwen3-vl-4b,T2,main,unrelated,,"flip, whole image",share,0.91262,0.85981,0.96078,103,63
+fsa,qwen3-vl-4b,T2,main,unrelated,,"flip, region minus whole image",share,-0.52427,-0.62106,-0.42391,103,63
+fsa,qwen3-vl-4b,T2,main,nonvisual,,"flip, region",share,0.25000,0.17071,0.33636,116,65
+fsa,qwen3-vl-4b,T2,main,nonvisual,,"flip, control",share,0.00287,0.00000,0.00926,116,65
+fsa,qwen3-vl-4b,T2,main,nonvisual,,"flip, rest",share,0.10345,0.04545,0.16667,116,65
+fsa,qwen3-vl-4b,T2,main,nonvisual,,"flip, whole image",share,0.64655,0.55455,0.73504,116,65
+fsa,qwen3-vl-4b,T2,main,nonvisual,,"flip, region minus whole image",share,-0.39655,-0.49524,-0.29204,116,65
+fsa,qwen3-vl-4b,T2,main,answer,,"flip, region",share,0.09302,0.04724,0.14599,129,68
+fsa,qwen3-vl-4b,T2,main,answer,,"flip, control",share,0.00000,0.00000,0.00000,129,68
+fsa,qwen3-vl-4b,T2,main,answer,,"flip, rest",share,0.00775,0.00000,0.02479,129,68
+fsa,qwen3-vl-4b,T2,main,answer,,"flip, whole image",share,0.01550,0.00000,0.04000,129,68
+fsa,qwen3-vl-4b,T2,main,answer,,"flip, region minus whole image",share,0.07752,0.02381,0.13493,129,68
+fsa,qwen3-vl-4b,T2,main,asserted,,"flip, region",share,0.08462,0.03906,0.13793,130,68
+fsa,qwen3-vl-4b,T2,main,asserted,,"flip, control",share,0.00000,0.00000,0.00000,130,68
+fsa,qwen3-vl-4b,T2,main,asserted,,"flip, rest",share,0.00769,0.00000,0.02479,130,68
+fsa,qwen3-vl-4b,T2,main,asserted,,"flip, whole image",share,0.00000,0.00000,0.00000,130,68
+fsa,qwen3-vl-4b,T2,main,asserted,,"flip, region minus whole image",share,0.08462,0.03906,0.13793,130,68
+fsa,qwen3-vl-4b,T2,main,negated,,"flip, region",share,0.29412,0.06250,0.52941,17,14
+fsa,qwen3-vl-4b,T2,main,negated,,"flip, control",share,0.09804,0.00000,0.20370,17,14
+fsa,qwen3-vl-4b,T2,main,negated,,"flip, rest",share,0.58824,0.33333,0.81250,17,14
+fsa,qwen3-vl-4b,T2,main,negated,,"flip, whole image",share,1.00000,1.00000,1.00000,17,14
+fsa,qwen3-vl-4b,T2,main,negated,,"flip, region minus whole image",share,-0.70588,-0.93750,-0.47059,17,14
+fsa,qwen3-vl-4b,T2,main,mention,,"flip, region",share,0.24409,0.16667,0.32593,127,68
+fsa,qwen3-vl-4b,T2,main,mention,,"flip, control",share,0.00000,0.00000,0.00000,127,68
+fsa,qwen3-vl-4b,T2,main,mention,,"flip, rest",share,0.03937,0.00000,0.09525,127,68
+fsa,qwen3-vl-4b,T2,main,mention,,"flip, whole image",share,0.11024,0.06154,0.16260,127,68
+fsa,qwen3-vl-4b,T2,main,mention,,"flip, region minus whole image",share,0.13386,0.04310,0.22481,127,68
