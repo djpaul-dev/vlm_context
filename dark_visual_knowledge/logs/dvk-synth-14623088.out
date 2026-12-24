@@ -1,0 +1,125 @@
+synth ok
+  "n": 734,
+  "photos": 508,
+  "dark": 570,
+  "lost": 164,
+  "undecodable": 0,
+  "dark_share": 0.776566757493188,
+  "ci": [
+   0.7475858721124875,
+   0.807743658210948
+  ]
+ },
+ "flip_all": {
+  "n": 3674,
+  "photos": 2580,
+  "dark": 2830,
+  "lost": 844,
+  "undecodable": 0,
+  "dark_share": 0.7702776265650517,
+  "ci": [
+   0.7563769318796062,
+   0.7848661887380837
+  ]
+ }
+}
+wrote /local/slurm-job-14623088/synth/w/scale/qwen3-vl-4b-instruct/main/readout_noblur
+  "n": 734,
+  "photos": 508,
+  "dark": 589,
+  "lost": 145,
+  "undecodable": 0,
+  "dark_share": 0.8024523160762943,
+  "ci": [
+   0.7750626038718951,
+   0.830084238754059
+  ]
+ },
+ "flip_all": {
+  "n": 3674,
+  "photos": 2580,
+  "dark": 2911,
+  "lost": 763,
+  "undecodable": 0,
+  "dark_share": 0.7923244420250408,
+  "ci": [
+   0.7783730696288268,
+   0.8063634025996097
+  ]
+ }
+}
+wrote /local/slurm-job-14623088/synth/w/scale/qwen3-vl-4b-instruct/main/readout_noblur350
+  "n": 734,
+  "photos": 508,
+  "dark": 567,
+  "lost": 167,
+  "undecodable": 0,
+  "dark_share": 0.7724795640326976,
+  "ci": [
+   0.7429710366891294,
+   0.8027283006225746
+  ]
+ },
+ "flip_all": {
+  "n": 3674,
+  "photos": 2580,
+  "dark": 2831,
+  "lost": 843,
+  "undecodable": 0,
+  "dark_share": 0.7705498094719652,
+  "ci": [
+   0.7572468891538567,
+   0.7851740988019535
+  ]
+ }
+}
+wrote /local/slurm-job-14623088/synth/w/scale/qwen3-vl-4b-instruct/main/readout_noblur_verified
+     0.8988242737193177,
+     0.9591340955879085
+    ]
+   },
+   "flip_cot": {
+    "n": 233,
+    "dark": 215,
+    "lost": 18,
+    "undecodable": 0,
+    "dark_share": 0.9227467811158798,
+    "ci": [
+     0.8826023017902813,
+     0.9557522123893806
+    ]
+   },
+   "push_nocot_items": {
+    "n": 257,
+    "dark": 236,
+    "lost": 21,
+    "undecodable": 0,
+    "dark_share": 0.9182879377431906,
+    "ci": [
+     0.8853707363489972,
+     0.9500051867219916
+    ]
+   }
+  }
+ },
+ "nocot_last_probe_same_items": {
+  "layer": 3,
+  "n": 257,
+  "dark": 188,
+  "lost": 69,
+  "dark_share": 0.7315175097276264,
+  "ci": [
+   0.6832041434988848,
+   0.785176790244465
+  ]
+ }
+}
+total 3756
+drwxr-x--- 2 dp3449 user     104 Dec 24 02:34 .
+drwxr-x--- 5 dp3449 user     142 Dec 24 02:35 ..
+-rw-r----- 1 dp3449 user 1159071 Dec 24 02:34 calls.npz
+-rw-r----- 1 dp3449 user 2669761 Dec 24 02:34 pairs.csv
+-rw-r----- 1 dp3449 user    1680 Dec 24 02:34 probe_auc.csv
+-rw-r----- 1 dp3449 user    4758 Dec 24 02:34 summary.json
+-rw-r----- 1 dp3449 user     480 Dec 24 02:34 thresholds.json
+SYNTH DONE

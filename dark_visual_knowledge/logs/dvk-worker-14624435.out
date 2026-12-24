@@ -1,0 +1,178 @@
+worker 14624435 host=ins060 Thu Dec 24 04:29:22 AM EST 2026
+/dev/mapper/rhel_ins060-_local  294G  2.1G  292G   1% /local
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+== task m25 model=Qwen/Qwen2.5-VL-7B-Instruct arm=main host=ins060 local=/local/slurm-job-14624435/task_m25 Thu Dec 24 04:29:24 AM EST 2026
+[qwen2.5-vl-7b-instruct] units=25725 todo=25725 -> /local/slurm-job-14624435/task_m25/w/scale/qwen2.5-vl-7b-instruct/main
+{'model': 'Qwen/Qwen2.5-VL-7B-Instruct', 'attn': 'sdpa', 'n_layers': 28, 'torch': '2.11.0+cu128', 'transformers': '5.26.0', 'revision': 'None'}
+  12/25725 1.79 units/s eta 240.1 min
+  252/25725 3.60 units/s eta 117.9 min
+  492/25725 3.66 units/s eta 114.8 min
+  732/25725 3.68 units/s eta 113.1 min
+  972/25725 3.72 units/s eta 111.0 min
+  1212/25725 3.72 units/s eta 109.8 min
+  1452/25725 3.73 units/s eta 108.5 min
+  1692/25725 3.73 units/s eta 107.3 min
+  1932/25725 3.74 units/s eta 106.1 min
+  2172/25725 3.75 units/s eta 104.7 min
+  2412/25725 3.75 units/s eta 103.5 min
+  2652/25725 3.76 units/s eta 102.3 min
+  2892/25725 3.76 units/s eta 101.3 min
+  3132/25725 3.76 units/s eta 100.1 min
+  3372/25725 3.76 units/s eta 99.1 min
+  3612/25725 3.76 units/s eta 98.0 min
+  3852/25725 3.76 units/s eta 96.9 min
+  4092/25725 3.76 units/s eta 95.9 min
+  4332/25725 3.76 units/s eta 94.8 min
+  4572/25725 3.76 units/s eta 93.7 min
+  4812/25725 3.76 units/s eta 92.6 min
+  5052/25725 3.77 units/s eta 91.5 min
+  5292/25725 3.77 units/s eta 90.2 min
+  5532/25725 3.77 units/s eta 89.2 min
+  5772/25725 3.77 units/s eta 88.2 min
+  6012/25725 3.78 units/s eta 87.0 min
+  6252/25725 3.78 units/s eta 85.9 min
+  6492/25725 3.78 units/s eta 84.9 min
+  6732/25725 3.78 units/s eta 83.7 min
+  6972/25725 3.78 units/s eta 82.7 min
+  7212/25725 3.78 units/s eta 81.7 min
+  7452/25725 3.78 units/s eta 80.6 min
+  7692/25725 3.78 units/s eta 79.6 min
+  7932/25725 3.77 units/s eta 78.6 min
+  8172/25725 3.77 units/s eta 77.5 min
+  8412/25725 3.77 units/s eta 76.6 min
+  8652/25725 3.76 units/s eta 75.6 min
+  8892/25725 3.76 units/s eta 74.6 min
+  9132/25725 3.76 units/s eta 73.5 min
+  9372/25725 3.76 units/s eta 72.5 min
+  9612/25725 3.76 units/s eta 71.4 min
+  9852/25725 3.76 units/s eta 70.3 min
+  10092/25725 3.76 units/s eta 69.3 min
+  10332/25725 3.76 units/s eta 68.3 min
+  10572/25725 3.75 units/s eta 67.3 min
+  10812/25725 3.75 units/s eta 66.3 min
+  11052/25725 3.75 units/s eta 65.2 min
+  11292/25725 3.75 units/s eta 64.2 min
+  11532/25725 3.75 units/s eta 63.1 min
+  11772/25725 3.75 units/s eta 62.1 min
+  12012/25725 3.74 units/s eta 61.0 min
+  12252/25725 3.74 units/s eta 60.0 min
+  12492/25725 3.74 units/s eta 58.9 min
+  12732/25725 3.74 units/s eta 57.8 min
+  12972/25725 3.74 units/s eta 56.8 min
+  13212/25725 3.75 units/s eta 55.6 min
+  13452/25725 3.75 units/s eta 54.5 min
+  13692/25725 3.76 units/s eta 53.4 min
+  13932/25725 3.76 units/s eta 52.3 min
+  14172/25725 3.77 units/s eta 51.1 min
+  14412/25725 3.77 units/s eta 50.0 min
+  14652/25725 3.78 units/s eta 48.8 min
+  14892/25725 3.78 units/s eta 47.7 min
+  15132/25725 3.78 units/s eta 46.7 min
+  15372/25725 3.78 units/s eta 45.7 min
+  15612/25725 3.78 units/s eta 44.6 min
+  15852/25725 3.77 units/s eta 43.6 min
+  16092/25725 3.77 units/s eta 42.6 min
+  16332/25725 3.77 units/s eta 41.6 min
+  16572/25725 3.77 units/s eta 40.5 min
+  16812/25725 3.76 units/s eta 39.5 min
+  17052/25725 3.76 units/s eta 38.4 min
+  17292/25725 3.76 units/s eta 37.3 min
+  17532/25725 3.77 units/s eta 36.2 min
+  17772/25725 3.77 units/s eta 35.2 min
+  18012/25725 3.77 units/s eta 34.1 min
+  18252/25725 3.77 units/s eta 33.0 min
+  18492/25725 3.77 units/s eta 31.9 min
+  18732/25725 3.77 units/s eta 30.9 min
+  18972/25725 3.77 units/s eta 29.8 min
+  19212/25725 3.78 units/s eta 28.7 min
+  19452/25725 3.78 units/s eta 27.7 min
+  19692/25725 3.78 units/s eta 26.6 min
+  19932/25725 3.78 units/s eta 25.6 min
+  20172/25725 3.78 units/s eta 24.5 min
+  20412/25725 3.78 units/s eta 23.4 min
+  20652/25725 3.77 units/s eta 22.4 min
+  20892/25725 3.77 units/s eta 21.4 min
+  21132/25725 3.77 units/s eta 20.3 min
+  21372/25725 3.77 units/s eta 19.3 min
+  21612/25725 3.76 units/s eta 18.2 min
+  21852/25725 3.76 units/s eta 17.1 min
+  22092/25725 3.77 units/s eta 16.1 min
+  22332/25725 3.76 units/s eta 15.0 min
+  22572/25725 3.76 units/s eta 14.0 min
+  22812/25725 3.76 units/s eta 12.9 min
+  23052/25725 3.75 units/s eta 11.9 min
+  23292/25725 3.75 units/s eta 10.8 min
+  23532/25725 3.75 units/s eta 9.7 min
+  23772/25725 3.75 units/s eta 8.7 min
+  24012/25725 3.75 units/s eta 7.6 min
+  24252/25725 3.75 units/s eta 6.5 min
+  24492/25725 3.75 units/s eta 5.5 min
+  24732/25725 3.75 units/s eta 4.4 min
+  24972/25725 3.75 units/s eta 3.3 min
+  25212/25725 3.75 units/s eta 2.3 min
+  25452/25725 3.75 units/s eta 1.2 min
+  25692/25725 3.75 units/s eta 0.1 min
+done 6855.390174865723
+[qwen2.5-vl-7b-instruct noblur] train 5684 (pos 3098) val 1891 test 1851 layers 28
+x done
+last done
+suffix done
+img done
+{
+ "layer": 17,
+ "auc_val": 0.9682870448676748,
+ "auc_test": 0.968666954342131,
+ "shuffled_val": 0.5084897894748712,
+ "push_test": {
+  "n": 54,
+  "photos": 51,
+  "dark": 13,
+  "lost": 35,
+  "undecodable": 6,
+  "dark_share": 0.2708333333333333,
+  "ci": [
+   0.15384615384615385,
+   0.41304347826086957
+  ]
+ },
+ "push_all": {
+  "n": 312,
+  "photos": 294,
+  "dark": 102,
+  "lost": 182,
+  "undecodable": 28,
+  "dark_share": 0.3591549295774648,
+  "ci": [
+   0.30604462462242116,
+   0.41936918838250486
+  ]
+ },
+ "flip_test": {
+  "n": 13,
+  "photos": 12,
+  "dark": 0,
+  "lost": 8,
+  "undecodable": 5,
+  "dark_share": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ]
+ },
+ "flip_all": {
+  "n": 74,
+  "photos": 72,
+  "dark": 9,
+  "lost": 45,
+  "undecodable": 20,
+  "dark_share": 0.16666666666666666,
+  "ci": [
+   0.07272727272727272,
+   0.2727272727272727
+  ]
+ }
+}
+wrote /local/slurm-job-14624435/task_m25/w/scale/qwen2.5-vl-7b-instruct/main/readout_noblur
+task m25 rc=2 in 135.6 min
+no tasks left {'m4b': 'done', 'c4b': 'done', 'cr4b': 'running', 'm8b': 'done', 'm25': 'failed', 'm2': 'done', 'c8b': 'running', 'cr8b': 'running'}

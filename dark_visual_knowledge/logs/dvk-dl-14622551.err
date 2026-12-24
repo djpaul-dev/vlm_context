@@ -1,0 +1,151 @@
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Fetching 14 files:  29%|██▊       | 4/14 [00:00<00:00, 34.96it/s]Fetching 14 files:  57%|█████▋    | 8/14 [00:00<00:00,  8.84it/s]Fetching 14 files:  64%|██████▍   | 9/14 [00:19<00:00,  8.84it/s]Fetching 14 files:  71%|███████▏  | 10/14 [04:19<02:33, 38.35s/it]Fetching 14 files:  71%|███████▏  | 10/14 [16:29<06:35, 99.00s/it]
+Traceback (most recent call last):
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 2072, in _download_to_tmp_and_move
+    http_get(
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 465, in http_get
+    temp_file.write(chunk)
+OSError: [Errno 122] Disk quota exceeded
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/_snapshot_download.py", line 547, in snapshot_download
+    hf_thread_map(
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/tqdm.py", line 441, in hf_thread_map
+    results[future_to_index[future]] = future.result()
+                                       ^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/_snapshot_download.py", line 527, in _inner_hf_hub_download
+    hf_hub_download(  # type: ignore
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1060, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1303, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 2046, in _download_to_tmp_and_move
+    with tmp_path.open("wb") as f:
+OSError: [Errno 122] Disk quota exceeded
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Fetching 14 files:  86%|████████▌ | 12/14 [07:28<01:14, 37.34s/it]
+Traceback (most recent call last):
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 2072, in _download_to_tmp_and_move
+    http_get(
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 465, in http_get
+    temp_file.write(chunk)
+OSError: [Errno 122] Disk quota exceeded
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/_snapshot_download.py", line 547, in snapshot_download
+    hf_thread_map(
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/tqdm.py", line 441, in hf_thread_map
+    results[future_to_index[future]] = future.result()
+                                       ^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/_snapshot_download.py", line 527, in _inner_hf_hub_download
+    hf_hub_download(  # type: ignore
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1060, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1303, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 2046, in _download_to_tmp_and_move
+    with tmp_path.open("wb") as f:
+OSError: [Errno 122] Disk quota exceeded
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Fetching 14 files:  86%|████████▌ | 12/14 [07:42<01:17, 38.57s/it]
+Traceback (most recent call last):
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 2072, in _download_to_tmp_and_move
+    http_get(
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 465, in http_get
+    temp_file.write(chunk)
+OSError: [Errno 122] Disk quota exceeded
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/_snapshot_download.py", line 547, in snapshot_download
+    hf_thread_map(
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/tqdm.py", line 441, in hf_thread_map
+    results[future_to_index[future]] = future.result()
+                                       ^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/_snapshot_download.py", line 527, in _inner_hf_hub_download
+    hf_hub_download(  # type: ignore
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1060, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1303, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+  File "/insomnia001/depts/free/users/dp3449/vlm_context/envs/vlm/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 2046, in _download_to_tmp_and_move
+    with tmp_path.open("wb") as f:
+OSError: [Errno 122] Disk quota exceeded
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Fetching 14 files:  29%|██▊       | 4/14 [00:00<00:00, 30.70it/s]Fetching 14 files:  57%|█████▋    | 8/14 [00:00<00:00, 12.98it/s]Fetching 14 files:  64%|██████▍   | 9/14 [00:19<00:00, 12.98it/s][2026-12-24T02:32:15.929] error: *** JOB 14622551 ON ins040 CANCELLED AT 2026-12-24T02:32:15 DUE to SIGNAL Terminated ***

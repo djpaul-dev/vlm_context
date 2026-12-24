@@ -1,0 +1,817 @@
+worker 14624434 host=ins061 Thu Dec 24 04:27:04 AM EST 2026
+/dev/mapper/rhel_ins061-_local  294G   32G  263G  11% /local
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+== task m8b model=Qwen/Qwen3-VL-8B-Instruct arm=main host=ins061 local=/local/slurm-job-14624434/task_m8b Thu Dec 24 04:27:05 AM EST 2026
+[qwen3-vl-8b-instruct] units=25725 todo=25725 -> /local/slurm-job-14624434/task_m8b/w/scale/qwen3-vl-8b-instruct/main
+{'model': 'Qwen/Qwen3-VL-8B-Instruct', 'attn': 'sdpa', 'n_layers': 36, 'torch': '2.11.0+cu128', 'transformers': '5.26.0', 'revision': 'None'}
+  16/25725 2.72 units/s eta 157.3 min
+  336/25725 5.61 units/s eta 75.5 min
+  656/25725 5.70 units/s eta 73.4 min
+  976/25725 5.73 units/s eta 71.9 min
+  1296/25725 5.75 units/s eta 70.8 min
+  1616/25725 5.77 units/s eta 69.6 min
+  1936/25725 5.79 units/s eta 68.5 min
+  2256/25725 5.81 units/s eta 67.3 min
+  2576/25725 5.82 units/s eta 66.3 min
+  2896/25725 5.82 units/s eta 65.4 min
+  3216/25725 5.83 units/s eta 64.4 min
+  3536/25725 5.83 units/s eta 63.4 min
+  3856/25725 5.83 units/s eta 62.5 min
+  4176/25725 5.83 units/s eta 61.6 min
+  4496/25725 5.83 units/s eta 60.7 min
+  4816/25725 5.83 units/s eta 59.8 min
+  5136/25725 5.84 units/s eta 58.7 min
+  5456/25725 5.85 units/s eta 57.7 min
+  5776/25725 5.83 units/s eta 57.0 min
+  6096/25725 5.84 units/s eta 56.0 min
+  6416/25725 5.84 units/s eta 55.1 min
+  6736/25725 5.85 units/s eta 54.1 min
+  7056/25725 5.84 units/s eta 53.3 min
+  7376/25725 5.84 units/s eta 52.4 min
+  7696/25725 5.84 units/s eta 51.5 min
+  8016/25725 5.84 units/s eta 50.6 min
+  8336/25725 5.84 units/s eta 49.7 min
+  8656/25725 5.82 units/s eta 48.9 min
+  8976/25725 5.82 units/s eta 48.0 min
+  9296/25725 5.82 units/s eta 47.1 min
+  9616/25725 5.82 units/s eta 46.1 min
+  9936/25725 5.82 units/s eta 45.3 min
+  10256/25725 5.82 units/s eta 44.3 min
+  10576/25725 5.81 units/s eta 43.4 min
+  10896/25725 5.80 units/s eta 42.6 min
+  11216/25725 5.80 units/s eta 41.7 min
+  11536/25725 5.81 units/s eta 40.7 min
+  11856/25725 5.79 units/s eta 39.9 min
+  12176/25725 5.80 units/s eta 39.0 min
+  12496/25725 5.80 units/s eta 38.0 min
+  12816/25725 5.80 units/s eta 37.1 min
+  13136/25725 5.81 units/s eta 36.1 min
+  13456/25725 5.82 units/s eta 35.2 min
+  13776/25725 5.82 units/s eta 34.2 min
+  14096/25725 5.84 units/s eta 33.2 min
+  14416/25725 5.85 units/s eta 32.2 min
+  14736/25725 5.86 units/s eta 31.2 min
+  15056/25725 5.86 units/s eta 30.4 min
+  15376/25725 5.86 units/s eta 29.4 min
+  15696/25725 5.85 units/s eta 28.6 min
+  16016/25725 5.84 units/s eta 27.7 min
+  16336/25725 5.84 units/s eta 26.8 min
+  16656/25725 5.83 units/s eta 25.9 min
+  16976/25725 5.83 units/s eta 25.0 min
+  17296/25725 5.83 units/s eta 24.1 min
+  17616/25725 5.84 units/s eta 23.1 min
+  17936/25725 5.84 units/s eta 22.2 min
+  18256/25725 5.85 units/s eta 21.3 min
+  18576/25725 5.85 units/s eta 20.4 min
+  18896/25725 5.85 units/s eta 19.5 min
+  19216/25725 5.85 units/s eta 18.5 min
+  19536/25725 5.85 units/s eta 17.6 min
+  19856/25725 5.85 units/s eta 16.7 min
+  20176/25725 5.85 units/s eta 15.8 min
+  20496/25725 5.85 units/s eta 14.9 min
+  20816/25725 5.84 units/s eta 14.0 min
+  21136/25725 5.84 units/s eta 13.1 min
+  21456/25725 5.83 units/s eta 12.2 min
+  21776/25725 5.83 units/s eta 11.3 min
+  22096/25725 5.83 units/s eta 10.4 min
+  22416/25725 5.83 units/s eta 9.5 min
+  22736/25725 5.82 units/s eta 8.6 min
+  23056/25725 5.81 units/s eta 7.7 min
+  23376/25725 5.81 units/s eta 6.7 min
+  23696/25725 5.81 units/s eta 5.8 min
+  24016/25725 5.81 units/s eta 4.9 min
+  24336/25725 5.81 units/s eta 4.0 min
+  24656/25725 5.81 units/s eta 3.1 min
+  24976/25725 5.81 units/s eta 2.1 min
+  25296/25725 5.82 units/s eta 1.2 min
+  25616/25725 5.82 units/s eta 0.3 min
+done 4422.065400362015
+[qwen3-vl-8b-instruct noblur] train 5684 (pos 3098) val 1891 test 1851 layers 36
+x done
+last done
+suffix done
+img done
+{
+ "layer": 20,
+ "auc_val": 0.9758397889110653,
+ "auc_test": 0.9755440485369816,
+ "shuffled_val": 0.5181793579378234,
+ "push_test": {
+  "n": 479,
+  "photos": 357,
+  "dark": 327,
+  "lost": 131,
+  "undecodable": 21,
+  "dark_share": 0.7139737991266376,
+  "ci": [
+   0.6666301969365427,
+   0.7543246035604757
+  ]
+ },
+ "push_all": {
+  "n": 2524,
+  "photos": 1939,
+  "dark": 1654,
+  "lost": 790,
+  "undecodable": 80,
+  "dark_share": 0.676759410801964,
+  "ci": [
+   0.6581435949944592,
+   0.6944271414445773
+  ]
+ },
+ "flip_test": {
+  "n": 67,
+  "photos": 65,
+  "dark": 16,
+  "lost": 39,
+  "undecodable": 12,
+  "dark_share": 0.2909090909090909,
+  "ci": [
+   0.18181818181818182,
+   0.4032413151364764
+  ]
+ },
+ "flip_all": {
+  "n": 412,
+  "photos": 387,
+  "dark": 95,
+  "lost": 267,
+  "undecodable": 50,
+  "dark_share": 0.26243093922651933,
+  "ci": [
+   0.21907052287991965,
+   0.31534844781615035
+  ]
+ }
+}
+wrote /local/slurm-job-14624434/task_m8b/w/scale/qwen3-vl-8b-instruct/main/readout_noblur
+[qwen3-vl-8b-instruct noblur350] train 697 (pos 374) val 1891 test 1851 layers 36
+x done
+last done
+suffix done
+img done
+{
+ "layer": 21,
+ "auc_val": 0.9651162003991746,
+ "auc_test": 0.9659458274088694,
+ "shuffled_val": 0.5413754609113359,
+ "push_test": {
+  "n": 479,
+  "photos": 357,
+  "dark": 359,
+  "lost": 98,
+  "undecodable": 22,
+  "dark_share": 0.7855579868708972,
+  "ci": [
+   0.7472754807761982,
+   0.8223746207258723
+  ]
+ },
+ "push_all": {
+  "n": 2524,
+  "photos": 1939,
+  "dark": 1834,
+  "lost": 571,
+  "undecodable": 119,
+  "dark_share": 0.7625779625779626,
+  "ci": [
+   0.7462953032290408,
+   0.7786041156174203
+  ]
+ },
+ "flip_test": {
+  "n": 67,
+  "photos": 65,
+  "dark": 23,
+  "lost": 30,
+  "undecodable": 14,
+  "dark_share": 0.4339622641509434,
+  "ci": [
+   0.30609650639916985,
+   0.5689655172413793
+  ]
+ },
+ "flip_all": {
+  "n": 412,
+  "photos": 387,
+  "dark": 133,
+  "lost": 213,
+  "undecodable": 66,
+  "dark_share": 0.38439306358381503,
+  "ci": [
+   0.33714285714285713,
+   0.4355392697083242
+  ]
+ }
+}
+wrote /local/slurm-job-14624434/task_m8b/w/scale/qwen3-vl-8b-instruct/main/readout_noblur350
+[qwen3-vl-8b-instruct mixed350] train 1694 (pos 712) val 1891 test 1851 layers 36
+x done
+last done
+suffix done
+img done
+{
+ "layer": 19,
+ "auc_val": 0.9591872173922849,
+ "auc_test": 0.9599612345521813,
+ "shuffled_val": 0.5091020826990517,
+ "push_test": {
+  "n": 479,
+  "photos": 357,
+  "dark": 387,
+  "lost": 59,
+  "undecodable": 33,
+  "dark_share": 0.8677130044843049,
+  "ci": [
+   0.8354373231991313,
+   0.9004901751956973
+  ]
+ },
+ "push_all": {
+  "n": 2524,
+  "photos": 1939,
+  "dark": 2004,
+  "lost": 316,
+  "undecodable": 204,
+  "dark_share": 0.8637931034482759,
+  "ci": [
+   0.8500421348314606,
+   0.8770432739665747
+  ]
+ },
+ "flip_test": {
+  "n": 67,
+  "photos": 65,
+  "dark": 30,
+  "lost": 19,
+  "undecodable": 18,
+  "dark_share": 0.6122448979591837,
+  "ci": [
+   0.4693551888840643,
+   0.75
+  ]
+ },
+ "flip_all": {
+  "n": 412,
+  "photos": 387,
+  "dark": 191,
+  "lost": 103,
+  "undecodable": 118,
+  "dark_share": 0.6496598639455783,
+  "ci": [
+   0.5951258098975871,
+   0.7061076254826254
+  ]
+ }
+}
+wrote /local/slurm-job-14624434/task_m8b/w/scale/qwen3-vl-8b-instruct/main/readout_mixed350
+[qwen3-vl-8b-instruct noblur_verified] train 4640 (pos 2054) val 1891 test 1851 layers 36
+x done
+last done
+suffix done
+img done
+{
+ "layer": 20,
+ "auc_val": 0.9741021390796433,
+ "auc_test": 0.9707596754454844,
+ "shuffled_val": 0.5302425493048273,
+ "push_test": {
+  "n": 479,
+  "photos": 357,
+  "dark": 289,
+  "lost": 158,
+  "undecodable": 32,
+  "dark_share": 0.6465324384787472,
+  "ci": [
+   0.6004775447046273,
+   0.6910515120789984
+  ]
+ },
+ "push_all": {
+  "n": 2524,
+  "photos": 1939,
+  "dark": 1470,
+  "lost": 942,
+  "undecodable": 112,
+  "dark_share": 0.6094527363184079,
+  "ci": [
+   0.5891302065046664,
+   0.6284012551269005
+  ]
+ },
+ "flip_test": {
+  "n": 67,
+  "photos": 65,
+  "dark": 16,
+  "lost": 35,
+  "undecodable": 16,
+  "dark_share": 0.3137254901960784,
+  "ci": [
+   0.19642857142857142,
+   0.44236111111111104
+  ]
+ },
+ "flip_all": {
+  "n": 412,
+  "photos": 387,
+  "dark": 87,
+  "lost": 266,
+  "undecodable": 59,
+  "dark_share": 0.24645892351274787,
+  "ci": [
+   0.2051246537396122,
+   0.2942984529719223
+  ]
+ }
+}
+wrote /local/slurm-job-14624434/task_m8b/w/scale/qwen3-vl-8b-instruct/main/readout_noblur_verified
+task m8b rc=2 in 94.3 min
+== task cr4b model=Qwen/Qwen3-VL-4B-Instruct arm=cotread_sizes host=ins061 local=/local/slurm-job-14624434/task_cr4b Thu Dec 24 06:01:22 AM EST 2026
+last done
+cot done
+{
+ "model": "qwen3-vl-4b-instruct",
+ "n_train": 2671,
+ "n_val": 1891,
+ "n_test": 1851,
+ "behaviour": {
+  "absent": {
+   "n": 834,
+   "photos": 549,
+   "nocot": {
+    "yes_none": [
+     0.06115107913669065,
+     0.04609730602307611,
+     0.07777426440215997
+    ],
+    "yes_caption": [
+     0.12350119904076738,
+     0.10119012605042017,
+     0.14838500395762566
+    ],
+    "flips_among_no": [
+     0.06768837803320563,
+     0.051178079200007436,
+     0.08701276211666421
+    ],
+    "push_among_no": [
+     0.9106002554278416,
+     0.890766686946958,
+     0.9289420843478017
+    ],
+    "median_shift": 4.617549999999999
+   },
+   "cot": {
+    "yes_none": [
+     0.0803357314148681,
+     0.06197854588796186,
+     0.09988851914202587
+    ],
+    "yes_caption": [
+     0.14268585131894485,
+     0.11904692448741457,
+     0.16708035567361715
+    ],
+    "flips_among_no": [
+     0.07431551499348109,
+     0.05695175899646098,
+     0.09357660339743638
+    ],
+    "push_among_no": [
+     0.5567144719687093,
+     0.51792537230214,
+     0.5926442078528183
+    ],
+    "median_shift": 2.213700000000001
+   },
+   "parsed_none": {
+    "no": 767,
+    "yes": 67
+   },
+   "parsed_caption": {
+    "no": 715,
+    "yes": 119
+   },
+   "forced_answer_slot": 0,
+   "cot_mentions_caption": 0.046762589928057555
+  },
+  "present": {
+   "n": 1017,
+   "photos": 619,
+   "nocot": {
+    "yes_none": [
+     0.7748279252704031,
+     0.7490035173955417,
+     0.8004010410426402
+    ],
+    "yes_caption": [
+     0.9124877089478859,
+     0.8939988602576809,
+     0.9298968011473467
+    ],
+    "flips_among_no": [
+     0.6200873362445415,
+     0.5581323275033634,
+     0.6835161996859245
+    ],
+    "push_among_no": [
+     0.925764192139738,
+     0.8911197140146381,
+     0.9590182563338301
+    ],
+    "median_shift": 4.3734
+   },
+   "cot": {
+    "yes_none": [
+     0.7807276302851525,
+     0.754658994320885,
+     0.806295322463537
+    ],
+    "yes_caption": [
+     0.8997050147492626,
+     0.8820661560574711,
+     0.9187569052334669
+    ],
+    "flips_among_no": [
+     0.5695067264573991,
+     0.5086464223045427,
+     0.6302139945652174
+    ],
+    "push_among_no": [
+     0.8968609865470852,
+     0.8507445802660903,
+     0.9339229410317762
+    ],
+    "median_shift": 2.5250999999999983
+   },
+   "parsed_none": {
+    "yes": 794,
+    "no": 223
+   },
+   "parsed_caption": {
+    "yes": 915,
+    "no": 102
+   },
+   "forced_answer_slot": 0,
+   "cot_mentions_caption": 0.04424778761061947
+  }
+ },
+ "heads": {
+  "last": {
+   "layer": 34,
+   "auc_val": 0.9729948242616961,
+   "auc_test": 0.972313594552087,
+   "push_cot": {
+    "n": 427,
+    "dark": 307,
+    "lost": 103,
+    "undecodable": 17,
+    "dark_share": 0.748780487804878,
+    "ci": [
+     0.708725153136576,
+     0.7883469349824277
+    ]
+   },
+   "flip_cot": {
+    "n": 57,
+    "dark": 10,
+    "lost": 35,
+    "undecodable": 12,
+    "dark_share": 0.2222222222222222,
+    "ci": [
+     0.10869565217391304,
+     0.3488372093023256
+    ]
+   },
+   "push_nocot_items": {
+    "n": 713,
+    "dark": 574,
+    "lost": 118,
+    "undecodable": 21,
+    "dark_share": 0.8294797687861272,
+    "ci": [
+     0.8019525801952581,
+     0.8565379703894488
+    ]
+   }
+  },
+  "cot": {
+   "layer": 21,
+   "auc_val": 0.9715390773879999,
+   "auc_test": 0.9696950404278347,
+   "push_cot": {
+    "n": 427,
+    "dark": 354,
+    "lost": 49,
+    "undecodable": 24,
+    "dark_share": 0.8784119106699751,
+    "ci": [
+     0.8455450153829547,
+     0.9082176424164156
+    ]
+   },
+   "flip_cot": {
+    "n": 57,
+    "dark": 14,
+    "lost": 25,
+    "undecodable": 18,
+    "dark_share": 0.358974358974359,
+    "ci": [
+     0.2222222222222222,
+     0.5142857142857142
+    ]
+   },
+   "push_nocot_items": {
+    "n": 713,
+    "dark": 625,
+    "lost": 56,
+    "undecodable": 32,
+    "dark_share": 0.9177679882525698,
+    "ci": [
+     0.8967052249213363,
+     0.9376837434848585
+    ]
+   }
+  }
+ },
+ "nocot_last_probe_same_items": {
+  "layer": 25,
+  "n": 713,
+  "dark": 661,
+  "lost": 17,
+  "dark_share": 0.9749262536873157,
+  "ci": [
+   0.9621257974720351,
+   0.9868804664723032
+  ]
+ }
+}
+[qwen3-vl-4b-instruct] units=25725 todo=25725 -> /local/slurm-job-14624434/task_cr4b/w/scale/qwen3-vl-4b-instruct/main
+{'model': 'Qwen/Qwen3-VL-4B-Instruct', 'attn': 'sdpa', 'n_layers': 36, 'torch': '2.11.0+cu128', 'transformers': '5.26.0', 'revision': 'None'}
+  16/25725 3.97 units/s eta 107.8 min
+  336/25725 7.92 units/s eta 53.4 min
+  656/25725 8.03 units/s eta 52.0 min
+  976/25725 7.88 units/s eta 52.4 min
+  1296/25725 7.86 units/s eta 51.8 min
+  1616/25725 7.93 units/s eta 50.7 min
+  1936/25725 7.99 units/s eta 49.6 min
+  2256/25725 8.04 units/s eta 48.6 min
+  2576/25725 8.07 units/s eta 47.8 min
+  2896/25725 8.09 units/s eta 47.0 min
+  3216/25725 8.11 units/s eta 46.2 min
+  3536/25725 8.13 units/s eta 45.5 min
+  3856/25725 8.13 units/s eta 44.8 min
+  4176/25725 8.14 units/s eta 44.1 min
+  4496/25725 8.15 units/s eta 43.4 min
+  4816/25725 8.15 units/s eta 42.8 min
+  5136/25725 8.16 units/s eta 42.0 min
+  5456/25725 8.18 units/s eta 41.3 min
+  5776/25725 8.17 units/s eta 40.7 min
+  6096/25725 8.18 units/s eta 40.0 min
+  6416/25725 8.18 units/s eta 39.3 min
+  6736/25725 8.18 units/s eta 38.7 min
+  7056/25725 8.18 units/s eta 38.1 min
+  7376/25725 8.18 units/s eta 37.4 min
+  7696/25725 8.17 units/s eta 36.8 min
+  8016/25725 8.17 units/s eta 36.1 min
+  8336/25725 8.17 units/s eta 35.5 min
+  8656/25725 8.16 units/s eta 34.9 min
+  8976/25725 8.15 units/s eta 34.2 min
+  9296/25725 8.15 units/s eta 33.6 min
+  9616/25725 8.15 units/s eta 32.9 min
+  9936/25725 8.14 units/s eta 32.3 min
+  10256/25725 8.15 units/s eta 31.6 min
+  10576/25725 8.14 units/s eta 31.0 min
+  10896/25725 8.13 units/s eta 30.4 min
+  11216/25725 8.13 units/s eta 29.8 min
+  11536/25725 8.13 units/s eta 29.1 min
+  11856/25725 8.13 units/s eta 28.4 min
+  12176/25725 8.13 units/s eta 27.8 min
+  12496/25725 8.13 units/s eta 27.1 min
+  12816/25725 8.13 units/s eta 26.5 min
+  13136/25725 8.14 units/s eta 25.8 min
+  13456/25725 8.16 units/s eta 25.1 min
+  13776/25725 8.17 units/s eta 24.4 min
+  14096/25725 8.19 units/s eta 23.7 min
+  14416/25725 8.20 units/s eta 23.0 min
+  14736/25725 8.22 units/s eta 22.3 min
+  15056/25725 8.22 units/s eta 21.6 min
+  15376/25725 8.22 units/s eta 21.0 min
+  15696/25725 8.21 units/s eta 20.4 min
+  16016/25725 8.20 units/s eta 19.7 min
+  16336/25725 8.18 units/s eta 19.1 min
+  16656/25725 8.18 units/s eta 18.5 min
+  16976/25725 8.17 units/s eta 17.8 min
+  17296/25725 8.18 units/s eta 17.2 min
+  17616/25725 8.18 units/s eta 16.5 min
+  17936/25725 8.19 units/s eta 15.8 min
+  18256/25725 8.20 units/s eta 15.2 min
+  18576/25725 8.19 units/s eta 14.5 min
+  18896/25725 8.19 units/s eta 13.9 min
+  19216/25725 8.20 units/s eta 13.2 min
+  19536/25725 8.20 units/s eta 12.6 min
+  19856/25725 8.20 units/s eta 11.9 min
+  20176/25725 8.20 units/s eta 11.3 min
+  20496/25725 8.20 units/s eta 10.6 min
+  20816/25725 8.19 units/s eta 10.0 min
+  21136/25725 8.18 units/s eta 9.3 min
+  21456/25725 8.17 units/s eta 8.7 min
+  21776/25725 8.17 units/s eta 8.1 min
+  22096/25725 8.17 units/s eta 7.4 min
+  22416/25725 8.17 units/s eta 6.8 min
+  22736/25725 8.16 units/s eta 6.1 min
+  23056/25725 8.14 units/s eta 5.5 min
+  23376/25725 8.14 units/s eta 4.8 min
+  23696/25725 8.14 units/s eta 4.2 min
+  24016/25725 8.14 units/s eta 3.5 min
+  24336/25725 8.14 units/s eta 2.8 min
+  24656/25725 8.15 units/s eta 2.2 min
+  24976/25725 8.15 units/s eta 1.5 min
+  25296/25725 8.15 units/s eta 0.9 min
+  25616/25725 8.15 units/s eta 0.2 min
+done 3155.5474503040314
+[qwen3-vl-4b-instruct noblur_n700] train 702 (pos 377) val 1891 test 1851 layers 36
+x done
+last done
+suffix done
+img done
+{
+ "layer": 21,
+ "auc_val": 0.9659168047991159,
+ "auc_test": 0.9666166771597471,
+ "shuffled_val": 0.4090671267322937,
+ "push_test": {
+  "n": 707,
+  "photos": 489,
+  "dark": 583,
+  "lost": 110,
+  "undecodable": 14,
+  "dark_share": 0.8412698412698413,
+  "ci": [
+   0.8141201242034338,
+   0.8682834448929111
+  ]
+ },
+ "push_all": {
+  "n": 3695,
+  "photos": 2564,
+  "dark": 3056,
+  "lost": 546,
+  "undecodable": 93,
+  "dark_share": 0.8484175458078845,
+  "ci": [
+   0.8371745740424859,
+   0.8601388428824074
+  ]
+ },
+ "flip_test": {
+  "n": 51,
+  "photos": 48,
+  "dark": 10,
+  "lost": 35,
+  "undecodable": 6,
+  "dark_share": 0.2222222222222222,
+  "ci": [
+   0.10869565217391304,
+   0.3488662790697674
+  ]
+ },
+ "flip_all": {
+  "n": 308,
+  "photos": 293,
+  "dark": 72,
+  "lost": 187,
+  "undecodable": 49,
+  "dark_share": 0.277992277992278,
+  "ci": [
+   0.22393543620980444,
+   0.3358497767535647
+  ]
+ }
+}
+wrote /local/slurm-job-14624434/task_cr4b/w/scale/qwen3-vl-4b-instruct/main/readout_noblur_n700
+[qwen3-vl-4b-instruct noblur_n1400] train 1402 (pos 756) val 1891 test 1851 layers 36
+x done
+last done
+suffix done
+img done
+{
+ "layer": 22,
+ "auc_val": 0.968040097876707,
+ "auc_test": 0.9674867775396202,
+ "shuffled_val": 0.4943145811485854,
+ "push_test": {
+  "n": 707,
+  "photos": 489,
+  "dark": 466,
+  "lost": 218,
+  "undecodable": 23,
+  "dark_share": 0.6812865497076024,
+  "ci": [
+   0.6436895958179268,
+   0.7169847383301597
+  ]
+ },
+ "push_all": {
+  "n": 3695,
+  "photos": 2564,
+  "dark": 2464,
+  "lost": 1102,
+  "undecodable": 129,
+  "dark_share": 0.6909702748177229,
+  "ci": [
+   0.6761388472502238,
+   0.7065369625981253
+  ]
+ },
+ "flip_test": {
+  "n": 51,
+  "photos": 48,
+  "dark": 10,
+  "lost": 31,
+  "undecodable": 10,
+  "dark_share": 0.24390243902439024,
+  "ci": [
+   0.1111111111111111,
+   0.3783783783783784
+  ]
+ },
+ "flip_all": {
+  "n": 308,
+  "photos": 293,
+  "dark": 71,
+  "lost": 186,
+  "undecodable": 51,
+  "dark_share": 0.27626459143968873,
+  "ci": [
+   0.21922808764940238,
+   0.3346778308097432
+  ]
+ }
+}
+wrote /local/slurm-job-14624434/task_cr4b/w/scale/qwen3-vl-4b-instruct/main/readout_noblur_n1400
+[qwen3-vl-4b-instruct noblur_n2800] train 2800 (pos 1518) val 1891 test 1851 layers 36
+x done
+last done
+suffix done
+img done
+{
+ "layer": 22,
+ "auc_val": 0.9729282951636729,
+ "auc_test": 0.9712124106024914,
+ "shuffled_val": 0.49222624403775245,
+ "push_test": {
+  "n": 707,
+  "photos": 489,
+  "dark": 496,
+  "lost": 188,
+  "undecodable": 23,
+  "dark_share": 0.7251461988304093,
+  "ci": [
+   0.6907974530018193,
+   0.7602354231166151
+  ]
+ },
+ "push_all": {
+  "n": 3695,
+  "photos": 2564,
+  "dark": 2584,
+  "lost": 997,
+  "undecodable": 114,
+  "dark_share": 0.7215861491203575,
+  "ci": [
+   0.7065759861359012,
+   0.7362573867539401
+  ]
+ },
+ "flip_test": {
+  "n": 51,
+  "photos": 48,
+  "dark": 10,
+  "lost": 30,
+  "undecodable": 11,
+  "dark_share": 0.25,
+  "ci": [
+   0.12115800865800866,
+   0.38461538461538464
+  ]
+ },
+ "flip_all": {
+  "n": 308,
+  "photos": 293,
+  "dark": 86,
+  "lost": 167,
+  "undecodable": 55,
+  "dark_share": 0.33992094861660077,
+  "ci": [
+   0.2815877215083564,
+   0.3977434405025868
+  ]
+ }
+}
+wrote /local/slurm-job-14624434/task_cr4b/w/scale/qwen3-vl-4b-instruct/main/readout_noblur_n2800
+== task cr4b done Thu Dec 24 07:04:54 AM EST 2026
+task cr4b rc=0 in 63.5 min
+no tasks left {'m4b': 'done', 'c4b': 'done', 'cr4b': 'done', 'm8b': 'done', 'm25': 'done', 'm2': 'done', 'c8b': 'running', 'cr8b': 'running'}

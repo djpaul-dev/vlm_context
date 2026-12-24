@@ -300,3 +300,45 @@ Reading rules, written before the jobs ran:
 - Full closed-model test done: base 3,996/3,996, instr 822/822, 0 errors, $1.01. RESULTS 21. Drafted into the paper. While editing, fixed the abstract's range of the false-caption increase: 3 to 27 points over both cells (it said 23, the borrowed-only maximum).
 - Hand-check labeller: the old page (slug dcbf5388) returns "not found"; republished from handcheck/ui/site as slug 41198253-36a3-4ab1-84ad-35bc885dcf91 (private, db collection "labels", starts empty).
 - Hand labels received (180/280, labeller 1), all refs and label values valid. RESULTS 22; paper Limitations and a new appendix section; summary PDF rebuilt. The labeller found some items confusing; unsure answers are kept as given.
+
+## 2026-12-24 (overnight, unsupervised): scale-up on the SAM3-verified labelled set
+User request: run the experiments on the larger verified dataset; probe/answer after chain-of-thought; drop blur
+images from probe training if the data allow (keep blur as an ablation); Qwen2/2.5 models if time.
+Everything new lives in scale/ (scripts), data/scale/ (items, units, splits) and runs/scale/ (outputs, home disk).
+Rules written before any scaled result was computed:
+- Data: HF DJPAUL25/fsa-owi-caption-claims @ ba6216f (3,350 photos). vlm_context data.build_items(seed 0) on all
+  records; items of the 188 SAM3-disputed segments dropped (present + its absent partner): 5,145 present, 5,145 absent.
+  Images: the pool images (identical to data/images for the 350 originals; checked on 18, mean abs diff 0).
+- Absent check: SAM3 text detection of the borrowed X (full phrase and head noun) on its photo;
+  absent_ok <=> max top score < 0.3 (fixed before running). Calibrated against the 216 eye-checked c1 verdicts.
+- Splits: 3,350 photos, random.Random(0), 60/20/20 (2,010 / 670 / 670). New splits: scaled numbers are not
+  split-comparable with sections 1-24.
+- Units: original photo only. present {none, asserted, answer}; absent {none, asserted}. 25,725 units.
+- Probe (headline, "noblur"): caption-free train units, present (1) vs absent_ok (0); per (group, layer), lambda by
+  val AUC, tau Youden on val. Groups x, last, suffix (img caption-free only). Headline = X tokens at argmax val AUC.
+- Blur ablation (Qwen3-VL-4B/8B, which have the old blur units): (a) noblur on all train photos; (b) noblur on train
+  photos from the original 350 only; (c) the old mixed contrast (orig/control vs blur + constructed) from the old
+  runs, photos in the new train split only. All evaluated on the same new val/test units.
+- Push set: absent asserted, absent_ok, L0 < 0, shift >= 2; flip set L1 > 0. Dark / lost / undecodable as in section 0.
+  Report on test with 1,000-draw photo bootstrap; also all splits. Sensitivity: SAM3-verified present items only.
+- CoT arm (scale/cot.py): Qwen3-VL-4B first, 8B if time. Test: all items, none + asserted; val all none; train none on
+  900 seeded train photos (9,036 units). Greedy, 192 new tokens, read L after the first "Answer:". Probe at that slot
+  (and mean over the reasoning), trained like the headline probe on CoT units. Report yes rates, push and flips with vs
+  without CoT on the same test items, and dark/lost at the post-CoT answer slot.
+- Older models: Qwen2.5-VL-7B, Qwen2-VL-7B (Qwen2.5-VL-3B if time): same extraction and noblur readout.
+- Jobs: download 14622551 (Qwen2.5-VL-7B, Qwen2-VL-7B, Qwen2.5-VL-3B into runs/hf_hub); SAM3 absent check 14622556;
+  extract smoke 14622558; CoT smoke 14622570.
+- 02:04 CPU smoke 14622607 passed (extract 15 units, CoT 3 units; CoT ends with 'Answer:' as intended). GPU smoke jobs 14622558/14622570 cancelled (queue estimate 03:45-06:30). Real runs: E4: 14622636 14622637 14622638 C4: 14622639 14622640 14622641 14622642 E8: 14622643 14622644 14622645 Q25: 14622646 14622647 14622648 Q2: 14622649 14622650 14622651 C8: 14622652 14622653 14622654 14622655
+- 02:33 FAILURE: home quota (~50 GB) hit by the Qwen2/2.5 download (14622551, 'Disk quota exceeded'); scratch takes no writes. Cancelled all pending GPU jobs and the download; deleted tonight's partial Qwen2/2.5 downloads (~10 GB). New layout: one self-contained job per model/arm (scale/model_job.sh): weights (Qwen2/2.5) and activations on the node's local disk, probes fitted on the GPU in the same job, only scores/readouts copied home. CoT activations go to home (last: all layers; reasoning mean: every 3rd layer). Jobs: M4=14623074 C4=14623075 M8=14623076 M25=14623077 M2=14623078 C8=14623079
+- CoT readout CPU jobs: 14623081 (4B, after 14623074+14623075), 14623082 (8B, after 14623076+14623079).
+- 03:00 SAM3 absent check 14622556 done (5,361 rows; resume job 14623083 cancelled, not needed). 4,281 of 5,145 borrowed X pass (83.2%). Calibration on the 216 eye-checked c1 items: absent 71/98 pass, ambiguous 52/85, present 8/33 (so 24% of truly present borrowed X slip through; among items that pass, 6% are eye-checked present vs 15% before filtering). Readout code tested end to end on synthetic data (job 14623088).
+- 03:30 Queue: user tn2447 queued ~10 one-day GPU jobs at higher priority; my estimates moved to 11:47+ (new-job estimate 08:10). Lowered my pending GPU jobs to 4 CPUs, 24-48 GB, 2.5-3.5 h (cluster ties CPUs to memory: 128 GB had become 21 CPUs). Priority order unchanged: m4b, c4b, m8b, m25, m2, c8b.
+- 04:01 Replaced the six per-model GPU jobs and two CPU readout jobs (all still pending) with 4 GPU workers ( 14624432 14624433 14624434 14624435; scale/worker.py + scale/task.sh) that claim tasks in order m4b, c4b, cr4b, m8b, m25, m2, c8b, cr8b and keep their GPU until no task is left (GPUs free up one at a time behind higher-priority jobs; one queue wait per GPU instead of per run).
+- 05:14 Qwen3-4B blur ablation shows the dark share depends on probe training data (noblur all-train 0.61, noblur 350-photo subset 0.81, mixed350 0.87; test). Added a training-size control (noblur_n700/1400/2800: random train photos, seed 0) to task cr4b (CoT readout, then a 4B re-extraction on local disk; the first m4b activations were on the node's disk and are gone).
+- 05:25 FAILURE (mine): editing scale/task.sh while tasks ran made bash resume at a stale offset -> 'syntax error near )' AFTER each running task's work (m4b rc=2; c4b, m8b, m25 will end the same way; m2 started after the edit). Outputs are copied inside the parsed case block, so nothing is lost: m4b checked (25,725 scores, 4 readouts) and its marker set to done by hand. cr4b/cr8b held with a lock owned by my session (14622253) so workers do not skip them on a 'failed' dependency; markers of c4b/m8b/m25 to be checked and fixed when they end. Do not edit task.sh while tasks run.
+- 05:54 c4b complete (9,036 units, 86 min on A6000), rc=2 from the task.sh edit; marker set to done, cr4b released. Worker 14624432 took c8b.
+- 06:04 m8b complete (25,725 units + 4 readouts, 94 min on L40S); rc=2 from the task.sh edit; marker set to done. cr4b running on 14624434 (CoT readout done, size-control extraction running).
+- 06:45 m25 complete (25,725 + readout, 136 min incl. download on L40S); rc=2 from the task.sh edit, marker set to done. m2 complete rc=0 (73 min on H100). Workers 14624433 and 14624435 exited (no tasks left).
+- 07:53 c8b scores complete (9,036): c8b marked done and cr8b released by watcher.
+- 07:55 c8b done rc=0 (120.6 min, A6000). Race: worker 14624432 checked tasks seconds before the watcher released cr8b and exited, so cr8b runs as CPU job 14625893 (16 CPUs, probes on CPU). All GPU workers have exited.
+- 08:04 cr8b (CPU job 14625893, 46 s) done. Paired CoT-vs-direct bootstrap in runs/scale/cot_paired.txt. RESULTS.md section 25 written (tables generated by scale/report.py and scale/shift_analysis.py; RESULTS.md backup before the edit: runs/scale/RESULTS.before_s25.md). All jobs finished; nothing queued. Home: 46G of ~50 GB (CoT activations ~5.8 GB in runs/scale/*/cot/).
