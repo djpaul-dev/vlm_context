@@ -8,3 +8,6 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .env
+
+# Annotation batches and grid images (large; the labelled set lives on Hugging Face)
+annotate_doc/
