@@ -12,7 +12,7 @@ from pathlib import Path
 
 D = Path(__file__).resolve().parents[1]
 TD = D / "runs" / "scale" / "tasks"
-TASKS = ["m4b", "c4b", "cr4b", "m8b", "m25", "m2", "c8b", "cr8b"]
+TASKS = ["m4b", "c4b", "cr4b", "m8b", "m25", "m2", "c8b", "cr8b", "g12", "ge4", "iv8", "q25s"]  # round 2 (12-24 pm): g12..q25s
 DEPS = {"cr4b": ["m4b", "c4b"], "cr8b": ["m8b", "c8b"]}
 JOB = os.environ.get("SLURM_JOB_ID", "local")
 

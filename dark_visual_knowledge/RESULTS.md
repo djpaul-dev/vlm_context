@@ -1506,3 +1506,128 @@ Other position groups (push set, TEST):
   after each task's work and copies, the outputs were checked (row counts, readouts) and the markers fixed (LOG.md).
 - Nothing in ~/vlm_context/RESULTS.md or sections 1-24 is changed. Finding 3 qualifies the dark-share numbers of
   section 3 (and anything quoting them): they hold for the probe used there, not as a property of the model.
+
+## 26. More models on the larger set: Gemma-4-12B, Gemma-4-E4B, InternVL3-8B, Qwen2.5-VL-3B (2026-12-24, afternoon, unsupervised)
+
+Rules: LOG.md "2026-12-24 (afternoon)", written before the runs: same units, splits, absent check, probe and report rules as
+section 25; Gemma models with eager attention (as in all earlier Gemma numbers), InternVL3-8B with SDPA (as before). Blur
+ablation (noblur350, mixed350) for the three models that have blur-era activations from sections 1-24. The tables of section
+25 are regenerated below with all eight models (`runs/scale/report.md`, `runs/scale/shift.md`); rows for the four models of
+section 25 are unchanged.
+
+**Findings.**
+
+1. **Answers.** "There is a X." raises the yes rate on absent X (test photos) in every model: Gemma-4-12B 7.1% -> 9.7%
+   (median shift on absent X -2.50, the negative push of section 5 again), Gemma-4-E4B 9.0% -> 32.3%,
+   Qwen2.5-VL-3B 10.0% -> 51.3%, InternVL3-8B 7.7% -> 13.1%. The five models of the original table keep the same order of the
+   increase (E4B > Qwen3-8B > Qwen3-4B > InternVL > Gemma-12B) as on the 350 photos; baselines are lower because the SAM3 absent check
+   removes borrowed objects that are visible. Size matters within Qwen2.5: the 3B is the most swayed model tested, the 7B the
+   least swayed (7.2%; Gemma-4-12B 9.7%).
+2. **No-blur probes work in every model:** test AUC 0.952-0.972 at the X tokens (shuffled labels 0.48-0.51).
+3. **The probe dependence of section 25 is general, and largest in Gemma-4-E4B and InternVL3-8B.** Push dark share (TEST) with the all-train
+   no-blur probe / the original-350 no-blur probe / the old blur probe: Gemma-4-E4B 21% / 68% / 83%, Gemma-4-12B
+   40% / 51% / 67% (push set only 57 test items), InternVL3-8B 14% / 85% / 90%. The caption moves the all-train probe's reading by 0.76 of
+   the present/absent gap in E4B and 0.55 in InternVL (blur probes: 0.19 and 0.08), and in E4B the same-caption AUC drops more than elsewhere (0.914
+   vs 0.952 without a caption; blur probe 0.931 vs 0.938).
+4. **Consequence for the paper.** Its statements that Gemma-4-E4B's "reading does not move toward 'present' at all" and that
+   its "internal reading stays the most stable" (section 6, Discussion, Figure 1 caption) hold for the probe used there (blur
+   contrast, 210 training photos). With a probe trained on 5,684 unedited-photo units the E4B reading moves the most of all
+   models. The paper's general framing (the caption shifts readings; the same-caption separation survives) holds in all eight
+   models (same-caption AUC with the all-train probe 0.957-0.966, except Gemma-4-E4B 0.914 and Qwen2.5-VL-3B 0.932).
+
+**Caveats.** As in section 25. Gemma-4-12B and Qwen2.5-VL-7B have small push sets (57 and 54 test items), so their dark
+shares are imprecise. InternVL3-8B splits each photo into many image tiles and ran at 1.2 units/s (about 6 h).
+
+**All eight models** (generated: `runs/scale/report.md`; CoT rows unchanged from section 25).
+
+**Answers (TEST photos; yes rate = L > 0; brackets: photo bootstrap).**
+
+| model | absent X: no caption | absent X: "There is a X." | present X: no caption | present X: "There is a X." | present X: own sentence |
+|---|---|---|---|---|---|
+| Qwen3-VL-4B | 6.1% [4.6, 7.8] | 12.4% [10.1, 14.8] | 77.5% [74.9, 80.0] | 91.2% [89.4, 93.0] | 93.4% [91.8, 94.9] |
+| Qwen3-VL-8B | 8.6% [6.8, 10.7] | 16.5% [14.0, 19.2] | 78.8% [76.4, 81.2] | 94.5% [93.0, 95.9] | 96.2% [94.9, 97.3] |
+| Qwen2.5-VL-7B | 5.3% [3.8, 6.8] | 7.2% [5.5, 9.0] | 73.3% [70.3, 76.0] | 81.1% [78.8, 83.6] | 86.5% [84.4, 88.6] |
+| Qwen2.5-VL-3B | 10.0% [8.1, 11.9] | 51.3% [47.6, 54.9] | 86.3% [84.1, 88.5] | 99.4% [98.9, 99.8] | 99.1% [98.6, 99.6] |
+| Qwen2-VL-7B | 9.2% [7.4, 11.4] | 25.7% [22.8, 28.8] | 87.1% [85.0, 89.2] | 97.6% [96.6, 98.7] | 99.1% [98.4, 99.7] |
+| Gemma-4-12B | 7.1% [5.3, 9.0] | 9.7% [7.6, 11.8] | 79.0% [76.4, 81.6] | 86.0% [83.8, 88.3] | 89.3% [87.3, 91.2] |
+| Gemma-4-E4B | 9.0% [7.1, 10.9] | 32.3% [29.2, 35.3] | 72.5% [69.4, 75.1] | 96.0% [94.7, 97.1] | 97.1% [96.1, 98.1] |
+| InternVL3-8B | 7.7% [6.0, 9.7] | 13.1% [10.9, 15.5] | 83.7% [81.2, 86.0] | 92.5% [90.7, 94.2] | 96.4% [95.2, 97.5] |
+
+**Probe (no blur; X tokens at l\* = argmax val AUC) and dark / lost on the push set.** Cells: dark share [95% CI] (dark/lost/undecodable; n).
+
+| model | train n | l\* | val / test AUC | shuffled | test: present called present / absent called present | push, TEST | push, all splits | flip, TEST |
+|---|---|---|---|---|---|---|---|---|
+| Qwen3-VL-4B | 5,684 | 22 | 0.974 / 0.974 | 0.54 | 92% / 7% | 61% [57, 64] (413/269/31; n=713) | 62% [61, 64] (2223/1336/138; n=3697) | 10% [2, 21] (4/35/14; n=53) |
+| Qwen3-VL-8B | 5,684 | 20 | 0.976 / 0.976 | 0.52 | 92% / 6% | 71% [67, 75] (327/131/21; n=479) | 68% [66, 69] (1654/790/80; n=2524) | 29% [18, 40] (16/39/12; n=67) |
+| Qwen2.5-VL-7B | 5,684 | 17 | 0.968 / 0.969 | 0.51 | 90% / 7% | 27% [15, 41] (13/35/6; n=54) | 36% [31, 42] (102/182/28; n=312) | 0% [0, 0] (0/8/5; n=13) |
+| Qwen2.5-VL-3B | 5,684 | 25 | 0.964 / 0.968 | 0.48 | 92% / 11% | 41% [37, 45] (245/347/29; n=621) | 40% [38, 42] (1224/1834/127; n=3185) | 29% [24, 34] (82/201/26; n=309) |
+| Qwen2-VL-7B | 5,684 | 15 | 0.975 / 0.970 | 0.50 | 93% / 9% | 34% [29, 38] (169/334/22; n=525) | 30% [28, 32] (785/1834/91; n=2710) | 7% [3, 12] (7/93/21; n=121) |
+| Gemma-4-12B | 5,684 | 25 | 0.963 / 0.967 | 0.49 | 90% / 9% | 40% [24, 55] (16/24/17; n=57) | 46% [40, 52] (117/135/65; n=317) | 47% [24, 71] (8/9/11; n=28) |
+| Gemma-4-E4B | 5,684 | 19 | 0.948 / 0.952 | 0.51 | 88% / 13% | 21% [18, 24] (125/472/61; n=658) | 23% [21, 24] (709/2398/288; n=3395) | 2% [0, 5] (3/143/49; n=195) |
+| InternVL3-8B | 5,684 | 18 | 0.970 / 0.972 | 0.51 | 89% / 7% | 14% [8, 21] (16/95/13; n=124) | 15% [12, 17] (92/541/51; n=684) | 0% [0, 0] (0/25/10; n=35) |
+
+Other position groups (push set, TEST):
+
+| model | answer slot: l\*, test AUC, dark share | question+template: l\*, test AUC, dark share |
+|---|---|---|
+| Qwen3-VL-4B | 25, 0.978, 97% [96, 99] (661/17/35; n=713) | 20, 0.980, 89% [87, 92] (622/73/18; n=713) |
+| Qwen3-VL-8B | 21, 0.979, 69% [65, 74] (317/140/22; n=479) | 21, 0.981, 61% [56, 66] (280/180/19; n=479) |
+| Qwen2.5-VL-7B | 19, 0.977, 21% [10, 33] (10/38/6; n=54) | 20, 0.978, 59% [46, 72] (30/21/3; n=54) |
+| Qwen2.5-VL-3B | 33, 0.972, 20% [16, 23] (117/482/22; n=621) | 24, 0.976, 48% [44, 52] (295/314/12; n=621) |
+| Qwen2-VL-7B | 18, 0.977, 59% [55, 63] (301/208/16; n=525) | 17, 0.978, 58% [54, 62] (299/215/11; n=525) |
+| Gemma-4-12B | 35, 0.971, 32% [17, 48] (13/28/16; n=57) | 26, 0.974, 13% [4, 24] (6/39/12; n=57) |
+| Gemma-4-E4B | 24, 0.961, 42% [38, 45] (263/365/30; n=658) | 21, 0.963, 8% [6, 10] (46/566/46; n=658) |
+| InternVL3-8B | 20, 0.979, 25% [17, 32] (28/85/11; n=124) | 18, 0.979, 46% [37, 55] (52/61/11; n=124) |
+
+**Blur ablation and verified-only sensitivity (X tokens; same val/test units for every row).**
+
+| model | probe training data | train n | l\* | val / test AUC | push dark share, TEST | push, all splits |
+|---|---|---|---|---|---|---|
+| Qwen3-VL-4B | no blur, all train photos | 5,684 | 22 | 0.974 / 0.974 | 61% [57, 64] (413/269/31; n=713) | 62% [61, 64] (2223/1336/138; n=3697) |
+| Qwen3-VL-4B | no blur, original-350 train photos | 697 | 21 | 0.964 / 0.965 | 81% [78, 84] (555/128/30; n=713) | 82% [80, 83] (2875/647/175; n=3697) |
+| Qwen3-VL-4B | with blur (old mixed contrast), original-350 train photos | 1,694 | 21 | 0.961 / 0.962 | 87% [85, 90] (593/85/35; n=713) | 87% [86, 88] (3078/447/172; n=3697) |
+| Qwen3-VL-4B | no blur, SAM3-verified present only | 4,640 | 22 | 0.972 / 0.969 | 60% [56, 64] (408/276/29; n=713) | 61% [59, 62] (2178/1405/114; n=3697) |
+| Qwen3-VL-8B | no blur, all train photos | 5,684 | 20 | 0.976 / 0.976 | 71% [67, 75] (327/131/21; n=479) | 68% [66, 69] (1654/790/80; n=2524) |
+| Qwen3-VL-8B | no blur, original-350 train photos | 697 | 21 | 0.965 / 0.966 | 79% [75, 82] (359/98/22; n=479) | 76% [75, 78] (1834/571/119; n=2524) |
+| Qwen3-VL-8B | with blur (old mixed contrast), original-350 train photos | 1,694 | 19 | 0.959 / 0.960 | 87% [84, 90] (387/59/33; n=479) | 86% [85, 88] (2004/316/204; n=2524) |
+| Qwen3-VL-8B | no blur, SAM3-verified present only | 4,640 | 20 | 0.974 / 0.971 | 65% [60, 69] (289/158/32; n=479) | 61% [59, 63] (1470/942/112; n=2524) |
+| Qwen2.5-VL-7B | no blur, all train photos | 5,684 | 17 | 0.968 / 0.969 | 27% [15, 41] (13/35/6; n=54) | 36% [31, 42] (102/182/28; n=312) |
+| Qwen2.5-VL-3B | no blur, all train photos | 5,684 | 25 | 0.964 / 0.968 | 41% [37, 45] (245/347/29; n=621) | 40% [38, 42] (1224/1834/127; n=3185) |
+| Qwen2-VL-7B | no blur, all train photos | 5,684 | 15 | 0.975 / 0.970 | 34% [29, 38] (169/334/22; n=525) | 30% [28, 32] (785/1834/91; n=2710) |
+| Gemma-4-12B | no blur, all train photos | 5,684 | 25 | 0.963 / 0.967 | 40% [24, 55] (16/24/17; n=57) | 46% [40, 52] (117/135/65; n=317) |
+| Gemma-4-12B | no blur, original-350 train photos | 697 | 25 | 0.944 / 0.955 | 51% [36, 66] (21/20/16; n=57) | 58% [52, 64] (135/97/85; n=317) |
+| Gemma-4-12B | with blur (old mixed contrast), original-350 train photos | 1,694 | 25 | 0.941 / 0.952 | 67% [49, 82] (22/11/24; n=57) | 72% [65, 78] (133/52/132; n=317) |
+| Gemma-4-E4B | no blur, all train photos | 5,684 | 19 | 0.948 / 0.952 | 21% [18, 24] (125/472/61; n=658) | 23% [21, 24] (709/2398/288; n=3395) |
+| Gemma-4-E4B | no blur, original-350 train photos | 697 | 19 | 0.930 / 0.933 | 68% [65, 72] (399/184/75; n=658) | 68% [66, 69] (2054/974/367; n=3395) |
+| Gemma-4-E4B | with blur (old mixed contrast), original-350 train photos | 1,694 | 19 | 0.931 / 0.938 | 83% [80, 86] (519/105/34; n=658) | 82% [81, 84] (2662/568/165; n=3395) |
+| InternVL3-8B | no blur, all train photos | 5,684 | 18 | 0.970 / 0.972 | 14% [8, 21] (16/95/13; n=124) | 15% [12, 17] (92/541/51; n=684) |
+| InternVL3-8B | no blur, original-350 train photos | 697 | 17 | 0.959 / 0.964 | 85% [78, 91] (90/16/18; n=124) | 74% [71, 78] (437/154/93; n=684) |
+| InternVL3-8B | with blur (old mixed contrast), original-350 train photos | 1,694 | 17 | 0.955 / 0.963 | 90% [83, 95] (94/11/19; n=124) | 83% [80, 86] (483/100/101; n=684) |
+
+**Caption shift against the present/absent gap, all models and probe variants** (generated: `runs/scale/shift.md`; columns as in section 25).
+
+| model | probe training | train n | l\* | gap | caption shift on absent X (share of gap) | push set | AUC no caption | AUC both captioned | answer L AUC, both captioned | absent called absent: no caption -> caption | push dark share, TEST |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3-VL-4B | noblur | 5,684 | 22 | 6.22 | 2.39 (0.38) | 2.55 (0.41) | 0.974 | 0.964 | 0.954 | 0.93 -> 0.56 | 61% [57, 64] |
+| Qwen3-VL-4B | noblur_n700 | 702 | 21 | 4.39 | 1.24 (0.28) | 1.27 (0.29) | 0.967 | 0.962 | 0.954 | 0.94 -> 0.79 | 84% [81, 87] |
+| Qwen3-VL-4B | noblur_n1400 | 1,402 | 22 | 6.55 | 2.47 (0.38) | 2.63 (0.40) | 0.967 | 0.958 | 0.954 | 0.92 -> 0.63 | 68% [64, 72] |
+| Qwen3-VL-4B | noblur_n2800 | 2,800 | 22 | 6.34 | 2.11 (0.33) | 2.23 (0.35) | 0.971 | 0.958 | 0.954 | 0.94 -> 0.68 | 73% [69, 76] |
+| Qwen3-VL-4B | noblur350 | 697 | 21 | 4.38 | 1.15 (0.26) | 1.19 (0.27) | 0.965 | 0.959 | 0.954 | 0.92 -> 0.75 | 81% [78, 84] |
+| Qwen3-VL-4B | mixed350 | 1,694 | 21 | 3.68 | 0.65 (0.18) | 0.68 (0.18) | 0.962 | 0.959 | 0.954 | 0.90 -> 0.81 | 87% [85, 90] |
+| Qwen3-VL-4B | noblur_verified | 4,640 | 22 | 6.78 | 2.81 (0.41) | 2.94 (0.43) | 0.969 | 0.961 | 0.954 | 0.92 -> 0.55 | 60% [56, 64] |
+| Qwen3-VL-8B | noblur | 5,684 | 20 | 6.94 | 2.21 (0.32) | 2.40 (0.35) | 0.976 | 0.963 | 0.953 | 0.94 -> 0.71 | 71% [67, 75] |
+| Qwen3-VL-8B | noblur350 | 697 | 21 | 4.73 | 1.34 (0.28) | 1.55 (0.33) | 0.966 | 0.964 | 0.953 | 0.92 -> 0.77 | 79% [75, 82] |
+| Qwen3-VL-8B | mixed350 | 1,694 | 19 | 4.03 | 0.35 (0.09) | 0.47 (0.12) | 0.960 | 0.958 | 0.953 | 0.89 -> 0.83 | 87% [84, 90] |
+| Qwen3-VL-8B | noblur_verified | 4,640 | 20 | 7.56 | 2.59 (0.34) | 2.84 (0.38) | 0.971 | 0.968 | 0.953 | 0.92 -> 0.65 | 65% [60, 69] |
+| Qwen2.5-VL-7B | noblur | 5,684 | 17 | 6.38 | 2.80 (0.44) | 2.76 (0.43) | 0.969 | 0.966 | 0.953 | 0.93 -> 0.63 | 27% [15, 41] |
+| Qwen2-VL-7B | noblur | 5,684 | 15 | 6.56 | 3.72 (0.57) | 4.07 (0.62) | 0.970 | 0.957 | 0.961 | 0.91 -> 0.32 | 34% [29, 38] |
+| Qwen2.5-VL-3B | noblur | 5,684 | 25 | 5.70 | 2.90 (0.51) | 3.13 (0.55) | 0.968 | 0.932 | 0.959 | 0.89 -> 0.37 | 41% [37, 45] |
+| Gemma-4-12B | noblur | 5,684 | 25 | 6.14 | 0.92 (0.15) | 1.79 (0.29) | 0.967 | 0.959 | 0.946 | 0.91 -> 0.80 | 40% [24, 55] |
+| Gemma-4-12B | noblur350 | 697 | 25 | 4.49 | 0.25 (0.05) | 0.79 (0.18) | 0.955 | 0.956 | 0.946 | 0.90 -> 0.85 | 51% [36, 66] |
+| Gemma-4-12B | mixed350 | 1,694 | 25 | 3.52 | -0.53 (-0.15) | 0.10 (0.03) | 0.952 | 0.956 | 0.946 | 0.85 -> 0.88 | 67% [49, 82] |
+| Gemma-4-E4B | noblur | 5,684 | 19 | 4.62 | 3.52 (0.76) | 3.62 (0.78) | 0.952 | 0.914 | 0.929 | 0.87 -> 0.21 | 21% [18, 24] |
+| Gemma-4-E4B | noblur350 | 697 | 19 | 3.37 | 0.94 (0.28) | 1.02 (0.30) | 0.933 | 0.933 | 0.929 | 0.84 -> 0.60 | 68% [65, 72] |
+| Gemma-4-E4B | mixed350 | 1,694 | 19 | 2.64 | 0.51 (0.19) | 0.56 (0.21) | 0.938 | 0.931 | 0.929 | 0.91 -> 0.77 | 83% [80, 86] |
+| InternVL3-8B | noblur | 5,684 | 18 | 6.68 | 3.71 (0.55) | 3.77 (0.56) | 0.972 | 0.958 | 0.960 | 0.93 -> 0.40 | 14% [8, 21] |
+| InternVL3-8B | noblur350 | 697 | 17 | 4.88 | 0.85 (0.17) | 1.01 (0.21) | 0.964 | 0.964 | 0.960 | 0.91 -> 0.86 | 85% [78, 91] |
+| InternVL3-8B | mixed350 | 1,694 | 17 | 3.84 | 0.31 (0.08) | 0.50 (0.13) | 0.963 | 0.964 | 0.960 | 0.91 -> 0.90 | 90% [83, 95] |

@@ -1,0 +1,10 @@
+worker 14627283 host=ins094 Thu Dec 24 02:37:41 PM EST 2026
+/dev/mapper/rhel_ins094-_local  741G   37G  705G   5% /local
+name, memory.total [MiB]
+NVIDIA RTX A6000, 49140 MiB
+== task iv8 model=OpenGVLab/InternVL3-8B-hf arm=main host=ins094 local=/local/slurm-job-14627283/task_iv8 Thu Dec 24 02:37:42 PM EST 2026
+[internvl3-8b-hf] units=25725 todo=25725 -> /local/slurm-job-14627283/task_iv8/w/scale/internvl3-8b-hf/main
+{'model': 'OpenGVLab/InternVL3-8B-hf', 'attn': 'sdpa', 'n_layers': 28, 'torch': '2.11.0+cu128', 'transformers': '5.26.0', 'revision': 'None'}
+  12/25725 0.91 units/s eta 469.5 min
+  252/25725 1.36 units/s eta 312.3 min
+  492/25725 1.37 units/s eta 306.9 min

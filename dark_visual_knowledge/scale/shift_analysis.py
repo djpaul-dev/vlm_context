@@ -16,7 +16,9 @@ import pandas as pd
 
 R = Path(__file__).resolve().parents[1] / "runs" / "scale"
 MODELS = [("qwen3-vl-4b-instruct", "Qwen3-VL-4B"), ("qwen3-vl-8b-instruct", "Qwen3-VL-8B"),
-          ("qwen2.5-vl-7b-instruct", "Qwen2.5-VL-7B"), ("qwen2-vl-7b-instruct", "Qwen2-VL-7B")]
+          ("qwen2.5-vl-7b-instruct", "Qwen2.5-VL-7B"), ("qwen2-vl-7b-instruct", "Qwen2-VL-7B"),
+          ("qwen2.5-vl-3b-instruct", "Qwen2.5-VL-3B"),
+          ("gemma-4-12b-it", "Gemma-4-12B"), ("gemma-4-e4b-it", "Gemma-4-E4B"), ("internvl3-8b-hf", "InternVL3-8B")]
 VARS = ["noblur", "noblur_n700", "noblur_n1400", "noblur_n2800", "noblur350", "mixed350", "noblur_verified"]
 
 
