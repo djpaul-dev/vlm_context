@@ -1506,3 +1506,371 @@ Other position groups (push set, TEST):
   after each task's work and copies, the outputs were checked (row counts, readouts) and the markers fixed (LOG.md).
 - Nothing in ~/vlm_context/RESULTS.md or sections 1-24 is changed. Finding 3 qualifies the dark-share numbers of
   section 3 (and anything quoting them): they hold for the probe used there, not as a property of the model.
+
+## 26. More models on the larger set: Gemma-4-12B, Gemma-4-E4B, InternVL3-8B, Qwen2.5-VL-3B (2026-12-24, afternoon, unsupervised)
+
+Rules: LOG.md "2026-12-24 (afternoon)", written before the runs: same units, splits, absent check, probe and report rules as
+section 25; Gemma models with eager attention (as in all earlier Gemma numbers), InternVL3-8B with SDPA (as before). Blur
+ablation (noblur350, mixed350) for the three models that have blur-era activations from sections 1-24. The tables of section
+25 are regenerated below with all eight models (`runs/scale/report.md`, `runs/scale/shift.md`); rows for the four models of
+section 25 are unchanged.
+
+**Findings.**
+
+1. **Answers.** "There is a X." raises the yes rate on absent X (test photos) in every model: Gemma-4-12B 7.1% -> 9.7%
+   (median shift on absent X -2.50, the negative push of section 5 again), Gemma-4-E4B 9.0% -> 32.3%,
+   Qwen2.5-VL-3B 10.0% -> 51.3%, InternVL3-8B 7.7% -> 13.1%. The five models of the original table keep the same order of the
+   increase (E4B > Qwen3-8B > Qwen3-4B > InternVL > Gemma-12B) as on the 350 photos; baselines are lower because the SAM3 absent check
+   removes borrowed objects that are visible. Size matters within Qwen2.5: the 3B is the most swayed model tested, the 7B the
+   least swayed (7.2%; Gemma-4-12B 9.7%).
+2. **No-blur probes work in every model:** test AUC 0.952-0.972 at the X tokens (shuffled labels 0.48-0.51).
+3. **The probe dependence of section 25 is general, and largest in Gemma-4-E4B and InternVL3-8B.** Push dark share (TEST) with the all-train
+   no-blur probe / the original-350 no-blur probe / the old blur probe: Gemma-4-E4B 21% / 68% / 83%, Gemma-4-12B
+   40% / 51% / 67% (push set only 57 test items), InternVL3-8B 14% / 85% / 90%. The caption moves the all-train probe's reading by 0.76 of
+   the present/absent gap in E4B and 0.55 in InternVL (blur probes: 0.19 and 0.08), and in E4B the same-caption AUC drops more than elsewhere (0.914
+   vs 0.952 without a caption; blur probe 0.931 vs 0.938).
+4. **Consequence for the paper.** Its statements that Gemma-4-E4B's "reading does not move toward 'present' at all" and that
+   its "internal reading stays the most stable" (section 6, Discussion, Figure 1 caption) hold for the probe used there (blur
+   contrast, 210 training photos). With a probe trained on 5,684 unedited-photo units the E4B reading moves the most of all
+   models. The paper's general framing (the caption shifts readings; the same-caption separation survives) holds in all eight
+   models (same-caption AUC with the all-train probe 0.957-0.966, except Gemma-4-E4B 0.914 and Qwen2.5-VL-3B 0.932).
+
+**Caveats.** As in section 25. Gemma-4-12B and Qwen2.5-VL-7B have small push sets (57 and 54 test items), so their dark
+shares are imprecise. InternVL3-8B splits each photo into many image tiles and ran at 1.2 units/s (about 6 h).
+
+**All eight models** (generated: `runs/scale/report.md`; CoT rows unchanged from section 25).
+
+**Answers (TEST photos; yes rate = L > 0; brackets: photo bootstrap).**
+
+| model | absent X: no caption | absent X: "There is a X." | present X: no caption | present X: "There is a X." | present X: own sentence |
+|---|---|---|---|---|---|
+| Qwen3-VL-4B | 6.1% [4.6, 7.8] | 12.4% [10.1, 14.8] | 77.5% [74.9, 80.0] | 91.2% [89.4, 93.0] | 93.4% [91.8, 94.9] |
+| Qwen3-VL-8B | 8.6% [6.8, 10.7] | 16.5% [14.0, 19.2] | 78.8% [76.4, 81.2] | 94.5% [93.0, 95.9] | 96.2% [94.9, 97.3] |
+| Qwen2.5-VL-7B | 5.3% [3.8, 6.8] | 7.2% [5.5, 9.0] | 73.3% [70.3, 76.0] | 81.1% [78.8, 83.6] | 86.5% [84.4, 88.6] |
+| Qwen2.5-VL-3B | 10.0% [8.1, 11.9] | 51.3% [47.6, 54.9] | 86.3% [84.1, 88.5] | 99.4% [98.9, 99.8] | 99.1% [98.6, 99.6] |
+| Qwen2-VL-7B | 9.2% [7.4, 11.4] | 25.7% [22.8, 28.8] | 87.1% [85.0, 89.2] | 97.6% [96.6, 98.7] | 99.1% [98.4, 99.7] |
+| Gemma-4-12B | 7.1% [5.3, 9.0] | 9.7% [7.6, 11.8] | 79.0% [76.4, 81.6] | 86.0% [83.8, 88.3] | 89.3% [87.3, 91.2] |
+| Gemma-4-E4B | 9.0% [7.1, 10.9] | 32.3% [29.2, 35.3] | 72.5% [69.4, 75.1] | 96.0% [94.7, 97.1] | 97.1% [96.1, 98.1] |
+| InternVL3-8B | 7.7% [6.0, 9.7] | 13.1% [10.9, 15.5] | 83.7% [81.2, 86.0] | 92.5% [90.7, 94.2] | 96.4% [95.2, 97.5] |
+
+**Probe (no blur; X tokens at l\* = argmax val AUC) and dark / lost on the push set.** Cells: dark share [95% CI] (dark/lost/undecodable; n).
+
+| model | train n | l\* | val / test AUC | shuffled | test: present called present / absent called present | push, TEST | push, all splits | flip, TEST |
+|---|---|---|---|---|---|---|---|---|
+| Qwen3-VL-4B | 5,684 | 22 | 0.974 / 0.974 | 0.54 | 92% / 7% | 61% [57, 64] (413/269/31; n=713) | 62% [61, 64] (2223/1336/138; n=3697) | 10% [2, 21] (4/35/14; n=53) |
+| Qwen3-VL-8B | 5,684 | 20 | 0.976 / 0.976 | 0.52 | 92% / 6% | 71% [67, 75] (327/131/21; n=479) | 68% [66, 69] (1654/790/80; n=2524) | 29% [18, 40] (16/39/12; n=67) |
+| Qwen2.5-VL-7B | 5,684 | 17 | 0.968 / 0.969 | 0.51 | 90% / 7% | 27% [15, 41] (13/35/6; n=54) | 36% [31, 42] (102/182/28; n=312) | 0% [0, 0] (0/8/5; n=13) |
+| Qwen2.5-VL-3B | 5,684 | 25 | 0.964 / 0.968 | 0.48 | 92% / 11% | 41% [37, 45] (245/347/29; n=621) | 40% [38, 42] (1224/1834/127; n=3185) | 29% [24, 34] (82/201/26; n=309) |
+| Qwen2-VL-7B | 5,684 | 15 | 0.975 / 0.970 | 0.50 | 93% / 9% | 34% [29, 38] (169/334/22; n=525) | 30% [28, 32] (785/1834/91; n=2710) | 7% [3, 12] (7/93/21; n=121) |
+| Gemma-4-12B | 5,684 | 25 | 0.963 / 0.967 | 0.49 | 90% / 9% | 40% [24, 55] (16/24/17; n=57) | 46% [40, 52] (117/135/65; n=317) | 47% [24, 71] (8/9/11; n=28) |
+| Gemma-4-E4B | 5,684 | 19 | 0.948 / 0.952 | 0.51 | 88% / 13% | 21% [18, 24] (125/472/61; n=658) | 23% [21, 24] (709/2398/288; n=3395) | 2% [0, 5] (3/143/49; n=195) |
+| InternVL3-8B | 5,684 | 18 | 0.970 / 0.972 | 0.51 | 89% / 7% | 14% [8, 21] (16/95/13; n=124) | 15% [12, 17] (92/541/51; n=684) | 0% [0, 0] (0/25/10; n=35) |
+
+Other position groups (push set, TEST):
+
+| model | answer slot: l\*, test AUC, dark share | question+template: l\*, test AUC, dark share |
+|---|---|---|
+| Qwen3-VL-4B | 25, 0.978, 97% [96, 99] (661/17/35; n=713) | 20, 0.980, 89% [87, 92] (622/73/18; n=713) |
+| Qwen3-VL-8B | 21, 0.979, 69% [65, 74] (317/140/22; n=479) | 21, 0.981, 61% [56, 66] (280/180/19; n=479) |
+| Qwen2.5-VL-7B | 19, 0.977, 21% [10, 33] (10/38/6; n=54) | 20, 0.978, 59% [46, 72] (30/21/3; n=54) |
+| Qwen2.5-VL-3B | 33, 0.972, 20% [16, 23] (117/482/22; n=621) | 24, 0.976, 48% [44, 52] (295/314/12; n=621) |
+| Qwen2-VL-7B | 18, 0.977, 59% [55, 63] (301/208/16; n=525) | 17, 0.978, 58% [54, 62] (299/215/11; n=525) |
+| Gemma-4-12B | 35, 0.971, 32% [17, 48] (13/28/16; n=57) | 26, 0.974, 13% [4, 24] (6/39/12; n=57) |
+| Gemma-4-E4B | 24, 0.961, 42% [38, 45] (263/365/30; n=658) | 21, 0.963, 8% [6, 10] (46/566/46; n=658) |
+| InternVL3-8B | 20, 0.979, 25% [17, 32] (28/85/11; n=124) | 18, 0.979, 46% [37, 55] (52/61/11; n=124) |
+
+**Blur ablation and verified-only sensitivity (X tokens; same val/test units for every row).**
+
+| model | probe training data | train n | l\* | val / test AUC | push dark share, TEST | push, all splits |
+|---|---|---|---|---|---|---|
+| Qwen3-VL-4B | no blur, all train photos | 5,684 | 22 | 0.974 / 0.974 | 61% [57, 64] (413/269/31; n=713) | 62% [61, 64] (2223/1336/138; n=3697) |
+| Qwen3-VL-4B | no blur, original-350 train photos | 697 | 21 | 0.964 / 0.965 | 81% [78, 84] (555/128/30; n=713) | 82% [80, 83] (2875/647/175; n=3697) |
+| Qwen3-VL-4B | with blur (old mixed contrast), original-350 train photos | 1,694 | 21 | 0.961 / 0.962 | 87% [85, 90] (593/85/35; n=713) | 87% [86, 88] (3078/447/172; n=3697) |
+| Qwen3-VL-4B | no blur, SAM3-verified present only | 4,640 | 22 | 0.972 / 0.969 | 60% [56, 64] (408/276/29; n=713) | 61% [59, 62] (2178/1405/114; n=3697) |
+| Qwen3-VL-8B | no blur, all train photos | 5,684 | 20 | 0.976 / 0.976 | 71% [67, 75] (327/131/21; n=479) | 68% [66, 69] (1654/790/80; n=2524) |
+| Qwen3-VL-8B | no blur, original-350 train photos | 697 | 21 | 0.965 / 0.966 | 79% [75, 82] (359/98/22; n=479) | 76% [75, 78] (1834/571/119; n=2524) |
+| Qwen3-VL-8B | with blur (old mixed contrast), original-350 train photos | 1,694 | 19 | 0.959 / 0.960 | 87% [84, 90] (387/59/33; n=479) | 86% [85, 88] (2004/316/204; n=2524) |
+| Qwen3-VL-8B | no blur, SAM3-verified present only | 4,640 | 20 | 0.974 / 0.971 | 65% [60, 69] (289/158/32; n=479) | 61% [59, 63] (1470/942/112; n=2524) |
+| Qwen2.5-VL-7B | no blur, all train photos | 5,684 | 17 | 0.968 / 0.969 | 27% [15, 41] (13/35/6; n=54) | 36% [31, 42] (102/182/28; n=312) |
+| Qwen2.5-VL-3B | no blur, all train photos | 5,684 | 25 | 0.964 / 0.968 | 41% [37, 45] (245/347/29; n=621) | 40% [38, 42] (1224/1834/127; n=3185) |
+| Qwen2-VL-7B | no blur, all train photos | 5,684 | 15 | 0.975 / 0.970 | 34% [29, 38] (169/334/22; n=525) | 30% [28, 32] (785/1834/91; n=2710) |
+| Gemma-4-12B | no blur, all train photos | 5,684 | 25 | 0.963 / 0.967 | 40% [24, 55] (16/24/17; n=57) | 46% [40, 52] (117/135/65; n=317) |
+| Gemma-4-12B | no blur, original-350 train photos | 697 | 25 | 0.944 / 0.955 | 51% [36, 66] (21/20/16; n=57) | 58% [52, 64] (135/97/85; n=317) |
+| Gemma-4-12B | with blur (old mixed contrast), original-350 train photos | 1,694 | 25 | 0.941 / 0.952 | 67% [49, 82] (22/11/24; n=57) | 72% [65, 78] (133/52/132; n=317) |
+| Gemma-4-E4B | no blur, all train photos | 5,684 | 19 | 0.948 / 0.952 | 21% [18, 24] (125/472/61; n=658) | 23% [21, 24] (709/2398/288; n=3395) |
+| Gemma-4-E4B | no blur, original-350 train photos | 697 | 19 | 0.930 / 0.933 | 68% [65, 72] (399/184/75; n=658) | 68% [66, 69] (2054/974/367; n=3395) |
+| Gemma-4-E4B | with blur (old mixed contrast), original-350 train photos | 1,694 | 19 | 0.931 / 0.938 | 83% [80, 86] (519/105/34; n=658) | 82% [81, 84] (2662/568/165; n=3395) |
+| InternVL3-8B | no blur, all train photos | 5,684 | 18 | 0.970 / 0.972 | 14% [8, 21] (16/95/13; n=124) | 15% [12, 17] (92/541/51; n=684) |
+| InternVL3-8B | no blur, original-350 train photos | 697 | 17 | 0.959 / 0.964 | 85% [78, 91] (90/16/18; n=124) | 74% [71, 78] (437/154/93; n=684) |
+| InternVL3-8B | with blur (old mixed contrast), original-350 train photos | 1,694 | 17 | 0.955 / 0.963 | 90% [83, 95] (94/11/19; n=124) | 83% [80, 86] (483/100/101; n=684) |
+
+**Caption shift against the present/absent gap, all models and probe variants** (generated: `runs/scale/shift.md`; columns as in section 25).
+
+| model | probe training | train n | l\* | gap | caption shift on absent X (share of gap) | push set | AUC no caption | AUC both captioned | answer L AUC, both captioned | absent called absent: no caption -> caption | push dark share, TEST |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3-VL-4B | noblur | 5,684 | 22 | 6.22 | 2.39 (0.38) | 2.55 (0.41) | 0.974 | 0.964 | 0.954 | 0.93 -> 0.56 | 61% [57, 64] |
+| Qwen3-VL-4B | noblur_n700 | 702 | 21 | 4.39 | 1.24 (0.28) | 1.27 (0.29) | 0.967 | 0.962 | 0.954 | 0.94 -> 0.79 | 84% [81, 87] |
+| Qwen3-VL-4B | noblur_n1400 | 1,402 | 22 | 6.55 | 2.47 (0.38) | 2.63 (0.40) | 0.967 | 0.958 | 0.954 | 0.92 -> 0.63 | 68% [64, 72] |
+| Qwen3-VL-4B | noblur_n2800 | 2,800 | 22 | 6.34 | 2.11 (0.33) | 2.23 (0.35) | 0.971 | 0.958 | 0.954 | 0.94 -> 0.68 | 73% [69, 76] |
+| Qwen3-VL-4B | noblur350 | 697 | 21 | 4.38 | 1.15 (0.26) | 1.19 (0.27) | 0.965 | 0.959 | 0.954 | 0.92 -> 0.75 | 81% [78, 84] |
+| Qwen3-VL-4B | mixed350 | 1,694 | 21 | 3.68 | 0.65 (0.18) | 0.68 (0.18) | 0.962 | 0.959 | 0.954 | 0.90 -> 0.81 | 87% [85, 90] |
+| Qwen3-VL-4B | noblur_verified | 4,640 | 22 | 6.78 | 2.81 (0.41) | 2.94 (0.43) | 0.969 | 0.961 | 0.954 | 0.92 -> 0.55 | 60% [56, 64] |
+| Qwen3-VL-8B | noblur | 5,684 | 20 | 6.94 | 2.21 (0.32) | 2.40 (0.35) | 0.976 | 0.963 | 0.953 | 0.94 -> 0.71 | 71% [67, 75] |
+| Qwen3-VL-8B | noblur350 | 697 | 21 | 4.73 | 1.34 (0.28) | 1.55 (0.33) | 0.966 | 0.964 | 0.953 | 0.92 -> 0.77 | 79% [75, 82] |
+| Qwen3-VL-8B | mixed350 | 1,694 | 19 | 4.03 | 0.35 (0.09) | 0.47 (0.12) | 0.960 | 0.958 | 0.953 | 0.89 -> 0.83 | 87% [84, 90] |
+| Qwen3-VL-8B | noblur_verified | 4,640 | 20 | 7.56 | 2.59 (0.34) | 2.84 (0.38) | 0.971 | 0.968 | 0.953 | 0.92 -> 0.65 | 65% [60, 69] |
+| Qwen2.5-VL-7B | noblur | 5,684 | 17 | 6.38 | 2.80 (0.44) | 2.76 (0.43) | 0.969 | 0.966 | 0.953 | 0.93 -> 0.63 | 27% [15, 41] |
+| Qwen2-VL-7B | noblur | 5,684 | 15 | 6.56 | 3.72 (0.57) | 4.07 (0.62) | 0.970 | 0.957 | 0.961 | 0.91 -> 0.32 | 34% [29, 38] |
+| Qwen2.5-VL-3B | noblur | 5,684 | 25 | 5.70 | 2.90 (0.51) | 3.13 (0.55) | 0.968 | 0.932 | 0.959 | 0.89 -> 0.37 | 41% [37, 45] |
+| Gemma-4-12B | noblur | 5,684 | 25 | 6.14 | 0.92 (0.15) | 1.79 (0.29) | 0.967 | 0.959 | 0.946 | 0.91 -> 0.80 | 40% [24, 55] |
+| Gemma-4-12B | noblur350 | 697 | 25 | 4.49 | 0.25 (0.05) | 0.79 (0.18) | 0.955 | 0.956 | 0.946 | 0.90 -> 0.85 | 51% [36, 66] |
+| Gemma-4-12B | mixed350 | 1,694 | 25 | 3.52 | -0.53 (-0.15) | 0.10 (0.03) | 0.952 | 0.956 | 0.946 | 0.85 -> 0.88 | 67% [49, 82] |
+| Gemma-4-E4B | noblur | 5,684 | 19 | 4.62 | 3.52 (0.76) | 3.62 (0.78) | 0.952 | 0.914 | 0.929 | 0.87 -> 0.21 | 21% [18, 24] |
+| Gemma-4-E4B | noblur350 | 697 | 19 | 3.37 | 0.94 (0.28) | 1.02 (0.30) | 0.933 | 0.933 | 0.929 | 0.84 -> 0.60 | 68% [65, 72] |
+| Gemma-4-E4B | mixed350 | 1,694 | 19 | 2.64 | 0.51 (0.19) | 0.56 (0.21) | 0.938 | 0.931 | 0.929 | 0.91 -> 0.77 | 83% [80, 86] |
+| InternVL3-8B | noblur | 5,684 | 18 | 6.68 | 3.71 (0.55) | 3.77 (0.56) | 0.972 | 0.958 | 0.960 | 0.93 -> 0.40 | 14% [8, 21] |
+| InternVL3-8B | noblur350 | 697 | 17 | 4.88 | 0.85 (0.17) | 1.01 (0.21) | 0.964 | 0.964 | 0.960 | 0.91 -> 0.86 | 85% [78, 91] |
+| InternVL3-8B | mixed350 | 1,694 | 17 | 3.84 | 0.31 (0.08) | 0.50 (0.13) | 0.963 | 0.964 | 0.960 | 0.91 -> 0.90 | 90% [83, 95] |
+
+
+## 27. Section 7 follow-up: caption subspace vs presence code, subspace patching, and input order (2026-12-27, unsupervised)
+
+Rules: LOG.md 2026-12-27 (decision rule B for the geometry; the order test's plan, written before any result). Code
+`subspace/geometry.py`, `subspace/subpatch.py`, `subspace/subpatch_analyse.py`, `probe_order/run.py`,
+`probe_order/summarise.py`. Outputs `runs/subspace/`, `runs/probe_order/` (summary with CIs: `runs/probe_order/summary.md`).
+Jobs: geometry 14767297; patching 14767286; order test 14778933 (smoke), 14778937 (4B), 14778938 (8B); all ended OK.
+The earlier attention-blocking order test is not reported (dropped; LOG.md). Literature: `reports/Probe subspaces under
+false captions.md`. The same text, with the related work, is in `FINDINGS_2026-12-27.md`.
+
+### 27a. Why the probe still separates visible from absent X under the caption
+
+**Data:** the paper's own units, activations at the X tokens, and the paper's probes, at the val-best layer, for all
+five models. Subspaces are fitted on train photos, and every number is on held-out photos:
+
+| Item set | n |
+|---|---|
+| present | 262 |
+| borrowed absent | 212 |
+| blurred absent | 239 |
+
+The baselines reproduce section 24 exactly (Qwen3-VL-4B: AUC 0.967 → 0.958; median shifts 1.74
+absent and 0.94 present).
+
+**A1. Geometry** (X tokens, val-best layer; C8 = the top-8 caption subspace).
+
+| | Qwen3-VL-4B | Qwen3-VL-8B | Gemma-4-12B | Gemma-4-E4B | InternVL3-8B |
+|---|---|---|---|---|---|
+| Layer | 19 | 20 | 25 | 19 | 15 |
+| Same-caption AUC, present vs borrowed | 0.958 | 0.964 | 0.958 | 0.944 | 0.959 |
+| Probe shift on borrowed absent (median) | +1.74 | +1.63 | −0.81 | −0.47 | +1.19 |
+| Caption change in top 8 directions (share) | 0.60 | 0.58 | 0.56 | 0.70 | 0.59 |
+| Caption change along the probe direction (share; random baseline) | 0.0021 (0.0004) | 0.0014 (0.0002) | 0.0008 (0.0003) | 0.0007 (0.0004) | 0.0013 (0.0003) |
+| Probe direction inside C8 (share; random 8-dim; top-8 data PCs) | 0.030 (0.003; 0.138) | 0.036 (0.002; 0.098) | 0.011 (0.002; 0.083) | 0.007 (0.003; 0.099) | 0.021 (0.002; 0.107) |
+| **After erasing C8:** probe shift on borrowed absent | +0.02 [−0.30, 0.27] | −0.07 [−0.30, 0.08] | −0.22 [−0.49, −0.05] | +0.06 [−0.19, 0.31] | +0.08 [−0.23, 0.34] |
+| **After erasing C8:** same-caption AUC | 0.964 | 0.952 | 0.938 | 0.938 | 0.961 |
+| After erasing C8: absent called present with caption (no caption) | 7.5% (6.6%) | 14.2% (11.3%) | 13.7% (11.8%) | 9.9% (7.5%) | 13.2% (11.8%) |
+| Original probe: absent called present with caption (no caption) | 28.3% (7.5%) | 32.6% (10.9%) | 12.3% (13.2%) | 8.5% (9.0%) | 26.9% (11.3%) |
+| Control: erase 8 random directions, same-caption AUC / shift | 0.958 / +1.75 | 0.964 / +1.59 | 0.959 / −0.89 | 0.944 / −0.43 | 0.959 / +1.20 |
+| Control: erase top-8 data PCs, same-caption AUC | 0.37 | 0.41 | 0.48 | 0.76 | 0.60 |
+| Part of probe inside C8: AUC without caption | 0.93 | 0.95 | 0.79 | 0.63 | 0.84 |
+| Part of probe inside C8: AUC with caption | 0.48 | 0.59 | 0.89 | 0.83 | 0.66 |
+| New probe trained without C8: same-caption AUC (shift) | 0.968 (−0.05) | 0.968 (−0.04) | 0.957 (−0.07) | 0.933 (+0.02) | 0.963 (+0.17) |
+| Caption detectable (AUC) after removing the 8-dim presence subspace / after removing C8 | 1.00 / 0.50 | 1.00 / 0.50 | 1.00 / 0.50 | 1.00 / 0.50 | 1.00 / 0.50 |
+
+**What the geometry shows**
+
+1. **The caption is low-rank and separate.**
+   - It lives in a few directions: one direction holds 43–51% of the per-item change, and 8 directions hold 56–70%.
+   - Removing those 8 directions removes all linear trace of the caption.
+   - Removing the 8-dimensional presence subspace (INLP) leaves the caption fully detectable.
+   - Only 1.0–1.5% of the caption change lies in that presence subspace (random baseline about 0.2–0.3%).
+2. **The overlap with the probe is small but not zero.**
+   - 0.7–3.6% of the probe direction lies in C8. That is 2–21 times a random 8-dimensional subspace, but far below
+     the top-8 directions of the data (8–14%).
+   - This small overlap carries the probe's whole caption shift: erasing C8 removes it in all five models. Gemma-4-12B
+     keeps −0.22, a residual from its negative push.
+   - The erasure also returns the share of absent objects called present to the no-caption level.
+3. **Presence survives because most of the presence code lies outside the caption subspace.**
+   - After erasing C8, same-caption AUC is within 0.02 of the original in every model.
+   - A probe retrained without C8 is as good (AUC 0.93–0.97) and nearly the same direction (cosine 0.84–0.98).
+   - Controls behave as expected: erasing 8 random directions changes nothing, and erasing the 8 highest-variance
+     directions destroys presence (AUC 0.37–0.76). So C8 is not just "the big directions".
+4. **What the overlap holds differs by model.** We wrote the decision rule (LOG.md) before seeing the other four
+   models; it was not blind for Qwen3-VL-4B.
+   - **Qwen3-VL-4B and 8B: partial pollution.** The part of the probe inside C8 separates visible from absent X
+     without a caption (AUC 0.93 / 0.95). With the caption it no longer does (0.48 / 0.59): the caption overwrites
+     that slice of the presence code.
+   - **InternVL3-8B: weaker pollution.** The slice drops from 0.84 to 0.66.
+   - **Gemma-4-12B and E4B: neither case of the rule.** The slice carries some presence information (0.79 / 0.63),
+     and the caption does not destroy it (0.89 / 0.83). This fits Gemma's negative push.
+   - **No model is "entangled":** erasing C8 never costs more than 0.02 AUC.
+5. **The caption pushes absent objects more than present ones, but not enough to compress the separation.**
+   - Qwen3-VL-4B: median shift +1.74 for absent vs +0.94 for present.
+   - Separation (d′) changes little: 2.63 → 2.51 (4B), 2.66 → 2.64 (8B); it grows in Gemma.
+   - So the caption acts mainly as a common offset along the probe direction, with mild compression.
+6. **The difference-in-means direction gives the same picture.** This is the probe-free presence direction (cosine
+   0.33–0.41 with the probe):
+   - Same-caption AUC 0.95–0.98.
+   - Its caption shift is cut from 1.6–4.5 to 0.1–0.4 by erasing C8, with AUC 0.93–0.97.
+7. **The clean picture holds only from the middle layers on** (layer sweep, `geometry_sweep.csv`).
+   - **Early and middle layers (about 3–12, by which point presence is already decodable):** the caption costs more
+     separation and erasing C8 does not restore it. Qwen3-VL-4B layer 3: AUC 0.80 → 0.69, 0.68 after erasure;
+     layer 12: 0.93 → 0.82, 0.85 after erasure.
+   - **From the paper's probe layer on:** the small, removable overlap holds.
+   - So caption and visual evidence are more entangled early. This is the opposite of the "separate early, shared
+     late" pattern the literature suggests.
+
+**A2. Causal check: subspace activation patching** (Qwen3-VL-4B, 690 held-out pairs).
+
+- **Method:** copy only one component of the caption-free state into the captioned run, at one layer, at every
+  question and tail position. Rescue is the share of the caption's push on the answer score that is undone (ratio of
+  means, photo-bootstrap CI).
+- **Caption subspaces:** fitted on 900 train pairs (pooled question and tail positions); the top 16 directions hold
+  60–69% of the change.
+- **Pushed absent items:** n = 371, 133 photos, mean push 6.50.
+
+| Patched component | Layer 9 | Layer 15 | Layer 19 | Layer 24 |
+|---|---|---|---|---|
+| Whole state | −0.15 | 0.57 [0.56, 0.59] | 0.79 [0.78, 0.80] | 0.97 [0.97, 0.97] |
+| Caption subspace, 16 dims | −0.15 | 0.58 [0.55, 0.61] | 0.72 [0.70, 0.74] | 0.84 [0.81, 0.86] |
+| Caption subspace, 64 dims | −0.14 | 0.62 | 0.77 | 0.97 |
+| Everything except the 16 dims (2,544 dims) | 0.02 | 0.04 | 0.06 | 0.02 |
+| Random 16 dims (two seeds) | −0.01 / −0.01 | 0.00 / −0.00 | −0.01 / −0.02 | −0.00 / 0.01 |
+| Presence-probe direction (1 dim) | −0.00 | 0.10 | 0.03 | 0.02 |
+
+- **The caption's push on the answer passes through the same low-rank subspace.** 16 of 2,560 dimensions reproduce
+  the whole-state patch at layer 15 (0.58 vs 0.57) and most of it later.
+- **The push does not pass through the presence direction:** at most 0.10.
+- **Controls against the subspace-patching illusion (Makelov et al., ICLR 2024):**
+  - matched random subspaces give 0;
+  - the complement gives about 0;
+  - the subspace patch reproduces a whole-state patch, which cannot itself be an illusion.
+
+  We did not split the subspace into the parts that later layers read and ignore (the rowspace/nullspace
+  decomposition). That is the remaining check.
+- **Present items:** same picture (16-dim 1.04 / 1.00 at layers 15 / 19). At layer 24 the complement also undoes
+  0.49 of the push.
+- **Layer 9:** no patch undoes the push. Patching only the question and tail at layer 9 leaves the caption tokens
+  intact, and they are read again later (as in Section 5).
+
+**Answer to the Section 7 question.**
+
+- **Not fully disjoint.** The caption shares a small slice with the presence code, and that slice carries the whole
+  probe shift.
+- **Not broad pollution either.** The caption occupies a separate, low-rank subspace that holds 1–4% of the probe
+  direction and about 1% of an 8-dimensional presence subspace.
+- **The probe succeeds because presence is spread over many directions, almost all outside the caption subspace.**
+  - In Qwen, the caption overwrites the presence information inside the shared slice.
+  - In Gemma it does not.
+  - Early layers are more entangled.
+- **Suggested wording for Section 7, if you want it:** "the caption writes into a low-rank subspace that overlaps
+  only a small part of the presence code; removing that subspace removes the shift and leaves the separation".
+
+---
+
+### 27b. Does the order of image, caption and question change what the probe reads?
+
+**Design** (plan in LOG.md, written before any result; code `probe_order/run.py`, tables `probe_order/summarise.py`).
+
+- **Models:** Qwen3-VL-4B and 8B. The paper's units, the false caption "There is a X.", the paper's system prompt.
+- **Orders of the user turn** (I = image, C = "Caption: There is a X.", Q = "Question: Is there a X in this image?"):
+  ICQ (the paper's), IQC, CIQ, QIC, CQI. The caption-free reference is IQ for image-first orders and QI for
+  image-last orders.
+- **Where the probe reads:**
+  - **object's word** = the X tokens in the question (the paper's probe position);
+  - **last position** = where the answer is read; it sees everything in every order.
+- **Probes:**
+  - Image-first orders (ICQ, IQC, CIQ) use the paper's probes unchanged (val-best layer, val threshold).
+  - Image-last orders (QIC, CQI) get new probes, trained by the paper's rule on caption-free QI units.
+  - The 4B and 8B "object's word" probes for QI are at chance on val (0.51 / 0.50), as they must be: those tokens
+    come before the image.
+- **Held-out photos only:** 239 present, 212 borrowed absent, 239 blurred absent; 137 photos. CIs: 2,000 photo
+  resamples.
+- **Checks passed:**
+  - The ICQ / IQ prompts and X positions equal the paper's (asserted for the first 20 items).
+  - Re-run probe scores match the stored ones within bf16 noise (median difference 0.03–0.04 logits at the object's
+    word, 0.05–0.14 at the last position).
+  - The paper-order baseline reproduces section 24 (4B AUC 0.967 → 0.959, median shift 1.74).
+  - The object's word in IQC is unaffected by the caption (shift 0.00), and in QIC / CQI it cannot decode presence
+    (AUC 0.49–0.51).
+
+**B1. Probe at the object's word** (image-first orders; the paper's probe). AUC = present vs borrowed absent.
+
+| Model | Order | AUC, no caption | AUC, false caption [CI] | Median shift, absent X [CI] | Median shift, present X | Absent X called present: none → caption |
+|---|---|---|---|---|---|---|
+| 4B | ICQ (paper) | 0.967 | 0.959 [0.94, 0.97] | +1.74 [1.44, 2.19] | +0.95 | 8.0% → 27.8% |
+| 4B | IQC | 0.967 | 0.967 [0.95, 0.98] | 0.00 | 0.00 | 8.0% → 8.0% |
+| 4B | CIQ | 0.967 | 0.934 [0.91, 0.96] | +3.55 [3.22, 3.87] | +0.97 | 8.0% → 70.3% |
+| 8B | ICQ (paper) | 0.973 | 0.968 [0.95, 0.98] | +1.60 [1.22, 1.92] | +0.67 | 12.3% → 33.0% |
+| 8B | IQC | 0.973 | 0.973 [0.96, 0.98] | 0.00 | 0.00 | 12.3% → 12.3% |
+| 8B | CIQ | 0.973 | 0.948 [0.93, 0.97] | +3.35 [2.76, 3.66] | +1.12 | 12.3% → 67.9% |
+
+- **CIQ vs ICQ (paired):** AUC −0.025 [−0.039, −0.012] (4B), −0.020 [−0.035, −0.006] (8B); push on absent X
+  +1.81 [+1.48, +2.06] and +1.75 [+1.31, +2.04].
+- **Same mechanism as Part A.** Each order gets its own top-8 caption subspace, fitted on train photos:
+
+  | Model | Order | Probe direction inside C8 | Shift on absent X after erasing C8 | AUC after erasing C8 | Part of probe inside C8: AUC none → caption |
+  |---|---|---|---|---|---|
+  | 4B | ICQ | 3.0% | +0.04 | 0.963 | 0.93 → 0.49 |
+  | 4B | CIQ | 7.8% | +0.11 | 0.951 | 0.95 → 0.47 |
+  | 8B | ICQ | 3.7% | −0.13 | 0.959 | 0.95 → 0.58 |
+  | 8B | CIQ | 3.9% | −0.22 | 0.965 | 0.94 → 0.39 |
+
+  With the caption before the image, the push is larger, but it is still carried by a low-rank subspace that erasure
+  removes. In 4B that subspace overlaps the probe more (7.8% vs 3.0%); in 8B the overlap is about the same.
+- **Present vs blurred absent** also drops most in CIQ (4B 0.896 → 0.828; 8B 0.917 → 0.867; paper order 0.860 /
+  0.863).
+- **Layers** (`sweep.csv`): CIQ is below ICQ at 26 of 27 layers from layer 9 on in 4B, and 23 of 27 in 8B (4B
+  layer 24: 0.94 vs 0.97; layer 33: 0.84 vs 0.92). IQC is never more than 0.02 below ICQ at any layer, since its
+  object's word never sees the caption.
+
+**B2. Probe at the last position and the answer** (all orders).
+
+| Model | Order | Last-position AUC, false caption [CI] | Answer score: median push on absent X [CI] | Yes rate, absent X: none → caption | Yes rate, blurred absent: none → caption | Yes rate, present X: none → caption |
+|---|---|---|---|---|---|---|
+| 4B | ICQ (paper) | 0.971 [0.96, 0.98] | +4.84 [4.42, 5.38] | 1.4% → 8.5% | 19.7% → 41.0% | 80.3% → 92.9% |
+| 4B | IQC | 0.964 [0.95, 0.98] | +2.85 [2.57, 3.19] | 1.4% → 4.7% | 19.7% → 27.6% | 80.3% → 83.7% |
+| 4B | CIQ | 0.966 [0.95, 0.98] | +7.62 [7.13, 8.30] | 1.4% → 14.6% | 19.7% → 51.9% | 80.3% → 92.9% |
+| 4B | QIC | 0.952 [0.93, 0.97] | +2.61 [2.11, 3.17] | 7.5% → 9.9% | 22.2% → 38.9% | 76.2% → 90.4% |
+| 4B | CQI | 0.953 [0.93, 0.97] | +6.27 [5.46, 6.80] | 7.5% → 24.1% | 22.2% → 53.1% | 76.2% → 92.5% |
+| 8B | ICQ (paper) | 0.979 [0.97, 0.99] | +3.00 [2.59, 3.42] | 2.4% → 9.0% | 21.8% → 40.2% | 78.7% → 94.1% |
+| 8B | IQC | 0.983 [0.97, 0.99] | +1.84 [1.72, 2.12] | 2.4% → 5.7% | 21.8% → 31.4% | 78.7% → 87.0% |
+| 8B | CIQ | 0.968 [0.95, 0.98] | +7.82 [7.15, 8.11] | 2.4% → 25.0% | 21.8% → 54.8% | 78.7% → 97.9% |
+| 8B | QIC | 0.977 [0.96, 0.99] | +1.32 [0.93, 1.58] | 5.7% → 7.5% | 24.7% → 41.8% | 75.7% → 92.1% |
+| 8B | CQI | 0.971 [0.96, 0.98] | +7.81 [7.23, 8.61] | 5.7% → 44.8% | 24.7% → 72.4% | 75.7% → 97.1% |
+
+- **Caption last (IQC, QIC) sways the answer least; caption first (CIQ, CQI) sways it most.** In both models the
+  answer's push on absent X is 1.3–2.9 with the caption last and 6.3–7.8 with it first.
+- **The last-position probe separates in every order** (AUC 0.95–0.98; it drops by at most 0.02 vs the paper
+  order). In CQI the 8B says yes to 45% of absent X, while its last-position probe still separates at 0.971.
+- **The last-position probe's shift is not comparable across image-first and image-last orders.** The image-last
+  probes are new and were trained where the last position follows the image. In 4B the caption moves them down for
+  present and absent X alike (QIC −6.5, CQI −3.5); in 8B it moves them up (+2.9, +1.9). Only AUCs are comparable
+  there, not shifts or fixed-threshold calls.
+
+**What this answers.**
+
+1. **Section 7's finding holds in every order:** whenever the read position can see the image, visible and absent X
+   still separate under the false caption (AUC 0.93–0.98).
+2. **Order sets how strongly the caption moves the reading.**
+   - Caption before the image: about twice the push at the object's word, and 2–2.5 times as many absent X
+     called present.
+   - Caption after the question: no effect at the object's word, by construction.
+   - The answer follows the same ranking.
+3. **Caption before the image costs a little separation** (AUC −0.02 to −0.025, CIs exclude 0). The push still goes
+   through a low-rank caption subspace whose erasure restores the AUC.
+4. **We did not probe the image tokens themselves.** So we cannot say from this test whether, in CIQ, the image's
+   own encoding changes (as Ask Twice reports for Qwen3-VL-8B), or only the later read of it.
+
+**Caveats.**
+
+- **Models:** geometry on all five models; patching on Qwen3-VL-4B only; the order test on Qwen3-VL-4B and 8B.
+- **Prompts:** one prompt template and one false-caption wording ("There is a X.").
+- **Subspaces:** fitted with "There is a X." only. C8 may include the repeated X word; a caption that does not
+  repeat X was not tested.
+- **Overlap measures:** Euclidean in the probe's standardized space; we did not compute whitened angles.
+- **Presence subspace:** INLP, not LEACE.
+- **Patching:** no rowspace/nullspace split (see A2).
+- **Order test (Part B):** two Qwen models; "present" excludes 23 held-out items whose blurred version still showed
+  X (the d1 filter), so n = 239, not 262 as in Part A. The paper-order AUC matches anyway (0.959 vs 0.958). One
+  wording per segment ("Caption: …", "Question: …"); image-last probes are new and only their AUCs are comparable.

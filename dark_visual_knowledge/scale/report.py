@@ -14,7 +14,8 @@ D = Path(__file__).resolve().parents[1]
 R = D / "runs" / "scale"
 MODELS = [("qwen3-vl-4b-instruct", "Qwen3-VL-4B"), ("qwen3-vl-8b-instruct", "Qwen3-VL-8B"),
           ("qwen2.5-vl-7b-instruct", "Qwen2.5-VL-7B"), ("qwen2.5-vl-3b-instruct", "Qwen2.5-VL-3B"),
-          ("qwen2-vl-7b-instruct", "Qwen2-VL-7B")]
+          ("qwen2-vl-7b-instruct", "Qwen2-VL-7B"),
+          ("gemma-4-12b-it", "Gemma-4-12B"), ("gemma-4-e4b-it", "Gemma-4-E4B"), ("internvl3-8b-hf", "InternVL3-8B")]
 
 
 def jl(p):

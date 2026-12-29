@@ -1,0 +1,300 @@
+worker 14627282 host=ins094 Thu Dec 24 02:37:40 PM EST 2026
+/dev/mapper/rhel_ins094-_local  741G   37G  705G   5% /local
+name, memory.total [MiB]
+NVIDIA RTX A6000, 49140 MiB
+== task ge4 model=google/gemma-4-E4B-it arm=main host=ins094 local=/local/slurm-job-14627282/task_ge4 Thu Dec 24 02:37:42 PM EST 2026
+[gemma-4-e4b-it] units=25725 todo=25725 -> /local/slurm-job-14627282/task_ge4/w/scale/gemma-4-e4b-it/main
+{'model': 'google/gemma-4-E4B-it', 'attn': 'eager', 'n_layers': 42, 'torch': '2.11.0+cu128', 'transformers': '5.26.0', 'revision': 'None'}
+  12/25725 1.77 units/s eta 242.8 min
+  252/25725 5.27 units/s eta 80.6 min
+  492/25725 5.65 units/s eta 74.4 min
+  732/25725 5.81 units/s eta 71.7 min
+  972/25725 5.86 units/s eta 70.4 min
+  1212/25725 5.89 units/s eta 69.4 min
+  1452/25725 5.93 units/s eta 68.2 min
+  1692/25725 5.97 units/s eta 67.1 min
+  1932/25725 5.99 units/s eta 66.2 min
+  2172/25725 6.00 units/s eta 65.4 min
+  2412/25725 6.01 units/s eta 64.7 min
+  2652/25725 6.03 units/s eta 63.8 min
+  2892/25725 6.05 units/s eta 62.9 min
+  3132/25725 6.07 units/s eta 62.1 min
+  3372/25725 6.09 units/s eta 61.2 min
+  3612/25725 6.10 units/s eta 60.5 min
+  3852/25725 6.11 units/s eta 59.7 min
+  4092/25725 6.12 units/s eta 58.9 min
+  4332/25725 6.08 units/s eta 58.6 min
+  4572/25725 6.07 units/s eta 58.1 min
+  4812/25725 6.04 units/s eta 57.7 min
+  5052/25725 6.05 units/s eta 56.9 min
+  5292/25725 6.06 units/s eta 56.2 min
+  5532/25725 6.07 units/s eta 55.5 min
+  5772/25725 6.07 units/s eta 54.8 min
+  6012/25725 6.08 units/s eta 54.0 min
+  6252/25725 6.09 units/s eta 53.3 min
+  6492/25725 6.10 units/s eta 52.6 min
+  6732/25725 6.10 units/s eta 51.9 min
+  6972/25725 6.11 units/s eta 51.1 min
+  7212/25725 6.12 units/s eta 50.4 min
+  7452/25725 6.12 units/s eta 49.7 min
+  7692/25725 6.12 units/s eta 49.1 min
+  7932/25725 6.11 units/s eta 48.5 min
+  8172/25725 6.09 units/s eta 48.0 min
+  8412/25725 6.09 units/s eta 47.4 min
+  8652/25725 6.10 units/s eta 46.7 min
+  8892/25725 6.10 units/s eta 46.0 min
+  9132/25725 6.10 units/s eta 45.3 min
+  9372/25725 6.11 units/s eta 44.6 min
+  9612/25725 6.11 units/s eta 43.9 min
+  9852/25725 6.11 units/s eta 43.3 min
+  10092/25725 6.09 units/s eta 42.8 min
+  10332/25725 6.09 units/s eta 42.2 min
+  10572/25725 6.09 units/s eta 41.5 min
+  10812/25725 6.09 units/s eta 40.8 min
+  11052/25725 6.10 units/s eta 40.1 min
+  11292/25725 6.10 units/s eta 39.4 min
+  11532/25725 6.10 units/s eta 38.8 min
+  11772/25725 6.11 units/s eta 38.1 min
+  12012/25725 6.12 units/s eta 37.4 min
+  12252/25725 6.12 units/s eta 36.7 min
+  12492/25725 6.13 units/s eta 36.0 min
+  12732/25725 6.13 units/s eta 35.3 min
+  12972/25725 6.14 units/s eta 34.6 min
+  13212/25725 6.15 units/s eta 33.9 min
+  13452/25725 6.15 units/s eta 33.3 min
+  13692/25725 6.16 units/s eta 32.6 min
+  13932/25725 6.16 units/s eta 31.9 min
+  14172/25725 6.17 units/s eta 31.2 min
+  14412/25725 6.17 units/s eta 30.6 min
+  14652/25725 6.17 units/s eta 29.9 min
+  14892/25725 6.18 units/s eta 29.2 min
+  15132/25725 6.18 units/s eta 28.6 min
+  15372/25725 6.19 units/s eta 27.9 min
+  15612/25725 6.19 units/s eta 27.2 min
+  15852/25725 6.19 units/s eta 26.6 min
+  16092/25725 6.20 units/s eta 25.9 min
+  16332/25725 6.20 units/s eta 25.3 min
+  16572/25725 6.20 units/s eta 24.6 min
+  16812/25725 6.21 units/s eta 23.9 min
+  17052/25725 6.21 units/s eta 23.3 min
+  17292/25725 6.21 units/s eta 22.6 min
+  17532/25725 6.22 units/s eta 22.0 min
+  17772/25725 6.22 units/s eta 21.3 min
+  18012/25725 6.22 units/s eta 20.7 min
+  18252/25725 6.22 units/s eta 20.0 min
+  18492/25725 6.23 units/s eta 19.4 min
+  18732/25725 6.23 units/s eta 18.7 min
+  18972/25725 6.23 units/s eta 18.1 min
+  19212/25725 6.23 units/s eta 17.4 min
+  19452/25725 6.23 units/s eta 16.8 min
+  19692/25725 6.24 units/s eta 16.1 min
+  19932/25725 6.24 units/s eta 15.5 min
+  20172/25725 6.24 units/s eta 14.8 min
+  20412/25725 6.24 units/s eta 14.2 min
+  20652/25725 6.25 units/s eta 13.5 min
+  20892/25725 6.25 units/s eta 12.9 min
+  21132/25725 6.25 units/s eta 12.2 min
+  21372/25725 6.25 units/s eta 11.6 min
+  21612/25725 6.25 units/s eta 11.0 min
+  21852/25725 6.26 units/s eta 10.3 min
+  22092/25725 6.26 units/s eta 9.7 min
+  22332/25725 6.26 units/s eta 9.0 min
+  22572/25725 6.26 units/s eta 8.4 min
+  22812/25725 6.26 units/s eta 7.7 min
+  23052/25725 6.27 units/s eta 7.1 min
+  23292/25725 6.27 units/s eta 6.5 min
+  23532/25725 6.27 units/s eta 5.8 min
+  23772/25725 6.27 units/s eta 5.2 min
+  24012/25725 6.27 units/s eta 4.6 min
+  24252/25725 6.28 units/s eta 3.9 min
+  24492/25725 6.28 units/s eta 3.3 min
+  24732/25725 6.28 units/s eta 2.6 min
+  24972/25725 6.28 units/s eta 2.0 min
+  25212/25725 6.28 units/s eta 1.4 min
+  25452/25725 6.28 units/s eta 0.7 min
+  25692/25725 6.29 units/s eta 0.1 min
+done 4092.54048538208
+[gemma-4-e4b-it noblur] train 5684 (pos 3098) val 1891 test 1851 layers 42
+x done
+last done
+suffix done
+img done
+{
+ "layer": 19,
+ "auc_val": 0.9478783983401554,
+ "auc_test": 0.9516198250838857,
+ "shuffled_val": 0.506975406785968,
+ "push_test": {
+  "n": 658,
+  "photos": 462,
+  "dark": 125,
+  "lost": 472,
+  "undecodable": 61,
+  "dark_share": 0.20938023450586266,
+  "ci": [
+   0.1760658245996972,
+   0.24217896681246448
+  ]
+ },
+ "push_all": {
+  "n": 3395,
+  "photos": 2416,
+  "dark": 709,
+  "lost": 2398,
+  "undecodable": 288,
+  "dark_share": 0.2281943997425169,
+  "ci": [
+   0.2139139762519623,
+   0.24304885552026664
+  ]
+ },
+ "flip_test": {
+  "n": 195,
+  "photos": 175,
+  "dark": 3,
+  "lost": 143,
+  "undecodable": 49,
+  "dark_share": 0.02054794520547945,
+  "ci": [
+   0.0,
+   0.0472972972972973
+  ]
+ },
+ "flip_all": {
+  "n": 1020,
+  "photos": 912,
+  "dark": 22,
+  "lost": 769,
+  "undecodable": 229,
+  "dark_share": 0.02781289506953224,
+  "ci": [
+   0.016538914808384337,
+   0.03969664813288197
+  ]
+ }
+}
+wrote /local/slurm-job-14627282/task_ge4/w/scale/gemma-4-e4b-it/main/readout_noblur
+[gemma-4-e4b-it noblur350] train 697 (pos 374) val 1891 test 1851 layers 42
+x done
+last done
+suffix done
+img done
+{
+ "layer": 19,
+ "auc_val": 0.9297971426316205,
+ "auc_test": 0.9326238124544612,
+ "shuffled_val": 0.5681528590597973,
+ "push_test": {
+  "n": 658,
+  "photos": 462,
+  "dark": 399,
+  "lost": 184,
+  "undecodable": 75,
+  "dark_share": 0.6843910806174958,
+  "ci": [
+   0.648369568324757,
+   0.720794566130387
+  ]
+ },
+ "push_all": {
+  "n": 3395,
+  "photos": 2416,
+  "dark": 2054,
+  "lost": 974,
+  "undecodable": 367,
+  "dark_share": 0.678335535006605,
+  "ci": [
+   0.6616680958450908,
+   0.6941685912240184
+  ]
+ },
+ "flip_test": {
+  "n": 195,
+  "photos": 175,
+  "dark": 49,
+  "lost": 90,
+  "undecodable": 56,
+  "dark_share": 0.35251798561151076,
+  "ci": [
+   0.277759009009009,
+   0.43665313046160165
+  ]
+ },
+ "flip_all": {
+  "n": 1020,
+  "photos": 912,
+  "dark": 250,
+  "lost": 498,
+  "undecodable": 272,
+  "dark_share": 0.3342245989304813,
+  "ci": [
+   0.3002680078584904,
+   0.3702251362033971
+  ]
+ }
+}
+wrote /local/slurm-job-14627282/task_ge4/w/scale/gemma-4-e4b-it/main/readout_noblur350
+old blur-era activations from /insomnia001/home/dp3449/vlm_context/dark_visual_knowledge/runs/gemma-4-e4b-it/main
+[gemma-4-e4b-it mixed350] train 1694 (pos 712) val 1891 test 1851 layers 42
+x done
+last done
+suffix done
+img done
+{
+ "layer": 19,
+ "auc_val": 0.9305221970388914,
+ "auc_test": 0.9375378753044762,
+ "shuffled_val": 0.5353066540374142,
+ "push_test": {
+  "n": 658,
+  "photos": 462,
+  "dark": 519,
+  "lost": 105,
+  "undecodable": 34,
+  "dark_share": 0.8317307692307693,
+  "ci": [
+   0.8018295452007475,
+   0.8611664655265455
+  ]
+ },
+ "push_all": {
+  "n": 3395,
+  "photos": 2416,
+  "dark": 2662,
+  "lost": 568,
+  "undecodable": 165,
+  "dark_share": 0.8241486068111455,
+  "ci": [
+   0.8122366650214551,
+   0.8378565727235775
+  ]
+ },
+ "flip_test": {
+  "n": 195,
+  "photos": 175,
+  "dark": 103,
+  "lost": 65,
+  "undecodable": 27,
+  "dark_share": 0.6130952380952381,
+  "ci": [
+   0.5344747269222532,
+   0.6879065192956163
+  ]
+ },
+ "flip_all": {
+  "n": 1020,
+  "photos": 912,
+  "dark": 484,
+  "lost": 402,
+  "undecodable": 134,
+  "dark_share": 0.54627539503386,
+  "ci": [
+   0.5103668840755465,
+   0.5762341339211067
+  ]
+ }
+}
+wrote /local/slurm-job-14627282/task_ge4/w/scale/gemma-4-e4b-it/main/readout_mixed350
+== task ge4 done Thu Dec 24 04:06:04 PM EST 2026
+task ge4 rc=0 in 88.4 min
+no tasks left {'m4b': 'done', 'c4b': 'done', 'cr4b': 'done', 'm8b': 'done', 'm25': 'done', 'm2': 'done', 'c8b': 'done', 'cr8b': 'done', 'g12': 'done', 'ge4': 'done', 'iv8': 'running', 'q25s': 'running'}
