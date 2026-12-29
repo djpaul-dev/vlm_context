@@ -15,9 +15,15 @@ case $T in
   c8b) M=Qwen/Qwen3-VL-8B-Instruct; ARM=cot; BS=16; DL=0 ;;
   cr4b) M=Qwen/Qwen3-VL-4B-Instruct; ARM=cotread_sizes; BS=16; VARIANTS="noblur_n700 noblur_n1400 noblur_n2800"; DL=0 ;;
   cr8b) M=Qwen/Qwen3-VL-8B-Instruct; ARM=cotread; DL=0 ;;
+  g12) M=google/gemma-4-12B-it; ARM=main; BS=8; VARIANTS="noblur noblur350 mixed350"; DL=0; ATTN=eager ;;
+  ge4) M=google/gemma-4-E4B-it; ARM=main; BS=12; VARIANTS="noblur noblur350 mixed350"; DL=0; ATTN=eager ;;
+  iv8) M=OpenGVLab/InternVL3-8B-hf; ARM=main; BS=12; VARIANTS="noblur noblur350 mixed350"; DL=0; HFC=home ;;
+  q25s) M=Qwen/Qwen2.5-VL-3B-Instruct; ARM=main; BS=16; VARIANTS=noblur; DL=1 ;;
   *) echo "unknown task $T"; exit 2 ;;
 esac
 export VLMCTX_MODEL=$M
+[ -n "${ATTN:-}" ] && export DVK_ATTN=$ATTN   # Gemma-4: eager attention (SDPA gives broken answer slots, RESULTS section 1)
+[ "${HFC:-}" = "home" ] && export HF_HUB_CACHE=$SLURM_SUBMIT_DIR/runs/hf_hub
 SLUG=$(basename "$M" | tr '[:upper:]' '[:lower:]')
 H=$SLURM_SUBMIT_DIR/runs/scale/$SLUG
 echo "== task $T model=$M arm=$ARM host=$(hostname) local=$LOC $(date)"

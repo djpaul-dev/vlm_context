@@ -163,7 +163,9 @@ def main():
         neg_e = OU[(OU.source == "erased") & (OU.d1 != "yes") & (OU.variant == "blur")].assign(y=0)
         neg_c = OU[(OU.source == "constructed") & OU.variant.isin(["orig", "control"]) & ~OU.c1.isin(["present", "ambiguous"])].assign(y=0)
         tr = pd.concat([pos_, neg_e, neg_c], ignore_index=True)
-        _, ext = load_run(OUT_ROOT, slug, "main", uids=set(tr.uid), groups=tuple(g for g in groups if g != "img") + ("img",))
+        old_root = OUT_ROOT if list((OUT_ROOT / slug / "main").glob("acts*.pt")) else D / "runs"  # E4B / InternVL old runs live in runs/
+        print("old blur-era activations from", old_root / slug / "main", flush=True)
+        _, ext = load_run(old_root, slug, "main", uids=set(tr.uid), groups=tuple(g for g in groups if g != "img") + ("img",))
         tr = tr[tr.uid.isin(set(ext["x"]))]
     print(f"[{slug} {a.train}] train {len(tr)} (pos {int(tr.y.sum())}) val {len(va)} test {len(te)} layers {nL}", flush=True)
     rng = np.random.default_rng(0)
