@@ -1,0 +1,80 @@
+{
+ "model": "google/gemma-4-E4B-it",
+ "attn": "eager",
+ "n_layers": 42,
+ "data": "fresh",
+ "n_units": 1745,
+ "nshards": 3,
+ "all_units": false,
+ "border": -1.0,
+ "configs": [
+  "push:21:2",
+  "pres:24:2",
+  "push:21:2@probe_hard",
+  "push:21:3@probe_soft",
+  "pres:24:3@probe_learned",
+  "push:21:2@pres_gate",
+  "push:21:3@agree_gate",
+  "push:21:2@agreemlp_gate",
+  "cap-suffix:0:0",
+  "cap-suffix:22:0@cap_1pass",
+  "cap-suffix:0:0@cap_2pass",
+  "push:21:1.979",
+  "rand1:21:2@probe_hard",
+  "rand2:21:2@probe_hard",
+  "rand3:21:2@probe_hard"
+ ],
+ "gates": {
+  "probe_hard": {
+   "scorer": "probe:x:19",
+   "mode": "hard",
+   "tau": 5.18785
+  },
+  "probe_soft": {
+   "scorer": "probe:x:19",
+   "mode": "soft",
+   "a": -0.8112336424606319,
+   "b": 0.5160219553197664
+  },
+  "probe_learned": {
+   "scorer": "probe:x:19",
+   "mode": "hard",
+   "tau": 0.55345
+  },
+  "pres_gate": {
+   "scorer": "pres:suffix:19",
+   "mode": "hard",
+   "tau": 1.40825
+  },
+  "agree_gate": {
+   "scorer": "agree:suffix:19",
+   "mode": "hard",
+   "tau": 1.9286
+  },
+  "agreemlp_gate": {
+   "scorer": "agreemlp:suffix:19",
+   "mode": "hard",
+   "tau": 15.27825
+  },
+  "cap_1pass": {
+   "scorer": "probe:x:19",
+   "mode": "hard",
+   "tau": 3.4903
+  },
+  "cap_2pass": {
+   "scorer": "probe:x:19",
+   "mode": "hard",
+   "tau": 0.55345
+  }
+ },
+ "scorers": [
+  "agree:suffix:19",
+  "agreemlp:suffix:19",
+  "pres:suffix:19",
+  "probe:x:19"
+ ],
+ "commit": "633b46fb8f279f5068d10418e90d0b925072ff89",
+ "torch": "2.11.0+cu128",
+ "transformers": "5.26.0",
+ "revision": "None"
+}

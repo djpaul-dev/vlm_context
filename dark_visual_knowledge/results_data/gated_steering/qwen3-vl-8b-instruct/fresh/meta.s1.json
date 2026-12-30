@@ -1,0 +1,82 @@
+{
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "attn": "eager",
+ "n_layers": 36,
+ "data": "fresh",
+ "n_units": 1744,
+ "nshards": 3,
+ "all_units": false,
+ "border": -1.0,
+ "configs": [
+  "push:21:3",
+  "agree:18:3",
+  "push:18:3@probe_hard",
+  "push:18:3@probe_soft",
+  "agree:18:3@probe_learned",
+  "push:21:3@pres_gate",
+  "push:18:3@agree_gate",
+  "push:21:3@agreemlp_gate",
+  "cap-suffix:0:0",
+  "cap-x:19:0@cap_1pass",
+  "cap-suffix:0:0@cap_2pass",
+  "push:18:3",
+  "push:18:2.32",
+  "rand1:18:3@probe_hard",
+  "rand2:18:3@probe_hard",
+  "rand3:18:3@probe_hard"
+ ],
+ "gates": {
+  "probe_hard": {
+   "scorer": "probe:x:18",
+   "mode": "hard",
+   "tau": 2.6433
+  },
+  "probe_soft": {
+   "scorer": "probe:x:18",
+   "mode": "soft",
+   "a": -0.682654863913889,
+   "b": 1.3575782608495541
+  },
+  "probe_learned": {
+   "scorer": "probe:x:18",
+   "mode": "hard",
+   "tau": 3.4593
+  },
+  "pres_gate": {
+   "scorer": "pres:suffix:21",
+   "mode": "hard",
+   "tau": 3.23205
+  },
+  "agree_gate": {
+   "scorer": "agree:suffix:18",
+   "mode": "hard",
+   "tau": 2.7033
+  },
+  "agreemlp_gate": {
+   "scorer": "agreemlp:suffix:19",
+   "mode": "hard",
+   "tau": 16.02415
+  },
+  "cap_1pass": {
+   "scorer": "probe:x:18",
+   "mode": "hard",
+   "tau": 1.50725
+  },
+  "cap_2pass": {
+   "scorer": "probe:x:21",
+   "mode": "hard",
+   "tau": 4.6566
+  }
+ },
+ "scorers": [
+  "agree:suffix:18",
+  "agreemlp:suffix:19",
+  "pres:suffix:21",
+  "probe:x:18",
+  "probe:x:21"
+ ],
+ "commit": "633b46fb8f279f5068d10418e90d0b925072ff89",
+ "torch": "2.11.0+cu128",
+ "transformers": "5.26.0",
+ "revision": "None"
+}

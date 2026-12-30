@@ -416,3 +416,51 @@ section 5.
   the caption; X in QIC/CQI at chance (AUC 0.49-0.51). Deviation: pairs drop present items with d1 == yes (239 held-out
   present vs 262 in the geometry run); paper-order AUC still matches (0.959 vs 0.958). Results: RESULTS.md section 27b,
   FINDINGS_2026-12-27.md part B; tables with CIs from probe_order/summarise.py (runs/probe_order/summary.md).
+
+## 2026-12-29 — gated steering runs (branch cond-steering, unsupervised)
+
+- Worktree `~/vlm_wt/cond-steering` (main merged in: 633b46f). `runs`, `data`, `outputs` are symlinks to
+  `~/vlm_context/dark_visual_knowledge/`; logs are in this worktree's `logs/`. Submitted from inside a Slurm job, not the
+  login node (the cluster kills agents there). Instructions followed: GATED_STEERING.md. No script was changed.
+- Stage 0 (jobs 14811375-78): GATE_STAGE0 OK for Qwen3-VL-8B, Gemma-4-E4B, Qwen3-VL-4B, InternVL3-8B (the fixed-steering
+  numbers of RESULTS 11/14 reproduce). Verdict in all four: hard and soft gate "beat neither" fixed steering nor the
+  offset baseline on test (95% CI includes 0 or is below 0). Largest possible gain of any gate: 0.098 / 0.136 / 0.248 / 0.157.
+- Model runs: Qwen3-VL-8B chain submitted 05:31 (learn 14811395, check 14811396, val 14811397-98, select 14811399,
+  test 14811400, pope 14811402, fresh 14811404-06, analyze 14811401/03/07). Job ids: runs/gated_jobids.txt.
+  Gemma-4-E4B is submitted after the 8B check job is OK. GPU queue estimates were 8+ hours at submission.
+
+### 2026-12-29 07:10: other models queued behind the check jobs
+
+- The session's allocation ends about 16:00, before the Qwen3-VL-8B check job is expected to run. So the other chains were submitted now with a dependency added by `scontrol update` (scripts not edited). The check stage exits non-zero on failure, so `afterok` enforces the rule "Gemma only after the 8B check is OK".
+  - Gemma-4-E4B: learn 14811766 waits for the 8B check 14811396; check 14811767, val 14811768/69, select 14811770, test 14811771, pope 14811773, fresh 14811775-77, analyze 14811772/74/78.
+  - Optional models, both waiting for the Gemma check 14811767: Qwen3-VL-4B learn 14811780 ... analyze fresh 14811792; InternVL3-8B learn 14811793 ... analyze fresh 14811805.
+- If a check fails, everything behind it stays pending (DependencyNeverSatisfied) or is killed; read the check log before doing anything else.
+- All job ids: `runs/gated_jobids.txt`.
+- 08:37: Qwen3-VL-8B learn 14811395 COMPLETED in 16 min 39 s: `GATE_LEARN OK qwen3-vl-8b-instruct 216 classifiers`. Check 14811396 running.
+- 10:57: Qwen3-VL-8B check 14811396 OK (8 units), val shards OK (202 + 201 units; 39 and 42 min), select OK: 23 configs frozen, main arm probe_hard = push:18:3 gated by the X-token probe at layer 18 (tau 2.64), mean gate 0.77 on val. Test, POPE and fresh jobs are pending; the scheduler estimates starts between 01:25 and 10:25 on 2026-12-30. Gemma-4-E4B learn 14811766 is released (estimate 01:25 on 2026-12-30).
+- 14:55: session moved to a new Slurm allocation (14815115, ends about 03:05 on 2026-12-30). Queued jobs were not touched.
+- 15:45: Qwen3-VL-8B test 14811400 OK (715 units, 53 min) and analyze-test 14811401 OK. **Verdict: main is not shown to be better than fixed steering.** Test: 441 units, 70 photos, 39 flipped answers, 131 correct yes answers. Net (fix - broken): fixed 0.804 [0.68, 0.91]; main = probe_hard 0.814 [0.73, 0.90]; probe_soft 0.813; offset 0.739; veto 0.653; combo 0.799; ungated main 0.779. Differences in net: main - fixed +0.010 [-0.094, +0.126]; main - offset +0.075 [-0.072, +0.242]; main - veto +0.161 [+0.034, +0.289]; main - ungated +0.035 [-0.029, +0.095]. Files: `runs/qwen3-vl-8b-instruct/steer_gated/results/test_{methods.csv,summary.json,units.csv}`.
+- Gemma-4-E4B learn OK (252 classifiers) and check OK (8 units). Qwen3-VL-4B learn OK (216 classifiers) and check OK. InternVL3-8B learn running; Qwen3-VL-8B POPE running.
+- 15:55: Qwen3-VL-8B POPE 14811402 OK (600 units, 11 min) and analyze-pope 14811403 OK. **Verdict: main is not shown to be better than fixed steering.** POPE: 600 units, 368 photos, 18 flipped answers, 266 correct yes answers. Net: fixed 0.861 [0.82, 0.90]; main = probe_hard 0.842 [0.80, 0.88]; probe_soft 0.891 [0.86, 0.93]; offset 0.861; caption edit (cap_fixed, cap_2pass) 0.940 [0.91, 0.97]; veto 0.320; combo 0.504. Differences: main - fixed -0.019 [-0.043, +0.004]; main - offset -0.019 [-0.046, +0.008]; probe_soft - fixed +0.030 [+0.011, +0.052]; probe_soft - offset +0.030 [+0.010, +0.056]. The soft gate was not the pre-chosen main arm, and only 18 flipped answers exist here.
+- fresh0 14811404 running.
+- 16:21: **InternVL3-8B (optional) check 14811794 FAILED**: `STEER_GATED FAILED internvl3-8b-hf: gated rows do not match their ungated rows`. Learn 14811793 had finished (39 min). In the check log the arm `cap-suffix:0:0@shut` (caption edit with the gate shut, which must equal `base`) differs from base in every unit, by up to 0.84 (limit 0.3); `push:15:2@shut`, `cap-suffix:16:0@shut` and `cap-suffix:0:1` equal base exactly. The other printed checks look normal (steering moves L by 2.06, blocked attention 0, saved-run agreement within 1). Per GATED_STEERING.md: stopped for this model, nothing resubmitted, no script edited. Log to send: `logs/gated-internvl3-8b-hf-check-14811794.out`. The jobs behind it were cancelled by Slurm (dependency never satisfied).
+- 17:35: at the user's request, lowered the time limit to 01:30:00 on the 15 pending gated GPU jobs (`scontrol update TimeLimit`; no script edited). Measured on Qwen3-VL-8B: val shards 39-42 min, test 53, POPE 11, fresh shards 45. If a job hits the limit (TIMEOUT), resubmit that stage by name: finished units are skipped. Qwen3-VL-8B fresh.s0 and fresh.s1 OK (1745 and 1744 units).
+- 18:26: Qwen3-VL-8B fresh.s2 OK and analyze-fresh 14811407 OK: verdict again 'main is not shown to be better than fixed steering' (5233 units, 2614 photos; main - fixed +0.011 [-0.025, +0.043]). Qwen3-VL-8B is complete; written to RESULTS.md section 28. Gemma-4-E4B and Qwen3-VL-4B val shards started 18:12.
+
+- 2026-12-29 20:32. Gemma-4-E4B: val shards OK (202 + 201 units, 18 min each), select OK (22 configs frozen). Qwen3-VL-4B: val shards OK (202 + 201 units, 32 and 34 min), select OK (22 configs frozen). Test, POPE and fresh jobs for both are pending. No failures.
+
+- 2026-12-29 23:43. Gemma-4-E4B: test OK (14811771, 715 units, 19 min), analyze-test OK (14811772). Main arm push:21:2@probe_hard. Test (441 units, 70 photos, 67 flips, 132 true yes): fixed net 0.707 [0.58, 0.82]; main 0.707, identical to fixed and to main_ungated in every column (main - fixed +0.000 [+0.000, +0.000]); offset 0.736; veto 0.654; agree_gate 0.781; cap_fixed 0.781. Verdict: main is not shown to be better than fixed steering. POPE (14811773) running.
+
+- 2026-12-29 23:58. Gemma-4-E4B: POPE OK (14811773, 16 min), analyze-pope OK (14811774). POPE (600 units, 368 photos, 31 flips, 263 true yes): fixed net 0.835 [0.75, 0.90]; main 0.835, again identical to fixed and main_ungated (+0.000 [+0.000, +0.000]); soft 0.776; offset 0.770; veto 0.375; combo 0.538; cap_fixed 0.818. main - offset +0.065 [+0.036, +0.095]; main - veto +0.460 [+0.323, +0.611]. Verdict: main is not shown to be better than fixed steering (it is above the offset). fresh0 (14811775) running.
+
+- 2026-12-30 00:08. Paused monitoring at the user's request (new Slurm allocation). Watcher stopped; queued jobs left running. 66 of 102 jobs finished, 1 running (gated Gemma-4-E4B fresh0 14811775), 35 pending.
+
+- 2026-12-30 00:16. Monitoring resumed in allocation 14822311 (ends about 12:10 on 2026-12-30). Gemma-4-E4B gated fresh0 OK (14811775, 20 min); fresh1 running. No new failures.
+
+- 2026-12-30 01:02. Gemma-4-E4B: fresh shards OK (14811775-77, 20 min each), analyze-fresh OK (14811778). Fresh (5233 units, 2614 photos, 881 flips, 1413 true yes): fixed = main net 0.684 [0.65, 0.71]; offset 0.662; veto 0.608; pres_gate 0.707. Gate open on 100% of flips and 95.1% of true yes. Verdict: main is not shown to be better than fixed steering (it is above the offset). Wrote RESULTS.md section 28d. Qwen3-VL-4B test (14811785) running.
+
+- 2026-12-30 01:47. Qwen3-VL-4B: test OK (14811785, 42 min), analyze-test OK (14811786). Main arm push:21:3@probe_hard. Test (441 units, 70 photos, 45 flips, 129 true yes): fixed net 0.755 [0.63, 0.86]; main 0.711 [0.58, 0.83]; soft 0.683; pres_gate 0.725; offset 0.733; veto 0.627; combo 0.703; ungated main 0.717; cap_fixed 0.838; cap_2pass 0.846. main - fixed -0.044 [-0.131, +0.025]; main - offset -0.022 [-0.084, +0.018]; main - veto +0.083 [-0.027, +0.211]; main - ungated -0.007 [-0.070, +0.035]. Gate open on 97.8% of flips, 40.3% of true yes. No-caption yes lost (n=113): fixed 0.354, main 0.301, ungated 0.389. Verdict: main is not shown to be better than fixed steering. POPE (14811787) and fresh shards (14811789-91) running together.
+
+- 2026-12-30 02:32. Qwen3-VL-4B: POPE OK (14811787, 17 min), analyze-pope OK (14811788). POPE (600 units, 368 photos, only 8 flips, 253 true yes): fixed net 0.913 [0.87, 0.95]; main 0.808 [0.53, 0.95]; soft 0.846; offset 0.913; veto 0.518; combo 0.802; cap_fixed = cap_2pass 0.972 [0.95, 0.99]. main - fixed -0.105 [-0.379, +0.034]; main - veto +0.290 [+0.014, +0.466]; soft - fixed -0.067 [-0.105, -0.031]; cap_fixed - fixed +0.059 [+0.031, +0.092]. Gate open on 100% of flips, 77.5% of true yes. Verdict: main is not shown to be better than fixed steering. fresh2 OK (32 min); fresh0 and fresh1 still running at 54 and 51 min (limit 1 h 30 min).
+
+- 2026-12-30 03:08. Qwen3-VL-4B: fresh0 and fresh1 OK (80 and 82 min, inside the 90 min limit), analyze-fresh OK (14811792). Fresh (5233 units, 262 flips, 1354 true yes): fixed 0.697, main 0.736, soft 0.770, offset 0.696, veto 0.669, combo 0.762; main - fixed +0.038 [+0.002, +0.073]; main - combo -0.026 [-0.075, +0.022]. Verdict: main is above fixed steering and above the offset, but not shown to be better than combo. All gated-steering jobs are now finished (InternVL excluded). Wrote RESULTS.md sections 28e and 28f.
