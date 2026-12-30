@@ -1,0 +1,106 @@
+{
+ "mlp:29-35": {
+  "verdict": "CIRCUIT (top 5% recover 8.68, random at most -1.06, edges that pass: ['image<-caption', 'caption<-caption', 'caption<-image'])",
+  "units_for_half": 16,
+  "n_units": 107520,
+  "top_senders": {
+   "image": [
+    "attn:32",
+    "mlp:28",
+    "attn:29",
+    "attn:28"
+   ],
+   "caption": [
+    "mlp:28",
+    "attn:30",
+    "attn:31",
+    "mlp:24"
+   ]
+  },
+  "heads": {
+   "image": [
+    [
+     28,
+     12
+    ],
+    [
+     29,
+     1
+    ],
+    [
+     32,
+     15
+    ],
+    [
+     29,
+     9
+    ],
+    [
+     29,
+     3
+    ],
+    [
+     29,
+     13
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     32,
+     9
+    ]
+   ],
+   "caption": [
+    [
+     31,
+     4
+    ],
+    [
+     30,
+     6
+    ],
+    [
+     30,
+     0
+    ],
+    [
+     30,
+     14
+    ],
+    [
+     30,
+     11
+    ],
+    [
+     31,
+     5
+    ],
+    [
+     31,
+     3
+    ],
+    [
+     31,
+     14
+    ]
+   ]
+  },
+  "check_zero": [
+   3.0257,
+   2.4649,
+   3.6167
+  ],
+  "check_mean": [
+   0.575,
+   0.0291,
+   1.1472
+  ],
+  "check_twin": [
+   0.5911,
+   0.0597,
+   1.1648
+  ]
+ }
+}

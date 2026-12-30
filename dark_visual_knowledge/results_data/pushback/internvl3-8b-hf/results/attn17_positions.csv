@@ -1,0 +1,9 @@
+x,positions,score_sum
+absent,before x,0.0288
+absent,x,0.2507
+absent,after x,0.0907
+absent,answer slot,-0.0068
+present,before x,0.0428
+present,x,0.0828
+present,after x,-0.0358
+present,answer slot,0.044

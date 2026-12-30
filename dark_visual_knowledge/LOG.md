@@ -416,3 +416,57 @@ section 5.
   the caption; X in QIC/CQI at chance (AUC 0.49-0.51). Deviation: pairs drop present items with d1 == yes (239 held-out
   present vs 262 in the geometry run); paper-order AUC still matches (0.959 vs 0.958). Results: RESULTS.md section 27b,
   FINDINGS_2026-12-27.md part B; tables with CIs from probe_order/summarise.py (runs/probe_order/summary.md).
+
+## 2026-12-29 — push-back components (branch pushback-circuit, unsupervised)
+
+- Worktree `~/vlm_wt/pushback-circuit` (main merged in: 661ac20). `runs`, `data`, `outputs` are symlinks to
+  `~/vlm_context/dark_visual_knowledge/`; logs are in this worktree's `logs/`. Submitted from inside a Slurm job.
+  Instructions followed: PUSHBACK.md. No script was changed.
+- Smoke jobs submitted 05:28 for all five models: Qwen3-VL-8B 14811379, Gemma-4-12B 14811380, Gemma-4-E4B 14811381,
+  Qwen3-VL-4B 14811382, InternVL3-8B 14811383 (job ids: runs/pushback_jobids.txt). A model's full run is submitted only
+  after its smoke job prints PUSHBACK_SMOKE OK. GPU queue estimates were 8+ hours at submission.
+
+### 2026-12-29 07:10: Qwen3-VL-8B smoke passed; all full runs queued
+
+- Smoke 14811379 COMPLETED in 30 min 39 s: `PUSHBACK_SMOKE OK qwen3-vl-8b-instruct: all stages ran`. Smoke numbers have no meaning (9 cases, all parts pass the gate by design).
+- Smoke speeds on Qwen3-VL-8B (cases/s, first batch only, so rough): check 0.10, ablate 0.13, swap 0.08, blocks 0.02, heads 0.009, final 0.04-0.05.
+- Full run Qwen3-VL-8B: means 14811708, check 14811709, ablate 14811710/11, gate 14811712, attr 14811713, swap 14811714, blocks 14811715, heads 14811716, final 14811717, report 14811718.
+- The session's allocation ends about 16:00, before the later smoke jobs run. So the other four full runs were submitted now, and each `means` job was given `afterok:<that model's smoke job>` with `scontrol update`. The smoke script exits non-zero when a stage fails, so a full run starts only after its smoke passed. Scripts were not edited.
+  - Gemma-4-12B: means 14811722 (waits for smoke 14811380) ... report 14811732.
+  - Gemma-4-E4B: means 14811733 (smoke 14811381) ... report 14811743.
+  - Qwen3-VL-4B: means 14811744 (smoke 14811382) ... report 14811754.
+  - InternVL3-8B: means 14811755 (smoke 14811383) ... report 14811765.
+- Compare job 14811779 waits (afterok) for all five report jobs. If one model fails, it never starts: rerun the failed stages, then submit compare again.
+- If a smoke fails, its `means` job stays pending with DependencyNeverSatisfied; cancel that model's chain after reading the smoke log.
+- All job ids: `runs/pushback_jobids.txt`.
+- 07:01: Gemma-4-12B smoke 14811380 COMPLETED in 6 min 42 s: `PUSHBACK_SMOKE OK gemma-4-12b-it: all stages ran`. Its full run is released.
+- 08:37: all five smoke jobs COMPLETED with `PUSHBACK_SMOKE OK` (Gemma-4-E4B 13 min 42 s, Qwen3-VL-4B 13 min 38 s, InternVL3-8B 34 min 17 s). Full runs: means and check OK for Qwen3-VL-8B and Gemma-4-12B; means OK for Gemma-4-E4B.
+- 10:57: Qwen3-VL-8B ablate-val OK (50 min 39 s); ablate-test pending (estimate 13:21). Gemma-4-12B ablate jobs estimated 18:25 and 19:20; Qwen3-VL-4B and InternVL3-8B means estimated 00:25 on 2026-12-30. No failed job so far.
+- 13:47: Qwen3-VL-8B ablate-test OK (411 cases, 3 parts; 22 min 46 s) and gate OK: **passed none of ['mlp:18-21', 'attn:18-21']**. PUSHBACK.md says this is a result, not an error; the later stages (attr, swap, blocks, heads, final, report: 14811713-18) are left queued and should end at once with OK.
+  - Gate table (log `logs/pushback-qwen3-vl-8b-instruct-gate-14811712.out`), column `check` on test, n = 274: mlp:18-21 zero +1.99 [1.64, 2.38], mean -0.38 [-0.65, -0.08], twin -0.08 [-0.41, 0.29]; attn:18-21 zero +1.28 [0.92, 1.67], mean -1.82 [-2.13, -1.51], twin -2.75 [-3.08, -2.41]. Val shows the same signs. Only the zero replacement gives a check above 0; mean and twin replacement do not.
+- Gemma-4-12B ablate-val started 13:45.
+- This session's allocation ends about 16:00. To continue: read the OK/FAILED lines, wait for the five report jobs and compare job 14811779, then write RESULTS.md and commit to `pushback-circuit`.
+- 14:03: Gemma-4-12B ablate val (375 cases) and test (411 cases) OK; gate OK: **passed ['mlp:29-35'] of ['mlp:29-35']**. Its attr/swap and blocks/heads/final stages are released. Gemma-4-E4B check OK (12 cases). Qwen3-VL-4B means running.
+- 18:26: Qwen3-VL-8B attr and blocks ended at once (7 s each, no part passed the gate). Gemma-4-12B attr started 18:23.
+
+- 2026-12-29 20:32. Gemma-4-12B: attr OK (job 14811727, 4 min, mlp:29-35), blocks OK (14811729, 7 min). Gemma-4-E4B: ablate val OK (375 cases, 12 min), ablate test OK (411 cases, 13 min), gate OK (14811737): passed none of ['attn:24', 'attn:29', 'mlp:25-31']. Qwen3-VL-4B ablate val (14811746) running. No failures.
+
+- 2026-12-29 21:22. Qwen3-VL-4B: ablate val OK (14811746, 22 min), ablate test OK (14811747, 23 min), gate OK (14811748): passed ['mlp:24'] of ['mlp:24']. Test check for mlp:24 (n=274): zero +1.96 [1.82, 2.09], mean +0.54 [0.43, 0.65], twin +0.05 [-0.07, 0.16]. InternVL3-8B ablate val (14811757) running. 19 jobs wait on priority, 26 on dependencies. No failures.
+
+- 2026-12-29 23:12. InternVL3-8B: ablate val OK (14811757, 54 min), ablate test OK (14811758, 59 min), gate OK (14811759): passed ['attn:17'] of ['attn:17']. Test check for attn:17 (n=274): zero +0.50 [0.40, 0.61], mean +0.50 [0.42, 0.58], twin +0.33 [0.26, 0.41]. All five gates done: passed in Gemma-4-12B (mlp:29-35), Qwen3-VL-4B (mlp:24), InternVL3-8B (attn:17); none in Qwen3-VL-8B, Gemma-4-E4B. Qwen3-VL-8B swap and heads ended at once as expected. Gemma-4-12B swap (14811728) running. No failures.
+
+- 2026-12-29 23:43. Gemma-4-12B swap OK (14811728, 8 min, mlp:29-35). No failures.
+
+- 2026-12-30 00:08. Paused monitoring at the user's request (new Slurm allocation). Watcher stopped; queued jobs left running. 66 of 102 jobs finished, 1 running (gated Gemma-4-E4B fresh0 14811775), 35 pending.
+
+- 2026-12-30 00:16. Monitoring resumed in allocation 14822311 (ends about 12:10 on 2026-12-30). Gemma-4-E4B gated fresh0 OK (14811775, 20 min); fresh1 running. No new failures.
+
+- 2026-12-30 01:02. Gemma-4-12B heads OK (14811730, 3 min). No failures.
+
+- 2026-12-30 02:32. Qwen3-VL-8B final and report OK (14811717-18, nothing to do: no part passed). Gemma-4-E4B attr and blocks OK (nothing to do). Qwen3-VL-4B attr OK (14811749, 10 min), blocks OK (14811751, 15 min). InternVL3-8B attr (14811760) running. No failures.
+
+- 2026-12-30 03:09. Gemma-4-12B: final OK (14811731, 14 min), report OK (14811732): verdict mlp:29-35 CIRCUIT (top 5% recover 8.68, random at most -1.06, edges that pass: image<-caption, caption<-caption, caption<-image). InternVL3-8B attr OK (14811760, 20 min); blocks (14811762) running. No failures.
+
+- 2026-12-30 06:08. Gemma-4-E4B: swap, heads, final OK (nothing to do), report OK (14811743): no part passed the gate. Qwen3-VL-4B: swap OK (23 min), heads OK (19 min), final OK (40 min), report OK (14811754): verdict mlp:24 NOT CONFIRMED: the check of the caption response is not above 0 on test. InternVL3-8B: blocks OK (36 min), swap OK (72 min); heads (14811763) running; final, report and compare pending. No failures.
+
+- 2026-12-30 07:45. InternVL3-8B: heads OK (56 min), final OK (61 min), report OK (14811765): attn:17 ATTENTION PART (the neuron rule does not apply). Compare 14811779 FAILED: OSError loading the InternVL config offline (its files are in runs/hf_hub, the job used the main cache). Rerun as 14827705 with HF_HUB_CACHE=logs/hf_merged (links to both caches): OK, 5 models, runs/pushback_compare.csv. No script edited. All push-back jobs finished. Wrote RESULTS.md section 29.
