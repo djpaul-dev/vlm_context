@@ -169,10 +169,15 @@ def edit_mask(m, rows, blocked, B):
 def run_configs(R, prompt, img, cfgs, gates, scorers, vecs, base_scores, batch_size=8, on_weights=None):
     """L and gate value of one prompt for each config. gates: id -> dict(scorer, mode, tau | a, b).
     scorers must be on the model device. on_weights(layer, row config list, weights, caption positions) is
-    for checks only."""
+    for checks only.
+
+    bf16 results change with the batch size (InternVL3-8B: L by up to 0.84). So if there is more than one batch, the
+    last one is filled with unedited rows: the base row and all edited rows then come from batches of the same size."""
     res, gval = {}, {}
+    fill = -len(cfgs) % batch_size if len(cfgs) > batch_size else 0
+    padded = cfgs + ["base"] * fill
     for b in range(0, len(cfgs), batch_size):
-        cb = [split_cfg(c) for c in cfgs[b:b + batch_size]]
+        cb = [split_cfg(c) for c in padded[b:b + batch_size]]
         inputs, pos = R.build([prompt] * len(cb), [img] * len(cb))
         any_cap = any(is_cap(c[0]) for c in cb)
         cap = caption_positions(R, inputs, pos, prompt) if any_cap else []

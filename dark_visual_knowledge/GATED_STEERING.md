@@ -1,6 +1,7 @@
 # Gated steering
 
-Status (2026-12-26): code written, no job run yet.
+Status (2026-12-30): Qwen3-VL-8B, Gemma-4-E4B and Qwen3-VL-4B are done. The gate is not clearly better than fixed
+steering (results: section 6; exploratory analysis: section 7). InternVL3-8B stopped at its check. The check is now corrected, but not yet run again (section 2d).
 
 ## 1. What it tests
 
@@ -106,6 +107,33 @@ grep -hE "(GATE_LEARN|STEER_GATED|GATE_SELECT|ANALYZE_GATED) (OK|FAILED)" logs/g
 - Logs: `logs/gate-stage0-*.{out,err}` and `logs/gated-*.{out,err}`.
 - From `runs/<model>/steer_gated/`: `stage0/`, `learned_auc.csv`, `frozen.json`, `val_arms.csv` and `results/`.
 - Do not send `learned.pt` (about 50 MB). Hidden states are not saved.
+
+### 2d. InternVL3-8B: run again
+
+The check of 2026-12-29 (job 14811794) failed with `gated rows do not match their ungated rows`. The most likely cause is
+a fault in the check, not in the gate:
+
+- The check compares five rows that must be equal. InternVL runs with batches of 4, so the fifth row
+  (`cap-suffix:0:0@shut`) ran alone. Its gate is shut, so the code does not edit it. It is the only row that was
+  different (by up to 0.84), and the other four were equal.
+- bf16 rounding changes with the batch size, so a row that runs alone can get a different L. The other models use batches
+  of 8, so there all five rows were in one batch.
+
+Corrections (2026-12-30):
+
+- `steer_gated.py --check` now keeps rows that it compares in one batch. It also prints how much the unedited L changes with
+  the batch size.
+- `run_configs` in `gated_lib.py` now fills the last batch with unedited rows, so that the edited rows and the base row come
+  from batches of the same size. Before, the last batch could be smaller. The other three models used the old code and
+  were not run again. On test, POPE and fresh, only random-direction controls were in a smaller batch. On val, seven
+  caption-attention settings, with `cap-suffix:0:0` among them, were in a batch of 7 and not 8.
+
+Tested only on small random models, which do not show the rounding difference. The InternVL check on the cluster is thus the
+real test. `learn` was completed, so start at `check`:
+
+```
+bash slurm/gated_submit.sh OpenGVLab/InternVL3-8B-hf check val select test fresh pope analyze
+```
 
 ## 3. Design
 
@@ -221,3 +249,176 @@ one row for each question. The log of each analyze job prints the same tables.
   the repair is also used without a caption.
 - POPE only: `accuracy_with_caption`.
 - `val_arms.csv` has the chosen setting of each arm. `learned_auc.csv` has the AUC of each learned classifier by layer.
+
+## 6. Results (2026-12-30)
+
+DJ ran the jobs on 2026-12-29 and 2026-12-30. Full tables: `RESULTS.md` section 28. Data: `results_data/gated_steering/`.
+Run log: `LOG.md`.
+
+**Answer: the gate does not clearly reduce the damage.** `main` is above `fixed` in one of nine comparisons (three models x
+three photo sets): Qwen3-VL-4B on fresh, by +0.038 [+0.002, +0.073].
+
+### Main table
+
+Each cell is fix % / broken % / net. `main` is the hard probe gate in all three models.
+
+| model | data | flips / true yes | `fixed` | `main` | `dose` | `offset` | `cap_fixed` |
+|---|---|---|---|---|---|---|---|
+| Qwen3-VL-8B | **fresh** | 359 / 1405 | 96 / 18 / 0.774 | 94 / 15 / 0.785 | 95 / 16 / 0.793 | 87 / 13 / 0.745 | 94 / 14 / 0.803 |
+| | test | 39 / 131 | 95 / 15 / 0.804 | 97 / 16 / 0.814 | 95 / 15 / 0.804 | 85 / 11 / 0.739 | 90 / 11 / 0.791 |
+| | POPE | 18 / 266 | 100 / 14 / 0.861 | 100 / 16 / 0.842 | 100 / 12 / 0.876 | 100 / 14 / 0.861 | 100 / 6 / 0.940 |
+| Gemma-4-E4B | **fresh** | 881 / 1413 | 89 / 20 / 0.684 | 89 / 20 / 0.684 | 88 / 20 / 0.678 | 93 / 27 / 0.662 | 94 / 24 / 0.701 |
+| | test | 67 / 132 | 85 / 14 / 0.707 | 85 / 14 / 0.707 | 85 / 14 / 0.714 | 93 / 19 / 0.736 | 94 / 16 / 0.781 |
+| | POPE | 31 / 263 | 97 / 13 / 0.835 | 97 / 13 / 0.835 | 97 / 13 / 0.835 | 97 / 20 / 0.770 | 87 / 5 / 0.818 |
+| Qwen3-VL-4B | **fresh** | 262 / 1354 | 94 / 24 / 0.697 | 91 / 17 / 0.736 | 86 / 16 / 0.698 | 90 / 21 / 0.696 | 95 / 17 / 0.785 |
+| | test | 45 / 129 | 93 / 18 / 0.755 | 89 / 18 / 0.711 | 76 / 13 / 0.624 | 91 / 18 / 0.733 | 98 / 14 / 0.838 |
+| | POPE | 8 / 253 | 100 / 9 / 0.913 | 88 / 7 / 0.808 | 88 / 5 / 0.824 | 100 / 9 / 0.913 | 100 / 3 / 0.972 |
+
+Differences in net on fresh, with 95% CIs:
+
+| model | `main` - `fixed` | `main` - `dose` | `main` - `offset` | `main` - `combo` | `cap_fixed` - `fixed` |
+|---|---|---|---|---|---|
+| Qwen3-VL-8B | +0.011 [-0.025, +0.043] | -0.007 [-0.041, +0.025] | +0.040 [-0.004, +0.084] | +0.062 [+0.025, +0.098] | +0.029 [-0.005, +0.064] |
+| Gemma-4-E4B | 0.000 | +0.006 [+0.001, +0.012] | +0.022 [+0.000, +0.043] | +0.015 [-0.015, +0.047] | +0.017 [-0.013, +0.044] |
+| Qwen3-VL-4B | +0.038 [+0.002, +0.073] | +0.038 [+0.004, +0.071] | +0.039 [+0.002, +0.079] | -0.026 [-0.075, +0.022] | +0.088 [+0.046, +0.129] |
+
+### What each model shows
+
+- **Qwen3-VL-8B:** the gate separates the questions well. On fresh it is open on 95% of flips and 34% of correct "yes"
+  answers, and shuffled gate values lower the net to 0.39. It also beats the same steering without a gate (+0.049 [+0.022,
+  +0.074]). But a weaker dose without a gate (`dose`) does as well, so the gate gives no gain over a good choice of alpha.
+- **Gemma-4-E4B:** the gate chosen on val is open almost always (95% of correct "yes" answers on fresh), so `main` is the
+  same as `fixed`. This is not a test of a selective gate.
+- **Qwen3-VL-4B:** on fresh, `main` beats `fixed`, `dose` and `offset`. The gain over `fixed` is small, and it is the only one
+  of nine. `combo`, which does not steer, does about as well (0.762). Test and POPE do not show the gain.
+
+### Comparison with no caption (added after the runs, only on test)
+
+The design did not include the simplest repair: ignore the caption and use the caption-free answer (L0). It fixes 100% of
+flips by definition, because a flip needs L0 < 0. Its broken rate is thus the informative number. Computed by
+`scripts/explore_gated.py` (section 7) from `test/base.jsonl.gz` and `results/test_units.csv`.
+
+| model | no caption: broken % / net | `main`: broken % / net | difference in net (95% CI) |
+|---|---|---|---|
+| Qwen3-VL-8B | 11 / 0.885 | 16 / 0.814 | +0.071 [0.000, +0.147] |
+| Gemma-4-E4B | 18 / 0.818 | 14 / 0.707 | +0.111 [-0.001, +0.245] |
+| Qwen3-VL-4B | 14 / 0.860 | 18 / 0.711 | +0.150 [+0.043, +0.268] |
+
+- The caption-free answer has the higher net in all three models, but only the CI of Qwen3-VL-4B is clearly above 0. No
+  steering arm has a higher net than it. In both Qwen models it also breaks fewer correct "yes" answers than `main`.
+- `cap_fixed` blocks the attention from the suffix to the caption in all layers. It probably works because the model then
+  ignores the caption, so do not report it as a separate success.
+- Net does not count what a true caption adds, apart from the "yes" answers that depend on it.
+- Fresh and POPE have no caption-free runs for the present items, so this comparison is not possible there.
+
+### Predictions
+
+| prediction | result |
+|---|---|
+| `main` is above `fixed` | **Failed** in 8 of 9 comparisons. True for Qwen3-VL-4B on fresh |
+| `main` is not above `offset` | True in 6 of 9. **Failed** for Gemma-4-E4B on fresh and POPE, and Qwen3-VL-4B on fresh |
+| `agree` is weaker than `pres` | True, but the difference is small: best val AUC 0.983 and 0.990 (8B), 0.948 and 0.962 (E4B), 0.982 and 0.989 (4B). No CI |
+| blocked caption attention fixes most flips, but also breaks "yes" answers | True: on fresh it fixes 94 to 95% and breaks 14 to 24% |
+
+### Limits of these results
+
+- Test and POPE have few flips (8 to 67), so "no difference" there is weak evidence. Fresh has 262 to 881.
+- The nine comparisons have no correction for multiple tests, and the lower limit of the one gain is only +0.002.
+- `probe_soft`, `pres_gate` and `agreemlp_gate` are above `fixed` in some cells (`RESULTS.md` section 28). They were not the
+  main arm, so these results are exploratory.
+- InternVL3-8B has only stage 0, where no gate was better than fixed steering or the threshold shift.
+
+## 7. Exploratory analysis (2026-12-30, after the results)
+
+These analyses were chosen after the results were seen, and there were many of them. Use them to form hypotheses, not as
+confirmed results. All numbers come from the files in `results_data/gated_steering/`, without new model runs. CIs are 95%
+photo bootstraps (1,000 draws, seed 0). To make the numbers again, on any computer with numpy and pandas:
+
+```
+python scripts/explore_gated.py        # about 30 seconds; the last line is EXPLORE_GATED OK
+```
+
+It writes `separation.csv` (7a), `probe_rule.csv` (7b), `repairs.csv` (7c), `suspect_labels.csv` (7d) and `no_caption.csv`
+(section 6) to `results_data/gated_steering/explore/`.
+
+"New probe" = the learned classifier `pres` that `pres_gate` reads: trained on captioned train photos ("There is a X."), mean
+state of the suffix, layer 21 (8B), 19 (E4B) or 20 (4B). "Old probe" = the probe that the gate of `main` reads: trained
+without captions, tokens of X, as in the paper.
+
+### 7a. The new probe separates visible from absent X slightly better than the answer
+
+AUC for present against absent X, all questions with "There is a X." (fresh: 1,500 present, 3,733 absent):
+
+| model | data | answer L | old probe | new probe | new probe - L |
+|---|---|---|---|---|---|
+| Qwen3-VL-8B | fresh | 0.951 | 0.951 | 0.974 | +0.023 [+0.020, +0.026] |
+| | test | 0.930 | 0.912 | 0.940 | +0.010 [-0.002, +0.023] |
+| | POPE | 0.933 | 0.906 | 0.931 | -0.002 [-0.010, +0.006] |
+| Gemma-4-E4B | fresh | 0.917 | 0.921 | 0.940 | +0.023 [+0.017, +0.028] |
+| | test | 0.896 | 0.903 | 0.916 | +0.020 [+0.003, +0.038] |
+| | POPE | 0.894 | 0.858 | 0.886 | -0.008 [-0.029, +0.012] |
+| Qwen3-VL-4B | fresh | 0.952 | 0.961 | 0.972 | +0.020 [+0.017, +0.023] |
+| | test | 0.917 | 0.926 | 0.936 | +0.019 [+0.007, +0.034] |
+| | POPE | 0.942 | 0.928 | 0.938 | -0.004 [-0.011, +0.002] |
+
+- The gain is about 0.02 on fresh, and there is none on POPE.
+- **Compare on all questions.** On "yes" answers only (L > 0), the gain on fresh looks much larger (+0.05 to +0.10), but those
+  questions were selected with L, which makes L look worse than it is.
+- Relation to the paper: section 6.1 already shows that a probe separates visible from absent X under the same caption.
+  `RESULTS.md` section 24 found that L separates them about as well as the old probe. The new part is only the small gain of
+  the new probe over L.
+- The new probe differs from the old one in two ways, the training prompts and the tokens. This analysis cannot tell which one
+  gives the gain.
+- The probe is trained with labels. It shows that the information can be read out, not that the model uses it.
+
+### 7b. A rule with the new probe corrects more wrong answers than steering, but not on POPE
+
+Rule: "yes" becomes "no" if the new probe is below a cut-off. The cut-off has the best net on val (2.75 for 8B, 1.31 for E4B,
+2.51 for 4B). This rule was not an arm of the design; `veto` uses the old probe.
+
+`fix` counts only flips. But 30 to 45% of the wrong "yes" answers with a false caption on fresh were already "yes" without
+the caption (`already wrong` below). A repair that only removes the caption cannot correct them.
+
+| model (fresh) | method | fix % | already wrong, corrected % | broken % |
+|---|---|---|---|---|
+| Qwen3-VL-8B | `fixed` | 96 | 35 | 18 |
+| | probe rule | 98 | 75 | 20 |
+| Gemma-4-E4B | `fixed` | 89 | 33 | 20 |
+| | probe rule | 89 | 54 | 18 |
+| Qwen3-VL-4B | `fixed` | 94 | 37 | 24 |
+| | probe rule | 96 | 67 | 20 |
+
+Difference in net, probe rule - `fixed`:
+
+| model | fresh, flips only | fresh, all wrong "yes" answers | POPE, all wrong "yes" answers |
+|---|---|---|---|
+| Qwen3-VL-8B | +0.000 [-0.025, +0.027] | +0.082 [+0.048, +0.122] | -0.231 [-0.393, -0.077] |
+| Gemma-4-E4B | +0.023 [-0.009, +0.052] | +0.076 [+0.043, +0.108] | -0.041 [-0.172, +0.102] |
+| Qwen3-VL-4B | +0.066 [+0.027, +0.107] | +0.102 [+0.061, +0.147] | -0.190 [-0.460, +0.062] |
+
+- The columns for all wrong "yes" answers leave out the questions of 7d (144 on fresh, 18 on POPE).
+- `fixed` was tuned on flips only, so the comparison on all wrong answers favours the rule a little.
+- On POPE the rule breaks 28 to 40% of correct "yes" answers, against 9 to 14% for `fixed`. The cut-off does not transfer.
+- On test the rule has no clear gain over `fixed`.
+
+### 7c. What the repairs do
+
+- **Steering is mostly a threshold shift.** On fresh, the AUC of L for true "yes" answers against flips changes only from 0.938 to
+  0.952 (8B), 0.901 to 0.908 (E4B) and 0.913 to 0.917 (4B) with `fixed`.
+- **Blocked caption attention removes the caption's effect.** For flips on fresh, the change of L with `cap_fixed` follows the
+  push of the same question (rank correlation 0.96 to 0.97; for `fixed` it is 0.18 to 0.61).
+- **The damage is in the uncertain answers.** On fresh, about 95% of the correct "yes" answers that `fixed` breaks are in the
+  quarter with the lowest L.
+
+### 7d. The same questions are difficult for all models (fresh)
+
+- 70 absent questions flip in all three models. About 6 are expected if the models were independent.
+- In 144 of 3,733 absent questions, all three models say "yes" without a caption. X can be really present there. Check these
+  labels by eye before a new run uses them. `suspect_labels.csv` lists them, with 29 more on test and 18 on POPE. On test,
+  20 of the 29 are blurred objects, which the models can still see in part or guess from the scene.
+
+### 7e. Next steps
+
+- Train the probe on more varied photos, fix the rule before the run, and test it on new data that includes COCO photos.
+- Separate the two differences between the probes: the same tokens with and without captions in training.
+- Report the AUC of L next to the AUC of the probe in the paper (Figure 3b).

@@ -29,6 +29,9 @@ Total size is about 9 MB. Model weights, activations and the learned-direction f
 | `results/{test,pope,fresh}_units.csv` | One row per question: scores under every setting | `scripts/analyze_gated.py` |
 | `results/{test,pope,fresh}_summary.json` | Verdict, method table, paired differences with intervals, controls | `scripts/analyze_gated.py` |
 
+`explore/` holds the exploratory analysis of all three complete models (`GATED_STEERING.md` section 7), written by
+`scripts/explore_gated.py`. `explore/suspect_labels.csv` lists absent questions where all three models say "yes" without a caption.
+
 ## Reading the raw files
 
 - `base*.jsonl.gz`: one line per question, no steering. `L` is the answer score (log-odds of "yes" over "no"). `s` holds the gate scores. `group` and `label_ok` describe the question. `twin` is the same question without a caption.

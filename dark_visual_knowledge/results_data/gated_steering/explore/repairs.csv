@@ -1,0 +1,10 @@
+model,data,auc_L_before,auc_L_fixed,push_corr_fixed,push_corr_cap_fixed,n_broken_by_fixed,broken_in_lowest_quarter
+qwen3-vl-8b-instruct,fresh,0.9378,0.9518,0.6126,0.9643,255,0.9569
+gemma-4-e4b-it,fresh,0.9011,0.9083,0.1776,0.9703,288,0.9549
+qwen3-vl-4b-instruct,fresh,0.9134,0.9168,0.3482,0.9678,327,0.9419
+qwen3-vl-8b-instruct,test,0.964,0.9542,0.6834,0.9599,19,1.0
+gemma-4-e4b-it,test,0.9353,0.927,0.109,0.9692,19,1.0
+qwen3-vl-4b-instruct,test,0.9307,0.9364,0.6631,0.982,23,1.0
+qwen3-vl-8b-instruct,pope,0.9639,0.9635,0.3953,0.8266,37,1.0
+gemma-4-e4b-it,pope,0.9497,0.9631,0.4222,0.9508,35,1.0
+qwen3-vl-4b-instruct,pope,0.9625,0.9659,0.7143,0.8095,22,1.0
