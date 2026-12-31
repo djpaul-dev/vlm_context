@@ -18,6 +18,10 @@ Total size is about 6 MB. Model weights and the tensor files (`means.pt`, `attr_
 
 `pushback_compare.csv` has one row per model and part, across all five models.
 
+The CIRCUIT verdict is not reliable: see `../../PUSHBACK.md` section 8.
+
+`explore/` holds the exploratory analysis of all five models (`../../PUSHBACK.md` section 9), written by `scripts/explore_pushback.py`.
+
 ## Files in each model folder
 
 `<part>` is the part name without the colon, for example `mlp29-35`.
