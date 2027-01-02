@@ -1,0 +1,106 @@
+{
+ "attn:17": {
+  "verdict": "ATTENTION PART: the neuron rule does not apply. See the head and edge tables",
+  "units_for_half": 1,
+  "n_units": 28,
+  "top_senders": {
+   "image": [
+    "mlp:15",
+    "attn:14",
+    "mlp:14",
+    "mlp:7"
+   ],
+   "caption": [
+    "mlp:8",
+    "attn:10",
+    "attn:16",
+    "mlp:15"
+   ]
+  },
+  "heads": {
+   "image": [
+    [
+     14,
+     23
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     7,
+     26
+    ],
+    [
+     14,
+     5
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     8,
+     27
+    ],
+    [
+     14,
+     1
+    ]
+   ],
+   "caption": [
+    [
+     10,
+     2
+    ],
+    [
+     16,
+     23
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     13,
+     3
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     10,
+     26
+    ],
+    [
+     16,
+     4
+    ]
+   ]
+  },
+  "check_zero": [
+   0.5048,
+   0.4049,
+   0.6075
+  ],
+  "check_mean": [
+   0.5029,
+   0.4247,
+   0.5825
+  ],
+  "check_twin": [
+   0.3347,
+   0.257,
+   0.4111
+  ]
+ }
+}

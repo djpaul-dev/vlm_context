@@ -1,0 +1,11 @@
+{
+ "model": "OpenGVLab/InternVL3-8B-hf",
+ "revision": "None",
+ "commit": "661ac204a3b137ad6700bd349b0ceb9d43a7fd9b",
+ "attn": "eager",
+ "seed": 0,
+ "n_layers": 28,
+ "torch": "2.11.0+cu128",
+ "transformers": "5.26.0",
+ "n_cases": 300
+}

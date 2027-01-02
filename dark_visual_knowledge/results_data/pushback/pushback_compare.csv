@@ -1,0 +1,19 @@
+model,part,depth,check_mean,lo,hi,check_twin,units_for_half,n_units,no_to_yes_by_caption,image_senders,caption_senders,verdict,layers,hidden,heads,mlp,commit
+gemma-4-12b-it,mlp:29-35,0.60-0.75,0.575,0.0291,1.1472,0.5911,16,107520,0.068,attn:32 mlp:28 attn:29 attn:28,mlp:28 attn:30 attn:31 mlp:24,CIRCUIT,48,3840,16,15360,661ac20
+gemma-4-12b-it,mlp:24-28,0.50-0.60,-2.8249,-3.2888,-2.3266,,,,0.068,,,not carried on,48,3840,16,15360,661ac20
+gemma-4-12b-it,mlp:36-43,0.75-0.92,1.2709,0.9072,1.6665,,,,0.068,,,not carried on,48,3840,16,15360,661ac20
+gemma-4-e4b-it,attn:24,0.57-0.60,-2.5432,-2.8058,-2.2868,,,,0.325,,,not carried on,42,2560,8,10240,661ac20
+gemma-4-e4b-it,attn:29,0.69-0.71,-1.0215,-1.2574,-0.7797,,,,0.325,,,not carried on,42,2560,8,10240,661ac20
+gemma-4-e4b-it,mlp:25-31,0.60-0.76,-8.4808,-9.6293,-7.2765,,,,0.325,,,not carried on,42,2560,8,10240,661ac20
+gemma-4-e4b-it,mlp:21-24,0.50-0.60,-6.4786,-7.5272,-5.4629,,,,0.325,,,not carried on,42,2560,8,10240,661ac20
+gemma-4-e4b-it,attn:25-31,0.60-0.76,-0.6479,-1.202,-0.0741,,,,0.325,,,not carried on,42,2560,8,10240,661ac20
+internvl3-8b-hf,attn:17,0.61-0.64,0.5029,0.4247,0.5825,0.3347,1,28,0.168,mlp:15 attn:14 mlp:14 mlp:7,mlp:8 attn:10 attn:16 mlp:15,ATTENTION PART: the neuron rule does not apply. See the head and edge tables,28,3584,28,18944,661ac20
+internvl3-8b-hf,mlp:14-16,0.50-0.61,-2.0437,-2.2134,-1.8868,,,,0.168,,,not carried on,28,3584,28,18944,661ac20
+internvl3-8b-hf,mlp:17-20,0.61-0.75,-1.3105,-1.4722,-1.1446,,,,0.168,,,not carried on,28,3584,28,18944,661ac20
+qwen3-vl-4b-instruct,mlp:24,0.67-0.69,0.5355,0.4273,0.6531,0.0471,1,9728,0.198,mlp:23 mlp:22 attn:22 mlp:19,mlp:19 attn:23 mlp:22 mlp:18,NOT CONFIRMED: the check of the caption response is not above 0 on test,36,2560,32,9728,661ac20
+qwen3-vl-4b-instruct,mlp:18-21,0.50-0.61,-0.6806,-0.951,-0.4145,,,,0.198,,,not carried on,36,2560,32,9728,661ac20
+qwen3-vl-4b-instruct,mlp:22-26,0.61-0.75,-4.0463,-4.3271,-3.754,,,,0.198,,,not carried on,36,2560,32,9728,661ac20
+qwen3-vl-4b-instruct,attn:18-21,0.50-0.61,-1.5697,-1.9244,-1.217,,,,0.198,,,not carried on,36,2560,32,9728,661ac20
+qwen3-vl-8b-instruct,mlp:18-21,0.50-0.61,-0.3764,-0.645,-0.0819,,,,0.176,,,not carried on,36,4096,32,12288,661ac20
+qwen3-vl-8b-instruct,attn:18-21,0.50-0.61,-1.8194,-2.1305,-1.512,,,,0.176,,,not carried on,36,4096,32,12288,661ac20
+qwen3-vl-8b-instruct,mlp:22-26,0.61-0.75,-2.7611,-3.0511,-2.4488,,,,0.176,,,not carried on,36,4096,32,12288,661ac20
