@@ -1970,3 +1970,61 @@ Controls. Gate open on flips / true yes: test 97.8% / 40.3%; POPE 100% / 77.5%; 
 The pre-chosen main arm beats fixed steering in one of nine model-by-set cells (Qwen3-VL-4B fresh, +0.038 [+0.002, +0.073]), and there it is not above combo. In Gemma-4-E4B the gate is open nearly everywhere and equals fixed steering. In both Qwen models the gate is selective (open on 34-40% of true-yes units on test/fresh) and beats ungated steering at the same layer and strength on fresh photos (8B +0.049 [+0.022, +0.074]; 4B +0.032 [+0.007, +0.054]). InternVL3-8B was not run (28c).
 
 **Files.** `runs/<model>/steer_gated/{frozen.json, val_arms.csv, learned_auc.csv, stage0/, results/}`.
+
+## 29. Push-back: which parts raise the answer score under a false caption (2026-12-29/30, unsupervised; instructions in `PUSHBACK.md`)
+
+Branch `pushback-circuit` at `661ac20`. All numbers are on the answer score L, test photos unless stated, with 95% intervals. "Check" is the rise of L from the edit under the false caption "There is a X." minus the rise without a caption, X absent (n=274). A part passes the gate when its check is above 0 on val and test under the replacements the gate uses.
+
+### 29a. Jobs
+
+Smokes 14811379-83 OK. Full chains (means, check, ablate val, ablate test, gate, attr, swap, blocks, heads, final, report): Qwen3-VL-8B 14811708-18; Gemma-4-12B 14811722-32; Gemma-4-E4B 14811733-43; Qwen3-VL-4B 14811744-54; InternVL3-8B 14811755-65. All ended OK. Compare job 14811779 FAILED (offline load of the InternVL config: its files are in `runs/hf_hub`, not the main cache); rerun as 14827705 with `HF_HUB_CACHE` set to a folder of links to both caches (`logs/hf_merged`), OK. No script was edited.
+
+### 29b. Gate and verdict by model
+
+| Model | Parts tested | Passed gate | Report verdict |
+|---|---|---|---|
+| Gemma-4-12B | mlp:24-28, mlp:29-35, mlp:36-43 | mlp:29-35 | CIRCUIT |
+| Qwen3-VL-4B | mlp:18-21, mlp:22-26, mlp:24, attn:18-21 | mlp:24 | NOT CONFIRMED: the check of the caption response is not above 0 on test |
+| InternVL3-8B | attn:17, mlp:14-16, mlp:17-20 | attn:17 | ATTENTION PART: the neuron rule does not apply |
+| Qwen3-VL-8B | mlp:18-21, attn:18-21, mlp:22-26 | none | no part passed the gate |
+| Gemma-4-E4B | attn:24, attn:29, mlp:25-31, mlp:21-24, attn:25-31 | none | no part passed the gate |
+
+Check on test for the parts that passed (zero / mean / twin replacement):
+
+| Model, part | zero | mean | twin |
+|---|---|---|---|
+| Gemma-4-12B mlp:29-35 | +3.03 [2.46, 3.62] | +0.58 [0.03, 1.15] | +0.59 [0.06, 1.16] |
+| Qwen3-VL-4B mlp:24 | +1.96 [1.82, 2.09] | +0.54 [0.43, 0.65] | +0.05 [-0.07, 0.16] |
+| InternVL3-8B attn:17 | +0.50 [0.40, 0.61] | +0.50 [0.42, 0.58] | +0.33 [0.26, 0.41] |
+
+Parts that did not pass, mean replacement on test (from `runs/pushback_compare.csv`): Qwen3-VL-8B mlp:18-21 -0.38 [-0.65, -0.08], attn:18-21 -1.82 [-2.13, -1.51], mlp:22-26 -2.76 [-3.05, -2.45]; Gemma-4-E4B attn:24 -2.54, attn:29 -1.02, mlp:25-31 -8.48, mlp:21-24 -6.48, attn:25-31 -0.65; Gemma-4-12B mlp:24-28 -2.82, mlp:36-43 +1.27 [0.91, 1.67] (positive on test but not carried on); Qwen3-VL-4B mlp:18-21 -0.68, mlp:22-26 -4.05, attn:18-21 -1.57; InternVL3-8B mlp:14-16 -2.04, mlp:17-20 -1.31.
+
+### 29c. Gemma-4-12B, mlp:29-35 (CIRCUIT)
+
+Units (107,520 in the part): giving units their caption-free values, X absent, "There is a X.", changes L by:
+
+| Units | k | Effect on L |
+|---|---|---|
+| all | 107520 | +0.58 [-0.07, 1.37] |
+| top 16 by conflict score | 16 | +0.88 [0.68, 1.09] |
+| top 5% by conflict score | 5376 | +5.06 [3.87, 6.26] |
+| top 5% by check score | 5376 | +13.33 [12.41, 14.27] |
+| random 5% (three draws) | 5376 | -0.62, -1.86, -1.43 |
+
+Verdict line: top 5% recover 8.68 times the whole-part effect, random at most -1.06. The whole-part effect itself has an interval that includes 0, so the "recovered" ratios have very wide intervals. With X present and the same caption, the top 5% by conflict score lower L by -9.78 [-11.02, -8.40]. Unit scores concentrate at the answer slot (+0.77 absent, -1.41 present).
+
+Senders (path patching, n=130): image donor total +20.63 [18.44, 23.13], of which attn:32 3.68, mlp:28 3.07, attn:29 2.92, attn:28 2.61; chosen blocks 15.64 (76%), chosen heads 12.73 (62%); random blocks about 0. Caption donor total +0.54 [-0.25, 1.35]; mlp:28 1.06, attn:30 0.63; chosen blocks 2.05. Edges that pass: image<-caption, caption<-caption, caption<-image. 16 heads in layers 28-32 chosen (`results/mlp29-35_attention.csv`).
+
+### 29d. Qwen3-VL-4B, mlp:24 (NOT CONFIRMED)
+
+Whole part (9,728 units): +0.03 [-0.08, 0.16]. Top 5% by conflict score (486 units): +1.01 [0.75, 1.25]; by check score +2.49 [2.34, 2.65]; random -0.25. With X present the top 5% lower L by -2.89. Senders: image donor total +1.87 [1.65, 2.14] (mlp:23 0.56, mlp:22 0.53, attn:22 0.34); caption donor total -0.12 [-0.28, 0.05]. The report does not confirm the part because the caption-response check is not above 0 on test (twin replacement +0.05 [-0.07, 0.16]).
+
+### 29e. InternVL3-8B, attn:17 (ATTENTION PART)
+
+28 heads. All heads: +0.34 [0.25, 0.41]; best single head +0.29 [0.23, 0.36]; top 8 by conflict score +0.71 [0.59, 0.81]; a random head +0.15 [0.11, 0.19]. With X present the whole part gives +0.04 [-0.08, 0.18]. Senders: caption donor total +0.33 [0.23, 0.42] (mlp:8 0.34, attn:16 0.26, attn:10 0.21; chosen blocks 0.81); image donor total -0.02 [-0.08, 0.04]. Own edges blocked: caption +0.28 [0.21, 0.36]; image -0.07 [-0.12, -0.03]; X -0.08 [-0.13, -0.04]. The unit rule is for MLP units and does not give a circuit verdict for an attention part.
+
+### 29f. Across models
+
+`runs/pushback_compare.csv` (18 rows). Share of "no" answers turned to "yes" by the false caption on test: Gemma-4-12B 0.068, Qwen3-VL-8B 0.176, InternVL3-8B 0.168, Qwen3-VL-4B 0.198, Gemma-4-E4B 0.325. The one model with a CIRCUIT verdict is the one the caption flips least. The compare script itself notes that five models cannot show a cause. Parts with a positive check sit at relative depth 0.60-0.75 in all three models where one passed.
+
+**Files.** `runs/<model>/pushback/{ablate_summary.csv, parts.json, results/}`, `runs/pushback_compare.csv`, logs `logs/pushback-*.out`.

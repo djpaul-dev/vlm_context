@@ -1,0 +1,6 @@
+model,n_absent,n_present,no_to_yes_by_caption,borrowed_pushed_down,push_absent,push_absent_lo,push_absent_hi,push_present,push_present_lo,push_present_hi,push_split,push_split_lo,push_split_hi,push_borrowed,push_borrowed_lo,push_borrowed_hi,push_blurred,push_blurred_lo,push_blurred_hi
+gemma-4-12b-it,274,137,0.068,0.766,-0.816,-1.413,-0.246,1.99,1.175,2.782,2.806,1.975,3.674,-1.346,-2.258,-0.487,-0.286,-0.89,0.347
+gemma-4-e4b-it,274,137,0.325,0.095,9.585,8.304,10.783,6.753,5.131,8.433,-2.832,-4.816,-0.95,9.441,7.548,11.08,9.73,8.434,11.043
+qwen3-vl-8b-instruct,274,137,0.176,0.058,4.738,4.291,5.144,7.524,6.771,8.28,2.786,2.076,3.535,4.12,3.611,4.611,5.355,4.758,5.868
+qwen3-vl-4b-instruct,274,137,0.198,0.036,5.819,5.419,6.196,4.557,3.849,5.277,-1.263,-1.877,-0.598,5.271,4.733,5.763,6.368,5.822,6.905
+internvl3-8b-hf,274,137,0.168,0.197,1.471,1.283,1.655,2.19,1.922,2.449,0.719,0.39,1.052,0.99,0.742,1.221,1.952,1.65,2.293
