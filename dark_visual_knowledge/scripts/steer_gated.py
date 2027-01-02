@@ -155,7 +155,9 @@ def check(args):
     vecs = load_vecs(["push", "pres", "agree", "rand1"], dev)
     saved = {r["uid"]: r["L"] for r in read_jsonl(sorted((W_ROOT / config.MODEL_SLUG / "steer" / "val").glob("steer*.jsonl")))}
     ids = sorted({scorer_layer(n) for n in names})
-    worst, moved, w_off, w_on, L0gap, Lgap, old = 0.0, [], 0.0, [], [], [], []
+    worst, moved, w_off, w_on, L0gap, Lgap, old, noise = 0.0, [], 0.0, [], [], [], [], []
+    if args.batch_size < 3:
+        raise CheckFailed("the check needs --batch-size 3 or more: a base row, a reference row and a row to compare")
 
     def on_weights(li, cb, w, cap_pos):
         """Largest attention weight from the answer slot to the caption, where it must be 0 and where it must not."""
@@ -174,16 +176,24 @@ def check(args):
         inputs, pos = R.build([prompt], [img])
         o = R.forward_capture(inputs, pos, ["x", "suffix"], layer_ids=ids)
         s = {n: score(q, o[n.split(":")[1]][0, ids.index(scorer_layer(n))].float()).item() for n, q in scorers.items()}
-        L = {}
-        for grp in groups + [extra]:  # one batch for each group (if it fits), so that rows to compare see the same batch
-            L.update(run_configs(R, prompt, img, list(dict.fromkeys(["base"] + grp)), gates, on_dev, vecs, s, args.batch_size, on_weights)[0])
-            if grp is extra:
-                continue
-            gap = max(abs(L[c] - L[grp[0]]) for c in grp)
-            worst = max(worst, gap)
-            if gap > 0.3:
-                print(f"  {u['uid']}: rows that must be equal differ by {gap:.3f}: { {c: L[c] for c in grp} }")
-        moved.append(abs(L[st] - L["base"]))
+        L, bases = {}, []
+        for grp in groups:
+            # Rows to compare must be in one batch, as bf16 results change with the batch size. A group that is too
+            # large is split, and each part has its own reference row (and a base row).
+            ref, rest = grp[0], grp[1:]
+            for i in range(0, len(rest), args.batch_size - 2):
+                rows = list(dict.fromkeys(["base", ref] + rest[i:i + args.batch_size - 2]))
+                part = run_configs(R, prompt, img, rows, gates, on_dev, vecs, s, args.batch_size, on_weights)[0]
+                gap = max(abs(part[c] - part[ref]) for c in rows if c != "base" or ref == "base")
+                worst = max(worst, gap)
+                if gap > 0.3:
+                    print(f"  {u['uid']}: rows that must be equal differ by {gap:.3f}: {part}")
+                if ref == st:
+                    moved.append(abs(part[st] - part["base"]))
+                bases.append(part["base"])
+                L.update(part)
+        L.update(run_configs(R, prompt, img, ["base"] + extra, gates, on_dev, vecs, s, args.batch_size, on_weights)[0])
+        noise.append(max(bases + [L["base"]]) - min(bases + [L["base"]]))
         L0, _ = run_configs(R, prompt_of(u, caption=False), img, ["base"], {}, {}, {}, {}, 1)
         L0gap.append(abs(L["cap-suffix:0:0"] - L0["base"]))
         Lgap.append(abs(L["base"] - L0["base"]))
@@ -197,6 +207,7 @@ def check(args):
         print(f"  {u['uid']}: L0 {L0['base']}, " + ", ".join(f"{c} {v}" for c, v in L.items()), flush=True)
     med = lambda v: sorted(v)[len(v) // 2]  # noqa: E731
     print(f"rows that must be equal: largest difference {worst:.4f}")
+    print(f"unedited L in batches of different size: largest difference {max(noise):.4f} (rounding noise, no limit)")
     print(f"steering changes L by {med(moved):.2f} (median)")
     print(f"attention to the caption: blocked {w_off:.2e}, base median {med(w_on):.2e}")
     print(f"|L - L0|: base {med(Lgap):.2f}, caption blocked in all layers {med(L0gap):.2f} (should be much smaller)")

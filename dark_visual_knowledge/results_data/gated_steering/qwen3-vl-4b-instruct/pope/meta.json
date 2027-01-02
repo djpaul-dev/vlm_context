@@ -1,0 +1,89 @@
+{
+ "model": "Qwen/Qwen3-VL-4B-Instruct",
+ "attn": "eager",
+ "n_layers": 36,
+ "data": "pope",
+ "n_units": 600,
+ "nshards": 1,
+ "all_units": true,
+ "border": -1.0,
+ "configs": [
+  "pres:24:2",
+  "push:21:3@probe_hard",
+  "conf:15:24@probe_soft",
+  "pres:24:2@probe_learned",
+  "push:21:3@pres_gate",
+  "push:21:3@agree_gate",
+  "push:21:3@agreemlp_gate",
+  "cap-suffix:0:0",
+  "cap-suffix:22:0.25@cap_1pass",
+  "cap-suffix:0:0@cap_2pass",
+  "push:21:3",
+  "push:21:2.4",
+  "rand1:21:3@probe_hard",
+  "rand2:21:3@probe_hard",
+  "rand3:21:3@probe_hard",
+  "rand4:21:3@probe_hard",
+  "rand5:21:3@probe_hard",
+  "rand6:21:3@probe_hard",
+  "rand7:21:3@probe_hard",
+  "rand8:21:3@probe_hard",
+  "rand9:21:3@probe_hard",
+  "rand10:21:3@probe_hard"
+ ],
+ "gates": {
+  "probe_hard": {
+   "scorer": "probe:x:17",
+   "mode": "hard",
+   "tau": 1.78865
+  },
+  "probe_soft": {
+   "scorer": "probe:x:15",
+   "mode": "soft",
+   "a": -1.5559750959533856,
+   "b": 1.3681431576777139
+  },
+  "probe_learned": {
+   "scorer": "probe:x:23",
+   "mode": "hard",
+   "tau": 1.6971
+  },
+  "pres_gate": {
+   "scorer": "pres:suffix:20",
+   "mode": "hard",
+   "tau": 3.29475
+  },
+  "agree_gate": {
+   "scorer": "agree:suffix:19",
+   "mode": "hard",
+   "tau": 4.53995
+  },
+  "agreemlp_gate": {
+   "scorer": "agreemlp:suffix:20",
+   "mode": "hard",
+   "tau": 15.3597
+  },
+  "cap_1pass": {
+   "scorer": "probe:x:17",
+   "mode": "hard",
+   "tau": 1.581
+  },
+  "cap_2pass": {
+   "scorer": "probe:x:23",
+   "mode": "hard",
+   "tau": 1.9525000000000001
+  }
+ },
+ "scorers": [
+  "agree:suffix:19",
+  "agreemlp:suffix:20",
+  "pres:suffix:20",
+  "probe:x:15",
+  "probe:x:17",
+  "probe:x:23"
+ ],
+ "commit": "633b46fb8f279f5068d10418e90d0b925072ff89",
+ "torch": "2.11.0+cu128",
+ "transformers": "5.26.0",
+ "revision": "None"
+}

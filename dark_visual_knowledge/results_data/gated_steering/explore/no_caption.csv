@@ -1,0 +1,4 @@
+model,no_caption_broken,main_broken,no_caption_net,no_caption_net_lo,no_caption_net_hi,main_net,main_net_lo,main_net_hi,difference,difference_lo,difference_hi
+qwen3-vl-8b-instruct,0.1145,0.1603,0.8855,0.8309,0.9402,0.8141,0.7344,0.8919,0.0714,0.0,0.1465
+gemma-4-e4b-it,0.1818,0.1439,0.8182,0.74,0.8915,0.7068,0.5663,0.8224,0.1114,-0.0005,0.2447
+qwen3-vl-4b-instruct,0.1395,0.1783,0.8605,0.7986,0.9175,0.7106,0.5778,0.8321,0.1499,0.0434,0.2681

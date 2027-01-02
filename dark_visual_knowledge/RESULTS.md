@@ -1875,6 +1875,102 @@ absent and 0.94 present).
   X (the d1 filter), so n = 239, not 262 as in Part A. The paper-order AUC matches anyway (0.959 vs 0.958). One
   wording per segment ("Caption: …", "Question: …"); image-last probes are new and only their AUCs are comparable.
 
+## 28. Gated steering (2026-12-29, unsupervised; instructions in `GATED_STEERING.md`)
+
+Branch `cond-steering` at 633b46f (main merged in). Net = share of flipped answers fixed minus share of correct "yes"
+answers broken. Intervals are the script's 95% bootstrap intervals. The main arm was frozen on val before test.
+
+**28a. Stage 0, saved scores only (jobs 14811375-78).** In all four models neither the hard nor the soft gate beats
+fixed steering or the threshold shift on test. Test net (fixed / hard gate / offset / largest gain any gate could give):
+Qwen3-VL-8B 0.777 / 0.774 / 0.746 / 0.098; Gemma-4-E4B 0.744 / 0.744 / 0.736 / 0.136; Qwen3-VL-4B 0.619 / 0.599 /
+0.755 / 0.248; InternVL3-8B 0.691 / 0.691 / 0.772 / 0.157.
+
+**28b. Qwen3-VL-8B, real forward passes (jobs 14811395-14811407, all OK).** Frozen main arm: `push:18:3@probe_hard`
+(steer at layer 18, strength 3, gate = X-token probe at layer 18, tau 2.64; mean gate on val 0.77).
+Verdict on all three sets: **main is not shown to be better than fixed steering.**
+
+| Set | Units / photos | Flips / true yes | fixed | main (hard gate) | soft gate | pres_gate | offset | veto | ungated main |
+|---|---|---|---|---|---|---|---|---|---|
+| test | 441 / 70 | 39 / 131 | 0.804 [0.68, 0.91] | 0.814 [0.73, 0.90] | 0.813 [0.67, 0.94] | 0.819 [0.69, 0.92] | 0.739 [0.57, 0.89] | 0.653 [0.52, 0.79] | 0.779 [0.70, 0.85] |
+| POPE | 600 / 368 | 18 / 266 | 0.861 [0.82, 0.90] | 0.842 [0.80, 0.88] | 0.891 [0.86, 0.93] | 0.861 [0.82, 0.90] | 0.861 [0.82, 0.91] | 0.320 [0.20, 0.42] | 0.835 [0.79, 0.88] |
+| fresh | 5233 / 2614 | 359 / 1405 | 0.774 [0.74, 0.80] | 0.785 [0.75, 0.81] | 0.795 [0.76, 0.83] | 0.804 [0.77, 0.83] | 0.745 [0.70, 0.78] | 0.570 [0.52, 0.62] | 0.736 [0.71, 0.76] |
+
+Differences in net (main minus other):
+
+| Set | - fixed | - offset | - veto | - ungated main |
+|---|---|---|---|---|
+| test | +0.010 [-0.094, +0.126] | +0.075 [-0.072, +0.242] | +0.161 [+0.034, +0.289] | +0.035 [-0.029, +0.095] |
+| POPE | -0.019 [-0.043, +0.004] | -0.019 [-0.046, +0.008] | +0.522 [+0.419, +0.646] | +0.008 [+0.000, +0.019] |
+| fresh | +0.011 [-0.025, +0.043] | +0.040 [-0.004, +0.084] | +0.215 [+0.166, +0.265] | +0.049 [+0.022, +0.074] |
+
+Other arms (not the pre-chosen main arm, so exploratory):
+
+- `pres_gate` - fixed: fresh +0.030 [+0.019, +0.041]; test +0.015 [+0.000, +0.040]; POPE 0.000.
+- `probe_soft` - fixed: POPE +0.030 [+0.011, +0.052]; fresh +0.022 [-0.011, +0.054]; test +0.010 [-0.082, +0.093].
+- `agreemlp_gate` has the highest net on fresh, 0.820 [0.79, 0.85]; on test it is 0.762.
+- Caption edit: `cap_fixed` 0.791 (test), 0.940 (POPE), 0.803 (fresh); the two-pass gated version is within 0.015 of it;
+  the one-pass version fails (0.077, 0.544, 0.076).
+- Without a caption, share of correct "yes" answers lost on test (n = 116): fixed 0.397, main 0.207, ungated main 0.362.
+- Controls on fresh: random directions with the same gate give net 0.10, 0.44, 0.00; a shuffled gate gives 0.39
+  [0.34, 0.45]; the gate is open on 94.7% of flips and 34.0% of true-yes units; the gate inside the pass agrees with
+  the offline gate on 99.8% of units.
+
+**28c. InternVL3-8B: check failed (job 14811794), model stopped.** `STEER_GATED FAILED internvl3-8b-hf: gated rows do
+not match their ungated rows`. The arm `cap-suffix:0:0@shut` differs from `base` by up to 0.84 (limit 0.3); the other
+shut-gate arms equal base. Not diagnosed. Log: `logs/gated-internvl3-8b-hf-check-14811794.out`.
+
+### 28d. Gemma-4-E4B (jobs 14811766-78)
+
+Learn OK (252 classifiers), check OK, val OK (202 + 201 units), select OK (22 configs frozen). Main arm `push:21:2@probe_hard`; fixed arm `push:21:2` (same layer and strength). Mean gate on val 0.989: the selected gate is open almost everywhere.
+
+Verdict on all three sets: **main is not shown to be better than fixed steering** (on POPE and fresh it is above the offset). The main arm equals fixed steering and its ungated version in fix, broken and net on every set (main - fixed +0.000 [+0.000, +0.000]).
+
+| Set | Units / photos | Flips / true yes | Fixed = main net | Soft | pres_gate | Offset | Veto | Combo |
+|---|---|---|---|---|---|---|---|---|
+| Test | 441 / 70 | 67 / 132 | 0.707 [0.58, 0.82] | 0.677 | 0.678 | 0.736 | 0.654 | 0.646 |
+| POPE | 600 / 368 | 31 / 263 | 0.835 [0.75, 0.90] | 0.776 | 0.793 | 0.770 | 0.375 | 0.538 |
+| Fresh | 5233 / 2614 | 881 / 1413 | 0.684 [0.65, 0.71] | 0.671 | 0.707 | 0.662 | 0.608 | 0.669 |
+
+Differences in net (95% interval):
+
+| Set | main - offset | main - veto | pres_gate - fixed | agreemlp_gate - fixed |
+|---|---|---|---|---|
+| Test | -0.029 [-0.147, +0.071] | +0.053 [-0.067, +0.164] | -0.029 [-0.110, +0.036] | +0.015 [+0.000, +0.040] |
+| POPE | +0.065 [+0.036, +0.095] | +0.460 [+0.323, +0.611] | -0.042 [-0.142, +0.027] | not read |
+| Fresh | +0.022 [+0.000, +0.043] | +0.076 [+0.039, +0.113] | +0.023 [+0.000, +0.044] | +0.017 [+0.005, +0.027] |
+
+Controls. Gate open on flips / true yes: test 100% / 99.2%; POPE 100% / 100%; fresh 100% / 95.1%. Shuffled gate net: test 0.705, POPE 0.835, fresh 0.666 [0.657, 0.677], i.e. shuffling barely matters because the gate is nearly always open. Random directions (max net): test 0.10, POPE 0.27, fresh 0.18. Offline gate agreement 100%. No-caption yes lost on test (n=108): fixed 0.343, main 0.333, ungated 0.343.
+
+### 28e. Qwen3-VL-4B (jobs 14811780-92)
+
+Learn OK (216 classifiers), check OK, val OK (202 + 201 units), select OK (22 configs frozen). Main arm `push:21:3@probe_hard`; fixed arm `pres:24:2` (a different direction and layer); soft arm `conf:15:24@probe_soft`. Mean gate on val 0.80.
+
+Verdicts. Test and POPE: **main is not shown to be better than fixed steering**. Fresh: **main is above fixed steering and above the offset, but it is not shown to be better than combo**, which needs no steering.
+
+| Set | Units / photos | Flips / true yes | Fixed | Main | Soft | Offset | Veto | Combo | Ungated main | cap_fixed |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Test | 441 / 70 | 45 / 129 | 0.755 [0.63, 0.86] | 0.711 [0.58, 0.83] | 0.683 | 0.733 | 0.627 | 0.703 | 0.717 | 0.838 |
+| POPE | 600 / 368 | 8 / 253 | 0.913 [0.87, 0.95] | 0.808 [0.53, 0.95] | 0.846 | 0.913 | 0.518 | 0.802 | 0.804 | 0.972 |
+| Fresh | 5233 / 2614 | 262 / 1354 | 0.697 [0.66, 0.73] | 0.736 [0.70, 0.77] | 0.770 | 0.696 | 0.669 | 0.762 | 0.704 | 0.785 |
+
+Differences in net (95% interval):
+
+| Set | main - fixed | main - offset | main - veto | main - combo | main - ungated | cap_fixed - fixed |
+|---|---|---|---|---|---|---|
+| Test | -0.044 [-0.131, +0.025] | -0.022 [-0.084, +0.018] | +0.083 [-0.027, +0.211] | +0.008 [-0.097, +0.122] | -0.007 [-0.070, +0.035] | not read |
+| POPE | -0.105 [-0.379, +0.034] | -0.105 [-0.379, +0.033] | +0.290 [+0.014, +0.466] | +0.005 [-0.265, +0.162] | +0.004 [+0.000, +0.013] | +0.059 [+0.031, +0.092] |
+| Fresh | +0.038 [+0.002, +0.073] | +0.039 [+0.002, +0.079] | +0.066 [+0.017, +0.118] | -0.026 [-0.075, +0.022] | +0.032 [+0.007, +0.054] | +0.088 [+0.046, +0.129] |
+
+Exploratory arms on fresh: soft - fixed +0.073 [+0.030, +0.111]; pres_gate - fixed +0.035 [+0.008, +0.062]; cap_2pass - fixed +0.091 [+0.051, +0.133]; agreemlp_gate - fixed +0.018 [-0.014, +0.048].
+
+Controls. Gate open on flips / true yes: test 97.8% / 40.3%; POPE 100% / 77.5%; fresh 96.2% / 36.9%. Shuffled gate net on fresh 0.376 [0.318, ...] against main 0.736. Random directions (max net): test 0.25, POPE 0.24, fresh 0.08. Offline gate agreement 100%. No-caption yes lost on test (n=113): fixed 0.354, main 0.301, ungated 0.389.
+
+### 28f. Across models
+
+The pre-chosen main arm beats fixed steering in one of nine model-by-set cells (Qwen3-VL-4B fresh, +0.038 [+0.002, +0.073]), and there it is not above combo. In Gemma-4-E4B the gate is open nearly everywhere and equals fixed steering. In both Qwen models the gate is selective (open on 34-40% of true-yes units on test/fresh) and beats ungated steering at the same layer and strength on fresh photos (8B +0.049 [+0.022, +0.074]; 4B +0.032 [+0.007, +0.054]). InternVL3-8B was not run (28c).
+
+**Files.** `runs/<model>/steer_gated/{frozen.json, val_arms.csv, learned_auc.csv, stage0/, results/}`.
+
 ## 29. Push-back: which parts raise the answer score under a false caption (2026-12-29/30, unsupervised; instructions in `PUSHBACK.md`)
 
 Branch `pushback-circuit` at `661ac20`. All numbers are on the answer score L, test photos unless stated, with 95% intervals. "Check" is the rise of L from the edit under the false caption "There is a X." minus the rise without a caption, X absent (n=274). A part passes the gate when its check is above 0 on val and test under the replacements the gate uses.

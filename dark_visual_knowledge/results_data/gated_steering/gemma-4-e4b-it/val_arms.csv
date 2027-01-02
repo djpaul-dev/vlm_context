@@ -1,0 +1,12 @@
+arm,config,net_val,auc_val,gate,open_flip
+fixed,push:21:2,0.7194,nan,null,
+fixed_learned,pres:24:2,0.6245,nan,null,
+probe_hard,push:21:2@probe_hard,0.7194,0.8847,"{""scorer"": ""probe:x:19"", ""mode"": ""hard"", ""tau"": 5.18785}",1.0
+probe_soft,push:21:3@probe_soft,0.6947,0.8847,"{""scorer"": ""probe:x:19"", ""mode"": ""soft"", ""a"": -0.8112336424606319, ""b"": 0.5160219553197664}",
+probe_learned,pres:24:3@probe_learned,0.6886,0.8847,"{""scorer"": ""probe:x:19"", ""mode"": ""hard"", ""tau"": 0.55345}",0.9027777777777778
+pres_gate,push:21:2@pres_gate,0.7371,0.8787,"{""scorer"": ""pres:suffix:19"", ""mode"": ""hard"", ""tau"": 1.40825}",0.9444444444444444
+agree_gate,push:21:3@agree_gate,0.7573,0.8763,"{""scorer"": ""agree:suffix:19"", ""mode"": ""hard"", ""tau"": 1.9286}",0.9861111111111112
+agreemlp_gate,push:21:2@agreemlp_gate,0.7394,0.8733,"{""scorer"": ""agreemlp:suffix:19"", ""mode"": ""hard"", ""tau"": 15.27825}",0.9861111111111112
+cap_fixed,cap-suffix:0:0,0.718,nan,null,
+cap_1pass,cap-suffix:22:0@cap_1pass,0.0694,0.8847,"{""scorer"": ""probe:x:19"", ""mode"": ""hard"", ""tau"": 3.4903}",0.9861111111111112
+cap_2pass,cap-suffix:0:0@cap_2pass,0.7564,0.8847,"{""scorer"": ""probe:x:19"", ""mode"": ""hard"", ""tau"": 0.55345}",0.9027777777777778
